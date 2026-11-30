@@ -927,3 +927,22 @@ access-over-time.sql gained the same case in Dodo's own order (active with the f
 **Checks:** all pass.
 - test:sql and check:sql (36 sources, 14 migrations twice, rls.sql 427, access-over-time.sql 58, the clean-up, 8).
 - test:webhook (155), test:checkout (93), test:gating (on a fresh server), tsc and build.
+
+## Reading section plan (Prompt 85), plan only
+
+docs/plans/reading.md (new). It records the owner's decisions (30 original texts, 6 French questions each, lengths by level, the free/premium split, no contested topics) and recommends:
+- **Format:**
+  - content/reading/<level>/<slug>.mdx, loaded through lib/lessons.ts's parser.
+  - Frontmatter: `id` (`reading-…`), `title`, `description`, `level`, `order`, `textType`, `topic`, `access`, `words` (checked against lib/word-count.ts), and the 6 `exercises`.
+  - Question ids `<id>-ex001` to `-ex006`, which `apply_progress` already accepts, so no migration.
+  - Readings in the progress index with `kind: "reading"`.
+- **Questions:** no new type: `multiple-choice` (QCM, Vrai / Faux / On ne sait pas, "which sentence shows…") and `fill-in` (*relevez*, short facts). There's an optional `paragraph` and a verbatim `evidence` field; the explanations are in French.
+- **Access:** per text, through an access-proof loader and a request-time gate like gated lessons. Signed out, no, unknown and yes are each handled as elsewhere. Premium text never reaches the browser or a public file (a build-output scan). Free texts need no account.
+- **Pages:** /reading by level, the text page, and the links, SEO and sitemap.
+- **Progress:** synced like lessons; a /progress section; no Daily review in v1.
+- **Checks:** length within ±15%, 6 questions, French prompts, ids, the exact free counts, an allowed-topic list and a banned-keyword report.
+- **Quality:** vocabulary coverage, check:structures at the end of the level, and evidence in the text; B1 to C2 go to native-speaker review.
+- **Rollout:** 4 steps.
+- **Open questions:** 5.
+
+Checks: validate:content and build pass (no code or content changed).
