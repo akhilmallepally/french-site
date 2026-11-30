@@ -1,6 +1,6 @@
 # Reading section plan (compréhension écrite)
 
-Status: plan only (Prompt 85). No code, content or migration yet. The decisions in "Fixed" are the owner's and final; everything else is a recommendation for the owner to approve.
+Status: step 1 (format, validation and gating) is built (Prompt 86); there are no real texts yet. The decisions in "Fixed" and the answers in section 9 are the owner's and final.
 
 **Fixed (owner, Prompt 85):**
 - Levels A1 to C2, 5 texts per level (30 in all), 6 questions per text.
@@ -191,10 +191,47 @@ In audit:content (they warn, for a person to judge):
    - The home, /practice and /progress links and the /progress section.
    - Sitemap and llms.txt; test:gating additions; and a real-browser test: a free text read and scored, a premium text locked when signed out, and the score on /progress after a refresh.
 
-## 9. Open questions (owner)
+## 9. The owner's answers (Prompt 86)
 
-1. **Buttons and feedback in French** on reading pages (recommended), or the site's usual English?
-2. **Which texts are free:** the first 4 (A1, A2) or the first 2 (B1, B2) in order (recommended), or spread across the level?
-3. **A short glossary** under texts for words above the level (recommended, at most about 8), or none?
-4. **A "Reading" link in the header** navigation, or only the home, /practice and /progress links?
-5. **Native-speaker review for A1 and A2 texts too,** or B1 to C2 only (as decided)?
+1. **Language on reading pages:** buttons, instructions and feedback are in simple French (*Vérifier*, *Bonne réponse !*). Sign-in, paywall and payment screens stay in English, as elsewhere on the site.
+2. **Which texts are free:** the first ones in each level, by order: A1 1–4, A2 1–4, B1 1–2, B2 1–2. Everything else is premium, including all of C1 and C2.
+3. **Glossary:** under each text, at most 8 words above the level, each a French word with its English meaning.
+4. **Header link:** "Reading" gets a link in the site header. The header already wraps on phones, so step 4 also redesigns it for small screens (for example a menu button), keeping every link reachable by keyboard and screen reader. The section's display name lives in one constant, `READING_SECTION_NAME` in lib/reading-name.ts, so it can be renamed in one place.
+5. **Native-speaker review:** A1 and A2 texts join the review list too, without blocking launch.
+
+## 10. Step 1 as built (Prompt 86)
+
+- **Format and loader:**
+  - lib/reading.ts reads `content/reading/<level>/<slug>.mdx`. It holds the fixed rules: targets, free counts, question types, instructions, topics and text types.
+  - `listReadings()` and `getReadingMeta()` return metadata only.
+  - `loadReadingFull(access)` returns paragraphs, questions and glossary, and only with a `ReadingAccess`.
+  - The frontmatter is the one in section 1, with the glossary as `glossary` (`id`, `fr`, `en`, optional `pron`).
+  - Question ids are `<id>-ex001` to `-ex006`; glossary ids are `<id>-g001` onwards.
+- **Validation** (scripts/validate-reading.ts, run by validate:content):
+  - **Format:** folders, frontmatter, and a body of paragraphs only.
+  - **Ids:**
+    - reading ids, question ids and glossary ids unique, never a lesson's;
+    - published ids never disappear (lib/generated/reading-published-ids.json, `npm run build:reading-ids`);
+    - every id is published.
+  - **Length:** `words` equals the count (lib/word-count.ts), within ±15% of the level's target.
+  - **Questions:** exactly 6, multiple-choice or fill-in, at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in. Vrai / Faux options exactly as fixed.
+  - **French:** the prompts start with a fixed French instruction, explanations name the paragraph (« §N : … ») or say "Le texte ne dit pas…", and an English-word check runs.
+  - **Evidence:** found word for word in its paragraph; none for an "On ne sait pas" answer.
+  - **Glossary:** at most 8 words.
+  - **Access:** by order.
+  - **Topics:** from the allowed list, and a banned-topic word list (politics, religion, elections, wars, divisive social issues) in French and English. Any match fails; rephrase.
+- **The in-between state:**
+  - `EXPECTED_READING_TOTALS` (scripts/validate-content.ts) is 0 texts and 0 questions now. Step 2 sets 15 and 90, step 3 sets 30 and 180.
+  - `COMPLETE_READING_LEVELS` lists the levels that must have all 5 texts: none now; A1, A2 and B1 after step 2; all after step 3.
+  - Until a level is listed it may have fewer than 5 texts, never more, and each text's access must already match its order.
+- **Progress:**
+  - Readings join lib/generated/progress-index.json after the lessons, with `kind: "reading"`. A separate `readingTotals` leaves the lesson totals unchanged.
+  - The progress action's id checks (lib/progress-validate.ts) therefore accept a reading's run and question results with no other change. Unknown readings and questions of another text are rejected.
+  - Readings count against the per-user caps in validate:content.
+- **Gating:**
+  - lib/reading-gate.ts decides per text and is the only module that creates a `ReadingAccess`: free texts at once, without reading the session; premium texts by signed out, no, unknown or yes.
+  - lib/reading-access.ts (server-only) runs it with `getCurrentUser()` and `hasActiveEntitlement`. Only it calls `loadReadingFull`.
+- **The proof:**
+  - scripts/reading-imports.test.ts: no client module reaches lib/reading.ts, the gate or the access check; only lib/reading.ts names content/reading; only lib/reading-access.ts loads full texts; only lib/reading-gate.ts creates the proof.
+  - scripts/reading-bundle.test.ts scans .next/static, public/ and every prerendered page for each premium text's sentences, prompts and glossary words (glossary words that are already free lesson vocabulary are public). It covers both the site's premium texts (none yet) and the premium fixture, and its detector is tested on a planted leak.
+- **Tests:** `npm run test:reading` (scripts/reading.test.ts, reading-imports.test.ts, reading-bundle.test.ts), also run by test:content. They use two fixtures in scripts/fixtures/reading (one free, one premium); no real texts are in content/.

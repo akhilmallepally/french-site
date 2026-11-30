@@ -946,3 +946,62 @@ docs/plans/reading.md (new). It records the owner's decisions (30 original texts
 - **Open questions:** 5.
 
 Checks: validate:content and build pass (no code or content changed).
+
+## Reading step 1: format, validation and gating (Prompt 86)
+
+**The owner's answers**, recorded in docs/plans/reading.md section 9:
+- French on reading pages (sign-in, paywall and payment stay English).
+- Free = the first texts by order: A1 1–4, A2 1–4, B1 1–2, B2 1–2.
+- A glossary of at most 8 words.
+- A "Reading" header link, with a small-screen header redesign in step 4. The name is in `READING_SECTION_NAME` (lib/reading-name.ts).
+- A1 and A2 texts join the review list without blocking launch.
+
+The reading conventions are now in CLAUDE.md, and section 10 of the plan describes step 1 as built.
+
+**Format and loader** (lib/reading.ts):
+- `content/reading/<level>/<slug>.mdx` (none yet).
+- Frontmatter: `id` (`reading-<level>-…`), `title`, `description`, `level`, `order`, `textType`, `topic`, `access`, `words`, 6 `exercises` (with `paragraph` and `evidence`), and `glossary`.
+- `listReadings()` and `getReadingMeta()` return metadata only. `loadReadingFull(access)` needs a `ReadingAccess`.
+- lib/lessons.ts now exports `parseExercises`, so questions use the lesson exercise rules.
+
+**Validation** (scripts/validate-reading.ts, run by validate:content):
+- folders and a body of paragraphs only;
+- ids unique site-wide and never a lesson's; published ids permanent (lib/generated/reading-published-ids.json, `npm run build:reading-ids`);
+- `words` equals the count, within ±15% of the target;
+- exactly 6 questions with the mix; Vrai / Faux options fixed;
+- French prompts (fixed instructions), explanations naming the paragraph, and an English-word check;
+- evidence word for word in its paragraph;
+- glossary at most 8;
+- access by order;
+- the allowed topics, and a banned-topic word list that fails the build.
+
+**The in-between state:**
+- `EXPECTED_READING_TOTALS` is 0/0 now; step 2 sets 15/90 and step 3 30/180.
+- `COMPLETE_READING_LEVELS` is empty now; step 2 adds A1, A2 and B1, step 3 adds every level.
+- An unlisted level may have fewer than 5 texts, never more, with access already by order.
+- Readings count against the per-user database caps.
+
+**Progress:**
+- lib/generated/progress-index.json gains a `readingTotals` key (0/0), and the readings themselves after the lessons with `kind: "reading"`. Lesson totals are unchanged; the site and fixture index files were regenerated.
+- The progress action accepts a reading's run and question results through the existing id checks (lib/progress-validate.ts types updated). An unknown reading (`unknown_id`) and another text's question (`wrong_lesson`) are rejected. No migration.
+
+**Gating:**
+- lib/reading-gate.ts decides per text and is the only creator of `ReadingAccess`:
+  - a free text is granted without reading the session;
+  - a premium text gives signed-out (no access check), unpaid, unknown (also when the check throws; never the paywall) or granted.
+- lib/reading-access.ts (server-only) runs it with `getCurrentUser()` and `hasActiveEntitlement`, and is the only caller of `loadReadingFull`. lib/access.test.ts lists it as a call site.
+
+**The proof:**
+- scripts/reading-imports.test.ts: no client module reaches the loader, the gate or the access check (a planted import is found); only lib/reading.ts names content/reading; only lib/reading-access.ts loads full texts; only the gate creates the proof.
+- scripts/reading-bundle.test.ts scans .next/static, public/ and every prerendered page for premium sentences, prompts and glossary words. It covers the site's premium texts (none yet) and the premium fixture (21 needles), and the detector is tested on a planted leak. Glossary words that are already free lesson vocabulary count as public.
+- The import-graph and leak-scan helpers moved out of the review tests into scripts/import-graph.ts and scripts/leak-scan.ts, so both sections share them. The review tests are unchanged in what they check and still pass.
+
+**Tests:**
+- `npm run test:reading` (27 tests, run by test:content): scripts/reading.test.ts, reading-imports.test.ts and reading-bundle.test.ts.
+- Two fixtures in scripts/fixtures/reading: "Un message de Léa" (free, A1 order 1, 142 words) and "La piscine du quartier" (premium, A1 order 5, 146 words).
+- No real texts and no pages or links yet. No SQL.
+
+**Checks:** all pass.
+- validate:content (0 reading texts), test:content (with test:reading 27), test:checker (36), test:review (91), test:progress (140), test:progress-e2e (7 of 7, then `npm run build`), tsc and build.
+- test:no-supabase-env, test:gating (on a fresh server), test:webhook (155), test:checkout (93), test:safe-next (7).
+- check:sql and test:sql (unchanged).

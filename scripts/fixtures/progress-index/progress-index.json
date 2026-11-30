@@ -4,6 +4,10 @@
     "exercises": 4,
     "writingTasks": 1
   },
+  "readingTotals": {
+    "readings": 0,
+    "questions": 0
+  },
   "lessons": {
     "a1-first": {
       "slug": "first",

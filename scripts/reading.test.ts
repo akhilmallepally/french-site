@@ -1,0 +1,261 @@
+// The reading section, step 1 (docs/plans/reading.md): the format and validation, the progress
+// index and the progress action, and the gate. Uses the two fixtures in scripts/fixtures/reading
+// (one free, one premium), never site content. Run: npm run test:reading
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, test } from "node:test";
+import { validateSyncPayload, type ProgressIndexData } from "../lib/progress-validate.ts";
+import { expectedAccess, listReadings, loadReadingFull, wordRange, type ReadingAccess } from "../lib/reading.ts";
+import { decideReadingAccess, grantFreeReading, type ReadingGateDeps } from "../lib/reading-gate.ts";
+import { progressIndexText } from "./build-progress-index.ts";
+import { publishedReadingIdsText } from "./build-reading-ids.ts";
+import { bannedWordsIn, validateReadings, type ReadingValidationOptions } from "./validate-reading.ts";
+
+const fixture = path.join(process.cwd(), "scripts", "fixtures", "reading");
+const published = path.join(fixture, "published-ids.json");
+const FREE_ID = "reading-a1-un-message-de-lea";
+const PREMIUM_ID = "reading-a1-la-piscine-du-quartier";
+const FREE_FILE = path.join("a1", "un-message-de-lea.mdx");
+const PREMIUM_FILE = path.join("a1", "la-piscine-du-quartier.mdx");
+const all = { publishedFile: published, expectedTotals: { readings: 2, questions: 12 } } satisfies ReadingValidationOptions;
+
+/** A throwaway copy of the fixtures, with `edit` applied to one file's text. */
+function changed(file: string, edit: (text: string) => string): string {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reading-"));
+  fs.cpSync(fixture, dir, { recursive: true });
+  const target = path.join(dir, file);
+  const before = fs.readFileSync(target, "utf8");
+  const after = edit(before);
+  assert.notEqual(after, before, "the edit must change the fixture");
+  fs.writeFileSync(target, after);
+  return dir;
+}
+const errorsFor = (dir: string, options: ReadingValidationOptions = {}) => validateReadings(dir, { publishedFile: path.join(dir, "published-ids.json"), ...options }).errors;
+const expectError = (dir: string, re: RegExp, options?: ReadingValidationOptions) => {
+  const errors = errorsFor(dir, options);
+  assert.ok(errors.some((e) => re.test(e)), `expected an error matching ${re}, got:\n${errors.join("\n")}`);
+};
+
+describe("reading format and validation", () => {
+  test("the two fixtures (one free, one premium) pass every check, with no warning", () => {
+    const r = validateReadings(fixture, all);
+    assert.deepEqual(r.errors, []);
+    assert.deepEqual(r.warnings, []);
+    assert.deepEqual(r.totals, { readings: 2, questions: 12 });
+    assert.deepEqual(r.readings.map((x) => [x.meta.id, x.meta.access, x.meta.words, x.paragraphs.length]), [
+      [PREMIUM_ID, "premium", 146, 6],
+      [FREE_ID, "free", 142, 6],
+    ]);
+  });
+
+  test("word count: the frontmatter must equal the count, within ±15% of the level's target", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace("words: 142", "words: 150")), /"words" is 150, but the text has 142 words/);
+    assert.deepEqual(wordRange("A1"), { min: 128, max: 172 });
+    assert.deepEqual(wordRange("C2"), { min: 723, max: 977 });
+    const short = changed(FREE_FILE, (t) => t.replace("words: 142", "words: 120").replace(/\nSamedi après-midi[^\n]*\n/, "\n"));
+    expectError(short, /\d+ words; A1 texts need 128 to 172/);
+  });
+
+  test("exactly 6 questions, with ids <id>-ex001 to -ex006 in order", () => {
+    const five = changed(FREE_FILE, (t) => t.replace(/  - id: "reading-a1-un-message-de-lea-ex006"[\s\S]*?(?=glossary:)/, ""));
+    expectError(five, /5 questions; every text has exactly 6/);
+    expectError(changed(FREE_FILE, (t) => t.replace('"reading-a1-un-message-de-lea-ex002"', '"reading-a1-un-message-de-lea-ex009"')), /question 2 has id "reading-a1-un-message-de-lea-ex009", expected "reading-a1-un-message-de-lea-ex002"/);
+  });
+
+  test("questions and explanations are in French, with the paragraph named", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace("Choisissez la bonne réponse. Où va Léa ?", "Choose the right answer. Où va Léa ?")), /must start with a French instruction/);
+    expectError(changed(FREE_FILE, (t) => t.replace("Où va Léa ?", "Where is the train going ?")), /the prompt has the English word "is"/);
+    expectError(changed(FREE_FILE, (t) => t.replace('explanation: "§1 : « Je suis dans le train pour Lyon. »"', 'explanation: "She says it in the first part."')), /must name the paragraph/);
+    expectError(changed(FREE_FILE, (t) => t.replace('options: ["À Paris", "À Lyon", "À Marseille"]', 'options: ["À Paris", "À Lyon", "The sea"]')), /the option has the English word "the"/i);
+  });
+
+  test("every answer's evidence is in the text word for word, in its paragraph", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace('evidence: "Elle est infirmière."', 'evidence: "Elle est médecin."')), /the evidence isn't in paragraph 4 word for word/);
+    expectError(changed(FREE_FILE, (t) => t.replace(/paragraph: 4\n    evidence: "Elle est infirmière\."/, 'paragraph: 2\n    evidence: "Elle est infirmière."')), /isn't in paragraph 2 word for word \(it's in another paragraph\)/);
+    expectError(changed(FREE_FILE, (t) => t.replace(/    paragraph: 5\n    evidence: "Dimanche[^\n]*\n/, "")), /needs "evidence".*and "paragraph"/);
+    expectError(changed(FREE_FILE, (t) => t.replace('answers: ["On ne sait pas"]\n    explanation', 'answers: ["On ne sait pas"]\n    evidence: "Salut Tom"\n    explanation')), /an "On ne sait pas" answer has no evidence/);
+  });
+
+  test("Vrai / Faux / On ne sait pas: the options exactly as fixed; the mix of question kinds", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace('options: ["Vrai", "Faux", "On ne sait pas"]\n    answers: ["Vrai"]', 'options: ["Faux", "Vrai", "On ne sait pas"]\n    answers: ["Vrai"]')), /options exactly \["Vrai","Faux","On ne sait pas"\]/);
+    const noFill = changed(FREE_FILE, (t) =>
+      t.replace(/  - id: "reading-a1-un-message-de-lea-ex005"[\s\S]*?(?=  - id: "reading-a1-un-message-de-lea-ex006")/, `  - id: "reading-a1-un-message-de-lea-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quel est le métier de Clara ?"
+    options: ["infirmière", "professeur", "cuisinière"]
+    answers: ["infirmière"]
+    paragraph: 4
+    evidence: "Elle est infirmière."
+    explanation: "§4 : « Elle est infirmière. »"
+`).replace(/  - id: "reading-a1-un-message-de-lea-ex006"[\s\S]*?(?=glossary:)/, `  - id: "reading-a1-un-message-de-lea-ex006"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quel jour Léa rentre-t-elle à Paris ?"
+    options: ["samedi", "dimanche", "lundi"]
+    answers: ["dimanche"]
+    paragraph: 5
+    evidence: "Dimanche, je prends le train de six heures pour rentrer à Paris."
+    explanation: "§5 : « Dimanche, je prends le train de six heures pour rentrer à Paris. »"
+`),
+    );
+    expectError(noFill, /at least one Vrai \/ Faux \/ On ne sait pas, one other multiple-choice and one fill-in \(has 3, 3, 0\)/);
+    expectError(changed(FREE_FILE, (t) => t.replace('type: "fill-in"\n    prompt: "Relevez', 'type: "translate"\n    prompt: "Relevez')), /type "translate"; reading questions are multiple-choice or fill-in/);
+  });
+
+  test("glossary: at most 8 words, ids in order", () => {
+    const nine = Array.from({ length: 9 }, (_, i) => `  - id: "reading-a1-un-message-de-lea-g00${i + 1}"\n    fr: "une infirmière"\n    en: "a nurse"\n`).join("");
+    expectError(changed(FREE_FILE, (t) => t.replace(/glossary:\n[\s\S]*?---/, `glossary:\n${nine}---`)), /9 glossary words; at most 8/);
+    expectError(changed(FREE_FILE, (t) => t.replace('"reading-a1-un-message-de-lea-g001"', '"reading-a1-un-message-de-lea-g004"')), /glossary 1 has id/);
+  });
+
+  test("ids: unique, never a lesson's, and published ids can't disappear", () => {
+    const options = { lessonIds: new Set([FREE_ID]), itemIds: new Set([`${PREMIUM_ID}-ex003`]) };
+    const errors = errorsFor(fixture, { ...options, publishedFile: published });
+    assert.ok(errors.some((e) => /id "reading-a1-un-message-de-lea" is already a lesson id/.test(e)));
+    assert.ok(errors.some((e) => /"reading-a1-la-piscine-du-quartier-ex003" is already a lesson exercise or vocab id/.test(e)));
+    const renamed = changed(PREMIUM_FILE, (t) => t.replaceAll("reading-a1-la-piscine-du-quartier", "reading-a1-la-piscine-municipale"));
+    expectError(renamed, /1 published reading readings id\(s\) no longer exist \(ids are permanent\): reading-a1-la-piscine-du-quartier/);
+    expectError(renamed, /reading readings id\(s\) aren't published yet: reading-a1-la-piscine-municipale\. Run: npm run build:reading-ids/);
+    expectError(changed(FREE_FILE, (t) => t.replace('id: "reading-a1-un-message-de-lea"', 'id: "a1-un-message-de-lea"')), /"id" must start with "reading-a1-"/);
+    // The builder only ever adds ids.
+    const merged = JSON.parse(publishedReadingIdsText(renamed, published));
+    assert.ok(merged.readings.includes(PREMIUM_ID) && merged.readings.includes("reading-a1-la-piscine-municipale"));
+  });
+
+  test("access by order: A1 1–4, A2 1–4, B1 1–2, B2 1–2 free; the rest (all of C1 and C2) premium", () => {
+    assert.deepEqual(
+      (["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((l) => [1, 2, 3, 4, 5].map((o) => (expectedAccess(l, o) === "free" ? "F" : "P")).join("")),
+      ["FFFFP", "FFFFP", "FFPPP", "FFPPP", "PPPPP", "PPPPP"],
+    );
+    expectError(changed(PREMIUM_FILE, (t) => t.replace('access: "premium"', 'access: "free"')), /access is "free", but text 5 of A1 must be "premium"/);
+    expectError(changed(FREE_FILE, (t) => t.replace('access: "free"', 'access: "premium"')), /access is "premium", but text 1 of A1 must be "free"/);
+  });
+
+  test("in between rollout steps: fewer than 5 texts is fine, unless the level is listed as complete", () => {
+    assert.deepEqual(errorsFor(fixture), []);
+    expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 5/, { completeLevels: ["A1"] });
+    expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 1")), /order 1 is already used in A1/);
+    const totals = validateReadings(fixture, { expectedTotals: { readings: 15, questions: 90 } }).errors;
+    assert.ok(totals.some((e) => /reading totals are 2 texts and 12 questions, expected 15 and 90/.test(e)));
+  });
+
+  test("topics: from the allowed list, and no banned-topic word anywhere", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace('topic: "daily-life"', 'topic: "elections"')), /"topic" must be one of/);
+    expectError(changed(FREE_FILE, (t) => t.replace("Il fait beau samedi !", "Il y a une élection samedi !")), /§4 has a banned-topic word \(élection\*\)/);
+    assert.deepEqual(bannedWordsIn("Le gouvernement et l'Église"), ["gouvernement*", "église*"]);
+    assert.deepEqual(bannedWordsIn("une soirée warm et une administration"), [], "word starts only: warm isn't war, administration isn't ministre");
+    assert.deepEqual(bannedWordsIn("La guerre des boutons"), ["guerre*"], "harmless in context, still refused: rephrase");
+  });
+
+  test("the body is paragraphs only", () => {
+    expectError(changed(FREE_FILE, (t) => t.replace("Salut Tom !", "# Salut Tom !")), /only paragraphs of text are allowed/);
+    expectError(changed(FREE_FILE, (t) => t.replace("Salut Tom !", "Salut [Tom](https://example.com) !")), /links aren't allowed/);
+  });
+});
+
+describe("reading progress (the progress index and the progress action)", () => {
+  const lessons = path.join(process.cwd(), "scripts", "fixtures", "progress-index", "lessons");
+  const index = JSON.parse(progressIndexText(lessons, fixture)) as ProgressIndexData;
+  const NOW = Date.parse("2026-12-01T12:00:00Z");
+  const at = new Date(NOW - 60_000).toISOString();
+
+  test("readings join the index after the lessons, with kind: reading, counted apart", () => {
+    assert.deepEqual(index.totals, { lessons: 3, exercises: 4, writingTasks: 1 }, "lesson totals unchanged");
+    assert.deepEqual(index.readingTotals, { readings: 2, questions: 12 });
+    assert.deepEqual(Object.keys(index.lessons).slice(-2), [FREE_ID, PREMIUM_ID], "by level and order");
+    assert.deepEqual(index.lessons[FREE_ID], {
+      slug: "un-message-de-lea",
+      level: "A1",
+      unit: "reading",
+      exercises: [1, 2, 3, 4, 5, 6].map((n) => `${FREE_ID}-ex00${n}`),
+      kind: "reading",
+    });
+    assert.equal(progressIndexText(lessons, fixture), progressIndexText(lessons, fixture), "deterministic");
+  });
+
+  test("the progress action accepts a reading's run and answers, like a lesson's", () => {
+    const r = validateSyncPayload(
+      {
+        expectedUserId: "user-1",
+        items: [
+          { key: `r:${PREMIUM_ID}:1`, kind: "run", lessonId: PREMIUM_ID, score: 5, total: 6, runAt: at },
+          { key: `e:${PREMIUM_ID}-ex003`, kind: "attempt", lessonId: PREMIUM_ID, exerciseId: `${PREMIUM_ID}-ex003`, result: "correct", attemptedAt: at, addAttempts: 1, addCorrect: 1 },
+        ],
+      },
+      index,
+      NOW,
+    );
+    assert.ok(r.ok, JSON.stringify(r));
+    if (r.ok) {
+      assert.equal(r.valid.length, 2);
+      assert.deepEqual(r.rejected, []);
+    }
+  });
+
+  test("an unknown reading, or a question of another text, is rejected", () => {
+    const r = validateSyncPayload(
+      {
+        expectedUserId: "user-1",
+        items: [
+          { key: "r:reading-a1-nope:1", kind: "run", lessonId: "reading-a1-nope", score: 1, total: 6, runAt: at },
+          { key: `e:${FREE_ID}-ex003`, kind: "attempt", lessonId: PREMIUM_ID, exerciseId: `${FREE_ID}-ex003`, result: "correct", attemptedAt: at, addAttempts: 1, addCorrect: 1 },
+        ],
+      },
+      index,
+      NOW,
+    );
+    assert.ok(r.ok);
+    if (r.ok) assert.deepEqual(r.rejected.map((x) => x.code).sort(), ["unknown_id", "wrong_lesson"]);
+  });
+});
+
+describe("the gate (per text; the proof only from lib/reading-gate.ts)", () => {
+  const calls: string[] = [];
+  const deps = (user: { id: string } | null, state: "yes" | "no" | "unknown" | "throws"): ReadingGateDeps => ({
+    currentUser: async () => (calls.push("user"), user),
+    entitlement: async () => {
+      calls.push("entitlement");
+      if (state === "throws") throw new Error("down");
+      return state;
+    },
+  });
+  const premium = { id: PREMIUM_ID, access: "premium" as const };
+  const free = { id: FREE_ID, access: "free" as const };
+
+  test("a free text is granted without reading the session", async () => {
+    calls.length = 0;
+    const r = await decideReadingAccess(free, deps(null, "no"));
+    assert.equal(r.status, "granted");
+    assert.deepEqual(calls, [], "no session or access check for a free text");
+  });
+
+  test("a premium text: signed out, no access, unknown (also a failed check), and yes", async () => {
+    calls.length = 0;
+    assert.deepEqual(await decideReadingAccess(premium, deps(null, "yes")), { status: "signed-out" });
+    assert.deepEqual(calls, ["user"], "signed out: no access check");
+    assert.deepEqual(await decideReadingAccess(premium, deps({ id: "u" }, "no")), { status: "unpaid" });
+    assert.deepEqual(await decideReadingAccess(premium, deps({ id: "u" }, "unknown")), { status: "unknown" }, "unknown is never the paywall");
+    assert.deepEqual(await decideReadingAccess(premium, deps({ id: "u" }, "throws")), { status: "unknown" });
+    const yes = await decideReadingAccess(premium, deps({ id: "u" }, "yes"));
+    assert.equal(yes.status, "granted");
+    assert.deepEqual(await decideReadingAccess({ id: "x", access: "secret" as never }, deps({ id: "u" }, "yes")), { status: "unknown" }, "a malformed access value never grants");
+  });
+
+  test("a premium text can't be granted as free; the full text needs the proof", async () => {
+    assert.throws(() => grantFreeReading(premium), /is not a free text/);
+    assert.throws(() => loadReadingFull({} as ReadingAccess, fixture), /needs a ReadingAccess/);
+    const yes = await decideReadingAccess(premium, deps({ id: "u" }, "yes"));
+    assert.ok(yes.status === "granted");
+    if (yes.status !== "granted") return;
+    const full = loadReadingFull(yes.access, fixture);
+    assert.equal(full.meta.id, PREMIUM_ID);
+    assert.equal(full.questions.length, 6);
+    assert.deepEqual(full.glossary.map((g) => g.fr), ["le bonnet de bain", "la natation"]);
+    assert.equal(full.paragraphs.length, 6);
+  });
+
+  test("the site has no reading texts yet (step 1): listing them reads an empty folder", () => {
+    assert.deepEqual(listReadings(), []);
+  });
+});

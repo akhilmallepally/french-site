@@ -59,6 +59,7 @@ const CALL_SITES = [
   "app/pricing/page.tsx", // the pricing slot
   "app/review/page.tsx", // the Daily review gate
   "lib/auth.ts", // lesson gating, the paywall and the sign-in panel (checkLessonAccess)
+  "lib/reading-access.ts", // the reading gate for premium texts (checkReadingAccess, Prompt 86)
 ].sort();
 
 describe("every access check goes through hasActiveEntitlement()", () => {

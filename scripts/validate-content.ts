@@ -26,11 +26,21 @@ import {
 import { progressIndexProblem } from "./build-progress-index.ts";
 import { buildReviewFiles, REVIEW_FILES, REVIEW_REGENERATE_COMMAND, staleReviewFiles, type ReviewFiles } from "./build-review-cards.ts";
 import { checkCards, type ReviewTotals } from "../lib/review-catalogue.ts";
+import { READING_DIR } from "../lib/reading.ts";
+import type { Level } from "../lib/lessons.ts";
+import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
 
 export const SYLLABUS_FILE = path.join(process.cwd(), "docs", "syllabus.md");
 
 export type ContentTotals = { lessons: number; exercises: number; writingTasks: number };
-export type ValidationResult = { lessonCount: number; totals: ContentTotals; reviewTotals: ReviewTotals; errors: string[]; warnings: string[] };
+export type ValidationResult = {
+  lessonCount: number;
+  totals: ContentTotals;
+  reviewTotals: ReviewTotals;
+  readingTotals: ReadingTotals;
+  errors: string[];
+  warnings: string[];
+};
 export type ValidationOptions = {
   /** Fail unless the committed progress index (lib/generated/progress-index.json) matches the lessons. */
   progressIndexFile?: string;
@@ -40,10 +50,31 @@ export type ValidationOptions = {
   reviewFiles?: ReviewFiles;
   /** Fail unless the review catalogue has exactly these totals. */
   expectedReviewTotals?: ReviewTotals;
+  /** The reading texts' folder (docs/plans/reading.md); left out, there are no readings. */
+  readingDir?: string;
+  /** Fail unless every published reading id still exists and every id is published. */
+  readingPublishedFile?: string;
+  /** Fail unless the readings have exactly these totals (the real site). */
+  expectedReadingTotals?: ReadingTotals;
+  /** Levels whose 5 reading texts must all exist. */
+  completeReadingLevels?: readonly Level[];
 };
 
 /** The site's content today (docs/plans/progress.md, section 2). Change it here when lessons are added. */
 export const EXPECTED_TOTALS: ContentTotals = { lessons: 326, exercises: 4620, writingTasks: 25 };
+
+/**
+ * The reading texts today (docs/plans/reading.md). Step 1 adds the format only, so there are none.
+ * The in-between state: rollout step 2 (A1 to B1) sets 15 texts and 90 questions and lists A1, A2
+ * and B1 in COMPLETE_READING_LEVELS; step 3 (B2 to C2) sets 30 and 180 and lists every level. Until
+ * a level is listed, it may have fewer than 5 texts, but never more, and each text's access must
+ * already follow the rule by its order.
+ */
+export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 0, questions: 0 };
+export const COMPLETE_READING_LEVELS: readonly Level[] = [];
+
+/** The reading ids published so far (never removed): regenerate with npm run build:reading-ids. */
+export const READING_PUBLISHED_FILE = path.join(process.cwd(), "lib", "generated", "reading-published-ids.json");
 
 /** The review catalogue today (docs/plans/review.md, decision 3). Change it here when vocab is added. */
 export const EXPECTED_REVIEW_TOTALS: ReviewTotals = { vocab: 5228, eligible: 4855, cards: 4817 };
@@ -254,7 +285,20 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     }
   }
 
+  // 11b. Reading texts (docs/plans/reading.md, section 6): scripts/validate-reading.ts. Their ids may
+  //      not collide with lesson ids or with lesson exercise and vocab ids.
+  const reading = validateReadings(options.readingDir ?? null, {
+    lessonIds: new Set(lessons.map((l) => l.id)),
+    itemIds: new Set(itemOwners.keys()),
+    publishedFile: options.readingPublishedFile,
+    expectedTotals: options.expectedReadingTotals,
+    completeLevels: options.completeReadingLevels,
+  });
+  errors.push(...reading.errors);
+  warnings.push(...reading.warnings);
+
   // 12. Progress (docs/plans/progress.md, step 2): totals, the database caps, the committed index.
+  //     A reading text counts against the lesson cap and its questions against the exercise cap.
   const totals: ContentTotals = { lessons: lessons.length, exercises: 0, writingTasks: 0 };
   for (const l of lessons) {
     for (const e of fullOf.get(l)!.exercises) {
@@ -262,9 +306,16 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
       else totals.exercises += 1;
     }
   }
+  const withReadings: ContentTotals = {
+    lessons: totals.lessons + reading.totals.readings,
+    exercises: totals.exercises + reading.totals.questions,
+    writingTasks: totals.writingTasks,
+  };
   for (const k of ["lessons", "exercises", "writingTasks"] as const) {
-    if (totals[k] >= DB_CAPS[k] * 0.8) {
-      warnings.push(`${totals[k]} ${k} is at least 80% of the per-user database cap of ${DB_CAPS[k]} (0006 apply_progress)`);
+    if (withReadings[k] > DB_CAPS[k]) {
+      errors.push(`${withReadings[k]} ${k} (readings included) is over the per-user database cap of ${DB_CAPS[k]} (0006 apply_progress)`);
+    } else if (withReadings[k] >= DB_CAPS[k] * 0.8) {
+      warnings.push(`${withReadings[k]} ${k} (readings included) is at least 80% of the per-user database cap of ${DB_CAPS[k]} (0006 apply_progress)`);
     }
   }
   if (options.expectedTotals) {
@@ -278,7 +329,7 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     }
   }
   if (options.progressIndexFile) {
-    const problem = progressIndexProblem(lessonsDir, options.progressIndexFile);
+    const problem = progressIndexProblem(lessonsDir, options.progressIndexFile, options.readingDir ?? null);
     if (problem) errors.push(problem);
   }
 
@@ -307,7 +358,7 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     }
   }
 
-  return { lessonCount: lessons.length, totals, reviewTotals, errors, warnings };
+  return { lessonCount: lessons.length, totals, reviewTotals, readingTotals: reading.totals, errors, warnings };
 }
 
 // Checks the planned order in a syllabus for the given levels (e.g. ["b2"]): orders run 1..N with
@@ -356,11 +407,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const syllabusFile = path.resolve(process.argv[3] ?? SYLLABUS_FILE);
   // The real content is held to its totals and its committed progress index; other folders aren't.
   const isSiteContent = lessonsDir === path.resolve(CONTENT_DIR);
-  const { lessonCount, totals, reviewTotals, errors, warnings } = validateContent(
+  const { lessonCount, totals, reviewTotals, readingTotals, errors, warnings } = validateContent(
     lessonsDir,
     syllabusFile,
     isSiteContent
-      ? { progressIndexFile: PROGRESS_INDEX_FILE, expectedTotals: EXPECTED_TOTALS, reviewFiles: REVIEW_FILES, expectedReviewTotals: EXPECTED_REVIEW_TOTALS }
+      ? {
+          progressIndexFile: PROGRESS_INDEX_FILE,
+          expectedTotals: EXPECTED_TOTALS,
+          reviewFiles: REVIEW_FILES,
+          expectedReviewTotals: EXPECTED_REVIEW_TOTALS,
+          readingDir: READING_DIR,
+          readingPublishedFile: READING_PUBLISHED_FILE,
+          expectedReadingTotals: EXPECTED_READING_TOTALS,
+          completeReadingLevels: COMPLETE_READING_LEVELS,
+        }
       : {},
   );
 
@@ -368,6 +428,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   for (const w of warnings) console.warn(`  warning  ${w}`);
   console.log(`Totals: ${totals.lessons} lessons, ${totals.exercises} graded exercises, ${totals.writingTasks} writing tasks.`);
   console.log(`Review: ${reviewTotals.vocab} vocab items, ${reviewTotals.eligible} eligible, ${reviewTotals.cards} cards.`);
+  console.log(`Reading: ${readingTotals.readings} texts, ${readingTotals.questions} questions.`);
   if (errors.length) {
     for (const e of errors) console.error(`  error    ${e}`);
     console.error(`\nContent check failed: ${errors.length} error(s) in ${rel}`);

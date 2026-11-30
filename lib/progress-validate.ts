@@ -14,7 +14,9 @@ import { checkTime, isValidRun } from "./progress-merge.ts";
 /** The shape of lib/generated/progress-index.json (built by lib/lessons.ts buildProgressIndex). */
 export type ProgressIndexData = {
   totals: { lessons: number; exercises: number; writingTasks: number };
-  lessons: Record<string, { slug: string; level: string; unit: string; exercises: string[]; writingTask?: string }>;
+  /** Reading texts (docs/plans/reading.md): their entries in `lessons` have kind "reading". */
+  readingTotals?: { readings: number; questions: number };
+  lessons: Record<string, { slug: string; level: string; unit: string; exercises: string[]; writingTask?: string; kind?: "reading" }>;
 };
 
 export type SyncItem =

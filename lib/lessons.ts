@@ -205,7 +205,7 @@ function parseVocab(value: unknown, errors: string[]): VocabItem[] {
 }
 
 /** exercises is optional; when present, each item is checked for its type's required fields. */
-function parseExercises(value: unknown, errors: string[], level: unknown): Exercise[] {
+export function parseExercises(value: unknown, errors: string[], level: unknown): Exercise[] {
   const belowB2 = LEVELS.includes(level as Level) && levelIndex(level as Level) < levelIndex("B2");
   if (value === undefined) return [];
   if (!Array.isArray(value)) {
@@ -397,14 +397,23 @@ export function computeConnections(
  */
 export type ProgressIndex = {
   totals: { lessons: number; exercises: number; writingTasks: number };
-  lessons: Record<string, { slug: string; level: Level; unit: string; exercises: string[]; writingTask?: string }>;
+  /** Reading texts and their questions (docs/plans/reading.md, section 5), counted apart from lessons. */
+  readingTotals: { readings: number; questions: number };
+  /**
+   * Lessons, then reading texts (`kind: "reading"`): progress saves and syncs a reading exactly like
+   * a lesson (a run plus per-question results), so the progress action's id checks cover both.
+   */
+  lessons: Record<string, { slug: string; level: Level; unit: string; exercises: string[]; writingTask?: string; kind?: "reading" }>;
 };
+
+/** A reading text as the progress index needs it: ids only (built by scripts/build-progress-index.ts). */
+export type ProgressIndexReading = { id: string; slug: string; level: Level; order: number; questions: string[] };
 
 /** The committed copy of the index (regenerate with npm run build:progress-index). Not imported by any page. */
 export const PROGRESS_INDEX_FILE = path.join(process.cwd(), "lib", "generated", "progress-index.json");
 
-export function buildProgressIndex(lessons: Lesson[]): ProgressIndex {
-  const index: ProgressIndex = { totals: { lessons: 0, exercises: 0, writingTasks: 0 }, lessons: {} };
+export function buildProgressIndex(lessons: Lesson[], readings: ProgressIndexReading[] = []): ProgressIndex {
+  const index: ProgressIndex = { totals: { lessons: 0, exercises: 0, writingTasks: 0 }, readingTotals: { readings: 0, questions: 0 }, lessons: {} };
   for (const { meta, exercises } of [...lessons].sort((a, b) => compareLessons(a.meta, b.meta))) {
     const graded = exercises.filter((e) => !UNGRADED_TYPES.includes(e.type)).map((e) => e.id);
     const writing = exercises.find((e) => e.type === "writing-task")?.id;
@@ -418,6 +427,13 @@ export function buildProgressIndex(lessons: Lesson[]): ProgressIndex {
     index.totals.lessons += 1;
     index.totals.exercises += graded.length;
     if (writing) index.totals.writingTasks += 1;
+  }
+  // Readings after the lessons, by level and order: the same content gives the same index.
+  const sorted = [...readings].sort((a, b) => levelIndex(a.level) - levelIndex(b.level) || a.order - b.order || a.id.localeCompare(b.id));
+  for (const r of sorted) {
+    index.lessons[r.id] = { slug: r.slug, level: r.level, unit: "reading", exercises: [...r.questions], kind: "reading" };
+    index.readingTotals.readings += 1;
+    index.readingTotals.questions += r.questions.length;
   }
   return index;
 }

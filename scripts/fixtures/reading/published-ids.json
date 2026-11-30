@@ -1,0 +1,25 @@
+{
+  "readings": [
+    "reading-a1-la-piscine-du-quartier",
+    "reading-a1-un-message-de-lea"
+  ],
+  "questions": [
+    "reading-a1-la-piscine-du-quartier-ex001",
+    "reading-a1-la-piscine-du-quartier-ex002",
+    "reading-a1-la-piscine-du-quartier-ex003",
+    "reading-a1-la-piscine-du-quartier-ex004",
+    "reading-a1-la-piscine-du-quartier-ex005",
+    "reading-a1-la-piscine-du-quartier-ex006",
+    "reading-a1-un-message-de-lea-ex001",
+    "reading-a1-un-message-de-lea-ex002",
+    "reading-a1-un-message-de-lea-ex003",
+    "reading-a1-un-message-de-lea-ex004",
+    "reading-a1-un-message-de-lea-ex005",
+    "reading-a1-un-message-de-lea-ex006"
+  ],
+  "glossary": [
+    "reading-a1-la-piscine-du-quartier-g001",
+    "reading-a1-la-piscine-du-quartier-g002",
+    "reading-a1-un-message-de-lea-g001"
+  ]
+}

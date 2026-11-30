@@ -1,0 +1,308 @@
+// The reading section (docs/plans/reading.md): original French texts, each with 6 comprehension
+// questions. The only place that knows readings live on disk, in content/reading/<level>/<slug>.mdx.
+//
+// - listReadings() and getReadingMeta() give metadata only (title, level, type, access, length):
+//   safe for listings, page shells and SEO.
+// - loadReadingFull() reads a text's paragraphs, questions and glossary, and only with a
+//   ReadingAccess, which only lib/reading-gate.ts creates (free texts at once; premium texts after
+//   the server-side access check in lib/reading-access.ts). Premium text, questions and glossary
+//   therefore never reach a page without access (scripts/reading-imports.test.ts and
+//   scripts/reading-bundle.test.ts check the import graph and the build output).
+//
+// Imported by scripts under plain Node (type stripping), like lib/lessons.ts: no path aliases, no
+// server-only import (lib/reading-access.ts is the server-only entry for pages).
+import fs from "node:fs";
+import path from "node:path";
+import matter from "gray-matter";
+import { LEVELS, levelToSlug, parseExercises, SLUG_PATTERN, type Level } from "./lessons.ts";
+import type { FillInExercise, MultipleChoiceExercise } from "./types.ts";
+import { countWords } from "./word-count.ts";
+
+// ---------- The fixed rules (owner, docs/plans/reading.md) ----------
+
+export const READING_DIR = path.join(process.cwd(), "content", "reading");
+
+/** Target length in words per level; a text must be within ±15% of it. */
+export const TARGET_WORDS: Record<Level, number> = { A1: 150, A2: 250, B1: 400, B2: 550, C1: 700, C2: 850 };
+export const WORD_TOLERANCE = 0.15;
+
+/** Texts per level, and how many of them (the first by order) are free. */
+export const TEXTS_PER_LEVEL = 5;
+export const FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
+
+export const QUESTIONS_PER_TEXT = 6;
+export const MAX_GLOSSARY = 8;
+
+export const TEXT_TYPES = ["story", "email", "message", "notice", "advert", "letter", "article", "opinion", "interview", "blog"] as const;
+export type TextType = (typeof TEXT_TYPES)[number];
+
+/** Everyday topics only: no politics, religion, elections, wars or divisive social issues. */
+export const TOPICS = [
+  "daily-life", "home-and-neighbours", "food-and-cooking", "shopping", "travel-and-holidays", "transport",
+  "city-and-village-life", "work-habits", "studies", "hobbies-and-sport", "nature-and-weather", "health-habits",
+  "technology-in-daily-life", "culture-and-leisure", "festivals-and-traditions", "animals",
+] as const;
+export type Topic = (typeof TOPICS)[number];
+
+export const ACCESS = ["free", "premium"] as const;
+export type ReadingAccessLevel = (typeof ACCESS)[number];
+
+/** The question types readings use (docs/plans/reading.md, section 2): no new type. */
+export const READING_QUESTION_TYPES = ["multiple-choice", "fill-in"] as const;
+
+/** Vrai / Faux / On ne sait pas questions use exactly these options, in this order. */
+export const TRUE_FALSE_OPTIONS = ["Vrai", "Faux", "On ne sait pas"] as const;
+export const NOT_IN_TEXT = "On ne sait pas";
+
+/** A question's prompt starts with one of these French instructions. */
+export const INSTRUCTIONS = [
+  "Choisissez la bonne réponse.",
+  "Vrai, faux ou on ne sait pas ?",
+  "Relevez dans le texte",
+  "Répondez en un mot.",
+  "Répondez en quelques mots.",
+  "Complétez avec un mot du texte.",
+  "Quelle phrase du texte",
+  "Indiquez",
+] as const;
+
+// ---------- Types ----------
+
+export type ReadingMeta = {
+  id: string; // permanent: reading-<level>-<words>; never derived from the filename
+  slug: string;
+  href: string;
+  title: string; // French
+  description: string; // English, one short sentence (listings, the locked page, SEO)
+  level: Level;
+  order: number; // 1 to 5 within the level
+  textType: TextType;
+  topic: Topic;
+  access: ReadingAccessLevel;
+  words: number;
+};
+
+/** A question: a lesson exercise (multiple-choice or fill-in) that points into the text. */
+export type ReadingQuestion = (MultipleChoiceExercise | FillInExercise) & {
+  /** The paragraph (1-based) the answer is in; the feedback links to it. */
+  paragraph?: number;
+  /** The text's exact words that support the answer; absent only for an "On ne sait pas" answer. */
+  evidence?: string;
+};
+
+/** A word above the level, glossed under the text: the French and its English meaning. */
+export type GlossaryItem = { id: string; fr: string; en: string; pron?: string };
+
+/** A parsed reading file (validator and scripts). Pages never receive it. */
+export type Reading = { meta: ReadingMeta; paragraphs: string[]; questions: ReadingQuestion[]; glossary: GlossaryItem[] };
+
+/** Proof that the server allowed this text to be read. Only lib/reading-gate.ts creates it. */
+export type ReadingAccess = { readonly grant: "reading-access"; readonly readingId: string };
+
+/** The text, questions and glossary. Only loadReadingFull returns it, and only with a ReadingAccess. */
+export type ReadingFull = {
+  readonly kind: "reading-full";
+  readonly meta: ReadingMeta;
+  readonly paragraphs: string[];
+  readonly questions: ReadingQuestion[];
+  readonly glossary: GlossaryItem[];
+};
+
+export type ReadingSource = { file: string; folder: string; slug: string; data: Record<string, unknown>; content: string };
+
+// ---------- Reading and parsing ----------
+
+/** `dir` overrides the content folder (the validator and the tests use fixtures). */
+export function readReadingSources(dir?: string): ReadingSource[] {
+  return LEVELS.flatMap((level) => {
+    const folder = levelToSlug(level);
+    // The site path is written out literally so the bundler only traces content/reading.
+    const folderPath = dir ? path.join(/*turbopackIgnore: true*/ dir, folder) : path.join(process.cwd(), "content", "reading", folder);
+    if (!fs.existsSync(folderPath)) return [];
+    return fs
+      .readdirSync(folderPath)
+      .filter((file) => file.endsWith(".mdx"))
+      .map((file) => {
+        const { data, content } = matter(fs.readFileSync(path.join(folderPath, file), "utf8"));
+        return { file: `${folder}/${file}`, folder, slug: file.replace(/\.mdx$/, ""), data, content };
+      });
+  });
+}
+
+/** Markdown the body may use: paragraphs with *italics* and **bold**. Nothing else (no headings, lists, links or components). */
+const FORBIDDEN_LINE = /^\s*(#|<|>|\||[-+*]\s|\d+\.\s|import\s|export\s)/;
+const LINK = /\[[^\]]*\]\([^)]*\)/;
+
+/** The body's paragraphs as plain text (emphasis markers removed, whitespace collapsed). */
+export function bodyParagraphs(content: string): string[] {
+  return content
+    .replace(/\r\n/g, "\n")
+    .split(/\n\s*\n/)
+    .map((p) => plainText(p))
+    .filter((p) => p !== "");
+}
+
+/** Plain text for counting and matching: no emphasis markers, curly apostrophes as ', one space. */
+export function plainText(s: string): string {
+  return s
+    .normalize("NFC")
+    .replace(/\*\*|__/g, "")
+    .replace(/(?<![\p{L}\p{N}])[*_]|[*_](?![\p{L}\p{N}])/gu, "")
+    .replace(/[’‘ʼ]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const isText = (v: unknown): v is string => typeof v === "string" && v.trim() !== "";
+
+/** Checks one file. Returns the parsed reading, or the problems found. */
+export function parseReading(src: ReadingSource): { reading?: Reading; errors: string[] } {
+  const d = src.data;
+  const errors: string[] = [];
+
+  for (const key of ["id", "title", "description"]) if (!isText(d[key])) errors.push(`"${key}" is missing or empty`);
+  if (!LEVELS.includes(d.level as Level)) errors.push(`"level" must be one of ${LEVELS.join(", ")} (got ${JSON.stringify(d.level)})`);
+  else if (levelToSlug(d.level as Level) !== src.folder) errors.push(`"level" is ${d.level} but the file is in the ${src.folder}/ folder`);
+  const levelSlug = LEVELS.includes(d.level as Level) ? levelToSlug(d.level as Level) : src.folder;
+  if (isText(d.id)) {
+    if (!SLUG_PATTERN.test(d.id)) errors.push(`"id" must be lowercase letters, digits and hyphens (got "${d.id}")`);
+    else if (!d.id.startsWith(`reading-${levelSlug}-`) || d.id.length <= `reading-${levelSlug}-`.length) {
+      errors.push(`"id" must start with "reading-${levelSlug}-" (got "${d.id}")`);
+    }
+  }
+  if (!SLUG_PATTERN.test(src.slug)) errors.push(`filename must be lowercase letters, digits and hyphens (got "${src.slug}.mdx")`);
+  if (!Number.isInteger(d.order) || (d.order as number) < 1 || (d.order as number) > TEXTS_PER_LEVEL) {
+    errors.push(`"order" must be a whole number from 1 to ${TEXTS_PER_LEVEL} (got ${JSON.stringify(d.order)})`);
+  }
+  if (!TEXT_TYPES.includes(d.textType as TextType)) errors.push(`"textType" must be one of ${TEXT_TYPES.join(", ")} (got ${JSON.stringify(d.textType)})`);
+  if (!TOPICS.includes(d.topic as Topic)) errors.push(`"topic" must be one of ${TOPICS.join(", ")} (got ${JSON.stringify(d.topic)})`);
+  if (!ACCESS.includes(d.access as ReadingAccessLevel)) errors.push(`"access" must be "free" or "premium" (got ${JSON.stringify(d.access)})`);
+  if (!Number.isInteger(d.words) || (d.words as number) < 1) errors.push(`"words" must be the text's word count (got ${JSON.stringify(d.words)})`);
+
+  // The body: paragraphs only.
+  src.content.replace(/\r\n/g, "\n").split("\n").forEach((line, i) => {
+    if (FORBIDDEN_LINE.test(line)) errors.push(`body line ${i + 1}: only paragraphs of text are allowed (no headings, lists, quotes, tables, components or imports)`);
+    if (LINK.test(line)) errors.push(`body line ${i + 1}: links aren't allowed in a reading text`);
+  });
+  const paragraphs = bodyParagraphs(src.content);
+  if (!paragraphs.length) errors.push("the text is empty");
+
+  const questions = parseExercises(d.exercises, errors, d.level) as ReadingQuestion[];
+  for (const [i, q] of questions.entries()) {
+    const where = `exercises[${i}] (${q.id})`;
+    const raw = q as unknown as Record<string, unknown>;
+    if (raw.paragraph !== undefined && (!Number.isInteger(raw.paragraph) || (raw.paragraph as number) < 1)) errors.push(`${where}: "paragraph" must be a paragraph number (1 or more)`);
+    if (raw.evidence !== undefined && !isText(raw.evidence)) errors.push(`${where}: "evidence" must be text`);
+  }
+
+  const glossary = parseGlossary(d.glossary, errors);
+
+  if (errors.length) return { errors };
+  const level = d.level as Level;
+  return {
+    errors,
+    reading: {
+      meta: {
+        id: d.id as string,
+        slug: src.slug,
+        href: `/reading/${levelToSlug(level)}/${src.slug}`,
+        title: d.title as string,
+        description: d.description as string,
+        level,
+        order: d.order as number,
+        textType: d.textType as TextType,
+        topic: d.topic as Topic,
+        access: d.access as ReadingAccessLevel,
+        words: d.words as number,
+      },
+      paragraphs,
+      questions,
+      glossary,
+    },
+  };
+}
+
+/** glossary is optional: each item needs id, fr and en; pron is optional. */
+function parseGlossary(value: unknown, errors: string[]): GlossaryItem[] {
+  if (value === undefined) return [];
+  if (!Array.isArray(value)) {
+    errors.push(`"glossary" must be a list`);
+    return [];
+  }
+  return value.flatMap((item, i): GlossaryItem[] => {
+    const g = (item ?? {}) as Record<string, unknown>;
+    const where = `glossary[${i}]${isText(g.id) ? ` (${g.id})` : ""}`;
+    const missing = ["id", "fr", "en"].filter((k) => !isText(g[k]));
+    if (missing.length) errors.push(`${where}: missing ${missing.map((k) => `"${k}"`).join(", ")}`);
+    if (g.pron !== undefined && !isText(g.pron)) errors.push(`${where}: "pron" must be text`);
+    const extra = Object.keys(g).filter((k) => !["id", "fr", "en", "pron"].includes(k));
+    if (extra.length) errors.push(`${where}: unexpected field(s) ${extra.join(", ")}`);
+    return missing.length ? [] : [g as GlossaryItem];
+  });
+}
+
+/** The text's word count, by the site's one rule (lib/word-count.ts). */
+export function readingWordCount(paragraphs: string[]): number {
+  return countWords(paragraphs.join("\n"));
+}
+
+/** The allowed word range for a level (±15% of its target, whole words). */
+export function wordRange(level: Level): { min: number; max: number } {
+  const t = TARGET_WORDS[level];
+  return { min: Math.ceil(t * (1 - WORD_TOLERANCE)), max: Math.floor(t * (1 + WORD_TOLERANCE)) };
+}
+
+/** Free or premium by order: the first FREE_PER_LEVEL texts of each level are free. */
+export function expectedAccess(level: Level, order: number): ReadingAccessLevel {
+  return order <= FREE_PER_LEVEL[level] ? "free" : "premium";
+}
+
+// ---------- Site API (metadata for listings; the full text only with access) ----------
+
+type ReadingIndex = { readings: ReadingMeta[]; fileById: Map<string, { folder: string; slug: string }> };
+let cached: ReadingIndex | null = null;
+
+function load(): ReadingIndex {
+  if (cached) return cached;
+  const parsed = readReadingSources().map((src) => ({ src, ...parseReading(src) }));
+  const broken = parsed.filter((p) => p.errors.length);
+  if (broken.length) {
+    throw new Error(`Invalid reading files (run npm run validate:content):\n${broken.map((p) => `  ${p.src.file}: ${p.errors.join("; ")}`).join("\n")}`);
+  }
+  const readings = parsed.map((p) => p.reading!).sort((a, b) => compareReadings(a.meta, b.meta));
+  // Metadata only is kept: the text, questions and glossary are read again by loadReadingFull.
+  const index: ReadingIndex = {
+    readings: readings.map((r) => r.meta),
+    fileById: new Map(readings.map((r) => [r.meta.id, { folder: levelToSlug(r.meta.level), slug: r.meta.slug }])),
+  };
+  if (process.env.NODE_ENV === "production") cached = index;
+  return index;
+}
+
+export function compareReadings(a: Pick<ReadingMeta, "level" | "order">, b: Pick<ReadingMeta, "level" | "order">): number {
+  return LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level) || a.order - b.order;
+}
+
+/** Every reading's metadata, in level and order: no text, questions or glossary. */
+export function listReadings(): ReadingMeta[] {
+  return load().readings;
+}
+
+/** Metadata only: safe for the page shell, generateMetadata and links. */
+export function getReadingMeta(levelSlug: string, slug: string): ReadingMeta | null {
+  if (!SLUG_PATTERN.test(slug)) return null;
+  return load().readings.find((r) => levelToSlug(r.level) === levelSlug && r.slug === slug) ?? null;
+}
+
+/**
+ * Reads one text's paragraphs, questions and glossary from disk. Requires a ReadingAccess, which only
+ * lib/reading-gate.ts creates. `dir` overrides the content folder (tests use fixtures).
+ */
+export function loadReadingFull(access: ReadingAccess, dir?: string): ReadingFull {
+  if (access?.grant !== "reading-access" || typeof access.readingId !== "string") throw new Error("loadReadingFull needs a ReadingAccess");
+  const src = readReadingSources(dir).find((s) => s.data.id === access.readingId);
+  if (!src) throw new Error(`Unknown reading id: ${access.readingId}`);
+  const { reading, errors } = parseReading(src);
+  if (!reading) throw new Error(`Invalid reading ${src.file}: ${errors.join("; ")}`);
+  return { kind: "reading-full", meta: reading.meta, paragraphs: reading.paragraphs, questions: reading.questions, glossary: reading.glossary };
+}

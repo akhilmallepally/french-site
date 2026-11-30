@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "validate:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-content.ts",
-    "test:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-validate-content.ts",
+    "test:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-validate-content.ts && npm run -s test:reading",
     "test:checker": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/check-answer.test.ts lib/word-count.test.ts",
     "audit:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/audit-content.ts",
     "check:words": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-words.ts",
@@ -35,7 +35,9 @@
     "test:gating": "node scripts/test-gating.mjs",
     "test:no-supabase-env": "node scripts/test-no-supabase-env.mjs",
     "test:subscription-preview": "node --env-file-if-exists=.env.local scripts/test-subscription-preview.mjs",
-    "check:live-subscription": "node --env-file-if-exists=.env.local scripts/check-live-subscription.mjs"
+    "check:live-subscription": "node --env-file-if-exists=.env.local scripts/check-live-subscription.mjs",
+    "build:reading-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-reading-ids.ts",
+    "test:reading": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/reading.test.ts scripts/reading-imports.test.ts scripts/reading-bundle.test.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

@@ -4,6 +4,10 @@
     "exercises": 4620,
     "writingTasks": 25
   },
+  "readingTotals": {
+    "readings": 0,
+    "questions": 0
+  },
   "lessons": {
     "a1-greetings": {
       "slug": "greetings",

@@ -285,3 +285,15 @@ C2 inherits every C1 convention unless it's changed here. Plans are in docs/plan
   - A person or situation reused across lessons of a level keeps consistent facts (dates, documents, outcomes); check every reused name with c2-find (and a search of the C2 lessons) before writing.
 
 @AGENTS.md
+
+## Reading section conventions
+Plan: docs/plans/reading.md. Texts live in content/reading/<level>/<slug>.mdx and are read only through lib/reading.ts; validate:content runs scripts/validate-reading.ts.
+- **Texts:** 5 per level, all original: written new, never copied, adapted or closely paraphrased from any book, article, website or exam paper. Length within ±15% of the level's target (A1 150, A2 250, B1 400, B2 550, C1 700, C2 850 words, counted with lib/word-count.ts).
+- **Text types:** A1 and A2: messages, emails, notices, adverts, short stories, a blog post. B1: emails, stories, a short article, an interview. B2 to C2: articles, opinion pieces on everyday topics, letters, interviews, a longer narrative.
+- **Topics:** from the allowed list in lib/reading.ts only. No political opinions and no contested topics (politics, religion, elections, wars, divisive social issues); opinion pieces argue about everyday choices and give both sides. Names, places and organizations are invented; no real people, brands or dated facts (prices, laws, statistics).
+- **Access:** the first texts of each level by order are free (A1 1–4, A2 1–4, B1 1–2, B2 1–2); the rest are premium, including all of C1 and C2.
+- **Questions:** exactly 6 per text, in French (simple French at A1 and A2): multiple-choice or fill-in, with at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in. Each prompt starts with a fixed instruction (lib/reading.ts, INSTRUCTIONS). Each explanation is French and names the paragraph (« §2 : … »), or says "Le texte ne dit pas…" for an "On ne sait pas" answer. Each answer has `evidence` (the text's exact words) and `paragraph`; "On ne sait pas" only when the text truly doesn't say.
+- **Glossary:** at most 8 words above the level, each French with its English meaning.
+- **Ids** are permanent: reading-<level>-<words>, questions <id>-ex001 to -ex006, glossary <id>-g001…; run npm run build:reading-ids after adding texts.
+- **Language:** buttons, instructions and feedback on reading pages are in simple French; sign-in, paywall and payment screens stay in English.
+- **Review:** every text (A1 to C2) joins the native-speaker review list without blocking launch.
