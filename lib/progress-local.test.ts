@@ -175,9 +175,10 @@ describe("the cookie reader against cookies written by @supabase/ssr itself", ()
 describe("/progress unit names", () => {
   test("every unit of every level has a non-empty name", () => {
     const index = JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib", "generated", "progress-index.json"), "utf8")) as {
-      lessons: Record<string, { slug: string; level: string; unit: string; writingTask?: string }>;
+      lessons: Record<string, { slug: string; level: string; unit: string; writingTask?: string; kind?: "reading" }>;
     };
-    const catalogue: CatalogueLesson[] = Object.entries(index.lessons).map(([id, l]) => ({ id, title: id, href: `/lessons/${l.level.toLowerCase()}/${l.slug}`, level: l.level, unit: l.unit, type: "grammar", free: false }));
+    // Reading texts share the index (kind: "reading") but aren't lessons: they have no unit.
+    const catalogue: CatalogueLesson[] = Object.entries(index.lessons).filter(([, l]) => l.kind !== "reading").map(([id, l]) => ({ id, title: id, href: `/lessons/${l.level.toLowerCase()}/${l.slug}`, level: l.level, unit: l.unit, type: "grammar", free: false }));
     const { levels } = summarize(catalogue, { exercises: {}, lessons: {} });
     assert.deepEqual(levels.map((l) => l.level), ["A1", "A2", "B1", "B2", "C1", "C2"]);
     for (const l of levels) {

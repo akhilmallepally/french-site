@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 0,
-    "questions": 0
+    "readings": 15,
+    "questions": 90
   },
   "lessons": {
     "a1-greetings": {
@@ -6935,6 +6935,216 @@
         "c2-review-final-ex018"
       ],
       "writingTask": "c2-review-final-ex019"
+    },
+    "reading-a1-peux-tu-garder-pacha": {
+      "slug": "peux-tu-garder-pacha",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-peux-tu-garder-pacha-ex001",
+        "reading-a1-peux-tu-garder-pacha-ex002",
+        "reading-a1-peux-tu-garder-pacha-ex003",
+        "reading-a1-peux-tu-garder-pacha-ex004",
+        "reading-a1-peux-tu-garder-pacha-ex005",
+        "reading-a1-peux-tu-garder-pacha-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-la-fete-de-la-rue-des-lilas": {
+      "slug": "la-fete-de-la-rue-des-lilas",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex001",
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex002",
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex003",
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex004",
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex005",
+        "reading-a1-la-fete-de-la-rue-des-lilas-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-les-cours-de-cuisine-de-margot": {
+      "slug": "les-cours-de-cuisine-de-margot",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-les-cours-de-cuisine-de-margot-ex001",
+        "reading-a1-les-cours-de-cuisine-de-margot-ex002",
+        "reading-a1-les-cours-de-cuisine-de-margot-ex003",
+        "reading-a1-les-cours-de-cuisine-de-margot-ex004",
+        "reading-a1-les-cours-de-cuisine-de-margot-ex005",
+        "reading-a1-les-cours-de-cuisine-de-margot-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-ma-nouvelle-ecole": {
+      "slug": "ma-nouvelle-ecole",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-ma-nouvelle-ecole-ex001",
+        "reading-a1-ma-nouvelle-ecole-ex002",
+        "reading-a1-ma-nouvelle-ecole-ex003",
+        "reading-a1-ma-nouvelle-ecole-ex004",
+        "reading-a1-ma-nouvelle-ecole-ex005",
+        "reading-a1-ma-nouvelle-ecole-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-le-premier-jour-d-amadou": {
+      "slug": "le-premier-jour-d-amadou",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-le-premier-jour-d-amadou-ex001",
+        "reading-a1-le-premier-jour-d-amadou-ex002",
+        "reading-a1-le-premier-jour-d-amadou-ex003",
+        "reading-a1-le-premier-jour-d-amadou-ex004",
+        "reading-a1-le-premier-jour-d-amadou-ex005",
+        "reading-a1-le-premier-jour-d-amadou-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-une-soiree-chez-sofia": {
+      "slug": "une-soiree-chez-sofia",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-une-soiree-chez-sofia-ex001",
+        "reading-a2-une-soiree-chez-sofia-ex002",
+        "reading-a2-une-soiree-chez-sofia-ex003",
+        "reading-a2-une-soiree-chez-sofia-ex004",
+        "reading-a2-une-soiree-chez-sofia-ex005",
+        "reading-a2-une-soiree-chez-sofia-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-travaux-dans-l-immeuble": {
+      "slug": "travaux-dans-l-immeuble",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-travaux-dans-l-immeuble-ex001",
+        "reading-a2-travaux-dans-l-immeuble-ex002",
+        "reading-a2-travaux-dans-l-immeuble-ex003",
+        "reading-a2-travaux-dans-l-immeuble-ex004",
+        "reading-a2-travaux-dans-l-immeuble-ex005",
+        "reading-a2-travaux-dans-l-immeuble-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-club-des-pieds-legers": {
+      "slug": "le-club-des-pieds-legers",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-club-des-pieds-legers-ex001",
+        "reading-a2-le-club-des-pieds-legers-ex002",
+        "reading-a2-le-club-des-pieds-legers-ex003",
+        "reading-a2-le-club-des-pieds-legers-ex004",
+        "reading-a2-le-club-des-pieds-legers-ex005",
+        "reading-a2-le-club-des-pieds-legers-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-mon-jardin-sur-le-balcon": {
+      "slug": "mon-jardin-sur-le-balcon",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-mon-jardin-sur-le-balcon-ex001",
+        "reading-a2-mon-jardin-sur-le-balcon-ex002",
+        "reading-a2-mon-jardin-sur-le-balcon-ex003",
+        "reading-a2-mon-jardin-sur-le-balcon-ex004",
+        "reading-a2-mon-jardin-sur-le-balcon-ex005",
+        "reading-a2-mon-jardin-sur-le-balcon-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-train-de-7-h-42": {
+      "slug": "le-train-de-7-h-42",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-train-de-7-h-42-ex001",
+        "reading-a2-le-train-de-7-h-42-ex002",
+        "reading-a2-le-train-de-7-h-42-ex003",
+        "reading-a2-le-train-de-7-h-42-ex004",
+        "reading-a2-le-train-de-7-h-42-ex005",
+        "reading-a2-le-train-de-7-h-42-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-une-commande-incomplete": {
+      "slug": "une-commande-incomplete",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-une-commande-incomplete-ex001",
+        "reading-b1-une-commande-incomplete-ex002",
+        "reading-b1-une-commande-incomplete-ex003",
+        "reading-b1-une-commande-incomplete-ex004",
+        "reading-b1-une-commande-incomplete-ex005",
+        "reading-b1-une-commande-incomplete-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-au-cafe-de-la-reparation": {
+      "slug": "au-cafe-de-la-reparation",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-au-cafe-de-la-reparation-ex001",
+        "reading-b1-au-cafe-de-la-reparation-ex002",
+        "reading-b1-au-cafe-de-la-reparation-ex003",
+        "reading-b1-au-cafe-de-la-reparation-ex004",
+        "reading-b1-au-cafe-de-la-reparation-ex005",
+        "reading-b1-au-cafe-de-la-reparation-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-une-nuit-avec-une-boulangere": {
+      "slug": "une-nuit-avec-une-boulangere",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-une-nuit-avec-une-boulangere-ex001",
+        "reading-b1-une-nuit-avec-une-boulangere-ex002",
+        "reading-b1-une-nuit-avec-une-boulangere-ex003",
+        "reading-b1-une-nuit-avec-une-boulangere-ex004",
+        "reading-b1-une-nuit-avec-une-boulangere-ex005",
+        "reading-b1-une-nuit-avec-une-boulangere-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-les-cles-oubliees": {
+      "slug": "les-cles-oubliees",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-les-cles-oubliees-ex001",
+        "reading-b1-les-cles-oubliees-ex002",
+        "reading-b1-les-cles-oubliees-ex003",
+        "reading-b1-les-cles-oubliees-ex004",
+        "reading-b1-les-cles-oubliees-ex005",
+        "reading-b1-les-cles-oubliees-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-des-nouvelles-de-vaulnay": {
+      "slug": "des-nouvelles-de-vaulnay",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-des-nouvelles-de-vaulnay-ex001",
+        "reading-b1-des-nouvelles-de-vaulnay-ex002",
+        "reading-b1-des-nouvelles-de-vaulnay-ex003",
+        "reading-b1-des-nouvelles-de-vaulnay-ex004",
+        "reading-b1-des-nouvelles-de-vaulnay-ex005",
+        "reading-b1-des-nouvelles-de-vaulnay-ex006"
+      ],
+      "kind": "reading"
     }
   }
 }

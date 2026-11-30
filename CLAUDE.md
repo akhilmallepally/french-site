@@ -12,6 +12,20 @@
 - Prefer simple code. Don't add dependencies without telling me why.
 - I'm on Windows (PowerShell). Use commands that work there.
 
+## Working rules
+Prompts say "follow CLAUDE.md" instead of repeating these.
+- Never commit, never print whole files, and don't use a self-review subagent. Add an entry to docs/progress-log.md for every prompt. Replies stay under about 8 lines unless the prompt says otherwise.
+- Ask me before any decision about prices, dates, policies or customer-facing wording that the prompt doesn't settle.
+- SQL:
+  - Every SQL file passes check:sql and test:sql before you ask me to run it.
+  - One-off SQL comes as one block, filled in with gmailprogresstest@gmail.com, with no markdown fences inside.
+  - Never run DELETE, DROP or TRUNCATE on production, and never use a live Dodo key.
+- Steps for me (Supabase, Vercel, Dodo) are plain numbered clicks, in order.
+- Scripts must work in PowerShell on Windows.
+- Check sets (a prompt names one):
+  - **content checks:** validate:content, test:content, test:reading, tsc, build.
+  - **full checks:** validate:content, test:content, test:checker, test:reading, test:review, test:progress, test:progress-e2e (then npm run build), tsc, build, test:no-supabase-env, test:gating, test:webhook, test:checkout, test:safe-next, check:sql, test:sql. HTTP tests run on a fresh server, with any orphaned next start stopped first.
+
 ## Workflow
 - Before writing any lesson in a new unit, write the plan to docs/<level>-<unit>-plan.md and wait for approval.
 - After every batch, run npm run validate:content, npm run test:content, npm run test:checker, npm run audit:content and npm run build, fix errors, and report only real changes, not known non-defects (duplicate vocab across lessons, accent pairs like la/là). List what changed per file. Never commit.

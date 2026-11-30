@@ -5,7 +5,7 @@
 // Scans .next/static (client JavaScript and CSS), public/, and every prerendered page in .next/server
 // (HTML, RSC payloads and their metadata) for each premium text's sentences, question prompts and
 // glossary words, using the same detector as paid review card text (scripts/leak-scan.ts).
-// The needles come from content/reading (none until rollout step 2) and from the premium fixture,
+// The needles come from content/reading (A1 to B1 since rollout step 2) and from the premium fixture,
 // which must never be built into the site either.
 import assert from "node:assert/strict";
 import fs from "node:fs";

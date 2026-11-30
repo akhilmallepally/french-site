@@ -1,6 +1,6 @@
 # Reading section plan (compréhension écrite)
 
-Status: step 1 (format, validation and gating) is built (Prompt 86); there are no real texts yet. The decisions in "Fixed" and the answers in section 9 are the owner's and final.
+Status: step 1 (format, validation and gating) is built (Prompt 86); step 2 wrote the 15 texts for A1, A2 and B1 (Prompt 87, docs/reading-writing-log.md). B2 to C2 and the pages are still to come. The decisions in "Fixed" and the answers in section 9 are the owner's and final.
 
 **Fixed (owner, Prompt 85):**
 - Levels A1 to C2, 5 texts per level (30 in all), 6 questions per text.

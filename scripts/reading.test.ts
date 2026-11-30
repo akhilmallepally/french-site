@@ -255,7 +255,13 @@ describe("the gate (per text; the proof only from lib/reading-gate.ts)", () => {
     assert.equal(full.paragraphs.length, 6);
   });
 
-  test("the site has no reading texts yet (step 1): listing them reads an empty folder", () => {
-    assert.deepEqual(listReadings(), []);
+  test("the site has A1, A2 and B1 (step 2): 5 texts each, in order, free by order", () => {
+    const all = listReadings();
+    assert.equal(all.length, 15);
+    for (const level of ["A1", "A2", "B1"] as const) {
+      const inLevel = all.filter((r) => r.level === level);
+      assert.deepEqual(inLevel.map((r) => r.order), [1, 2, 3, 4, 5]);
+      for (const r of inLevel) assert.equal(r.access, expectedAccess(level, r.order));
+    }
   });
 });

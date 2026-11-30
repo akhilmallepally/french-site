@@ -64,14 +64,14 @@ export type ValidationOptions = {
 export const EXPECTED_TOTALS: ContentTotals = { lessons: 326, exercises: 4620, writingTasks: 25 };
 
 /**
- * The reading texts today (docs/plans/reading.md). Step 1 adds the format only, so there are none.
- * The in-between state: rollout step 2 (A1 to B1) sets 15 texts and 90 questions and lists A1, A2
+ * The reading texts today (docs/plans/reading.md): step 2 wrote A1, A2 and B1 (15 texts, 90 questions).
+ * The in-between state: step 2 (A1 to B1) set 15 texts and 90 questions and listed A1, A2
  * and B1 in COMPLETE_READING_LEVELS; step 3 (B2 to C2) sets 30 and 180 and lists every level. Until
  * a level is listed, it may have fewer than 5 texts, but never more, and each text's access must
  * already follow the rule by its order.
  */
-export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 0, questions: 0 };
-export const COMPLETE_READING_LEVELS: readonly Level[] = [];
+export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 15, questions: 90 };
+export const COMPLETE_READING_LEVELS: readonly Level[] = ["A1", "A2", "B1"];
 
 /** The reading ids published so far (never removed): regenerate with npm run build:reading-ids. */
 export const READING_PUBLISHED_FILE = path.join(process.cwd(), "lib", "generated", "reading-published-ids.json");

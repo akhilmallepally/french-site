@@ -2410,3 +2410,12 @@ Every item is **to verify** before the lesson that relies on it is written (docs
 - **Quotation safe list at C2:** to verify that anonymous medieval texts may be quoted, and which edition each original-spelling quotation is taken from (Old and Middle French are quoted in the original for recognition, with our own modern French and English translations).
 - **Word-count convention (lib/word-count.ts):** chosen (Prompt 45); conventions vary. A word is any group of letters between spaces, hyphens or apostrophes (*c'est-à-dire* = 4, *peut-être* = 2, *l'homme* = 2, *qu'il* = 2), except *aujourd'hui* = 1; a number in figures is one word; punctuation alone is 0. Lessons that teach counting say it's one common convention and that institutions vary.
 - **No exam practice at C2:** to verify that no lesson describes the DALF C2 (format, timing, scoring).
+
+## Reading texts (Prompt 87)
+
+Original texts in content/reading, for a fluent speaker to read as a whole (naturalness, level, and that each question's answer is right). They join the review list without blocking launch. All names, places and organizations are invented.
+
+- **A1:** *Peux-tu garder Pacha ?* · *La fête de la rue des Lilas* · *Les cours de cuisine de Margot* · *Ma nouvelle école* · *Le premier jour d'Amadou*
+- **A2:** *Une soirée chez Sofia* · *Travaux dans l'immeuble* · *Le club des Pieds Légers* · *Mon jardin sur le balcon* · *Le train de 7 h 42*
+- **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
+- **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.

@@ -1005,3 +1005,25 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 - validate:content (0 reading texts), test:content (with test:reading 27), test:checker (36), test:review (91), test:progress (140), test:progress-e2e (7 of 7, then `npm run build`), tsc and build.
 - test:no-supabase-env, test:gating (on a fresh server), test:webhook (155), test:checkout (93), test:safe-next (7).
 - check:sql and test:sql (unchanged).
+
+## Standing rules, then reading texts A1 to B1 (Prompt 87)
+
+**CLAUDE.md:** a new "Working rules" section (no commits, no whole files printed, no self-review subagent, a progress-log entry per prompt, short replies; ask before prices, dates, policies or customer-facing wording; the SQL rules; numbered click steps; PowerShell scripts; the "content checks" and "full checks" sets). The reading conventions are unchanged.
+
+**Texts:** 15 original texts in content/reading (A1, A2, B1, 5 each), 90 questions, 95 glossary words. Types per level: A1 message, notice, advert, email, story; A2 email, notice, advert, blog, story; B1 formal email, article, interview, story, informal email. Lengths: A1 159 to 169, A2 218 to 276, B1 351 to 397 words. Access by order (A1 and A2 1 to 4 free, B1 1 and 2 free). Details and quality checks: docs/reading-writing-log.md.
+
+**What the checks made me change:**
+- The coverage check (plan section 7) put the first A1 drafts at 7 to 15% words outside A1 vocab, so A1 was rewritten (now 0 to 1.8%) and A2 tightened (1.4 to 2.4%, plus cognates).
+- The structures rules flagged five B2 structures in A2 and B1 texts; each was rephrased.
+- The premium-leak scan flagged two glossary words that are public elsewhere: *la librairie* (A1 vocab, so it left the glossary) and *au cas où* (a B2 lesson's public description, so the B1 story now ends "On ne sait jamais."). Four more glossary words already taught at or below their level were removed. Glossary ids were renumbered and lib/generated/reading-published-ids.json regenerated from scratch before any commit, so no published id was retired.
+- No banned-topic or English-word hits from the validator.
+
+**Code and data:**
+- scripts/validate-content.ts: `EXPECTED_READING_TOTALS` 15 texts and 90 questions; `COMPLETE_READING_LEVELS` A1, A2, B1.
+- lib/generated/reading-published-ids.json and lib/generated/progress-index.json regenerated (15 readings with `kind: "reading"`; lesson totals unchanged).
+- scripts/reading.test.ts: the step-1 test "the site has no reading texts yet" now checks 15 texts, 5 per level in order, free by order.
+- lib/progress-local.test.ts: the unit-names test builds its lesson list from the index and now skips `kind: "reading"` entries (they have no unit). App code doesn't read that index for units.
+
+**Review:** docs/review-needed.md lists the 15 titles under "Reading texts (Prompt 87)", plus one cultural detail (no school on Wednesday afternoon).
+
+**Checks:** all pass. validate:content (15 texts, 90 questions, no warnings), build, test:content (with test:reading 27, the leak scan covering 180 site needles from 5 premium texts), test:progress (140), tsc.
