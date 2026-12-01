@@ -2,7 +2,8 @@
 // test:progress-e2e. Signed out: a free A1 text read and answered, the score kept after a refresh,
 // a premium text locked with none of its text in the page. Signed in as the TEST account (lifetime
 // access, PROGRESS_TEST_EMAIL / PROGRESS_TEST_PASSWORD): a premium C1 text read and its run synced.
-// Also the header's menu button at 375 px, and the size of /reading's JavaScript.
+// Also the header at 375 and 320 px (Pricing beside the menu button, Prompt 93), the desktop header,
+// and the size of /reading's JavaScript.
 import zlib from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { signIn } from "./helpers.ts";
@@ -120,36 +121,103 @@ test.describe.serial("reading", () => {
     }
   });
 
-  test("the header menu at 375 px: opens, closes on Esc and on navigation, with no layout shift", async ({ browser }) => {
-    const context = await browser.newContext({ viewport: { width: 375, height: 800 } });
+  // Prompt 93: below md, Pricing is a button beside the menu; the menu holds Lessons, Reading,
+  // Practice, Daily review, Progress, then the account control.
+  const MENU = [
+    ["Lessons", "/pricing"],
+    ["Reading", "/reading"],
+    ["Practice", "/practice"],
+    ["Daily review", "/review"],
+    ["Progress", "/progress"],
+  ];
+  for (const width of [375, 320]) {
+    test(`the header at ${width} px: Pricing beside the menu; the menu's items, Esc, click outside, navigation, no shift`, async ({ browser }) => {
+      const context = await browser.newContext({ viewport: { width, height: 800 } });
+      const page = await context.newPage();
+      await page.goto("/");
+      const header = page.locator("header").first();
+      const before = (await header.boundingBox())!.height;
+      const button = page.getByRole("button", { name: "Menu" });
+      const pricing = header.getByRole("link", { name: "Pricing", exact: true });
+      await expect(button).toBeVisible();
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+      // Pricing is outside the menu, the only header link besides the logo while it's closed.
+      await expect(pricing).toHaveCount(1);
+      await expect(pricing).toBeVisible();
+      await expect(pricing).toHaveAttribute("href", "/pricing");
+      await expect(header.getByRole("link", { name: "Reading" })).toHaveCount(0);
+      await expect(header.getByRole("button", { name: /^Sign in/ })).toHaveCount(0);
+      // Everything fits: no sideways scroll, and the logo, Pricing and Menu don't overlap.
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      const logoBox = (await header.getByRole("link", { name: /French Properly/ }).boundingBox())!;
+      const pricingBox = (await pricing.boundingBox())!;
+      const buttonBox = (await button.boundingBox())!;
+      expect(logoBox.x + logoBox.width).toBeLessThan(pricingBox.x);
+      expect(pricingBox.x + pricingBox.width).toBeLessThan(buttonBox.x);
+      expect(buttonBox.x + buttonBox.width).toBeLessThanOrEqual(width);
+
+      await button.click();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      // The menu's items, in order, then the account control (signed out: Sign in).
+      const panel = page.locator(`[id="${await button.getAttribute("aria-controls")}"]`);
+      await expect(panel.getByRole("link")).toHaveText(MENU.map(([name]) => name));
+      for (const [name, href] of MENU) await expect(panel.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+      await expect(panel.getByRole("link", { name: "Pricing" })).toHaveCount(0);
+      const signIn = panel.getByRole("button", { name: /^Sign in/ });
+      await expect(signIn).toBeVisible();
+      const lastLink = (await panel.getByRole("link", { name: "Progress" }).boundingBox())!;
+      expect((await signIn.boundingBox())!.y).toBeGreaterThan(lastLink.y);
+      const panelBox = (await panel.boundingBox())!;
+      expect(panelBox.x).toBeGreaterThanOrEqual(0);
+      expect(panelBox.x + panelBox.width).toBeLessThanOrEqual(width);
+      // No layout shift: the header keeps its height and Pricing doesn't move.
+      expect((await header.boundingBox())!.height).toBe(before);
+      expect(await pricing.boundingBox()).toEqual(pricingBox);
+
+      await page.keyboard.press("Escape");
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+      await expect(button).toBeFocused();
+      await expect(pricing).toBeVisible();
+
+      // A click outside closes it.
+      await button.click();
+      await expect(button).toHaveAttribute("aria-expanded", "true");
+      await page.mouse.click(width / 2, 700);
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+
+      // Keyboard: Enter opens, Tab reaches the first item.
+      await button.focus();
+      await page.keyboard.press("Enter");
+      await page.keyboard.press("Tab");
+      await expect(panel.getByRole("link", { name: "Lessons" })).toBeFocused();
+
+      await panel.getByRole("link", { name: "Daily review" }).click();
+      await expect(page).toHaveURL(/\/review$/);
+      await expect(button).toHaveAttribute("aria-expanded", "false");
+      await expect(header.getByRole("link", { name: "Daily review" })).toHaveCount(0);
+      await expect(pricing).toBeVisible();
+      await context.close();
+    });
+  }
+
+  test("the desktop header is unchanged: the row of links, then Sign in, and no Menu or Pricing button", async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto("/");
     const header = page.locator("header").first();
-    const before = (await header.boundingBox())!.height;
-    const button = page.getByRole("button", { name: "Menu" });
-    await expect(button).toBeVisible();
-    await expect(button).toHaveAttribute("aria-expanded", "false");
-    // The row of links is hidden at this width; the menu's copies are hidden until it opens.
-    await expect(header.getByRole("link", { name: "Reading" })).toHaveCount(0);
-
-    await button.click();
-    await expect(button).toHaveAttribute("aria-expanded", "true");
-    for (const name of ["Lessons", "Progress", "Reading", "Pricing"]) await expect(header.getByRole("link", { name })).toBeVisible();
-    expect((await header.boundingBox())!.height).toBe(before);
-
-    await page.keyboard.press("Escape");
-    await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(button).toBeFocused();
-
-    // Keyboard: Enter opens, Tab reaches the first link.
-    await page.keyboard.press("Enter");
-    await page.keyboard.press("Tab");
-    await expect(header.getByRole("link", { name: "Lessons" })).toBeFocused();
-
-    await header.getByRole("link", { name: "Reading" }).click();
-    await expect(page).toHaveURL(/\/reading$/);
-    await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(header.getByRole("link", { name: "Reading" })).toHaveCount(0);
+    await expect(header.getByRole("button", { name: "Menu" })).toBeHidden();
+    const links = header.locator("a:visible");
+    await expect(links).toHaveText(["French Properly.", "Lessons", "Progress", "Reading", "Pricing"]);
+    const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+    expect(hrefs).toEqual(["/", "/pricing", "/progress", "/reading", "/pricing"]);
+    for (const name of ["Practice", "Daily review"]) await expect(header.getByRole("link", { name })).toHaveCount(0);
+    // The account control sits at the end of the row, on the same line as the links.
+    const signIn = header.getByRole("button", { name: "Sign in with Google" });
+    await expect(signIn).toBeVisible();
+    const pricingBox = (await header.getByRole("link", { name: "Pricing" }).boundingBox())!;
+    const signInBox = (await signIn.boundingBox())!;
+    expect(signInBox.x).toBeGreaterThan(pricingBox.x + pricingBox.width);
+    expect(Math.abs(signInBox.y + signInBox.height / 2 - (pricingBox.y + pricingBox.height / 2))).toBeLessThan(2);
     await context.close();
   });
 

@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <FounderBanner />
         <header className="border-b border-border">
           <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 py-4">
-            <Link href="/" className="font-serif text-xl sm:text-2xl font-semibold tracking-tight">
+            <Link href="/" className="font-serif text-lg min-[360px]:text-xl sm:text-2xl font-semibold tracking-tight">
               French Properly<span className="text-accent">.</span>
             </Link>
 

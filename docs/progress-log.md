@@ -1140,3 +1140,15 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 **Your order:** 0016, rls.sql, progress-v2-delete.sql, then deploy, then test:prod-smoke (section 9.2).
 
 **Checks:** validate:content, test:content and test:reading (27), test:checker (36), test:review (95), test:progress (159), test:progress-e2e (12 of 12, then npm run build), tsc, build, test:no-supabase-env, test:gating (fresh server, stopped afterwards), test:webhook (155), test:checkout (93), test:safe-next (7), check:sql (43 sources) and test:sql (16 migrations twice, rls.sql 431 checks, access-over-time 58).
+
+## Mobile header: Pricing beside the menu (Prompt 93)
+
+**Below md only:** the header shows the logo, a Pricing button (accent, `/pricing`) and the Menu button. The menu holds Lessons (`/pricing`, unchanged), Reading, Practice (`/practice`), Daily review (`/review`), Progress, then Sign in or the signed-in state. Esc, click outside and navigation still close it; the panel floats over the page, so nothing shifts.
+
+**Code:** components/site-nav.tsx (the account control is rendered once: the panel is `display: contents` from md up, so it joins the desktop row where it was). app/layout.tsx: the logo is `text-lg` below 360 px so the row fits at 320 px.
+
+**Desktop:** unchanged; header screenshots at 1280 and 800 px were byte-identical before and after.
+
+**Tests:** e2e/reading.spec.ts: the header at 375 and 320 px (Pricing outside the menu, no overlap or sideways scroll, items and targets in order, Sign in last, no shift, Esc, click outside, keyboard, navigation) and a desktop test (links, targets, Sign in at the end of the row, no Menu or Pricing button).
+
+**Checks:** validate:content, test:content, test:reading, tsc, build, test:gating (fresh server, stopped afterwards), test:progress-e2e (14 of 14, then npm run build): all pass.
