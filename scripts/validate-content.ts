@@ -80,11 +80,13 @@ export const READING_PUBLISHED_FILE = path.join(process.cwd(), "lib", "generated
 /** The review catalogue today (docs/plans/review.md, decision 3). Change it here when vocab is added. */
 export const EXPECTED_REVIEW_TOTALS: ReviewTotals = { vocab: 5228, eligible: 4855, cards: 4817 };
 
-// Database limits from supabase/migrations/0006_progress_sync.sql (apply_progress).
+// Database limits from apply_progress (supabase/migrations/0016_progress_no_answers.sql). Progress v2
+// stores one record per lesson or reading text, so there is no per-exercise cap.
 const MAX_LESSON_ID = 120;
 // Exercise ids (0006) and vocab ids, which become card ids (0008), share the 160-character limit.
 const MAX_ITEM_ID = 160;
-const DB_CAPS: ContentTotals = { lessons: 600, exercises: 6000, writingTasks: 200 };
+const DB_CAPS = { lessons: 600, writingTasks: 200 } as const; // rows per learner
+const MAX_RUN_TOTAL = 1000; // a run's total (its graded exercises) is 1 to 1,000
 
 export function validateContent(lessonsDir: string, syllabusFile: string, options: ValidationOptions = {}): ValidationResult {
   const errors: string[] = [];
@@ -298,25 +300,26 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
   errors.push(...reading.errors);
   warnings.push(...reading.warnings);
 
-  // 12. Progress (docs/plans/progress.md, step 2): totals, the database caps, the committed index.
-  //     A reading text counts against the lesson cap and its questions against the exercise cap.
+  // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.
+  //     One record per lesson or reading text (600 per learner), one per writing task (200), and a
+  //     run's total of 1 to 1,000 graded exercises. At most one writing task per lesson is checked
+  //     by lib/lessons.ts. There is no per-exercise cap (step 2).
   const totals: ContentTotals = { lessons: lessons.length, exercises: 0, writingTasks: 0 };
   for (const l of lessons) {
+    let graded = 0;
     for (const e of fullOf.get(l)!.exercises) {
       if (e.type === "writing-task") totals.writingTasks += 1;
-      else totals.exercises += 1;
+      else graded += 1;
     }
+    totals.exercises += graded;
+    if (graded > MAX_RUN_TOTAL) errors.push(`${fileOf.get(l)}: ${graded} graded exercises, over the ${MAX_RUN_TOTAL} a lesson record can hold (apply_progress)`);
   }
-  const withReadings: ContentTotals = {
-    lessons: totals.lessons + reading.totals.readings,
-    exercises: totals.exercises + reading.totals.questions,
-    writingTasks: totals.writingTasks,
-  };
-  for (const k of ["lessons", "exercises", "writingTasks"] as const) {
-    if (withReadings[k] > DB_CAPS[k]) {
-      errors.push(`${withReadings[k]} ${k} (readings included) is over the per-user database cap of ${DB_CAPS[k]} (0006 apply_progress)`);
-    } else if (withReadings[k] >= DB_CAPS[k] * 0.8) {
-      warnings.push(`${withReadings[k]} ${k} (readings included) is at least 80% of the per-user database cap of ${DB_CAPS[k]} (0006 apply_progress)`);
+  const rows = { lessons: totals.lessons + reading.totals.readings, writingTasks: totals.writingTasks };
+  for (const k of ["lessons", "writingTasks"] as const) {
+    if (rows[k] > DB_CAPS[k]) {
+      errors.push(`${rows[k]} ${k} (readings included) is over the per-learner database cap of ${DB_CAPS[k]} records (apply_progress)`);
+    } else if (rows[k] >= DB_CAPS[k] * 0.8) {
+      warnings.push(`${rows[k]} ${k} (readings included) is at least 80% of the per-learner database cap of ${DB_CAPS[k]} records (apply_progress)`);
     }
   }
   if (options.expectedTotals) {

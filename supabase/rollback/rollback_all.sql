@@ -1,6 +1,6 @@
 -- rollback_all.sql
 -- WARNING: THIS DELETES USER DATA. It drops every table, policy, trigger and function created by
--- supabase/migrations/0001 to 0015, including all profiles, learner progress, writing-task records,
+-- supabase/migrations/0001 to 0016, including all profiles, learner progress, writing-task records,
 -- daily-review cards, subscriptions and their payments, purchases, unmatched payment events, and pricing. To undo only the progress
 -- sync, use rollback/0006_progress_sync.sql; to undo only the daily review, rollback/0008_review_cards.sql.
 -- It does not touch auth.users: accounts stay, but lose their profile, progress, and entitlements.
@@ -8,8 +8,8 @@
 
 begin;
 
--- Progress run counts (0015): the column goes with lesson_progress below, and apply_progress()
--- is dropped with the progress sync (0006).
+-- Progress run counts (0015) and no per-question writes (0016): the column goes with lesson_progress
+-- below, and apply_progress() is dropped with the progress sync (0006).
 
 -- Provider cancellations (0014)
 drop table if exists public.provider_cancellations;

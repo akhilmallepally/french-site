@@ -89,7 +89,6 @@ test.describe.serial("reading", () => {
     const page = await context.newPage();
     const { client: db, userId } = await signIn(context);
     const clean = async () => {
-      await db.from("exercise_results").delete().eq("user_id", userId).like("exercise_id", `${PAID_ID}-%`);
       await db.from("lesson_progress").delete().eq("user_id", userId).eq("lesson_id", PAID_ID);
     };
     await clean();

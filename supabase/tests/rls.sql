@@ -2,9 +2,9 @@
 -- Proves the RLS rules (0003, 0005), the progress write path (0006), the service-role grants
 -- (0007), the daily-review write path (0008), the founder deadline (0009) and the subscriptions with
 -- their entitlement (0010), the subscription webhooks' additions (0011), the yearly price (0012), no
--- grace after a cancellation (0013), the provider cancellations (0014) and the run counts (0015) on
--- every table and every operation. Run it in the Supabase SQL editor (or psql) AFTER migrations 0001
--- to 0015. It runs in
+-- grace after a cancellation (0013), the provider cancellations (0014), the run counts (0015) and
+-- no per-question writes (0016) on every table and every operation. Run it in the Supabase SQL
+-- editor (or psql) AFTER migrations 0001 to 0016. It runs in
 -- one transaction that ends in ROLLBACK, so it leaves nothing behind: no users, no rows, no test
 -- schema.
 --
@@ -180,8 +180,8 @@ create function rls_test.other() returns uuid language sql security invoker as $
 $$;
 
 -- As the signed-in user: write, read and check their own rows in every table, and what they may
--- not do to their own rows. Leaves 1 lesson_progress, 2 exercise_results, 1 writing_task_progress
--- and 1 saved_vocab row.
+-- not do to their own rows. Leaves 1 lesson_progress, 1 writing_task_progress and 1 saved_vocab row,
+-- and no exercise_results row (0016).
 create function rls_test.own_rows() returns void language plpgsql security invoker as $$
 declare
   me text := rls_test.me()::text;
@@ -213,16 +213,13 @@ begin
       rls_test.run('x2', l, 0, 0, '-1 hour'),
       rls_test.run('x3', l, 1, 1001, '-1 hour'),
       rls_test.run('x4', 'Bad Lesson', 1, 5, '-1 hour'),
-      rls_test.attempt('x5', l, l || '-ex001', 'great', '-1 hour'),
-      rls_test.attempt('x6', l, 'other-lesson-ex001', 'correct', '-1 hour'),
-      rls_test.attempt('x7', l, l || '-ex001', 'correct', '25 hours'),
-      jsonb_build_object('key', 'x8', 'kind', 'attempt', 'lessonId', l, 'exerciseId', l || '-ex001', 'result', 'correct',
-                         'attemptedAt', 'not-a-date', 'addAttempts', 1, 'addCorrect', 1),
+      rls_test.run('x5', l, 1, 5, '25 hours'),
+      jsonb_build_object('key', 'x6', 'kind', 'run', 'lessonId', l, 'score', 1, 'total', 5, 'runAt', 'not-a-date'),
       jsonb_build_object('key', 'x9', 'kind', 'delete-everything'),
       rls_test.writing('x10', l, l || '-ex016', array[10], '-1 hour'),
-      rls_test.attempt('x11', l, l || '-ex001', 'correct', '-1 hour', 1, 2)
+      rls_test.writing('x11', l, 'other-lesson-ex016', array[0], '-1 hour')
     ), 0,
-    array['bad_score', 'bad_score', 'bad_score', 'bad_id', 'bad_result', 'bad_id', 'future_time', 'bad_time', 'bad_kind', 'bad_checked', 'bad_count']);
+    array['bad_score', 'bad_score', 'bad_score', 'bad_id', 'future_time', 'bad_time', 'bad_kind', 'bad_checked', 'bad_id']);
   perform rls_test.expect_rows(who || ' rejected entries wrote nothing', format(
     'select 1 from public.exercise_results where user_id = %1$L union all select 1 from public.lesson_progress where user_id = %1$L union all select 1 from public.writing_task_progress where user_id = %1$L', me), 0);
 
@@ -239,17 +236,18 @@ begin
   perform rls_test.expect_rows(who || ' import of a worse result changes nothing', format('select 1 from public.lesson_progress where user_id = %L and best_score = 5 and completed_at = now() - interval %L and last_run_at = now() - interval %L', me, '2 hours', '30 minutes'), 1);
   perform rls_test.expect_error(who || ' updates own lesson_progress directly', format('update public.lesson_progress set best_score = 0 where user_id = %L', me));
 
-  -- exercise_results: a resent attempt and an older attempt are not counted.
-  perform rls_test.expect_apply(who || ' attempt, incorrect', jsonb_build_array(rls_test.attempt('a1', l, l || '-ex001', 'incorrect', '-1 hour')), 1);
-  perform rls_test.expect_rows(who || ' reads own exercise_results', format('select 1 from public.exercise_results where user_id = %L and attempts = 1 and correct_count = 0 and last_result = %L and not correct', me, 'incorrect'), 1);
-  perform rls_test.expect_apply(who || ' resends the same attempt', jsonb_build_array(rls_test.attempt('a1', l, l || '-ex001', 'incorrect', '-1 hour')), 1);
-  perform rls_test.expect_rows(who || ' resent attempt not counted', format('select 1 from public.exercise_results where user_id = %L and attempts = 1', me), 1);
-  perform rls_test.expect_apply(who || ' older attempt arrives late', jsonb_build_array(rls_test.attempt('a0', l, l || '-ex001', 'correct', '-2 hours')), 1);
-  perform rls_test.expect_rows(who || ' older attempt ignored', format('select 1 from public.exercise_results where user_id = %L and attempts = 1 and last_result = %L', me, 'incorrect'), 1);
-  perform rls_test.expect_apply(who || ' newer attempt', jsonb_build_array(rls_test.attempt('a2', l, l || '-ex001', 'correct', '-30 minutes')), 1);
-  perform rls_test.expect_rows(who || ' newer attempt counted', format('select 1 from public.exercise_results where user_id = %L and attempts = 2 and correct_count = 1 and last_result = %L and correct and last_attempt_at = now() - interval %L', me, 'correct', '30 minutes'), 1);
-  perform rls_test.expect_apply(who || ' attempt 23 hours ahead', jsonb_build_array(rls_test.attempt('a3', l, l || '-ex002', 'correct-accents', '23 hours')), 1);
-  perform rls_test.expect_rows(who || ' time stored as sent, not clamped', format('select 1 from public.exercise_results where user_id = %L and exercise_id = %L and last_attempt_at = now() + interval %L', me, l || '-ex002', '23 hours'), 1);
+  -- 0016: per-question entries (old tabs, old outboxes) are acknowledged as applied, unchecked, and
+  -- write nothing anywhere.
+  perform rls_test.expect_apply(who || ' old per-question entries, well-formed or not', jsonb_build_array(
+      rls_test.attempt('a1', l, l || '-ex001', 'incorrect', '-1 hour'),
+      rls_test.attempt('a2', l, l || '-ex002', 'correct-accents', '23 hours'),
+      rls_test.attempt('a3', l, 'other-lesson-ex001', 'great', '25 hours', 1, 2),
+      jsonb_build_object('key', 'a4', 'kind', 'attempt', 'attemptedAt', 'not-a-date'),
+      jsonb_build_object('key', 'a5', 'kind', 'import-exercise', 'lessonId', l, 'exerciseId', l || '-ex003',
+                         'attempts', 5, 'correct', 3, 'lastResult', 'correct', 'lastAttemptedAt', rls_test.ts('-2 days'))
+    ), 5);
+  perform rls_test.expect_rows(who || ' old per-question entries wrote no exercise_results row', format('select 1 from public.exercise_results where user_id = %L', me), 0);
+  perform rls_test.expect_rows(who || ' old per-question entries left the lesson record alone', format('select 1 from public.lesson_progress where user_id = %L and best_score = 5 and best_total = 5 and last_run_at = now() - interval %L', me, '30 minutes'), 1);
   perform rls_test.expect_error(who || ' updates own exercise_results directly', format('update public.exercise_results set attempts = 9 where user_id = %L', me));
 
   -- writing_task_progress: the later "done" wins whole; ticks are deduplicated and sorted.
@@ -339,7 +337,7 @@ declare
   me text := rls_test.me()::text;
   who text := case when me like '1%' then 'user A' else 'user B' end;
   tables text[] := array['lesson_progress', 'exercise_results', 'writing_task_progress', 'saved_vocab'];
-  counts int[] := array[2, 2, 1, 1];
+  counts int[] := array[2, 0, 1, 1];
 begin
   for i in 1 .. array_length(tables, 1) loop
     perform rls_test.expect_affected(who || ' deletes own ' || tables[i], format('delete from public.%I where user_id = %L', tables[i], me), counts[i]);
@@ -354,9 +352,10 @@ create function rls_test.user_c() returns void language plpgsql security invoker
 declare
   me text := rls_test.me()::text;
 begin
-  perform rls_test.expect_apply('user C at the cap: a new exercise', jsonb_build_array(rls_test.attempt('c1', 'cap-lesson', 'cap-lesson-ex6001', 'correct', '-1 hour')), 0, array['cap_reached']);
-  perform rls_test.expect_apply('user C at the cap: an existing exercise', jsonb_build_array(rls_test.attempt('c2', 'cap-lesson', 'cap-lesson-ex1', 'correct', '-1 hour')), 1);
-  perform rls_test.expect_rows('user C existing exercise updated at the cap', format('select 1 from public.exercise_results where user_id = %L and exercise_id = %L and attempts = 2', me, 'cap-lesson-ex1'), 1);
+  -- 0016: no exercise cap; per-question entries are acknowledged and leave old rows as they were.
+  perform rls_test.expect_apply('user C a new exercise past the old cap', jsonb_build_array(rls_test.attempt('c1', 'cap-lesson', 'cap-lesson-ex6001', 'correct', '-1 hour')), 1);
+  perform rls_test.expect_apply('user C an existing exercise', jsonb_build_array(rls_test.attempt('c2', 'cap-lesson', 'cap-lesson-ex1', 'correct', '-1 hour')), 1);
+  perform rls_test.expect_rows('user C old exercise rows unchanged', format('select 1 from public.exercise_results where user_id = %L and (exercise_id = %L or attempts <> 1)', me, 'cap-lesson-ex6001'), 0);
   perform rls_test.expect_apply('user C at the cap: a new lesson', jsonb_build_array(rls_test.run('c3', 'cap-lesson-601', 1, 5, '-1 hour')), 0, array['cap_reached']);
   perform rls_test.expect_apply('user C at the cap: an existing lesson', jsonb_build_array(rls_test.run('c4', 'cap-lesson-1', 4, 5, '-1 hour')), 1);
   perform rls_test.expect_apply('user C at the cap: a new writing task', jsonb_build_array(rls_test.writing('c5', 'cap-lesson', 'cap-lesson-ex201', array[0], '-1 hour')), 0, array['cap_reached']);
@@ -364,15 +363,13 @@ begin
   perform rls_test.expect_rows('user C row counts stay at the caps', format(
     'select 1 where (select count(*) from public.exercise_results where user_id = %1$L) = 6000 and (select count(*) from public.lesson_progress where user_id = %1$L) = 600 and (select count(*) from public.writing_task_progress where user_id = %1$L) = 200', me), 1);
 
-  -- import-exercise: the larger counts, the newer side's result; twice gives the same row.
-  for i in 1 .. 2 loop
-    perform rls_test.expect_apply('user C imports an older exercise record (' || i || ')', jsonb_build_array(jsonb_build_object(
-        'key', 'ie', 'kind', 'import-exercise', 'lessonId', 'cap-lesson', 'exerciseId', 'cap-lesson-ex2',
-        'attempts', 5, 'correct', 3, 'lastResult', 'correct-accents', 'lastAttemptedAt', rls_test.ts('-2 days'))), 1);
-    perform rls_test.expect_rows('user C import keeps max counts and the newer result (' || i || ')', format(
-      'select 1 from public.exercise_results where user_id = %L and exercise_id = %L and attempts = 5 and correct_count = 3 and last_result = %L and last_attempt_at = now() - interval %L',
-      me, 'cap-lesson-ex2', 'incorrect', '1 day'), 1);
-  end loop;
+  -- import-exercise (0016): acknowledged, the old row unchanged.
+  perform rls_test.expect_apply('user C imports an exercise record', jsonb_build_array(jsonb_build_object(
+      'key', 'ie', 'kind', 'import-exercise', 'lessonId', 'cap-lesson', 'exerciseId', 'cap-lesson-ex2',
+      'attempts', 5, 'correct', 3, 'lastResult', 'correct-accents', 'lastAttemptedAt', rls_test.ts('-2 days'))), 1);
+  perform rls_test.expect_rows('user C the imported exercise row is unchanged', format(
+    'select 1 from public.exercise_results where user_id = %L and exercise_id = %L and attempts = 1 and correct_count = 0 and last_result = %L',
+    me, 'cap-lesson-ex2', 'incorrect'), 1);
 
   -- import-lesson: a better score with an earlier completion; twice gives the same row.
   for i in 1 .. 2 loop
@@ -765,6 +762,12 @@ begin
   end if;
   raise notice 'PASS: apply_progress() is security definer, search_path empty, authenticated-only';
 
+  -- 0016: apply_progress() no longer names exercise_results (progress-v2-delete.sql checks the same).
+  if pg_catalog.strpos(pg_catalog.pg_get_functiondef('public.apply_progress(jsonb)'::regprocedure), 'public.exercise_results') > 0 then
+    raise exception 'FAIL: apply_progress() still writes exercise_results (run 0016)';
+  end if;
+  raise notice 'PASS: apply_progress() never touches exercise_results';
+
   -- 0015: lesson_progress.runs, not null, default 0, 0 to 100,000.
   if not exists (
     select 1 from information_schema.columns
@@ -1137,7 +1140,7 @@ begin
       raise exception 'FAIL: profile % was changed by the other user', u;
     end if;
     if (select count(*) from public.lesson_progress where user_id = u and lesson_id = 'rls-test-lesson' and best_score = 5 and best_total = 5) <> 1
-       or (select count(*) from public.exercise_results where user_id = u and exercise_id = 'rls-test-lesson-ex001' and attempts = 2) <> 1
+       or (select count(*) from public.exercise_results where user_id = u) <> 0
        or (select count(*) from public.writing_task_progress where user_id = u and checked = '{1,3}'::smallint[]) <> 1
        or (select count(*) from public.saved_vocab where user_id = u) <> 1
        or (select count(*) from public.purchases where user_id = u and status = 'active') <> 1 then

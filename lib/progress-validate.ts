@@ -8,7 +8,9 @@
 //   whole call and nothing is written.
 // - Each entry: ids in the content index and in the right lesson, counts, scores and times. A bad
 //   entry is rejected with a code and never sent to apply_progress; the others go ahead.
-import type { AnswerStatus } from "./check-answer.ts";
+// Per-question entries ("attempt", "import-exercise") come only from old tabs and old outboxes.
+// Progress v2 stores none (docs/plans/progress-v2.md): they are acknowledged as applied, unchecked,
+// and never sent to the database.
 import { checkTime, isValidRun, MAX_RUNS } from "./progress-merge.ts";
 
 /** The shape of lib/generated/progress-index.json (built by lib/lessons.ts buildProgressIndex). */
@@ -19,14 +21,15 @@ export type ProgressIndexData = {
   lessons: Record<string, { slug: string; level: string; unit: string; exercises: string[]; writingTask?: string; kind?: "reading" }>;
 };
 
+/** The entries that reach apply_progress. */
 export type SyncItem =
-  | { key: string; kind: "attempt"; lessonId: string; exerciseId: string; result: AnswerStatus; attemptedAt: string; addAttempts: number; addCorrect: number }
-  | { key: string; kind: "import-exercise"; lessonId: string; exerciseId: string; lastResult: AnswerStatus; lastAttemptedAt: string; attempts: number; correct: number }
   | { key: string; kind: "run"; lessonId: string; score: number; total: number; runAt: string; addRuns?: number; completedAt?: string }
   | { key: string; kind: "import-lesson"; lessonId: string; bestScore: number; bestTotal: number; lastRunAt: string; completedAt?: string; runs?: number }
   | { key: string; kind: "writing"; lessonId: string; exerciseId: string; checked: number[]; doneAt: string };
 
 export type SyncKind = SyncItem["kind"];
+/** Old tabs' per-question kinds: acknowledged, never stored. */
+const OLD_KINDS: readonly string[] = ["attempt", "import-exercise"];
 
 /** Per-entry codes: apply_progress's own (0006, 0015) plus unknown_id, wrong_lesson and wrong_kind. */
 export type EntryCode =
@@ -39,7 +42,6 @@ export type EntryCode =
   | "wrong_lesson"
   | "wrong_kind"
   | "bad_count"
-  | "bad_result"
   | "bad_score"
   | "bad_checked";
 
@@ -50,7 +52,7 @@ export type Rejection = { key: string; code: EntryCode | "cap_reached" | "invali
 
 export type PayloadResult =
   | { ok: false; code: PayloadCode }
-  | { ok: true; expectedUserId: string; valid: SyncItem[]; rejected: Rejection[] };
+  | { ok: true; expectedUserId: string; valid: SyncItem[]; rejected: Rejection[]; ignored: string[] };
 
 export const MAX_ITEMS = 200; // c_max_items in 0006
 export const MAX_PAYLOAD_BYTES = 128 * 1024; // 200 entries of the largest shape fit with room to spare
@@ -58,20 +60,19 @@ const MAX_KEY = 200; // apply_progress keeps the first 200 characters
 const MAX_LESSON_ID = 120;
 const MAX_EXERCISE_ID = 160;
 const LESSON_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const RESULTS: readonly AnswerStatus[] = ["correct", "correct-accents", "incorrect"];
 const MAX_ADD_RUNS = 1000; // apply_progress's limit for one run entry (0015)
 
 /** Every field an entry of each kind may have. Anything else rejects the payload. */
-const FIELDS: Record<SyncKind, { required: readonly string[]; optional?: readonly string[] }> = {
+const FIELDS: Record<SyncKind | "attempt" | "import-exercise", { required: readonly string[]; optional?: readonly string[] }> = {
+  // Old tabs and old outboxes (progress v2): the fields they send, so their payloads still pass.
   attempt: { required: ["key", "kind", "lessonId", "exerciseId", "result", "attemptedAt", "addAttempts", "addCorrect"] },
   "import-exercise": { required: ["key", "kind", "lessonId", "exerciseId", "lastResult", "lastAttemptedAt", "attempts", "correct"] },
-  // attempt and import-exercise come only from old tabs and old outboxes (progress v2): still accepted.
-  run: { required: ["key", "kind", "lessonId", "score", "total", "runAt"], optional: ["addRuns", "completedAt"] },
+  run:{ required: ["key", "kind", "lessonId", "score", "total", "runAt"], optional: ["addRuns", "completedAt"] },
   "import-lesson": { required: ["key", "kind", "lessonId", "bestScore", "bestTotal", "lastRunAt"], optional: ["completedAt", "runs"] },
   // No text field, by design (C2 privacy rule): a writing entry carries ids, ticks and a time only.
   writing: { required: ["key", "kind", "lessonId", "exerciseId", "checked", "doneAt"] },
 };
-const KINDS = Object.keys(FIELDS) as SyncKind[];
+const KINDS = Object.keys(FIELDS) as (keyof typeof FIELDS)[];
 
 // ---------- Times ----------
 
@@ -133,43 +134,15 @@ function checkExerciseId(v: unknown, lessonId: string, writing: boolean, lookup:
   return (writing ? lookup.exerciseLesson : lookup.writingLesson).has(v) ? "wrong_kind" : "unknown_id";
 }
 
-/** Counts that agree with the last result: an accepted last answer means at least one correct. */
-function checkCounts(result: unknown, attempts: unknown, correct: unknown, maxAttempts: number): EntryCode | null {
-  if (!isInt(attempts) || attempts < 1 || attempts > maxAttempts) return "bad_count";
-  if (typeof result !== "string" || !RESULTS.includes(result as AnswerStatus)) return "bad_result";
-  if (!isInt(correct) || correct < 0 || correct > attempts) return "bad_count";
-  if (result !== "incorrect" && correct < 1) return "bad_count";
-  if (result === "incorrect" && correct > attempts - 1) return "bad_count";
-  return null;
-}
-
 function checkEntry(e: Record<string, unknown>, index: ProgressIndexData, lookup: Lookup, nowMs: number): { item?: SyncItem; code?: EntryCode } {
   const kind = e.kind as SyncKind;
-  const timeField = { attempt: "attemptedAt", "import-exercise": "lastAttemptedAt", run: "runAt", "import-lesson": "lastRunAt", writing: "doneAt" }[kind];
+  const timeField = { run: "runAt", "import-lesson": "lastRunAt", writing: "doneAt" }[kind];
   const time = checkSyncTime(e[timeField], nowMs);
   if (time !== "ok") return { code: time };
   const lessonCode = checkLessonId(e.lessonId, index);
   if (lessonCode) return { code: lessonCode };
   const lessonId = e.lessonId as string;
   const key = e.key as string;
-
-  if (kind === "attempt" || kind === "import-exercise") {
-    const idCode = checkExerciseId(e.exerciseId, lessonId, false, lookup);
-    if (idCode) return { code: idCode };
-    const exerciseId = e.exerciseId as string;
-    if (kind === "attempt") {
-      const c = checkCounts(e.result, e.addAttempts, e.addCorrect, 1000);
-      if (c) return { code: c };
-      return {
-        item: { key, kind, lessonId, exerciseId, result: e.result as AnswerStatus, attemptedAt: e.attemptedAt as string, addAttempts: e.addAttempts as number, addCorrect: e.addCorrect as number },
-      };
-    }
-    const c = checkCounts(e.lastResult, e.attempts, e.correct, 100_000);
-    if (c) return { code: c };
-    return {
-      item: { key, kind, lessonId, exerciseId, lastResult: e.lastResult as AnswerStatus, lastAttemptedAt: e.lastAttemptedAt as string, attempts: e.attempts as number, correct: e.correct as number },
-    };
-  }
 
   if (kind === "run" || kind === "import-lesson") {
     const counts = kind === "run" ? { field: "addRuns", max: MAX_ADD_RUNS } : { field: "runs", max: MAX_RUNS };
@@ -244,7 +217,7 @@ export function validateSyncPayload(input: unknown, index: ProgressIndexData, no
     if (keys.has(e.key)) return { ok: false, code: "duplicate_key" };
     keys.add(e.key);
     // An unknown kind may carry only key and kind, so no field (writing text included) slips through.
-    const spec = KINDS.includes(e.kind as SyncKind) ? FIELDS[e.kind as SyncKind] : { required: ["key", "kind"] };
+    const spec = KINDS.includes(e.kind as SyncKind) ? FIELDS[e.kind as keyof typeof FIELDS] : { required: ["key", "kind"] };
     const allowed = new Set([...spec.required, ...(spec.optional ?? [])]);
     for (const k of Object.keys(e)) if (!allowed.has(k)) return { ok: false, code: "unexpected_field" };
   }
@@ -252,8 +225,13 @@ export function validateSyncPayload(input: unknown, index: ProgressIndexData, no
   const lookup = lookupFor(index);
   const valid: SyncItem[] = [];
   const rejected: Rejection[] = [];
+  const ignored: string[] = [];
   for (const e of items as Record<string, unknown>[]) {
     const key = e.key as string;
+    if (OLD_KINDS.includes(e.kind as string)) {
+      ignored.push(key); // acknowledged as applied, never stored
+      continue;
+    }
     if (!KINDS.includes(e.kind as SyncKind)) {
       rejected.push({ key, code: "bad_kind" });
       continue;
@@ -267,5 +245,5 @@ export function validateSyncPayload(input: unknown, index: ProgressIndexData, no
     if (item) valid.push(item);
     else rejected.push({ key, code: code! });
   }
-  return { ok: true, expectedUserId, valid, rejected };
+  return { ok: true, expectedUserId, valid, rejected, ignored };
 }

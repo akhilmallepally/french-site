@@ -3,9 +3,10 @@
 // apply_progress and the read-back through lib/progress-db.ts (the queries the action uses). Only the
 // session differs: a password sign-in instead of the site's cookie.
 //
-// Progress v2, step 1 (docs/plans/progress-v2.md): needs migration 0015. It checks one record per
-// lesson with its run count (runs), that per-question entries from old tabs are still accepted and
-// written to exercise_results (for the backfill) but never read back, and the run-count rules.
+// Progress v2, step 2 (docs/plans/progress-v2.md): needs migrations 0015 and 0016. It checks one
+// record per lesson with its run count (runs), that per-question entries from old tabs are
+// acknowledged and written nowhere (by the server code and by apply_progress itself), and the
+// run-count rules.
 //
 // PowerShell (values for the test account only; .env.local supplies the Supabase URL and key):
 //   $env:PROGRESS_TEST_EMAIL = "progress-test@example.com"
@@ -21,7 +22,7 @@ import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { deleteAllRows, progressDb, readAllRows } from "../lib/progress-db.ts";
 import { rowsToProgress, runSync } from "../lib/progress-sync.ts";
-import type { ProgressIndexData } from "../lib/progress-validate.ts";
+import type { ProgressIndexData, SyncItem } from "../lib/progress-validate.ts";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -52,7 +53,7 @@ const userId = signIn.user.id;
 const db = progressDb(supabase, userId);
 const ms = (offset: number) => new Date(Date.now() + offset).toISOString();
 
-/** The account's exercise_results rows (old tabs' answers), read with RLS. */
+/** The account's exercise_results rows, read with RLS: none are written since 0016. */
 async function answerRows(): Promise<{ exercise_id: string; attempts: number }[]> {
   const { data, error } = await supabase.from("exercise_results").select("exercise_id, attempts").eq("user_id", userId);
   if (error) throw error;
@@ -63,10 +64,11 @@ let before;
 try {
   before = await readAllRows(supabase, userId);
 } catch (error) {
-  console.error(`Reading the account's progress failed (${(error as { code?: string }).code ?? "unknown"}). Has migration 0015 run?`);
+  console.error(`Reading the account's progress failed (${(error as { code?: string }).code ?? "unknown"}). Have migrations 0015 and 0016 run?`);
   process.exit(2);
 }
-const existing = before.lessons.length + before.writing.length + (await answerRows()).length;
+const answersBefore = (await answerRows()).length;
+const existing = before.lessons.length + before.writing.length + answersBefore;
 if (existing && !reuse) {
   console.error(`The test account already has ${existing} progress row(s). Delete them with the SQL in docs/progress-log.md ("Progress step 4"), or pass --reuse.`);
   process.exit(2);
@@ -83,15 +85,15 @@ const runAt = ms(-60_000);
 const firstPass = ms(-120_000);
 
 const batch = [
-  // An old tab's per-question entries: accepted and written, never read back.
+  // An old tab's per-question entries: acknowledged, written nowhere.
   { key: "e:1", kind: "attempt", lessonId: lesson, exerciseId: ex1, result: "correct", attemptedAt: ms(-50_000), addAttempts: 2, addCorrect: 1 },
   { key: "e:2", kind: "import-exercise", lessonId: imported, exerciseId: ex2, lastResult: "incorrect", lastAttemptedAt: ms(-40_000), attempts: 3, correct: 1 },
   // Two runs merged into one entry: the best, the newest time, the first passing time.
   { key: "l:1", kind: "run", lessonId: lesson, score: 11, total: 12, runAt, addRuns: 2, completedAt: firstPass },
   { key: "il:1", kind: "import-lesson", lessonId: imported, bestScore: 3, bestTotal: 14, lastRunAt: ms(-90_000), runs: 5 },
   { key: "w:1", kind: "writing", lessonId: writingLesson[0], exerciseId: writingId, checked: [2, 0], doneAt: ms(-30_000) },
-  // Rejected by the validator, never sent: an exercise of the other "review-work", and an unknown id.
-  { key: "bad:1", kind: "attempt", lessonId: imported, exerciseId: ex1, result: "correct", attemptedAt: ms(-50_000), addAttempts: 1, addCorrect: 1 },
+  // Rejected by the validator, never sent: a writing task named under another lesson, and an unknown id.
+  { key: "bad:1", kind: "writing", lessonId: imported, exerciseId: writingId, checked: [], doneAt: ms(-30_000) },
   { key: "bad:2", kind: "run", lessonId: "a1-no-such-lesson", score: 1, total: 2, runAt },
 ];
 
@@ -99,7 +101,7 @@ const ctx = { userId, index: INDEX, nowMs: Date.now(), db };
 const first = await runSync({ expectedUserId: userId, items: batch }, ctx);
 check(first.status === "ok", "sync returns ok", first);
 if (first.status === "ok") {
-  check(JSON.stringify([...first.applied].sort()) === JSON.stringify(["e:1", "e:2", "il:1", "l:1", "w:1"]), "the five valid entries are applied", first.applied);
+  check(JSON.stringify([...first.applied].sort()) === JSON.stringify(["e:1", "e:2", "il:1", "l:1", "w:1"]), "the three stored entries are applied and the two old answers acknowledged", first.applied);
   const codes = Object.fromEntries(first.rejected.map((r) => [r.key, r.code]));
   check(codes["bad:1"] === "wrong_lesson" && codes["bad:2"] === "unknown_id", "the two bad entries are rejected with their codes", first.rejected);
   const r = first.rows;
@@ -109,13 +111,20 @@ if (first.status === "ok") {
   check(r.lessons[imported]?.runs === 5 && r.lessons[imported]?.bestScore === 3 && !r.lessons[imported]?.completedAt, "import-lesson: its run count, not completed", r.lessons[imported]);
   check(JSON.stringify(r.writingTasks?.[writingId]?.checked) === "[0,2]", "writing row: ticks deduplicated and sorted, no text", r.writingTasks?.[writingId]);
 }
-const answers = await answerRows();
-check(answers.find((a) => a.exercise_id === ex1)?.attempts === 2 && answers.some((a) => a.exercise_id === ex2), "an old tab's answers are written to exercise_results (for the backfill)", answers);
+check((await answerRows()).length === answersBefore, "an old tab's answers are not written to exercise_results", await answerRows());
+
+// apply_progress itself (0016) acknowledges per-question entries and writes nothing, even if a
+// client sends them straight to it.
+const oldDirect = (await db.apply([batch[0] as unknown as SyncItem, { ...batch[1], key: "e:3" } as unknown as SyncItem])) as { applied?: string[] };
+check(
+  JSON.stringify(oldDirect?.applied) === JSON.stringify(["e:1", "e:3"]) && (await answerRows()).length === answersBefore,
+  "apply_progress itself acknowledges old answers and writes nothing (migration 0016)",
+  oldDirect,
+);
 
 // Idempotent: the same batch again changes nothing (a resent run isn't counted twice).
 const again = await runSync({ expectedUserId: userId, items: batch.slice(0, 5) }, ctx);
 check(again.status === "ok" && again.rows.lessons[lesson]?.runs === 2 && again.rows.lessons[imported]?.runs === 5, "resending the same entries changes nothing", again.status === "ok" ? again.rows.lessons : again);
-check((await answerRows()).find((a) => a.exercise_id === ex1)?.attempts === 2, "a resent answer isn't counted twice");
 
 // A newer run without addRuns (an old tab's) counts once; an older, better run improves the best only.
 const later = await runSync({ expectedUserId: userId, items: [{ key: "l:2", kind: "run", lessonId: imported, score: 2, total: 14, runAt: ms(-10_000) }] }, ctx);
@@ -147,7 +156,7 @@ check(
 if (!existing) {
   await deleteAllRows(supabase, userId);
   const left = await readAllRows(supabase, userId);
-  check(left.lessons.length + left.writing.length + (await answerRows()).length === 0, "the test rows are deleted again (through the account's own session)");
+  check(left.lessons.length + left.writing.length + (await answerRows()).length === 0, "the test rows are deleted again (through the account's own session), and no answer rows exist");
 } else console.log("--reuse: the test rows are left in place.");
 
 await supabase.auth.signOut();

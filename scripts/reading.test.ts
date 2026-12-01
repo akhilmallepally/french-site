@@ -174,7 +174,7 @@ describe("reading progress (the progress index and the progress action)", () => 
     assert.equal(progressIndexText(lessons, fixture), progressIndexText(lessons, fixture), "deterministic");
   });
 
-  test("the progress action accepts a reading's run and answers, like a lesson's", () => {
+  test("the progress action accepts a reading's run, and acknowledges an old tab's answer, like a lesson's", () => {
     const r = validateSyncPayload(
       {
         expectedUserId: "user-1",
@@ -188,12 +188,13 @@ describe("reading progress (the progress index and the progress action)", () => 
     );
     assert.ok(r.ok, JSON.stringify(r));
     if (r.ok) {
-      assert.equal(r.valid.length, 2);
+      assert.equal(r.valid.length, 1);
+      assert.deepEqual(r.ignored, [`e:${PREMIUM_ID}-ex003`]);
       assert.deepEqual(r.rejected, []);
     }
   });
 
-  test("an unknown reading, or a question of another text, is rejected", () => {
+  test("an unknown reading is rejected", () => {
     const r = validateSyncPayload(
       {
         expectedUserId: "user-1",
@@ -206,7 +207,7 @@ describe("reading progress (the progress index and the progress action)", () => 
       NOW,
     );
     assert.ok(r.ok);
-    if (r.ok) assert.deepEqual(r.rejected.map((x) => x.code).sort(), ["unknown_id", "wrong_lesson"]);
+    if (r.ok) assert.deepEqual(r.rejected.map((x) => x.code), ["unknown_id"]);
   });
 });
 

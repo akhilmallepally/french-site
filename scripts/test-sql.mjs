@@ -12,7 +12,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { migrationFiles, PGlite, readMigration, SUPABASE_STANDINS } from "./sql-harness.mjs";
-import { BACKFILL_FILE, COUNTS_FILE, readIndex, REGENERATE_COMMAND, staleBackfillFiles } from "./build-progress-backfill.mjs";
+import { BACKFILL_FILE, COUNTS_FILE, DELETE_FILE, readIndex, REGENERATE_COMMAND, staleBackfillFiles } from "./build-progress-backfill.mjs";
 
 const root = process.cwd();
 const readFile = (file) => fs.readFileSync(path.isAbsolute(file) ? file : path.join(root, file), "utf8");
@@ -186,6 +186,49 @@ if (leftAfterTime.rows[0].n !== 0) {
   expectEq("running the backfill twice changes nothing", await snapshot(), once);
   const after = await counts();
   expectEq("count check after the backfill", nine(after), [2, 8, 0, 0, 8, 4, 5, 0, 0]);
+
+  // Step 2 (Prompt 92): the guarded deletion. A new answer arrives (an old tab) for a lesson with no
+  // record; a trigger makes the backfill miss it, so the guard must stop and delete nothing.
+  const answerRows = async () => (await db.query("select count(*)::int as n from public.exercise_results")).rows[0].n;
+  const L8 = lessonIds[7];
+  await run("progress v2 delete: a late answer for a lesson with no record", `insert into public.exercise_results
+      (user_id, lesson_id, exercise_id, correct, attempts, correct_count, last_result, last_attempt_at) values ${answer(U1, L8, graded(L8)[0], "correct", 1)};
+    create function public.test_skip_insert() returns trigger language plpgsql as $$ begin return null; end; $$;
+    create trigger test_skip_insert before insert on public.lesson_progress for each row
+      when (new.lesson_id = '${L8}') execute function public.test_skip_insert();`);
+  const seeded = await answerRows();
+  const deleteSqlText = readFile(DELETE_FILE);
+  let guardError = "";
+  try {
+    await db.exec(deleteSqlText);
+  } catch (e) {
+    guardError = e.message;
+    await db.exec("rollback;").catch(() => {});
+  }
+  expectEq(
+    "progress-v2-delete.sql: the guard stops on a missing record and deletes nothing",
+    [/count rows 3, 4 and 9 must all be 0, got 1, 0 and 0/.test(guardError), await answerRows()],
+    [true, seeded],
+  );
+  await run("progress v2 delete: remove the trigger", "drop trigger test_skip_insert on public.lesson_progress; drop function public.test_skip_insert();");
+  let left = null;
+  try {
+    left = (await db.exec(deleteSqlText)).at(-1).rows;
+    console.log("OK    supabase/backfill/progress-v2-delete.sql");
+  } catch (e) {
+    failed++;
+    console.log(`FAIL  supabase/backfill/progress-v2-delete.sql: ${e.message}`);
+  }
+  const l8 = (await db.query(`select status, best_score, runs from public.lesson_progress where user_id = '${U1}' and lesson_id = '${L8}'`)).rows[0];
+  expectEq(
+    "progress-v2-delete.sql folds the late answer in, deletes every row and reports 0",
+    [await answerRows(), l8 && [l8.status, l8.best_score, l8.runs], left?.[0]?.exercise_results_rows],
+    [0, ["in_progress", 1, 0], 0],
+  );
+  const kept = await snapshot();
+  await run("supabase/backfill/progress-v2-delete.sql (again)", deleteSqlText);
+  expectEq("running the deletion twice changes nothing", await snapshot(), kept);
+  expectEq("count check after the deletion", nine(await counts()), [0, 0, 0, 0, 9, 5, 5, 0, 0]);
   await run("progress v2 backfill: remove the seeded learners", `delete from auth.users where id in ('${U1}', '${U2}');`);
 }
 
@@ -231,6 +274,53 @@ if (leftAfterTime.rows[0].n !== 0) {
     console.log(`FAIL  0015 rollback: the column is dropped and the 0006 apply_progress() works (columns ${cols}, reply ${JSON.stringify(old)})`);
   } else console.log("OK    0015 rollback: runs dropped, and the 0006 apply_progress() works again");
   await exec("0015 after its rollback", readMigration("0015_progress_runs.sql"));
+
+  // 0016 (Prompt 92): the deletion refuses to run before it; after it, per-question entries are
+  // acknowledged and write nothing; its rollback writes them again.
+  const answerCount = async () => (await up.query("select count(*)::int as n from public.exercise_results")).rows[0].n;
+  await exec("an old answer", `insert into public.exercise_results (user_id, lesson_id, exercise_id, correct, attempts, correct_count, last_result, last_attempt_at)
+    values ('${U}', 'old-row', 'old-row-ex001', true, 1, 1, 'correct', now() - interval '1 day');`);
+  let early = "";
+  try {
+    await up.exec(readFile(DELETE_FILE));
+  } catch (e) {
+    early = e.message;
+    await up.exec("rollback;").catch(() => {});
+  }
+  if (!/run migration 0016 first/.test(early) || (await answerCount()) !== 1) {
+    failed++;
+    console.log(`FAIL  progress-v2-delete.sql before 0016: it must refuse and delete nothing (got "${early}")`);
+  } else console.log("OK    progress-v2-delete.sql before 0016: refused, nothing deleted");
+  await exec("0016", readMigration("0016_progress_no_answers.sql"));
+  const at = new Date(Date.now() - 3600_000).toISOString();
+  const oldEntries = JSON.stringify([
+    { key: "a1", kind: "attempt", lessonId: "old-row", exerciseId: "old-row-ex002", result: "correct", attemptedAt: at, addAttempts: 1, addCorrect: 1 },
+    { key: "a2", kind: "import-exercise", lessonId: "old-row", exerciseId: "old-row-ex001", lastResult: "incorrect", lastAttemptedAt: at, attempts: 9, correct: 1 },
+    { key: "a3", kind: "attempt", lessonId: "Bad Lesson", result: "maybe" },
+  ]);
+  const applyOld = async () => {
+    await up.exec(claims);
+    const r = (await up.query(`select public.apply_progress('${oldEntries}'::jsonb) as r`)).rows[0].r;
+    await up.exec("reset role;");
+    return r;
+  };
+  const afterSwap = await applyOld();
+  const rowAfter = (await up.query("select attempts from public.exercise_results where exercise_id = 'old-row-ex001'")).rows[0]?.attempts;
+  if (JSON.stringify(afterSwap) !== JSON.stringify({ applied: ["a1", "a2", "a3"], rejected: [] }) || (await answerCount()) !== 1 || rowAfter !== 1) {
+    failed++;
+    console.log(`FAIL  0016: per-question entries must be acknowledged and write nothing (reply ${JSON.stringify(afterSwap)}, rows ${await answerCount()})`);
+  } else console.log("OK    0016: attempt and import-exercise entries (even malformed) are acknowledged and write nothing");
+  await exec("progress-v2-delete.sql after 0016", readFile(DELETE_FILE));
+  const emptied = await answerCount();
+  await exec("rollback/0016_progress_no_answers.sql", readFile(path.join("supabase", "rollback", "0016_progress_no_answers.sql")));
+  await exec("rollback 0016 again", readFile(path.join("supabase", "rollback", "0016_progress_no_answers.sql")));
+  const afterRollback = await applyOld();
+  const written = await answerCount();
+  if (emptied !== 0 || written !== 2 || afterRollback.rejected?.length !== 1) {
+    failed++;
+    console.log(`FAIL  0016 rollback: the deletion empties the table, then the 0015 function writes answers again (emptied ${emptied}, written ${written}, reply ${JSON.stringify(afterRollback)})`);
+  } else console.log("OK    progress-v2-delete.sql empties the table; 0016 rollback: the 0015 apply_progress() writes answers again");
+  await exec("0016 after its rollback", readMigration("0016_progress_no_answers.sql"));
   await up.close();
 }
 

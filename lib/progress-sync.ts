@@ -2,10 +2,9 @@
 // Supabase (docs/plans/progress.md, section 7). app/actions/progress.ts wires it to Supabase.
 // Pure apart from the injected `db`: no file reads, no lib/lessons.ts.
 //
-// Progress v2 (docs/plans/progress-v2.md): the server keeps one record per lesson or reading text.
-// Per-question entries from old tabs are still accepted and written by apply_progress (the backfill
-// folds them into the lesson records), but exercise_results is never read: replies carry
-// `exercises: {}`, which an old tab's parser still accepts.
+// Progress v2 (docs/plans/progress-v2.md): the server keeps one record per lesson or reading text
+// and nothing per question. Per-question entries from old tabs are acknowledged as applied and never
+// reach the database (step 2); replies carry `exercises: {}`, which an old tab's parser still accepts.
 import type { LessonProgress, ProgressData, WritingTaskProgress } from "./progress-core.ts";
 import { validateSyncPayload, type PayloadCode, type ProgressIndexData, type Rejection, type SyncItem } from "./progress-validate.ts";
 
@@ -60,7 +59,7 @@ export function rowsToProgress(rows: Rows): ProgressData {
   return { exercises: {}, lessons, writingTasks };
 }
 
-/** Which rows a set of entries touches (per-question entries touch none that are read back). */
+/** Which rows a set of entries touches. */
 export function keysOf(items: SyncItem[]): RowKeys {
   const lessons = new Set<string>();
   const writing = new Set<string>();
@@ -85,9 +84,10 @@ function readApplyReply(reply: unknown, sent: Set<string>): { applied: string[];
 /**
  * syncProgressAction after the session check. The user id is the session's (`userId`); the
  * payload's expectedUserId is only compared with it. Entries that fail validation never reach the
- * database. After apply_progress, the stored rows for every record the valid entries name are read
- * back in the same request and returned; if that read fails the reply is "unavailable" (resending is
- * harmless: every entry is idempotent).
+ * database; neither do old tabs' per-question entries, which are listed as applied. After
+ * apply_progress, the stored rows for every record the valid entries name are read back in the same
+ * request and returned; if that read fails the reply is "unavailable" (resending is harmless: every
+ * entry is idempotent).
  */
 export async function runSync(input: unknown, ctx: { userId: string; index: ProgressIndexData; nowMs: number; db: ProgressDb }): Promise<SyncReply> {
   const checked = validateSyncPayload(input, ctx.index, ctx.nowMs);
@@ -95,11 +95,11 @@ export async function runSync(input: unknown, ctx: { userId: string; index: Prog
   if (checked.expectedUserId !== ctx.userId) return { status: "wrong-user" };
 
   if (!checked.valid.length) {
-    return { status: "ok", applied: [], rejected: checked.rejected, rows: { exercises: {}, lessons: {}, writingTasks: {} } };
+    return { status: "ok", applied: checked.ignored, rejected: checked.rejected, rows: { exercises: {}, lessons: {}, writingTasks: {} } };
   }
   const sent = new Set(checked.valid.map((i) => i.key));
   const reply = readApplyReply(await ctx.db.apply(checked.valid), sent);
   if (!reply) return { status: "unavailable" };
   const rows = rowsToProgress(await ctx.db.read(keysOf(checked.valid)));
-  return { status: "ok", applied: reply.applied, rejected: [...checked.rejected, ...reply.rejected], rows };
+  return { status: "ok", applied: [...checked.ignored, ...reply.applied], rejected: [...checked.rejected, ...reply.rejected], rows };
 }

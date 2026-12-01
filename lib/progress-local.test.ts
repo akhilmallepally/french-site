@@ -76,7 +76,7 @@ describe("flag off, signed in: practice belongs to the account", () => {
     assert.equal(w.server.rows(A).lessons[0]?.best_score, 5, "sent to A");
     const kept = readLocalData(w.storage, A);
     assert.deepEqual([Object.keys(kept.lessons), Object.keys(kept.exercises)], [[], ["a1-alphabet-and-accents-ex002"]], "the lesson leaves the local key once queued; the answer stays there");
-    assert.deepEqual(w.server.answersOf(A), {}, "answers are never sent");
+    assert.equal(w.server.perQuestionWrites, 0, "answers are never sent");
     assert.deepEqual(w.server.rows(B), { lessons: [], writing: [] }, "B (the claim owner) receives none of A's practice");
     await on.switchTo(null);
     await on.switchTo(B);

@@ -3,8 +3,8 @@
 // Used by lib/progress-store.test.ts and lib/progress-import.test.ts (not a test file itself).
 import fs from "node:fs";
 import path from "node:path";
-import { LocalProgressStore, type ExerciseProgress, type ProgressData } from "./progress-core.ts";
-import { applyAttempt, applyExerciseImport, applyLesson, applyRun, applyWriting, lessonFromImport } from "./progress-merge.ts";
+import { LocalProgressStore, type ProgressData } from "./progress-core.ts";
+import { applyLesson, applyRun, applyWriting, lessonFromImport } from "./progress-merge.ts";
 import { parseOutbox, type Outbox } from "./progress-outbox.ts";
 import { BrowserLocalStore, outboxKey, SupabaseProgressStore, SyncFacade, type FacadeEnv, type LocksLike, type StorageLike, type SyncActions, type Wiring } from "./progress-store.ts";
 import { rowsToProgress, runSync, type ProgressDb, type Rows } from "./progress-sync.ts";
@@ -96,8 +96,8 @@ export type Behaviour = "ok" | "network" | "not-found" | "unavailable" | "malfor
 /** The server: one in-memory database per user, the real runSync in front of it. */
 export class FakeServer {
   db = new Map<string, Rows>();
-  /** exercise_results: written only by per-question entries from old tabs, never read back (v2). */
-  answers = new Map<string, Record<string, ExerciseProgress>>();
+  /** Per-question entries that reached the database: none since progress v2 step 2. */
+  perQuestionWrites = 0;
   sessionUser: string | null = A;
   behaviour: Behaviour = "ok";
   rejectKeys = new Map<string, string>(); // key → code, as apply_progress would reject it
@@ -123,11 +123,6 @@ export class FakeServer {
     return this.db.get(user)!;
   }
 
-  answersOf(user: string): Record<string, ExerciseProgress> {
-    if (!this.answers.has(user)) this.answers.set(user, {});
-    return this.answers.get(user)!;
-  }
-
   private dbFor(user: string, clock: Clock): ProgressDb {
     const rows = this.rows(user);
     return {
@@ -135,15 +130,13 @@ export class FakeServer {
         const applied: string[] = [];
         const rejected: { key: string; code: string }[] = [];
         const data = rowsToProgress(rows);
-        const answers = this.answersOf(user);
         for (const i of items) {
           if (this.rejectKeys.has(i.key)) {
             rejected.push({ key: i.key, code: this.rejectKeys.get(i.key)! });
             continue;
           }
-          if (i.kind === "attempt") answers[i.exerciseId] = applyAttempt(answers[i.exerciseId], i);
-          else if (i.kind === "import-exercise")
-            answers[i.exerciseId] = applyExerciseImport(answers[i.exerciseId], { attempts: i.attempts, correct: i.correct, lastResult: i.lastResult, lastAttemptedAt: i.lastAttemptedAt });
+          const kind: string = i.kind;
+          if (kind === "attempt" || kind === "import-exercise") this.perQuestionWrites++;
           else if (i.kind === "run") {
             const rec = lessonFromImport({ bestScore: i.score, bestTotal: i.total, lastCompletedAt: i.runAt, ...(i.completedAt ? { completedAt: i.completedAt } : {}) });
             data.lessons[i.lessonId] = applyRun(data.lessons[i.lessonId], rec, i.addRuns ?? 1);

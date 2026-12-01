@@ -1120,3 +1120,23 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 - Plan: answer 6, sections 2.3, 3.1, 6 and 8.2 updated.
 
 **Checks:** check:sql and test:sql pass.
+
+## Progress v2 step 2: per-question data removed (Prompt 92)
+
+**Owner's decision** (answer 11 in docs/plans/progress-v2.md): the backfill counts were right, so step 2 goes ahead without the 14-day wait and without the CSV copy. The empty table stays.
+
+**SQL:**
+- supabase/migrations/0016_progress_no_answers.sql: `apply_progress()` acknowledges `attempt` and `import-exercise` entries and writes nothing for them; the 6,000 exercise cap is gone. Rollback: supabase/rollback/0016_progress_no_answers.sql (the 0015 function). rollback_all.sql header covers 0016.
+- supabase/backfill/progress-v2-delete.sql (generated with the backfill and counts files, which are unchanged): refuses before 0016, runs the backfill once more, refuses and deletes nothing unless count rows 3, 4 and 9 are 0, deletes every `exercise_results` row, reports 0.
+
+**Code:** lib/progress-validate.ts (old per-question entries listed as `ignored`, `SyncItem` without them, answer checks removed), lib/progress-sync.ts (ignored entries answered as applied, never sent), lib/progress-db.ts and app/actions/progress.ts (reset leaves `exercise_results` alone). scripts/validate-content.ts: the exercise cap and its 80% warning removed; lesson records 600 (warning at 80%), writing tasks 200, at most 1,000 graded exercises per lesson.
+
+**Tests and checks:** rls.sql (old entries write nothing, no exercise cap, `apply_progress` never names the table), test:sql (0016, the deletion's guards, its result, a re-run, 0016's rollback), progress validate/sync/store/import/local tests and the fake server, scripts/reading.test.ts, scripts/check-progress-db.ts (needs 0016), e2e progress/reading/review specs and the prod smoke test (no `exercise_results` rows). e2e/progress.spec.ts also fixed: the sign-back-in check now expects the best after the second run (a step 1 test bug: the second run can raise the best).
+
+**Docs:** docs/plans/progress-v2.md (answer 11, status, section 9 with your steps), docs/db-setup.md (0016, the deletion, tables, size SQL, undo), docs/plans/progress.md (sections 4 and 13.4 point to v2), docs/project-state.md (storage: about 5 KB per typical learner, 100 KB for everything).
+
+**Not done:** the slimmer content index; the deletion needs the exercise ids, so it waits for the table drop.
+
+**Your order:** 0016, rls.sql, progress-v2-delete.sql, then deploy, then test:prod-smoke (section 9.2).
+
+**Checks:** validate:content, test:content and test:reading (27), test:checker (36), test:review (95), test:progress (159), test:progress-e2e (12 of 12, then npm run build), tsc, build, test:no-supabase-env, test:gating (fresh server, stopped afterwards), test:webhook (155), test:checkout (93), test:safe-next (7), check:sql (43 sources) and test:sql (16 migrations twice, rls.sql 431 checks, access-over-time 58).

@@ -9,7 +9,7 @@ import { LocalProgressStore, STORAGE_KEY, type ProgressData } from "./progress-c
 import { BATCH_MAX_ITEMS, toWire, type Outbox } from "./progress-outbox.ts";
 import { cacheKey, createProgressStore, isActionNotFound, localKey, outboxKey, readLocalData, rejectedKey, RETRY_FIRST_MS, SupabaseProgressStore, type Wiring } from "./progress-store.ts";
 import { runSync } from "./progress-sync.ts";
-import { MAX_PAYLOAD_BYTES } from "./progress-validate.ts";
+import { MAX_PAYLOAD_BYTES, type SyncItem } from "./progress-validate.ts";
 import { A, ALL_LESSONS, B, ex, facadeWorld, FakeStorage, INDEX, lid, outboxOf, settle, storeFor, world } from "./progress-test-fakes.ts";
 
 const lessonOf = (exerciseId: string) => exerciseId.replace(/-ex\d+$/, "");
@@ -63,7 +63,7 @@ describe("answers stay in the browser (progress v2)", () => {
     await store.recordRun(lesson, 2, 3);
     await w.clock.advance(1000);
     assert.deepEqual(w.server.calls.flatMap((c) => c.items.map((i) => i.kind)), ["run"]);
-    assert.deepEqual(w.server.answersOf(A), {}, "no per-question data on the server");
+    assert.equal(w.server.perQuestionWrites, 0, "no per-question data on the server");
     const detail = readLocalData(w.storage, A);
     assert.deepEqual(Object.keys(detail.exercises).sort(), [...ids].sort());
     assert.deepEqual([detail.exercises[ids[0]].attempts, detail.exercises[ids[0]].correct, detail.exercises[ids[0]].lastResult], [2, 1, "incorrect"]);
@@ -153,19 +153,20 @@ describe("answers stay in the browser (progress v2)", () => {
     const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
     const v1Accepts = (v: unknown) => isObj(v) && isObj(v.exercises) && isObj(v.lessons) && (v.writingTasks === undefined || isObj(v.writingTasks));
     const w = world();
+    const oldAttempt = { key: `e:${ex(0)}`, kind: "attempt", lessonId: lessonOf(ex(0)), exerciseId: ex(0), result: "correct", attemptedAt: iso(w.clock.now - 1000), addAttempts: 1, addCorrect: 1 };
     const reply = await w.server.actionsFor(w.clock).sync({
       expectedUserId: A,
       items: [
-        { key: `e:${ex(0)}`, kind: "attempt", lessonId: lessonOf(ex(0)), exerciseId: ex(0), result: "correct", attemptedAt: iso(w.clock.now - 1000), addAttempts: 1, addCorrect: 1 },
+        oldAttempt as unknown as SyncItem, // an old tab's entry: no longer a SyncItem
         { key: "il:a1-greetings", kind: "import-lesson", lessonId: "a1-greetings", bestScore: 3, bestTotal: 10, lastRunAt: iso(w.clock.now - 1000) },
       ],
     });
     assert.ok(isObj(reply) && reply.status === "ok");
     const r = reply as Extract<Awaited<ReturnType<typeof runSync>>, { status: "ok" }>;
-    assert.deepEqual(r.applied, [`e:${ex(0)}`, "il:a1-greetings"], "an old tab's answer is still accepted");
+    assert.deepEqual(r.applied, [`e:${ex(0)}`, "il:a1-greetings"], "an old tab's answer is acknowledged");
     assert.ok(v1Accepts(r.rows));
     assert.deepEqual(r.rows.exercises, {});
-    assert.equal(w.server.answersOf(A)[ex(0)].attempts, 1, "and written for the backfill, as before");
+    assert.equal(w.server.perQuestionWrites, 0, "and never stored (step 2)");
   });
 });
 

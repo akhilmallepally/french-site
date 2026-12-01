@@ -114,6 +114,10 @@ In the SQL Editor, for each file below, paste the whole file, click **Run**, and
 
 **Progress v2 step 1 (0015 and the backfill), your steps:** see docs/plans/progress-v2.md, section 8 ("Your steps"). In short: 0015 and rls.sql, then the deploy, then `supabase/backfill/progress-v2-counts.sql`, `supabase/backfill/progress-v2-backfill.sql` and the counts again. Undo: `supabase/rollback/0015_progress_runs.sql` (deploy the code from before Prompt 91 first).
 
+16. `supabase/migrations/0016_progress_no_answers.sql`: progress v2, step 2 (Prompt 92). `apply_progress()` acknowledges `attempt` and `import-exercise` entries (old tabs) as applied and writes nothing for them; the 6,000-row exercise cap goes with them. Runs, imports of lesson records and writing tasks are unchanged. `exercise_results`, its policies and its grants are not changed.
+
+**Progress v2 step 2 (0016 and the deletion), your steps:** see docs/plans/progress-v2.md, section 9.2. In short: 0016, rls.sql, then `supabase/backfill/progress-v2-delete.sql` (it runs the backfill once more, refuses and deletes nothing unless count rows 3, 4 and 9 are 0, then deletes every row of `exercise_results`; the empty table stays), then the deploy. Undo for 0016: `supabase/rollback/0016_progress_no_answers.sql` (deleted rows aren't restored).
+
 **Provider cancellations (0014), your steps in the Supabase SQL editor:**
 
 1. Paste the whole of `supabase/migrations/0014_provider_cancellations.sql`, click **Run**, and check it says "Success".
@@ -230,9 +234,10 @@ Each check also raises a notice such as `PASS: user B inserts lesson_progress fo
   - Read gives 0 rows, update is refused, delete touches 0 rows, and insert is refused, in every user table.
   - An `apply_progress()` entry naming the other user is written for the caller only.
   - Afterwards, both users' rows are checked unchanged.
-- **A third user at every cap** (6,000 exercises, 600 lessons, 200 writing tasks):
+- **A third user at every cap** (600 lessons, 200 writing tasks; 6,000 old exercise rows seeded):
   - New rows are refused with `cap_reached`, and existing rows still update.
-  - `import-exercise` keeps the larger counts and the newer result; `import-lesson` keeps the best, the earliest completion and the latest run. Both are idempotent.
+  - `import-lesson` keeps the best, the earliest completion and the latest run, and is idempotent.
+  - Since 0016, `attempt` and `import-exercise` entries (well-formed or not) are acknowledged and write nothing; the old exercise rows stay as they were.
 - **As `anon`:** progress tables and `purchases` are refused or return 0 rows; every insert, update and delete is refused; `touch_last_active()` and `apply_progress()` are refused; `pricing_settings` can be read; `get_founder_spots_left()` can be called.
 - **Exact privileges (0007).**
   - The test checks every table privilege in `public`: service_role on every table, authenticated and anon on the tables these migrations manage. Each must match exactly what's granted.
@@ -296,7 +301,7 @@ The progress tables mirror `lib/progress.ts`, so a later `SupabaseProgressStore`
 |---|---|---|---|
 | `profiles` | user | `id`, `display_name`, `avatar_url`, `created_at`, `updated_at`, `last_active_at` | Name and picture from Google, and "last active" for streaks later. Created by the sign-up trigger. |
 | `lesson_progress` | user and lesson or reading text | `lesson_id`, `status` (`in_progress` or `completed`), `best_score`, `best_total`, `last_run_at`, `completed_at`, `runs` (0015), `updated_at` | `LessonProgress` in lib/progress.ts: `bestScore`, `bestTotal`, `lastCompletedAt` (= `last_run_at`) and `runs` (finished runs; 0 for a row the progress v2 backfill made from answers). `status` and `completed_at` record when the best run first reached the pass mark (score / total ≥ 0.8). |
-| `exercise_results` | user and exercise | `lesson_id`, `exercise_id`, `correct`, `attempts`, `correct_count`, `last_result`, `last_attempt_at`, `updated_at` | Before progress v2: `ExerciseProgress` per answered question. Since Prompt 91 the app keeps answers in the browser and never reads this table; only old tabs still write to it, and the backfill folds it into `lesson_progress`. Its rows are deleted in progress v2 step 2 (the table stays, empty). |
+| `exercise_results` | user and exercise | `lesson_id`, `exercise_id`, `correct`, `attempts`, `correct_count`, `last_result`, `last_attempt_at`, `updated_at` | Before progress v2: `ExerciseProgress` per answered question. **Empty and unused since progress v2 step 2** (Prompt 92): answers stay in the browser, nothing reads or writes the table (0016), and `progress-v2-delete.sql` deletes its rows. The table is kept for now. |
 | `writing_task_progress` | user and C2 writing task | `exercise_id`, `lesson_id`, `done`, `checked`, `done_at`, `updated_at` | "Done" and the ticked checklist indices (0 to 9). **No text column, by design**: the learner's text stays in the browser (lib/writing-draft.ts). A row exists only once the task is marked done; the app has no way to un-mark it. |
 | `saved_vocab` | user and vocab entry | `vocab_id`, `lesson_id`, `saved_at` | Words saved for review (for spaced repetition later). Not used by the app yet. |
 | `purchases` | purchase | `id`, `user_id`, `product`, `status`, `provider`, `provider_order_id`, `amount`, `currency`, `created_at`, `updated_at`, `refunded_at` | Lifetime entitlements and payment order history. Written strictly by server webhooks via service role key. |
@@ -335,10 +340,8 @@ Delete the user in **Authentication**, then **Users** (or through the Admin API)
 Ids are permanent, but if a lesson or exercise is ever removed, its rows stay and the app ignores them. To list progress rows whose ids are no longer in the content, export the current ids first (`npm run audit:content` lists every lesson and exercise id in docs/all-data.md), then compare:
 
 ```sql
--- Lesson and exercise ids with stored progress, and how many users each has.
+-- Lesson and writing-task ids with stored progress, and how many users each has.
 select 'lesson' as kind, lesson_id as id, count(*) as users from public.lesson_progress group by lesson_id
-union all
-select 'exercise', exercise_id, count(*) from public.exercise_results group by exercise_id
 union all
 select 'writing', exercise_id, count(*) from public.writing_task_progress group by exercise_id
 order by kind, id;
@@ -373,7 +376,7 @@ select t.table_name,
  order by pg_total_relation_size(('public.' || t.table_name)::regclass) desc;
 ```
 
-Compare with the estimates: about 270 B per exercise row, 250 B per lesson row, 310 B per writing-task row (docs/plans/progress.md, section 4) and 230 B per review card (docs/plans/review.md, section 5).
+Compare with the estimates: about 260 B per lesson row (with `runs`), 310 B per writing-task row (docs/plans/progress-v2.md, section 5) and 230 B per review card (docs/plans/review.md, section 5). `exercise_results` should show 0 rows after step 2. Deleted rows leave their space to the table until it's reused; `vacuum full public.exercise_results;` (optional, run on its own in the SQL editor) returns it to the database.
 
 The daily-review cards (0008) alone: rows, users, size with indexes, and the average per user with cards:
 
@@ -389,7 +392,7 @@ select count(*) as card_rows,
 ## 8. Manual checklist (after the store ships, rollout step 7)
 
 1. Two Google accounts in two browsers: each sees only its own progress on `/lessons` and `/progress`.
-2. DevTools → Network → Offline: answer three questions and finish a run, then go back online. The rows appear in **Table Editor** (`exercise_results`, `lesson_progress`) with the times of the answers, not of the sync.
+2. DevTools → Network → Offline: answer three questions and finish a run, then go back online. The lesson row appears in **Table Editor** (`lesson_progress`) with the time of the run, not of the sync; `exercise_results` stays empty.
 3. A preview deployment with a wrong Supabase URL: answers still save locally and the app doesn't crash.
 4. Sign out and in again: nothing is lost, and nothing is counted twice.
 5. With signed-out progress in a browser, sign in with account A: it's imported. Sign out, sign in with account B on the same browser: B gets no import and sees only its own progress.
@@ -398,6 +401,7 @@ select count(*) as card_rows,
 
 ## 9. Undo
 
+- `supabase/rollback/0016_progress_no_answers.sql`: puts back the 0015 `apply_progress()`, which writes old tabs' answers to `exercise_results` again. Rows deleted by `progress-v2-delete.sql` are not restored.
 - `supabase/rollback/0015_progress_runs.sql`: puts back the 0006 `apply_progress()` and drops `lesson_progress.runs` (**every run count is lost**; scores, completions and backfilled rows stay). Deploy the code from before Prompt 91 first: the step 1 code reads `runs`.
 - `supabase/rollback/0008_review_cards.sql`: drops `apply_review()` and `review_cards`, **deleting every learner's daily-review card states**. Nothing else is touched.
 - `supabase/rollback/0007_service_role_grants.sql`: drops `unmatched_payment_events` (export unresolved rows first) and `find_user_id_by_email()`, and revokes service_role's privileges on `purchases`. **After it, the webhook fails with 42501 again**, unless the project's default privileges grant them.

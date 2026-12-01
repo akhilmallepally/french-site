@@ -6,7 +6,7 @@ import type { LessonRow, ProgressDb, Rows, WritingRow } from "./progress-sync.ts
 
 const PAGE = 1000; // PostgREST returns at most 1,000 rows per request by default
 
-// runs needs migration 0015. exercise_results is never read (progress v2).
+// runs needs migration 0015. Nothing per question is read or written (progress v2).
 const LESSON_COLUMNS = "lesson_id, best_score, best_total, last_run_at, completed_at, runs";
 const WRITING_COLUMNS = "exercise_id, done, checked, done_at";
 
@@ -56,12 +56,9 @@ export async function readAllRows(supabase: SupabaseClient, userId: string): Pro
   return { lessons, writing };
 }
 
-/**
- * Deletes the user's rows in the three progress tables (delete grants kept in 0006). exercise_results
- * included: old tabs may still have written answers there.
- */
+/** Deletes the user's lesson records and writing tasks (delete grants kept in 0006). */
 export async function deleteAllRows(supabase: SupabaseClient, userId: string): Promise<void> {
-  for (const table of ["exercise_results", "lesson_progress", "writing_task_progress"]) {
+  for (const table of ["lesson_progress", "writing_task_progress"]) {
     const { error } = await supabase.from(table).delete().eq("user_id", userId);
     if (error) throw error;
   }

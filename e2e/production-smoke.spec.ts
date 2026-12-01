@@ -12,7 +12,8 @@ import { createServerClient } from "@supabase/ssr";
 const LESSON = "/lessons/a1/alphabet-and-accents";
 const LESSON_ID = "a1-alphabet-and-accents";
 const LESSON_TITLE = /The alphabet and accents/;
-const TABLES = ["exercise_results", "lesson_progress", "writing_task_progress"] as const;
+// Progress v2: the server keeps lesson records and writing tasks only; exercise_results stays empty.
+const TABLES = ["lesson_progress", "writing_task_progress"] as const;
 
 type Problems = string[];
 
@@ -83,7 +84,7 @@ test("progress sync on the live site", async ({ browser, baseURL }) => {
   const page = await first.newPage();
   watch(page, "device 1", problems);
   const { client: db, userId } = await signIn(first, base);
-  const rowsFor = async (table: (typeof TABLES)[number], lessonOnly = true) => {
+  const rowsFor = async (table: (typeof TABLES)[number] | "exercise_results", lessonOnly = true) => {
     let q = db.from(table).select("*").eq("user_id", userId);
     if (lessonOnly && table !== "writing_task_progress") q = q.eq("lesson_id", LESSON_ID);
     const { data, error } = await q;
@@ -133,7 +134,7 @@ test("progress sync on the live site", async ({ browser, baseURL }) => {
       const lesson = (await rowsFor("lesson_progress"))[0] as { best_score: number; best_total: number; runs: number };
       expect(`Best score ${lesson.best_score} / ${lesson.best_total}`).toBe(best);
       expect(lesson.runs, "progress v2: the run is counted (needs migration 0015)").toBeGreaterThanOrEqual(1);
-      expect((await rowsFor("exercise_results")).length, "progress v2: answers stay in the browser").toBe(0);
+      expect((await rowsFor("exercise_results", false)).length, "progress v2: no answer rows at all (step 2: 0016 and the deletion)").toBe(0);
       console.log(`  step 4: lesson ${lesson.best_score}/${lesson.best_total}, ${lesson.runs} run(s), no exercise rows`);
     });
 

@@ -64,21 +64,40 @@ function codeOf(item: Record<string, unknown>): string {
 }
 
 describe("valid entries", () => {
-  test("all five kinds pass, rebuilt from their own fields; ticks deduplicated and sorted", () => {
+  test("the three stored kinds pass, rebuilt from their own fields; ticks deduplicated and sorted", () => {
     const r = check([attempt(), run(), writing(), importLesson(), importExercise()]);
     assert.equal(r.ok, true);
     if (!r.ok) return;
     assert.deepEqual(r.rejected, []);
-    assert.equal(r.valid.length, 5);
+    assert.deepEqual(r.valid.map((i) => i.kind), ["run", "writing", "import-lesson"]);
     assert.deepEqual(r.valid.find((i) => i.kind === "writing"), { ...writing(), checked: [0, 2] });
   });
 });
 
+describe("old tabs' per-question entries (progress v2, step 2)", () => {
+  test("attempt and import-exercise are acknowledged unchecked and never valid", () => {
+    const r = check([
+      attempt(),
+      importExercise(),
+      attempt({ key: "e2", exerciseId: "a2-review-work-ex999", result: "maybe", addAttempts: 0 }),
+      attempt({ key: "e3", lessonId: "Bad Lesson", attemptedAt: "yesterday" }),
+    ]);
+    assert.ok(r.ok);
+    if (!r.ok) return;
+    assert.deepEqual(r.valid, []);
+    assert.deepEqual(r.rejected, []);
+    assert.deepEqual(r.ignored, ["e1", "x1", "e2", "e3"]);
+  });
+
+  test("their payload shape still counts: an unknown field rejects the whole call", () => {
+    assert.deepEqual(check([importExercise({ answer: "suis" })]), { ok: false, code: "unexpected_field" });
+  });
+});
+
 describe("ids", () => {
-  test("lessons sharing a slug are told apart by id: an exercise from the other lesson is wrong_lesson", () => {
-    assert.equal(codeOf(attempt({ lessonId: "b1-review-work", exerciseId: "a2-review-work-ex001" })), "wrong_lesson");
-    assert.equal(codeOf(attempt({ lessonId: "b2-review-pronouns", exerciseId: "a2-review-pronouns-ex001" })), "wrong_lesson");
-    assert.equal(codeOf(attempt({ lessonId: "c2-review-final", exerciseId: "c2-review-final-ex001" })), "ok");
+  test("a writing task named under another lesson is wrong_lesson", () => {
+    assert.equal(codeOf(writing({ lessonId: "c2-review-words" })), "wrong_lesson");
+    assert.equal(codeOf(writing()), "ok");
   });
 
   test("a slug alone is not a lesson id", () => {
@@ -87,12 +106,10 @@ describe("ids", () => {
 
   test("unknown lesson, exercise and writing-task ids", () => {
     assert.equal(codeOf(run({ lessonId: "a1-no-such-lesson" })), "unknown_id");
-    assert.equal(codeOf(attempt({ exerciseId: "a2-review-work-ex999" })), "unknown_id");
     assert.equal(codeOf(writing({ exerciseId: "c2-review-form-ex099" })), "unknown_id");
   });
 
-  test("a writing task sent as an attempt, and a graded exercise sent as writing, are wrong_kind", () => {
-    assert.equal(codeOf(attempt({ lessonId: "c2-review-form", exerciseId: "c2-review-form-ex017" })), "wrong_kind");
+  test("a graded exercise sent as writing is wrong_kind", () => {
     assert.equal(codeOf(writing({ exerciseId: "c2-review-form-ex001" })), "wrong_kind");
   });
 
@@ -100,7 +117,7 @@ describe("ids", () => {
     assert.equal(codeOf(run({ lessonId: "A1-Greetings" })), "bad_id");
     assert.equal(codeOf(run({ lessonId: 42 })), "bad_id");
     assert.equal(codeOf(run({ lessonId: "a".repeat(121) })), "bad_id");
-    assert.equal(codeOf(attempt({ exerciseId: "a2-review-work-v001" })), "bad_id");
+    assert.equal(codeOf(writing({ exerciseId: "c2-review-form-v001" })), "bad_id");
   });
 });
 
@@ -139,17 +156,6 @@ describe("scores and counts", () => {
       r.valid.map((i) => (i.kind === "run" ? i.addRuns : i.kind === "import-lesson" ? i.runs : null)),
       [2, 4],
     );
-  });
-
-  test("attempt counts agree with the result", () => {
-    assert.equal(codeOf(attempt({ addAttempts: 0, addCorrect: 0 })), "bad_count");
-    assert.equal(codeOf(attempt({ addAttempts: 1001, addCorrect: 1 })), "bad_count");
-    assert.equal(codeOf(attempt({ addAttempts: 1000, addCorrect: 1 })), "ok");
-    assert.equal(codeOf(attempt({ addCorrect: 0 })), "bad_count", "a correct last answer needs a correct count");
-    assert.equal(codeOf(attempt({ result: "incorrect", addCorrect: 1 })), "bad_count", "an incorrect single answer can't be correct");
-    assert.equal(codeOf(attempt({ result: "maybe" })), "bad_result");
-    assert.equal(codeOf(importExercise({ attempts: 100_001 })), "bad_count");
-    assert.equal(codeOf(importExercise({ attempts: 100_000, correct: 5 })), "ok");
   });
 
   test("writing ticks: whole numbers 0 to 9, at most 10", () => {
@@ -215,12 +221,12 @@ describe("the whole payload", () => {
   });
 
   test("a bad entry is rejected on its own and the others stay valid (the plan's per-entry rule)", () => {
-    const r = check([run(), attempt({ exerciseId: "a2-review-work-ex999" }), { key: "k", kind: "teleport" }, { key: "m", kind: "run", lessonId: "a1-greetings" }]);
+    const r = check([run(), writing({ exerciseId: "c2-review-form-ex099" }), { key: "k", kind: "teleport" }, { key: "m", kind: "run", lessonId: "a1-greetings" }]);
     assert.equal(r.ok, true);
     if (!r.ok) return;
     assert.deepEqual(r.valid.map((i) => i.key), ["r1"]);
     assert.deepEqual(r.rejected, [
-      { key: "e1", code: "unknown_id" },
+      { key: "w1", code: "unknown_id" },
       { key: "k", code: "bad_kind" },
       { key: "m", code: "bad_item" },
     ]);

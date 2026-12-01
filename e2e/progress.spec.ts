@@ -4,8 +4,8 @@
 // The site signs in with Google only, so the test signs in with the account's password through
 // @supabase/ssr itself and gives the browser exactly the cookies the site would have.
 //
-// Progress v2 (needs migration 0015): one lesson_progress row per lesson with its run count, no
-// exercise_results rows from this code, and the answers kept in the browser.
+// Progress v2 (needs migrations 0015 and 0016): one lesson_progress row per lesson with its run
+// count, no exercise_results rows, and the answers kept in the browser.
 import { expect, test, type Page } from "@playwright/test";
 import { doFullRun, signIn, type testClient } from "./helpers.ts";
 
@@ -26,7 +26,7 @@ test.describe.serial("progress sync, signed in as the test account", () => {
     const context = await browser.newContext();
     const page = await context.newPage();
     ({ client: db, userId } = await signIn(context));
-    for (const table of ["exercise_results", "lesson_progress", "writing_task_progress"]) await db.from(table).delete().eq("user_id", userId);
+    for (const table of ["lesson_progress", "writing_task_progress"]) await db.from(table).delete().eq("user_id", userId);
 
     // Answer the whole set, then refresh: the best score is still there.
     await page.goto(LESSON);
@@ -88,6 +88,9 @@ test.describe.serial("progress sync, signed in as the test account", () => {
     await doFullRun(page);
     await expect.poll(runsOf, { timeout: 20_000 }).toBe(2);
     expect(await answersOnServer()).toBe(0);
+    // The second run may have raised the best: what the account shows from now on.
+    await expect(bestLine(page)).toContainText(/Best score \d+ \/ \d+/);
+    const bestNow = (await bestLine(page).textContent())!.match(/Best score \d+ \/ \d+/)![0];
 
     // Sign out from the header: the account's progress is hidden.
     await page.getByRole("button", { name: "Sign out" }).click();
@@ -101,7 +104,7 @@ test.describe.serial("progress sync, signed in as the test account", () => {
     // Sign back in: it's back (from the server: the synced copy was deleted at sign-out).
     await signIn(context);
     await page.goto(LESSON);
-    await expect(bestLine(page)).toContainText(best, { timeout: 15_000 });
+    await expect(bestLine(page)).toContainText(bestNow, { timeout: 15_000 });
     await context.close();
   });
 });

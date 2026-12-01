@@ -11,7 +11,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { doFullRun, signIn, type testClient } from "./helpers.ts";
 
 const LESSON = "/lessons/a1/alphabet-and-accents";
-const TABLES = ["review_cards", "exercise_results", "lesson_progress", "writing_task_progress"];
+const TABLES = ["review_cards", "lesson_progress", "writing_task_progress"];
 const LOCKED = "Daily review is part of lifetime access: a few minutes a day to keep the words you've learned.";
 
 type Card = { id: string; lessonId: string; fr: string; en: string };

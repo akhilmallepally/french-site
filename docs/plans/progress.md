@@ -112,6 +112,8 @@ What each exercise type stores:
 
 ## 4. Storage budget (Supabase free plan, 500 MB)
 
+**Superseded by progress v2 (Prompt 92).** The server no longer keeps a row per exercise: `exercise_results` is empty and unused, and a learner's progress is one `lesson_progress` row per lesson or reading text (about 260 B) plus one row per C2 writing task (about 310 B). Current figures: docs/plans/progress-v2.md, section 5 (a typical learner about 5 KB, a learner with everything about 100 KB). The estimates below are kept as the history of the v1 design.
+
 One row per user per exercise, one per user per lesson, one per user per writing task; latest or best values only, no history. Estimates use Postgres's layout (24-byte row header, 4-byte line pointer, 8-byte alignment), the average id lengths above, B-tree leaves about 75% full, and ×1.3 for dead row versions left by updates until autovacuum and for page overhead.
 
 | Table | Heap per row | PK index per row | With ×1.3 |
@@ -411,6 +413,8 @@ You run this; tell me any step whose result differs.
 Delete the test accounts' rows with the SQL in docs/progress-log.md ("Progress step 4"), once for each test email.
 
 ### 13.4 Database size (SQL editor)
+
+Since progress v2 step 2 (Prompt 92), `exercise_results` should show 0 rows; its line in the query below stays only to confirm that. The space of the deleted rows is reused by the table, or returned to the database by an optional `vacuum full public.exercise_results;` run on its own.
 
 ```sql
 -- Each progress table: rows, users with rows, and its size with indexes (and TOAST).

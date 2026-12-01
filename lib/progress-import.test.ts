@@ -41,7 +41,7 @@ describe("claiming", () => {
     assert.equal(f.w.storage.getItem(IMPORT_OWNER_KEY), A);
     const rowsA = f.w.server.rows(A);
     assert.deepEqual(Object.keys(readLocalData(f.w.storage, A).exercises).sort(), ["a2-review-work-ex001", "b1-review-work-ex002"], "answers: A's local detail");
-    assert.deepEqual(f.w.server.answersOf(A), {}, "never sent");
+    assert.equal(f.w.server.perQuestionWrites, 0, "never sent");
     assert.deepEqual([rowsA.lessons[0].best_score, rowsA.lessons[0].runs], [11, 1], "a record without a count counts one run");
     assert.equal(rowsA.lessons[0].completed_at, T(0), "earliest completion kept");
     assert.deepEqual(rowsA.writing[0].checked, [0, 2]);

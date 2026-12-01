@@ -54,19 +54,29 @@ describe("runSync", () => {
     assert.equal(calls.apply.length, 0);
   });
 
-  test("rejected entries never reach apply_progress; the rest go in order; answers from old tabs are written, never read back", async () => {
+  test("rejected entries never reach apply_progress; the rest go in order; old tabs' answers are acknowledged and never stored", async () => {
     const { db, calls } = fakeDb();
-    const bad = { ...attempt, key: "e2", lessonId: "a2-review-work" }; // exercise from the other "review-work"
+    const bad = { ...run, key: "r2", lessonId: "review-work" }; // a slug, not a lesson id
     const reply = await runSync({ expectedUserId: USER, items: [attempt, bad, run] }, ctx(db));
     assert.equal(reply.status, "ok");
-    assert.deepEqual(calls.apply[0].map((i) => i.key), ["e1", "r1"]);
+    assert.deepEqual(calls.apply[0].map((i) => i.key), ["r1"]);
     assert.deepEqual(calls.read[0], { lessons: ["a2-review-work"], writing: [] });
-    if (reply.status === "ok") assert.deepEqual(reply.rejected, [{ key: "e2", code: "wrong_lesson" }]);
+    if (reply.status === "ok") {
+      assert.deepEqual(reply.applied, ["e1", "r1"]);
+      assert.deepEqual(reply.rejected, [{ key: "r2", code: "unknown_id" }]);
+    }
+  });
+
+  test("only old tabs' answers: acknowledged with no database call at all", async () => {
+    const { db, calls } = fakeDb();
+    const reply = await runSync({ expectedUserId: USER, items: [attempt, { ...attempt, key: "e2", result: "maybe" }] }, ctx(db));
+    assert.deepEqual(reply, { status: "ok", applied: ["e1", "e2"], rejected: [], rows: { exercises: {}, lessons: {}, writingTasks: {} } });
+    assert.deepEqual(calls, { apply: [], read: [] });
   });
 
   test("returns the stored rows for the keys sent, times as millisecond ISO", async () => {
     const { db } = fakeDb({
-      reply: () => ({ applied: ["r1"], rejected: [{ key: "e1", code: "cap_reached" }] }),
+      reply: () => ({ applied: [], rejected: [{ key: "r1", code: "cap_reached" }] }),
       rows: {
         lessons: [{ lesson_id: "a2-review-work", best_score: 11, best_total: 12, last_run_at: "2026-11-25T11:59:00+00:00", completed_at: "2026-11-20T08:00:00.5+00:00", runs: 3 }],
         writing: [],
@@ -75,8 +85,8 @@ describe("runSync", () => {
     const reply = await runSync({ expectedUserId: USER, items: [attempt, run] }, ctx(db));
     assert.deepEqual(reply, {
       status: "ok",
-      applied: ["r1"],
-      rejected: [{ key: "e1", code: "cap_reached" }],
+      applied: ["e1"],
+      rejected: [{ key: "r1", code: "cap_reached" }],
       rows: {
         exercises: {},
         lessons: { "a2-review-work": { bestScore: 11, bestTotal: 12, lastCompletedAt: "2026-11-25T11:59:00.000Z", completedAt: "2026-11-20T08:00:00.500Z", runs: 3 } },

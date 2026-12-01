@@ -68,7 +68,7 @@ export async function syncProgressAction(input: unknown): Promise<SyncReply> {
 
 export type ResetReply = { status: "ok" } | { status: "signed-out" | "wrong-user" | "unavailable" | "invalid" };
 
-/** Deletes the user's progress rows in the three tables. Needs { confirm: "reset" }. No UI calls it yet. */
+/** Deletes the user's lesson records and writing tasks. Needs { confirm: "reset" }. No UI calls it yet. */
 export async function resetProgressAction(input: { expectedUserId: string; confirm: "reset" }): Promise<ResetReply> {
   if (input?.confirm !== "reset") return { status: "invalid" };
   const s = await session(input.expectedUserId);

@@ -1,0 +1,323 @@
+-- 0016_progress_no_answers.sql
+-- Progress v2, step 2 (docs/plans/progress-v2.md, sections 3 and 9). The server stops storing
+-- per-question data:
+--   * apply_progress() acknowledges "attempt" and "import-exercise" entries (old tabs, old outboxes)
+--     as applied and writes nothing for them. They are not checked: nothing of theirs is kept, and
+--     "applied" lets an old tab drop them from its outbox.
+--   * The 6,000-row exercise cap goes with them. Lesson (600) and writing-task (200) caps stay.
+--   * run, import-lesson and writing entries are unchanged from 0015.
+-- exercise_results itself, its policies and its grants are not changed here. Its rows are deleted by
+-- supabase/backfill/progress-v2-delete.sql, which refuses to run before this file.
+--
+-- Safe to run more than once. Run after 0001 to 0015. One transaction: nothing changes if it stops.
+-- Undo: supabase/rollback/0016_progress_no_answers.sql (back to the 0015 function).
+
+begin;
+
+-- ---------- 0. Preconditions ----------
+do $$
+begin
+  if pg_catalog.to_regclass('public.lesson_progress') is null
+     or pg_catalog.to_regclass('public.writing_task_progress') is null
+     or pg_catalog.to_regprocedure('public.apply_progress(jsonb)') is null
+     or not exists (
+       select 1 from pg_catalog.pg_attribute
+        where attrelid = 'public.lesson_progress'::regclass and attname = 'runs' and not attisdropped
+     ) then
+    raise exception '0016: run migrations 0001 to 0015 first (a progress table, lesson_progress.runs or apply_progress() is missing). Nothing was changed.';
+  end if;
+end;
+$$;
+
+-- ---------- 1. apply_progress(p_items jsonb) ----------
+-- Applies up to 200 progress entries for the caller, in order, and returns
+--   {"applied": ["key", ...], "rejected": [{"key": "...", "code": "..."}, ...]}.
+-- "applied" includes no-ops (a resent or older entry, and every per-question entry): the client
+-- removes those from its outbox. "rejected" entries can never succeed and are not retried.
+--
+-- Entry shapes (times are ISO 8601 with a time zone, as sent; never clamped):
+--   {"key", "kind": "run",             "lessonId", "score", "total", "runAt", "addRuns" (optional), "completedAt" (optional)}
+--   {"key", "kind": "import-lesson",   "lessonId", "bestScore", "bestTotal", "lastRunAt", "completedAt" (optional), "runs" (optional)}
+--   {"key", "kind": "writing",         "lessonId", "exerciseId", "checked", "doneAt"}
+--   {"key", "kind": "attempt" | "import-exercise", ...}: acknowledged, nothing written.
+--
+-- security definer: the caller has no insert or update grant. The function runs as its owner,
+-- which bypasses RLS, so the user id comes only from auth.uid() (never from the input) and every
+-- statement filters on it explicitly. search_path is empty and every name is schema-qualified.
+create or replace function public.apply_progress(p_items jsonb)
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  c_max_items constant int := 200;
+  c_cap_lessons constant int := 600;
+  c_cap_writing constant int := 200;
+  c_max_runs constant int := 100000;
+  c_max_ahead constant interval := interval '24 hours';
+  c_lesson_re constant text := '^[a-z0-9]+(-[a-z0-9]+)*$';
+  c_time_re constant text := '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$';
+
+  v_uid uuid := auth.uid();
+  v_now timestamptz := pg_catalog.now();
+  v_applied jsonb := '[]'::jsonb;
+  v_rejected jsonb := '[]'::jsonb;
+  -- Rows the caller already has, counted once per call when first needed.
+  v_n_lessons int;
+  v_n_writing int;
+
+  v_item jsonb;
+  v_ord bigint;
+  v_key text;
+  v_kind text;
+  v_code text;
+  v_time_text text;
+  v_time timestamptz;
+  v_lesson text;
+  v_exercise text;
+  v_score int;
+  v_total int;
+  v_runs int;
+  v_completed timestamptz;
+  v_checked smallint[];
+  v_is_new boolean;
+begin
+  if v_uid is null then
+    raise exception 'apply_progress: not signed in' using errcode = '42501';
+  end if;
+  if p_items is null or pg_catalog.jsonb_typeof(p_items) <> 'array' then
+    raise exception 'apply_progress: p_items must be a JSON array' using errcode = '22023';
+  end if;
+  if pg_catalog.jsonb_array_length(p_items) > c_max_items then
+    raise exception 'apply_progress: at most % entries per call', c_max_items using errcode = '22023';
+  end if;
+
+  for v_item, v_ord in
+    select e.value, e.ordinality
+      from pg_catalog.jsonb_array_elements(p_items) with ordinality as e (value, ordinality)
+     order by e.ordinality
+  loop
+    v_key := coalesce(pg_catalog.left(v_item ->> 'key', 200), v_ord::text);
+    v_code := null;
+    v_time := null;
+    v_lesson := null;
+    v_exercise := null;
+    v_completed := null;
+    v_runs := null;
+    v_is_new := false;
+
+    begin
+      v_kind := v_item ->> 'kind';
+
+      -- Shape and kind.
+      if pg_catalog.jsonb_typeof(v_item) is distinct from 'object' then
+        v_code := 'bad_item';
+      elsif v_kind is null or v_kind not in ('attempt', 'import-exercise', 'run', 'import-lesson', 'writing') then
+        v_code := 'bad_kind';
+      end if;
+
+      -- Per-question entries (old tabs, old outboxes): acknowledged, never stored. Every check and
+      -- write below is skipped for them.
+      if v_code is null and v_kind not in ('attempt', 'import-exercise') then
+
+        -- The entry's time: ISO format, stored as sent, rejected if more than 24 hours ahead.
+        v_time_text := case v_kind
+          when 'run' then v_item ->> 'runAt'
+          when 'import-lesson' then v_item ->> 'lastRunAt'
+          when 'writing' then v_item ->> 'doneAt'
+        end;
+        if v_time_text is null or v_time_text !~ c_time_re then
+          v_code := 'bad_time';
+        else
+          v_time := v_time_text::timestamptz;
+          if v_time > v_now + c_max_ahead then
+            v_code := 'future_time';
+          end if;
+        end if;
+
+        -- Lesson id.
+        if v_code is null then
+          v_lesson := v_item ->> 'lessonId';
+          if v_lesson is null or pg_catalog.char_length(v_lesson) not between 1 and 120 or v_lesson !~ c_lesson_re then
+            v_code := 'bad_id';
+          end if;
+        end if;
+
+        -- Exercise id (writing): exactly <lesson-id>-ex<digits>.
+        if v_code is null and v_kind = 'writing' then
+          v_exercise := v_item ->> 'exerciseId';
+          if v_exercise is null
+             or pg_catalog.char_length(v_exercise) > 160
+             or pg_catalog.left(v_exercise, pg_catalog.char_length(v_lesson) + 3) <> v_lesson || '-ex'
+             or pg_catalog.substr(v_exercise, pg_catalog.char_length(v_lesson) + 4) !~ '^[0-9]{1,6}$' then
+            v_code := 'bad_id';
+          end if;
+        end if;
+
+        -- ===== run and import-lesson (unchanged from 0015) =====
+        if v_code is null and v_kind in ('run', 'import-lesson') then
+          if v_kind = 'run' then
+            v_score := (v_item ->> 'score')::int;
+            v_total := (v_item ->> 'total')::int;
+            -- Runs to add: 1 when absent (an old tab's run counts once).
+            v_runs := coalesce((v_item ->> 'addRuns')::int, 1);
+            if v_runs not between 1 and 1000 then
+              v_code := 'bad_count';
+            end if;
+          else
+            v_score := (v_item ->> 'bestScore')::int;
+            v_total := (v_item ->> 'bestTotal')::int;
+            -- The local record's run count: 1 when absent (a record exists only after a finished run).
+            v_runs := coalesce((v_item ->> 'runs')::int, 1);
+            if v_runs not between 1 and c_max_runs then
+              v_code := 'bad_count';
+            end if;
+          end if;
+          if v_code is null and (v_total is null or v_score is null or v_total not between 1 and 1000 or v_score not between 0 and v_total) then
+            v_code := 'bad_score';
+          end if;
+
+          -- Completed means score / total >= 0.8 (isCompleted in lib/progress.ts), in integers. Dated
+          -- by completedAt when sent (the first passing run of a merged entry), else this entry's time.
+          if v_code is null and v_score * 5 >= v_total * 4 then
+            v_completed := v_time;
+            if v_item ->> 'completedAt' is not null then
+              if v_item ->> 'completedAt' !~ c_time_re then
+                v_code := 'bad_time';
+              else
+                v_completed := (v_item ->> 'completedAt')::timestamptz;
+                if v_completed > v_now + c_max_ahead then
+                  v_code := 'future_time';
+                end if;
+              end if;
+            end if;
+          end if;
+
+          if v_code is null then
+            perform 1 from public.lesson_progress as lp
+              where lp.user_id = v_uid and lp.lesson_id = v_lesson
+              for update;
+            v_is_new := not found;
+            if v_is_new then
+              if v_n_lessons is null then
+                select pg_catalog.count(*) into v_n_lessons from public.lesson_progress as lp where lp.user_id = v_uid;
+              end if;
+              if v_n_lessons >= c_cap_lessons then
+                v_code := 'cap_reached';
+              end if;
+            end if;
+          end if;
+
+          if v_code is null then
+            -- Best by ratio (cross-multiplied; a tie keeps the stored row), the later run, the
+            -- earlier completion. Runs: a run adds its count only when it is the newest; an import
+            -- takes the larger count. Idempotent.
+            insert into public.lesson_progress as lp
+              (user_id, lesson_id, status, best_score, best_total, last_run_at, completed_at, runs)
+            values
+              (v_uid, v_lesson, case when v_completed is null then 'in_progress' else 'completed' end,
+               v_score, v_total, v_time, v_completed, v_runs)
+            on conflict (user_id, lesson_id) do update set
+              best_score = case when excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+                                then excluded.best_score else lp.best_score end,
+              best_total = case when excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+                                then excluded.best_total else lp.best_total end,
+              last_run_at = greatest(lp.last_run_at, excluded.last_run_at),
+              completed_at = least(lp.completed_at, excluded.completed_at),
+              status = case when coalesce(lp.completed_at, excluded.completed_at) is null then 'in_progress' else 'completed' end,
+              runs = case
+                       when v_kind = 'import-lesson' then greatest(lp.runs, excluded.runs)
+                       when excluded.last_run_at > lp.last_run_at then least(lp.runs + excluded.runs, c_max_runs)
+                       else lp.runs
+                     end
+            where lp.user_id = v_uid
+              and (excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+                   or excluded.last_run_at > lp.last_run_at
+                   or (excluded.completed_at is not null
+                       and (lp.completed_at is null or excluded.completed_at < lp.completed_at))
+                   or (v_kind = 'import-lesson' and excluded.runs > lp.runs));
+
+            if v_is_new then
+              v_n_lessons := v_n_lessons + 1;
+            end if;
+          end if;
+        end if;
+
+        -- ===== writing (unchanged from 0006) =====
+        if v_code is null and v_kind = 'writing' then
+          if pg_catalog.jsonb_typeof(v_item -> 'checked') is distinct from 'array'
+             or pg_catalog.jsonb_array_length(v_item -> 'checked') > 10 then
+            v_code := 'bad_checked';
+          else
+            select coalesce(pg_catalog.array_agg(distinct x.v order by x.v), '{}'::smallint[])
+              into v_checked
+              from (select t.value::smallint as v
+                      from pg_catalog.jsonb_array_elements_text(v_item -> 'checked') as t (value)) as x;
+            if exists (select 1 from pg_catalog.unnest(v_checked) as u (v) where u.v < 0 or u.v > 9) then
+              v_code := 'bad_checked';
+            end if;
+          end if;
+
+          if v_code is null then
+            perform 1 from public.writing_task_progress as w
+              where w.user_id = v_uid and w.exercise_id = v_exercise
+              for update;
+            v_is_new := not found;
+            if v_is_new then
+              if v_n_writing is null then
+                select pg_catalog.count(*) into v_n_writing from public.writing_task_progress as w where w.user_id = v_uid;
+              end if;
+              if v_n_writing >= c_cap_writing then
+                v_code := 'cap_reached';
+              end if;
+            end if;
+          end if;
+
+          if v_code is null then
+            -- The later "done" wins whole, with its ticks; an equal time is a no-op.
+            insert into public.writing_task_progress as w
+              (user_id, exercise_id, lesson_id, done, checked, done_at)
+            values
+              (v_uid, v_exercise, v_lesson, true, v_checked, v_time)
+            on conflict (user_id, exercise_id) do update set
+              checked = excluded.checked,
+              done_at = excluded.done_at,
+              done = true
+            where w.user_id = v_uid
+              and excluded.done_at > w.done_at;
+
+            if v_is_new then
+              v_n_writing := v_n_writing + 1;
+            end if;
+          end if;
+        end if;
+      end if;
+
+    exception
+      -- A value that can't be parsed (a number or date out of range, a non-integer) or that
+      -- breaks a table check: reject this entry only. Its changes are rolled back.
+      when data_exception or integrity_constraint_violation then
+        v_code := 'invalid';
+    end;
+
+    if v_code is null then
+      v_applied := v_applied || pg_catalog.to_jsonb(v_key);
+    else
+      v_rejected := v_rejected || pg_catalog.jsonb_build_object('key', v_key, 'code', v_code);
+    end if;
+  end loop;
+
+  return pg_catalog.jsonb_build_object('applied', v_applied, 'rejected', v_rejected);
+end;
+$$;
+
+comment on function public.apply_progress(jsonb) is
+  'The only write path for lesson_progress and writing_task_progress. Per-question entries are acknowledged and not stored (progress v2, 0016). See docs/plans/progress.md section 7 and docs/plans/progress-v2.md.';
+
+-- ---------- 2. Who may call it (as in 0006) ----------
+-- create or replace keeps the grants, but they're set again so a re-run always ends the same way.
+revoke all on function public.apply_progress(jsonb) from public, anon, authenticated, service_role;
+grant execute on function public.apply_progress(jsonb) to authenticated;
+
+commit;

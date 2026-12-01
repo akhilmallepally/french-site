@@ -97,10 +97,11 @@ audit:content also has B2 rows: lengths, En résumé, the exercise mix, A1 to B1
     `npm run test:progress` (124 tests), test:gating and test:no-supabase-env cover it. `npm run check:progress-db` checks the real database with a test account.
   - **The flag:** `NEXT_PUBLIC_PROGRESS_SYNC=on` turns sync on. It's off in Production (unset) and is turned on only after the checklist passes on a preview. Off, signed out, or with no Supabase config, progress stays in the browser exactly as before.
   - **Privacy:** no writing text ever leaves the browser. On sign-out or an expired or invalid session, the account's synced copy is deleted from the browser, and its unsent changes stay for that account only. Before the session is known, an account's copy shows only if the browser holds an unexpired session for that same account.
-  - **Storage estimates** (plan section 4; measure with the SQL in 13.4):
-    - per row: about 270 B per answered exercise, 250 B per lesson and 310 B per writing task
-    - per learner: about 70 KB for 20 lessons, 1.35 MB for everything
-    - users in 400 MB: about 5,700 at 20 lessons each, or 290 at everything
+  - **Storage estimates** (progress v2, Prompt 92: docs/plans/progress-v2.md section 5; measure with the SQL in docs/db-setup.md section 7):
+    - per row: about 260 B per lesson or reading text (with `runs`) and 310 B per writing task; no per-question rows (`exercise_results` is empty and unused)
+    - per learner: about 5 KB for 20 lessons, about 100 KB for everything (356 lessons and texts, 25 writing tasks)
+    - users in 400 MB: about 80,000 at 20 lessons each, or 4,000 at everything (progress only; review cards come on top)
+    - limits per learner: 600 lesson records, 200 writing tasks, 1 to 1,000 graded exercises per record; no exercise cap
   - **Database:** 0001 to 0007 are written. 0006 must be run in Supabase before the preview test (docs/db-setup.md).
   - **Fail-safe:** with the Supabase variables missing, proxy.ts skips the refresh and warns once, `getCurrentUser()` returns null (fail closed), and the header shows "Sign in". Proven by `npm run test:no-supabase-env`, which leaves a no-config build in `.next`, so rebuild afterwards.
   - **Next:** the preview checklist, then the flag in Production. After that: Smart practice and a gentle sign-in prompt for signed-out learners with progress. Daily review is built (below).
