@@ -12,7 +12,7 @@ Status: step 1 built (Prompt 91; section 8 has what was built and your steps). S
 ## Owner's answers to the open questions (Prompt 91, final)
 
 5. **Backfill score:** a question counts as right if its **last** answer was right (`correct` or `correct-accents`).
-6. **Completion:** the backfill never marks a lesson completed from answers alone. Only lessons already recorded as completed stay completed. Because every screen decides "completed" from the best score (`isCompleted`: score / total ≥ 0.8), a lesson not recorded as completed whose answers would pass gets the highest score under the pass mark instead (for 11 questions, 8/11). Its completion still comes only from a finished run.
+6. **Completion (changed in Prompt 92, final):** a lesson not already completed whose last answers reach the pass mark (`isCompleted`: score / total ≥ 0.8) is marked completed by the backfill, with its real score and the time of its latest answer as the completion date. A capped score is never stored. Lessons already completed keep their completion. (Prompt 91's rule, lowering such a score under the pass mark, is withdrawn.)
 7. **Writing tasks** stay in their own table, `writing_task_progress`. Nothing about them changes.
 8. **Delete, don't drop:** step 2 deletes the old rows of `exercise_results` and keeps the empty table for now. Before deleting, you export a CSV copy (section 8.3).
 9. **Wait 14 days** after the step 1 deploy before step 2.
@@ -94,10 +94,10 @@ For each learner and each lesson or text with rows in `exercise_results`:
 
 - **Candidate score:** the lesson's graded exercises (from the content index, current content) whose last result is accepted (`correct` or `correct-accents`), out of the lesson's graded exercise count. Rows for exercise ids no longer in the content are ignored.
 - **Candidate time:** the latest `last_attempt_at` of those rows.
-- **Never completed from answers alone (answer 6):** for a lesson not recorded as completed, a candidate that passes is lowered to the highest score under the pass mark (`(4 × total − 1) div 5`).
+- **Completion from answers (answer 6):** the candidate score is stored as it is, never capped. If it passes and the lesson isn't completed yet, the record becomes completed, `completed_at` = candidate time.
 - **Merge, best-of:**
-  - no record yet: create one, in progress, with the candidate score, `last_run_at` = candidate time, `runs` = 0;
-  - a record already exists: the candidate replaces the best only if its ratio is strictly higher; completion, `last_run_at` and `runs` never change.
+  - no record yet: create one with the candidate score, `last_run_at` = candidate time, `runs` = 0; completed (at the candidate time) if it passes, else in progress;
+  - a record already exists: the candidate replaces the best only if its ratio is strictly higher; a record not yet completed whose candidate passes becomes completed at the candidate time; a completed record keeps its completion; `last_run_at` and `runs` never change.
 - Existing rows get `runs = 1` in 0015: each one came from at least one finished run. Earlier counts weren't kept (`lesson_scores` was dropped in 0006, empty).
 - The graded exercises come from a generated SQL values list (scripts/build-progress-backfill.mjs, from the index; `npm run build:progress-backfill`). test:sql fails when the files are out of date with the index, and runs them on fixtures.
 - It's idempotent: running it twice changes nothing the second time. It's one statement, so it applies whole or not at all.
@@ -120,7 +120,7 @@ At every point a learner's progress is in at least one place the running code re
 
 ### 3.1 Count report (part of the backfill and of 0016's guard)
 
-supabase/backfill/progress-v2-counts.sql, read-only, one table of 8 rows (n, what, value, expected):
+supabase/backfill/progress-v2-counts.sql, read-only, one table of 9 rows (n, what, value, expected):
 
 1. learners with `exercise_results` rows;
 2. (learner, lesson) pairs with answers to current exercises;
@@ -128,8 +128,9 @@ supabase/backfill/progress-v2-counts.sql, read-only, one table of 8 rows (n, wha
 4. how many have a stored best below the answers' score, as section 2.3 computes it (**0 after**);
 5. `lesson_progress` rows (after = before + row 3's "before" value);
 6. rows with `runs = 0`, the ones the backfill made (after = before + row 3's "before" value);
-7. completed lessons (**the same before and after**: answer 6);
-8. rows whose best passes but that aren't completed (**always 0**).
+7. completed lessons (after = before + row 9's "before" value: answer 6);
+8. rows whose best passes but that aren't completed (**always 0**);
+9. pairs whose answers pass but whose lesson isn't completed (**0 after**).
 
 ## 4. The browser
 
@@ -162,7 +163,7 @@ The "after" figures hold once the deleted rows' space is reused or returned by `
 
 ## 6. Tests
 
-- **Backfill (test:sql, PGlite):** answers only → new record with the right score, total, time and `runs` 0; answers only and passing → in progress, under the pass mark (answer 6); completed record plus better answers → best replaced, completion, time and runs unchanged; in-progress record plus passing answers → raised, under the pass mark; record plus worse answers → unchanged; exercises no longer in the content → ignored; a reading text's questions → its record; running twice → no change; the count report on a fixture with known numbers (step 1, done); 0016's guard stops on a missing row and deletes nothing (step 2).
+- **Backfill (test:sql, PGlite):** answers only → new record with the right score, total, time and `runs` 0; answers only and passing → completed, real score, completed at the latest answer (answer 6); answers only, one under the pass mark → in progress; completed record plus better answers → best replaced, completion, time and runs unchanged; in-progress record plus passing answers → completed at the latest answer with the real score (also exactly at the pass mark), time and runs unchanged; record plus worse answers → unchanged; exercises no longer in the content → ignored; a reading text's questions → its record; running twice → no change; the count report on a fixture with known numbers (step 1, done); 0016's guard stops on a missing row and deletes nothing (step 2).
 - **Old entries from old tabs:** after 0015, `attempt` and `import-exercise` are written as today; after 0016 they're acknowledged as applied and nothing is written; a `run` without `addRuns` counts once; a resent run counts once; an older run from another device improves the best but not the count.
 - **Sync (test:progress):** a full run sends one `run` entry and no `attempt`; answers land in the local detail only; two runs before a flush send `addRuns: 2`; a snapshot never removes local detail; an old outbox with `attempt` entries is moved to local detail and never sent; the reply's empty `exercises` is accepted by the old parser (a fixture of the current client code).
 - **Import (test:progress):** signed-out lesson records are sent with `runs`; signed-out answers are merged into the account's local detail and not sent; the claim and the marker as today; local detail is kept at sign-out and never shown to another account.
@@ -195,9 +196,9 @@ The open questions were answered in Prompt 91 (answers 5 to 10 at the top).
 1. **Before deploying**, in the Supabase SQL editor: paste all of supabase/migrations/0015_progress_runs.sql and Run; it should say "Success". Then paste all of supabase/tests/rls.sql and Run; it should end with "PASS: ALL RLS CHECKS PASSED".
 2. From PowerShell in the project folder: `npm run test:progress-e2e` (it needs 0015), then `npm run build`.
 3. **Deploy** the step 1 code to Vercel.
-4. **Counts before:** paste all of supabase/backfill/progress-v2-counts.sql and Run. Keep the 8 values.
+4. **Counts before:** paste all of supabase/backfill/progress-v2-counts.sql and Run. Keep the 9 values.
 5. **Backfill:** paste all of supabase/backfill/progress-v2-backfill.sql and Run; it says "Success. No rows returned".
-6. **Counts after:** run progress-v2-counts.sql again. Rows 3, 4 and 8 must be 0; row 7 unchanged; rows 5 and 6 up by row 3's "before" value.
+6. **Counts after:** run progress-v2-counts.sql again. Rows 3, 4, 8 and 9 must be 0; rows 5 and 6 up by row 3's "before" value; row 7 up by row 9's "before" value.
 7. `npm run test:prod-smoke` against the live site.
 8. Wait 14 days, then run the counts (and the backfill, then the counts) once more, and ask for step 2.
 

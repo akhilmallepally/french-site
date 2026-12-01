@@ -6,11 +6,12 @@
 -- rows (exercise_results) into one lesson_progress row per lesson or reading text, best-of:
 --   * the score: graded exercises (current content) whose LAST answer was accepted, out of the
 --     lesson's graded exercise count; rows for exercises no longer in the content are ignored;
---   * no lesson_progress row yet: one is made, in progress, with that score, last_run_at = the latest
---     answer and runs = 0. It is never completed from answers alone: a passing score is lowered to
---     the highest score under the pass mark;
---   * a row exists: the score replaces the best only if its ratio is strictly higher (a lesson not
---     completed again keeps under the pass mark); completion, last_run_at and runs never change.
+--   * the score is stored as it is, never capped; it passes at score / total >= 0.8 (isCompleted);
+--   * no lesson_progress row yet: one is made with that score, last_run_at = the latest answer and
+--     runs = 0; completed, with completed_at = the latest answer, if the score passes;
+--   * a row exists: the score replaces the best only if its ratio is strictly higher. A row not yet
+--     completed whose answers pass becomes completed, completed_at = the latest answer. A completed
+--     row keeps its completion; last_run_at and runs never change.
 -- exercise_results itself is not changed. Running it again changes nothing, unless new answers
 -- arrived (old tabs), which it then folds in too.
 --
@@ -393,23 +394,25 @@ candidates as (
     join exercises as e on e.exercise_id = er.exercise_id
    group by er.user_id, e.lesson_id
 ),
--- Out of the lesson's graded exercise count. A lesson not recorded as completed is never completed
--- by answers alone (owner's decision 2): a passing score is lowered to the highest one below the
--- pass mark (score / total < 0.8), so isCompleted() stays false for it.
+-- Out of the lesson's graded exercise count, never capped. passes: the pass mark of isCompleted()
+-- (score / total >= 0.8); a lesson not yet completed whose answers pass is completed (Prompt 92).
 effective as (
-  select c.user_id, c.lesson_id, c.answered_at, pg_catalog.cardinality(t.nums) as total,
-         case when lp.status = 'completed' or c.score * 5 < pg_catalog.cardinality(t.nums) * 4 then c.score
-              else (4 * pg_catalog.cardinality(t.nums) - 1) / 5
-         end as score
+  select c.user_id, c.lesson_id, c.answered_at, c.score, pg_catalog.cardinality(t.nums) as total,
+         c.score * 5 >= pg_catalog.cardinality(t.nums) * 4 as passes
     from candidates as c
     join content as t on t.lesson_id = c.lesson_id
-    left join public.lesson_progress as lp on lp.user_id = c.user_id and lp.lesson_id = c.lesson_id
 )
 insert into public.lesson_progress as lp
   (user_id, lesson_id, status, best_score, best_total, last_run_at, completed_at, runs)
-select e.user_id, e.lesson_id, 'in_progress', e.score, e.total, e.answered_at, null, 0
+select e.user_id, e.lesson_id, case when e.passes then 'completed' else 'in_progress' end,
+       e.score, e.total, e.answered_at, case when e.passes then e.answered_at end, 0
   from effective as e
 on conflict (user_id, lesson_id) do update set
-  best_score = excluded.best_score,
-  best_total = excluded.best_total
-where excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total;
+  best_score = case when excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+                    then excluded.best_score else lp.best_score end,
+  best_total = case when excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+                    then excluded.best_total else lp.best_total end,
+  status = case when lp.status = 'completed' then lp.status else excluded.status end,
+  completed_at = case when lp.status = 'completed' then lp.completed_at else excluded.completed_at end
+where excluded.best_score::bigint * lp.best_total > lp.best_score::bigint * excluded.best_total
+   or (lp.status <> 'completed' and excluded.status = 'completed');

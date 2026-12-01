@@ -1110,3 +1110,13 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 - Docs: the plan (answers, as built, your steps, CSV export steps), db-setup.md (0015, tables, undo).
 
 **Checks:** validate:content, test:content and test:reading (27), test:checker (36), test:review (95), test:progress (157), tsc, build, test:no-supabase-env, test:gating (fresh server, stopped afterwards), test:webhook (155), test:checkout (93), test:safe-next (7), check:sql (40 sources) and test:sql pass. test:progress-e2e: 8 passed, 2 failed, 2 did not run: the two sync tests fail with 42703 (no `runs` column) because 0015 hasn't run on the real database yet; to be re-run after 0015 (then npm run build, done).
+
+## Progress v2 backfill: completion from answers (Prompt 92)
+
+**Owner's decision** (replaces answer 6 in docs/plans/progress-v2.md): a lesson not already completed whose last answers reach the pass mark is marked completed, with its real score and the time of its latest answer as the completion date. A capped score is never stored.
+- scripts/build-progress-backfill.mjs, regenerated supabase/backfill/progress-v2-backfill.sql: no cap; new rows and in-progress rows whose answers pass become completed at the latest answer; completed rows keep their completion; last_run_at and runs unchanged as before.
+- progress-v2-counts.sql: row 7 is now "after = before + row 9 before"; new row 9 (pairs whose answers pass, lesson not completed; 0 after).
+- test:sql: fixtures for answers-only passing (completed, n/n), one under the pass mark, in-progress records reaching n/n and exactly the pass mark (real score kept), completion dates, and the 9-row counts.
+- Plan: answer 6, sections 2.3, 3.1, 6 and 8.2 updated.
+
+**Checks:** check:sql and test:sql pass.

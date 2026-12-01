@@ -107,7 +107,7 @@ if (leftAfterTime.rows[0].n !== 0) {
   const index = readIndex();
   const graded = (id) => index.lessons[id].exercises;
   const lessonIds = Object.keys(index.lessons).filter((id) => !index.lessons[id].kind && graded(id).length >= 10);
-  const [L1, L2, L3, L4, L5] = lessonIds;
+  const [L1, L2, L3, L4, L5, L6, L7] = lessonIds;
   const R1 = Object.keys(index.lessons).find((id) => index.lessons[id].kind === "reading");
   const n = (id) => graded(id).length;
   const U1 = "d0000000-0000-4000-8000-000000000001";
@@ -120,17 +120,22 @@ if (leftAfterTime.rows[0].n !== 0) {
   graded(L1).slice(0, 6).forEach((id, i) => answers.push(answer(U1, L1, id, i === 5 ? "incorrect" : i === 4 ? "correct-accents" : "correct", 3 + i)));
   // ...plus an exercise no longer in the content (ignored), and a lesson no longer in the content.
   answers.push(answer(U1, L1, `${L1}-ex999`, "correct", 1), answer(U1, "a1-removed-lesson", "a1-removed-lesson-ex001", "correct", 1));
-  // L2, U1: answers only, every one right: passes, but is never completed from answers alone.
-  graded(L2).forEach((id) => answers.push(answer(U1, L2, id, "correct", 5)));
+  // L2, U1: answers only, every one right (the latest 5 hours ago): completed, n/n, at that time.
+  graded(L2).forEach((id, i) => answers.push(answer(U1, L2, id, "correct", 5 + i)));
   // L3, U1: completed 8/10-ish record; every answer right: the best rises, completion stays.
   graded(L3).forEach((id) => answers.push(answer(U1, L3, id, "correct", 30)));
-  // L4, U2: in-progress record 1/n; every answer right: raised, but kept under the pass mark.
+  // L4, U2: in-progress record 1/n; every answer right: completed at the latest answer, n/n.
   graded(L4).forEach((id) => answers.push(answer(U2, L4, id, "correct", 30)));
   // L5, U2: completed n/n record; worse answers: unchanged.
   graded(L5).slice(0, 2).forEach((id) => answers.push(answer(U2, L5, id, "correct", 30)));
   // R1, U2: a reading text's questions, 2 right.
   graded(R1).slice(0, 3).forEach((id, i) => answers.push(answer(U2, R1, id, i < 2 ? "correct" : "incorrect", 2)));
   const pass = (t) => Math.ceil((4 * t) / 5);
+  const under = (t) => Math.floor((4 * t - 1) / 5);
+  // L6, U2: in-progress record 1/n; exactly the pass mark right: completed with that real score.
+  // L7, U2: answers only, one under the pass mark: in progress, that score.
+  graded(L6).slice(0, pass(n(L6))).forEach((id) => answers.push(answer(U2, L6, id, "correct", 10)));
+  graded(L7).slice(0, under(n(L7))).forEach((id) => answers.push(answer(U2, L7, id, "correct", 12)));
   const seed = `
     insert into auth.users (id, email, aud, role) values ('${U1}', 'v2-backfill-1@example.invalid', 'authenticated', 'authenticated'),
       ('${U2}', 'v2-backfill-2@example.invalid', 'authenticated', 'authenticated');
@@ -139,7 +144,8 @@ if (leftAfterTime.rows[0].n !== 0) {
     insert into public.lesson_progress (user_id, lesson_id, status, best_score, best_total, last_run_at, completed_at, runs) values
       ('${U1}', '${L3}', 'completed', ${pass(n(L3))}, ${n(L3)}, ${at(48)}, ${at(50)}, 4),
       ('${U2}', '${L4}', 'in_progress', 1, ${n(L4)}, ${at(48)}, null, 2),
-      ('${U2}', '${L5}', 'completed', ${n(L5)}, ${n(L5)}, ${at(48)}, ${at(48)}, 1);`;
+      ('${U2}', '${L5}', 'completed', ${n(L5)}, ${n(L5)}, ${at(48)}, ${at(48)}, 1),
+      ('${U2}', '${L6}', 'in_progress', 1, ${n(L6)}, ${at(48)}, null, 2);`;
   await run("progress v2 backfill: seed two learners", seed);
 
   const counts = async () => Object.fromEntries((await db.query(readFile(COUNTS_FILE))).rows.map((r) => [r.n, Number(r.value)]));
@@ -154,29 +160,32 @@ if (leftAfterTime.rows[0].n !== 0) {
   };
 
   const before = await counts();
-  // 2 learners; pairs L1, L2, L3, L4, L5, R1; missing L1, L2, R1; L3, L4 below; 3 rows, 2 completed.
-  expectEq("count check before the backfill", [before[1], before[2], before[3], before[4], before[5], before[6], before[7], before[8]], [2, 6, 3, 2, 3, 0, 2, 0]);
+  const nine = (c) => [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => c[i]);
+  // 2 learners; pairs L1 to L7 and R1; missing L1, L2, L7, R1; L3, L4, L6 below; 4 rows, 2 completed;
+  // L2, L4, L6 pass and aren't completed.
+  expectEq("count check before the backfill", nine(before), [2, 8, 4, 3, 4, 0, 2, 0, 3]);
   await run("supabase/backfill/progress-v2-backfill.sql", readFile(BACKFILL_FILE));
   const rows = Object.fromEntries(
-    (await db.query(`select user_id, lesson_id, status, best_score, best_total, runs, completed_at is not null as done,
+    (await db.query(`select user_id, lesson_id, status, best_score, best_total, runs, extract(epoch from now() - completed_at)::int / 3600 as done_hours_ago,
                             extract(epoch from now() - last_run_at)::int / 3600 as hours_ago
                        from public.lesson_progress where user_id in ('${U1}', '${U2}')`)).rows.map((r) => [r.lesson_id, r]),
   );
-  const pick = (r) => r && [r.status, r.best_score, r.best_total, r.runs, r.done, r.hours_ago];
-  const under = (t) => Math.floor((4 * t - 1) / 5);
-  expectEq("answers only: a new row, last answers right, runs 0, the latest answer's time", pick(rows[L1]), ["in_progress", 5, n(L1), 0, false, 3]);
-  expectEq("answers only, all right: never completed, kept under the pass mark", pick(rows[L2]), ["in_progress", under(n(L2)), n(L2), 0, false, 5]);
-  expectEq("completed record, better answers: the best rises, completion, time and runs stay", pick(rows[L3]), ["completed", n(L3), n(L3), 4, true, 48]);
-  expectEq("in-progress record, passing answers: raised, under the pass mark", pick(rows[L4]), ["in_progress", under(n(L4)), n(L4), 2, false, 48]);
-  expectEq("completed record, worse answers: unchanged", pick(rows[L5]), ["completed", n(L5), n(L5), 1, true, 48]);
-  expectEq("a reading text's questions make its record", pick(rows[R1]), ["in_progress", 2, n(R1), 0, false, 2]);
+  const pick = (r) => r && [r.status, r.best_score, r.best_total, r.runs, r.done_hours_ago, r.hours_ago];
+  expectEq("answers only: a new row, last answers right, runs 0, the latest answer's time", pick(rows[L1]), ["in_progress", 5, n(L1), 0, null, 3]);
+  expectEq("answers only, all right: completed with the real score, at the latest answer", pick(rows[L2]), ["completed", n(L2), n(L2), 0, 5, 5]);
+  expectEq("answers only, one under the pass mark: in progress, that score", pick(rows[L7]), ["in_progress", under(n(L7)), n(L7), 0, null, 12]);
+  expectEq("completed record, better answers: the best rises, completion, time and runs stay", pick(rows[L3]), ["completed", n(L3), n(L3), 4, 50, 48]);
+  expectEq("in-progress record, all answers right: completed at the latest answer, n/n, time and runs stay", pick(rows[L4]), ["completed", n(L4), n(L4), 2, 30, 48]);
+  expectEq("in-progress record, answers exactly at the pass mark: completed with that score, not capped", pick(rows[L6]), ["completed", pass(n(L6)), n(L6), 2, 10, 48]);
+  expectEq("completed record, worse answers: unchanged", pick(rows[L5]), ["completed", n(L5), n(L5), 1, 48, 48]);
+  expectEq("a reading text's questions make its record", pick(rows[R1]), ["in_progress", 2, n(R1), 0, null, 2]);
   expectEq("exercises and lessons no longer in the content are ignored", rows["a1-removed-lesson"], undefined);
 
   const once = await snapshot();
   await run("supabase/backfill/progress-v2-backfill.sql (again)", readFile(BACKFILL_FILE));
   expectEq("running the backfill twice changes nothing", await snapshot(), once);
   const after = await counts();
-  expectEq("count check after the backfill", [after[1], after[2], after[3], after[4], after[5], after[6], after[7], after[8]], [2, 6, 0, 0, 6, 3, 2, 0]);
+  expectEq("count check after the backfill", nine(after), [2, 8, 0, 0, 8, 4, 5, 0, 0]);
   await run("progress v2 backfill: remove the seeded learners", `delete from auth.users where id in ('${U1}', '${U2}');`);
 }
 
