@@ -2419,3 +2419,20 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **A2:** *Une soirée chez Sofia* · *Travaux dans l'immeuble* · *Le club des Pieds Légers* · *Mon jardin sur le balcon* · *Le train de 7 h 42*
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
+
+## Reading texts B2 to C2 (Prompt 88)
+
+The same review as for A1 to B1 above (naturalness, level, answers), without blocking launch. All names, places and organizations are invented; the B1 to C2 texts are bundled in docs/review/reading-b1-c2.txt.
+
+- **B2:** *Le grand retour des jeux de société* · *En ville, le vélo n'a pas toujours raison* · *Un chalet sans vue sur le lac* · *Rencontre avec une apicultrice* · *Le carnet bleu*
+- **C1:** *La sieste au bureau, une idée qui fait son chemin* · *Faut-il en finir avec les bonnes résolutions ?* · *Éloge de l'écriture à la main* · *Dans l'atelier d'une luthière* · *Le dernier passage*
+- **C2:** *La carte papier n'a pas dit son dernier mot* · *Le silence est-il devenu un luxe ?* · *Lettre au sujet de la maison des Charmes* · *Entretien avec une compositrice de parfums* · *La sixième marche*
+
+Claims a fluent speaker or a specialist should confirm (all hedged in the text, no figures):
+- *La carte papier…* (C2): "Une hypothèse, encore discutée chez les spécialistes, voudrait que l'habitude de suivre des instructions pas à pas nous dispense de nous construire une représentation mentale de l'espace." Confirm it's fair to call this a debated hypothesis.
+- *La sieste au bureau…* (C1): "les spécialistes du sommeil que nous avons interrogés s'accordent à dire qu'un repos bref en début d'après-midi aide bien des gens à rester attentifs jusqu'au soir" and "la sieste ne compense pas des nuits trop courtes". Attributed to invented specialists; confirm they aren't misleading.
+- *Le silence est-il devenu un luxe ?* (C2): "Le silence absolu […] n'existe guère que dans quelques laboratoires, et ceux qui en ont fait l'expérience disent qu'il devient vite pénible : on finit par entendre battre son propre cœur."
+- *Rencontre avec une apicultrice* (B2): a cold spring or a dry summer means less nectar; some colonies don't survive the winter "pour des raisons qu'on ne comprend pas toujours".
+- *Dans l'atelier d'une luthière* (C1): a violin takes "entre deux et trois mois de travail"; the wood has dried "pendant dix ou quinze ans, parfois davantage".
+- *Entretien avec une compositrice de parfums* (C2): a formula "peut compter une dizaine d'ingrédients ou plusieurs centaines"; training means learning to recognize "plusieurs centaines" of raw materials.
+- *La sieste au bureau…* (C1): "On associe volontiers la sieste aux pays du Sud". A common association, worded as such.

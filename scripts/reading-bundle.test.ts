@@ -5,7 +5,7 @@
 // Scans .next/static (client JavaScript and CSS), public/, and every prerendered page in .next/server
 // (HTML, RSC payloads and their metadata) for each premium text's sentences, question prompts and
 // glossary words, using the same detector as paid review card text (scripts/leak-scan.ts).
-// The needles come from content/reading (A1 to B1 since rollout step 2) and from the premium fixture,
+// The needles come from content/reading (every level since rollout step 3) and from the premium fixture,
 // which must never be built into the site either.
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -28,13 +28,18 @@ function freeVocab(): string[] {
 /**
  * The private text of every premium reading in `dir`: sentences of 5+ words, prompts, and glossary
  * words that aren't already public (a glossary word that's also free lesson vocab, such as
- * "la natation" inside "faire de la natation", is ordinary vocabulary, not the premium text).
+ * "la natation" inside "faire de la natation", or a word of a free text, such as "le trajet", is
+ * ordinary vocabulary, not the premium text).
  */
 export function premiumNeedles(dir: string): Needle[] {
   const readings = readReadingSources(dir).map((s) => parseReading(s).reading).filter((r): r is Reading => !!r);
-  const publicText = new Set(readings.filter((r) => r.meta.access === "free").flatMap((r) => r.paragraphs.flatMap(sentences)));
+  const free = readings.filter((r) => r.meta.access === "free");
+  const publicText = new Set(free.flatMap((r) => r.paragraphs.flatMap(sentences)));
+  const freeWords = free.map((r) => r.paragraphs.join(" ").toLowerCase()).join("\n");
   const vocab = freeVocab();
-  const isPublicWord = (s: string) => vocab.some((v) => v.includes(s.toLowerCase()));
+  // A glossary entry is public when it's free lesson vocab, or when its word (without the article) is in a free text.
+  const bare = (s: string) => s.toLowerCase().replace(/^(?:(?:une|un|les|le|la|des|du|de)\s+|l')/, "");
+  const isPublicWord = (s: string) => vocab.some((v) => v.includes(s.toLowerCase())) || freeWords.includes(bare(s));
   return readings
     .filter((r) => r.meta.access === "premium")
     .flatMap((r) => [

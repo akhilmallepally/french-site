@@ -1,6 +1,6 @@
 // npm run test:progress-e2e: builds the app with NEXT_PUBLIC_PROGRESS_SYNC=on and
-// NEXT_PUBLIC_REVIEW_SYNC=on, then runs the Playwright tests in e2e/ (Chromium: progress.spec.ts and
-// review.spec.ts) against `next start`, signed in as the TEST account from .env.local
+// NEXT_PUBLIC_REVIEW_SYNC=on, then runs the Playwright tests in e2e/ (Chromium: progress.spec.ts,
+// review.spec.ts, pricing.spec.ts and reading.spec.ts) against `next start`, signed in as the TEST account from .env.local
 // (PROGRESS_TEST_EMAIL, PROGRESS_TEST_PASSWORD). It writes that account's rows in the real Supabase
 // project; review.spec.ts deletes the account's review and progress rows at the end.
 //

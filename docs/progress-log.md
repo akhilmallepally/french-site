@@ -1027,3 +1027,41 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 **Review:** docs/review-needed.md lists the 15 titles under "Reading texts (Prompt 87)", plus one cultural detail (no school on Wednesday afternoon).
 
 **Checks:** all pass. validate:content (15 texts, 90 questions, no warnings), build, test:content (with test:reading 27, the leak scan covering 180 site needles from 5 premium texts), test:progress (140), tsc.
+
+## Reading texts B2 to C2 (Prompt 88)
+
+**Texts:** 15 original texts in content/reading (B2, C1, C2, 5 each), 90 questions, 110 glossary words; every level now has its 5 texts (30 texts, 180 questions in all). Types per level: article, opinion piece, letter, interview, story. Lengths: B2 494 to 573, C1 635 to 741, C2 796 to 878 words. B2 texts 1 and 2 are free; the rest are premium. Details and checks: docs/reading-writing-log.md, "Step 3".
+
+**What the checks made me change:**
+- First drafts were short at every level (5 of 15 under the minimum); all were lengthened so that length rises from text 1 to 5.
+- Seven glossary words were already course vocabulary at or below the level, and three glossary phrases appear in public lesson descriptions (the premium leak scan failed on them); those entries were removed and two phrases reworded. Glossary ids were renumbered before commit, and lib/generated/reading-published-ids.json was regenerated from the committed step-2 file, so no published id was retired.
+- One B2 interview question repeated the B1 interview's wording; reworded.
+- No banned-topic, English-word or structure hits.
+
+**Code and data:** `EXPECTED_READING_TOTALS` 30 and 180, `COMPLETE_READING_LEVELS` every level (scripts/validate-content.ts); published ids and the progress index regenerated; scripts/reading.test.ts now expects 30 texts, 5 per level. validate:content warns that exercises are at 4,800 of the 6,000 per-user cap (80%), as the plan predicted.
+
+**Review:** docs/review-needed.md lists the 15 titles and seven hedged claims; docs/reviewer-brief.md has a new "Reading texts" section (plan step 3); docs/review/reading-b1-c2.txt bundles the B1 to C2 texts.
+
+**Checks:** all pass. validate:content (30 texts, 180 questions), build, test:content (with test:reading 27; the leak scan covers 796 needles from 18 premium texts), test:progress (140), tsc.
+
+## Reading step 4: pages, header menu, links and a real-browser test (Prompt 89)
+
+**Pages:**
+- /reading (app/reading/page.tsx, components/reading-list.tsx): by level, each text with its title, French type (*Courriel*, *Article*…), length, "Gratuit" or a lock, and the best score read in the browser. The list is static; only the 18 premium locks stream, each in a slot of fixed size.
+- /reading/[level]/[slug] (components/reading-body.tsx): numbered paragraphs (§1…), the glossary ("Vocabulaire"), then the 6 questions in the existing player. Free texts are prerendered whole; premium texts are a static shell (title, description, level, type, length) with the body in `<Suspense>` behind lib/reading-access.ts: sign-in panel, paywall, "Couldn't check your access", or the text. A "Texte suivant" link.
+- The player (components/exercise-player.tsx) has a `lang="fr"` mode: French buttons and feedback (*Vérifier*, *Bonne réponse !*, *Question suivante*…) and a "Voir le §N" link that scrolls to the paragraph and moves focus there. Lessons are unchanged. Scores save and sync through the same store (reading ids are already in the progress index).
+
+**Header:** components/site-nav.tsx. From md up, the links in a row (Lessons → /pricing, Progress, Reading, Pricing, as before plus Reading). Below md, a 44 px menu button opens them in a panel over the page (no layout shift): aria-expanded and aria-controls, Esc closes and returns focus, a click outside or any navigation closes it. The account button stays visible at every size.
+
+**Links:** a Reading card on the home page (the grid is now 2 columns on small screens, 4 on large); a Reading section on /progress (components/reading-progress.tsx: per level, texts done and best scores, and the next text; no `<details>`, so the existing /progress test is unaffected); a Reading block on /practice. The lock on /practice moved to components/access-lock.tsx and is shared with /reading (lib/access.test.ts updated: same single access check per request).
+
+**SEO:** free text pages are indexable with their text, premium pages with the shell only; /reading and all 30 texts are in the sitemap; one llms.txt line (no prices).
+
+**Tests:**
+- e2e/reading.spec.ts (in test:progress-e2e): a signed-out visitor reads and answers a free A1 text, "Voir le §1" moves focus to §1, the score survives a refresh and shows on /reading; a premium C1 text shows the sign-in panel and none of its text, and /reading shows its lock; the test account (lifetime) reads a premium C1 text and its run reaches Supabase; the menu at 375 px (opens, Esc, keyboard, closes on navigation, header height unchanged); /reading's JavaScript is 904 KB, 253 KB gzipped, in 18 files.
+- test:gating: premium reading pages in HTML, RSC, prefetch and segment prefetch carry no text and show the sign-in panel; free texts return their full text; /reading carries no premium text and has the Progress link.
+- scripts/reading-bundle.test.ts: a premium glossary word that also appears in a free text (*le trajet*, *une partie*) counts as public.
+
+**An intermittent failure, not from this prompt:** review.spec.ts's paid-learner test sometimes finds 0 or 4 review cards in Supabase instead of 10 after the offline-and-Retry step. It failed twice on the committed Prompt 87 code with none of this work, and passed on the final full run. Worth a look in the review outbox's retry after an aborted sync.
+
+**Checks:** all pass. validate:content, test:content and test:reading (27), test:checker (36), test:review (91), test:progress (140), test:progress-e2e (12 of 12, then npm run build), tsc, build, test:no-supabase-env, test:gating (on a fresh server, stopped afterwards), test:webhook, test:checkout (93), test:safe-next (7), check:sql and test:sql (unchanged).

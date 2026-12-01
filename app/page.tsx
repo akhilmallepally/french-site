@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { READING_SECTION_NAME } from "@/lib/reading-name";
 
 // Every card links somewhere; the unlinked style below stays for a card without a page.
 const features: { title: string; body: string; href?: string; label?: string }[] = [
   { title: "Clear lessons", body: "Short, focused lessons with vocab tables and real examples. No fluff.", href: "/pricing" },
   { title: "Practice", body: "Every unit review in one place, with your best score.", href: "/practice" },
+  { title: READING_SECTION_NAME, body: "Short original texts in French from A1 to C2, each with six questions.", href: "/reading" },
   { title: "Daily review", body: "A few minutes a day to keep the words you've learned.", href: "/review", label: "Included with paid access" },
 ];
 
@@ -36,7 +38,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid gap-5 pb-24 sm:grid-cols-3">
+      <section className="grid gap-5 pb-24 sm:grid-cols-2 lg:grid-cols-4">
         {features.map((f) =>
           f.href ? (
             <Link

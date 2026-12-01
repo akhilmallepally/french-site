@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllLessons, isFreeLevel, LEVELS, levelToSlug } from "@/lib/lessons";
+import { listReadings } from "@/lib/reading";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://frenchproperly.com";
@@ -20,6 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/practice`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/reading`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.8,
@@ -71,5 +78,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticRoutes, ...levelRoutes, ...lessonRoutes];
+  // Reading texts (docs/plans/reading.md, section 4): free texts are indexable with their text;
+  // premium pages are indexable with the shell only (title, description, level, type, length).
+  const readingRoutes: MetadataRoute.Sitemap = listReadings().map((r) => ({
+    url: `${baseUrl}${r.href}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: r.access === "free" ? 0.7 : 0.5,
+  }));
+
+  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes];
 }

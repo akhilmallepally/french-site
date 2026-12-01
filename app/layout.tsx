@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
-import AuthButton from "@/components/auth-button";
 import { FounderBanner } from "@/components/founder-banner";
+import { SiteNav } from "@/components/site-nav";
 import { prePaintScript } from "@/lib/founder-banner";
 import { FOUNDER_ENDS_AT } from "@/lib/founder-constants";
 import { ACCESS_KEY } from "@/lib/review-access";
@@ -46,18 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               French Properly<span className="text-accent">.</span>
             </Link>
 
-            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 sm:gap-x-6">
-              <Link href="/pricing" className="text-sm font-medium text-muted transition-colors hover:text-accent">
-                Lessons
-              </Link>
-              <Link href="/progress" className="text-sm font-medium text-muted transition-colors hover:text-accent">
-                Progress
-              </Link>
-              <Link href="/pricing" className="text-sm font-medium text-muted transition-colors hover:text-accent">
-                Pricing
-              </Link>
-              <AuthButton />
-            </div>
+            <SiteNav />
           </nav>
         </header>
 

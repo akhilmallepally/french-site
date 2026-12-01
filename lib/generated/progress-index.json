@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 15,
-    "questions": 90
+    "readings": 30,
+    "questions": 180
   },
   "lessons": {
     "a1-greetings": {
@@ -7143,6 +7143,216 @@
         "reading-b1-des-nouvelles-de-vaulnay-ex004",
         "reading-b1-des-nouvelles-de-vaulnay-ex005",
         "reading-b1-des-nouvelles-de-vaulnay-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-le-grand-retour-des-jeux-de-societe": {
+      "slug": "le-grand-retour-des-jeux-de-societe",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex001",
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex002",
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex003",
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex004",
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex005",
+        "reading-b2-le-grand-retour-des-jeux-de-societe-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison": {
+      "slug": "en-ville-le-velo-n-a-pas-toujours-raison",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex001",
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex002",
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex003",
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex004",
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex005",
+        "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-un-chalet-sans-vue-sur-le-lac": {
+      "slug": "un-chalet-sans-vue-sur-le-lac",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex001",
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex002",
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex003",
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex004",
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex005",
+        "reading-b2-un-chalet-sans-vue-sur-le-lac-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-rencontre-avec-une-apicultrice": {
+      "slug": "rencontre-avec-une-apicultrice",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-rencontre-avec-une-apicultrice-ex001",
+        "reading-b2-rencontre-avec-une-apicultrice-ex002",
+        "reading-b2-rencontre-avec-une-apicultrice-ex003",
+        "reading-b2-rencontre-avec-une-apicultrice-ex004",
+        "reading-b2-rencontre-avec-une-apicultrice-ex005",
+        "reading-b2-rencontre-avec-une-apicultrice-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-le-carnet-bleu": {
+      "slug": "le-carnet-bleu",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-le-carnet-bleu-ex001",
+        "reading-b2-le-carnet-bleu-ex002",
+        "reading-b2-le-carnet-bleu-ex003",
+        "reading-b2-le-carnet-bleu-ex004",
+        "reading-b2-le-carnet-bleu-ex005",
+        "reading-b2-le-carnet-bleu-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-la-sieste-au-bureau": {
+      "slug": "la-sieste-au-bureau",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-la-sieste-au-bureau-ex001",
+        "reading-c1-la-sieste-au-bureau-ex002",
+        "reading-c1-la-sieste-au-bureau-ex003",
+        "reading-c1-la-sieste-au-bureau-ex004",
+        "reading-c1-la-sieste-au-bureau-ex005",
+        "reading-c1-la-sieste-au-bureau-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions": {
+      "slug": "faut-il-en-finir-avec-les-bonnes-resolutions",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex001",
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex002",
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex003",
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex004",
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex005",
+        "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-eloge-de-l-ecriture-a-la-main": {
+      "slug": "eloge-de-l-ecriture-a-la-main",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex001",
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex002",
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex003",
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex004",
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex005",
+        "reading-c1-eloge-de-l-ecriture-a-la-main-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-dans-l-atelier-d-une-luthiere": {
+      "slug": "dans-l-atelier-d-une-luthiere",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex001",
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex002",
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex003",
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex004",
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex005",
+        "reading-c1-dans-l-atelier-d-une-luthiere-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-le-dernier-passage": {
+      "slug": "le-dernier-passage",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-le-dernier-passage-ex001",
+        "reading-c1-le-dernier-passage-ex002",
+        "reading-c1-le-dernier-passage-ex003",
+        "reading-c1-le-dernier-passage-ex004",
+        "reading-c1-le-dernier-passage-ex005",
+        "reading-c1-le-dernier-passage-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot": {
+      "slug": "la-carte-papier-n-a-pas-dit-son-dernier-mot",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex001",
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex002",
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex003",
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex004",
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex005",
+        "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-le-silence-est-il-devenu-un-luxe": {
+      "slug": "le-silence-est-il-devenu-un-luxe",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex001",
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex002",
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex003",
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex004",
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex005",
+        "reading-c2-le-silence-est-il-devenu-un-luxe-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-lettre-au-sujet-de-la-maison-des-charmes": {
+      "slug": "lettre-au-sujet-de-la-maison-des-charmes",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex001",
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex002",
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex003",
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex004",
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex005",
+        "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-entretien-avec-une-compositrice-de-parfums": {
+      "slug": "entretien-avec-une-compositrice-de-parfums",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex001",
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex002",
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex003",
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex004",
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex005",
+        "reading-c2-entretien-avec-une-compositrice-de-parfums-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-la-sixieme-marche": {
+      "slug": "la-sixieme-marche",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-la-sixieme-marche-ex001",
+        "reading-c2-la-sixieme-marche-ex002",
+        "reading-c2-la-sixieme-marche-ex003",
+        "reading-c2-la-sixieme-marche-ex004",
+        "reading-c2-la-sixieme-marche-ex005",
+        "reading-c2-la-sixieme-marche-ex006"
       ],
       "kind": "reading"
     }

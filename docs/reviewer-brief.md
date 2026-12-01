@@ -706,3 +706,24 @@ The claims are grouped by lesson in course order, with the riskiest claim first 
 
 ### A1 final review (a1-review-final)
 - [ ] "*Sa mère*, even for a man's mother."
+
+---
+
+## 4. Reading texts (A1 to C2)
+
+The reading section has 30 short original texts, 5 per level, each followed by 6 questions in French. All names, places and organizations are invented. The B1 to C2 texts are collected in docs/review/reading-b1-c2.txt; A1 and A2 are in content/reading/a1 and content/reading/a2.
+
+For each text:
+- [ ] Natural? Does the French read like a real text of its kind (email, notice, article, letter, interview, story)?
+- [ ] Right level? Mark any word or structure that feels too hard for the level.
+- [ ] Is each answer right? Is each "On ne sait pas" answer really not in the text?
+
+The titles, in order within each level:
+- **A1:** Peux-tu garder Pacha ? · La fête de la rue des Lilas · Les cours de cuisine de Margot · Ma nouvelle école · Le premier jour d'Amadou
+- **A2:** Une soirée chez Sofia · Travaux dans l'immeuble · Le club des Pieds Légers · Mon jardin sur le balcon · Le train de 7 h 42
+- **B1:** Une commande incomplète · Au café de la réparation · Une nuit avec une boulangère · Les clés oubliées · Des nouvelles de Vaulnay
+- **B2:** Le grand retour des jeux de société · En ville, le vélo n'a pas toujours raison · Un chalet sans vue sur le lac · Rencontre avec une apicultrice · Le carnet bleu
+- **C1:** La sieste au bureau, une idée qui fait son chemin · Faut-il en finir avec les bonnes résolutions ? · Éloge de l'écriture à la main · Dans l'atelier d'une luthière · Le dernier passage
+- **C2:** La carte papier n'a pas dit son dernier mot · Le silence est-il devenu un luxe ? · Lettre au sujet de la maison des Charmes · Entretien avec une compositrice de parfums · La sixième marche
+
+The factual points to confirm are listed in docs/review-needed.md under "Reading texts".

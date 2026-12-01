@@ -55,7 +55,7 @@ const CALL_SITES = [
   "app/actions/checkout.ts", // checkout's "already has access", and the success page's poll
   "app/actions/review-text.ts", // the card-text action
   "app/actions/review.ts", // the review read and sync
-  "app/practice/page.tsx", // the paid-level locks
+  "components/access-lock.tsx", // the locks on /practice levels and /reading texts (moved from app/practice, Prompt 89)
   "app/pricing/page.tsx", // the pricing slot
   "app/review/page.tsx", // the Daily review gate
   "lib/auth.ts", // lesson gating, the paywall and the sign-in panel (checkLessonAccess)
@@ -78,11 +78,11 @@ describe("every access check goes through hasActiveEntitlement()", () => {
     const unknownAt = checkout.indexOf('if (access === "unknown") {');
     assert.ok(unknownAt > 0 && unknownAt < checkout.indexOf("getActivePricing(product)") && unknownAt < checkout.indexOf("runCheckout("), "checkout refuses on unknown first");
     assert.match(checkout, /return \{ status: "access-unknown", error: ACCESS_UNKNOWN_MESSAGE \};/);
-    // Lessons, /review, /practice and the pricing slot show "Couldn't check your access".
+    // Lessons, /review, /practice, /reading and the pricing slot show "Couldn't check your access".
     assert.match(src("lib/auth.ts"), /if \(access === "unknown"\) return \{ status: "unknown" \};\s*return \{ status: "unpaid"/);
     assert.match(src("components/lesson-body.tsx"), /if \(result\.status === "unknown"\) return <AccessUnknown \/>;\s*if \(result\.status === "unpaid"\)/);
     assert.match(src("app/review/page.tsx"), /if \(access === "yes"\) return <ReviewSession \/>;\s*\/\/[^\n]*\n\s*if \(access === "unknown"\) return <AccessUnknown/);
-    assert.match(src("app/practice/page.tsx"), /if \(access === "unknown"\) return <LockSlot level=\{level\} locked="unknown" \/>;/);
+    assert.match(src("components/access-lock.tsx"), /if \(access === "unknown"\) return <LockSlot subject=\{subject\} locked="unknown" \/>;/);
     assert.match(src("app/pricing/page.tsx"), /if \(access === "unknown"\) return <AccessUnknown compact \/>;/);
     // The review actions answer "unavailable" (nothing rejected or dropped); card text too.
     assert.match(src("app/actions/review.ts"), /if \(state === "unknown"\) throw new AccessUnknownError/);

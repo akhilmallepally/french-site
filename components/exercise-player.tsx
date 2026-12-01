@@ -2,12 +2,82 @@
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { watchHashTarget } from "@/lib/hash-target";
+import { paragraphAnchor } from "@/lib/reading-labels";
 import { checkAnswer, checkChoice, type AnswerResult, type AnswerStatus } from "@/lib/check-answer";
 import { isCompleted, progressStore, type LessonProgress } from "@/lib/progress";
 import { isGraded, TYPED_TYPES, type Exercise, type GradedExercise, type WritingTaskExercise } from "@/lib/types";
 import { WritingTask } from "./writing-task";
 
 const FRENCH_CHARACTERS = ["é", "è", "ê", "ë", "à", "â", "ç", "î", "ï", "ô", "œ", "ù", "û", "ü"];
+
+/**
+ * The player's words. Lessons use English; reading pages use simple French (docs/plans/reading.md,
+ * owner's answer 1: buttons, instructions and feedback in French).
+ */
+const STRINGS = {
+  en: {
+    heading: "Practice",
+    completed: "✓ Completed · ",
+    best: (score: number, total: number) => `Best score ${score} / ${total}`,
+    loading: "Loading practice…",
+    question: (n: number, total: number) => `Question ${n} of ${total}`,
+    progressLabel: "Practice progress",
+    answerLabel: "Your answer",
+    insertGroup: "Insert a French character",
+    insert: (c: string) => `Insert ${c}`,
+    sentence: "Your sentence",
+    tapWords: "Tap the words below to build the sentence.",
+    remove: (w: string) => `Remove ${w}`,
+    add: (w: string) => `Add ${w}`,
+    check: "Check",
+    next: "Next",
+    results: "See results",
+    reset: "Reset",
+    correct: "Correct!",
+    accents: "Almost: watch the accents. Write: ",
+    accentMatters: "Not quite. The accent matters here. Write: ",
+    notQuite: "Not quite. Accepted answer: ",
+    finished: "Practice finished",
+    retryFinished: "Retry finished",
+    missed: "Questions you missed",
+    accepted: "Accepted answer: ",
+    allRight: "You got every question right.",
+    retryMissed: "Retry missed questions",
+    again: "Practice again",
+  },
+  fr: {
+    heading: "Questions",
+    completed: "✓ Terminé · ",
+    best: (score: number, total: number) => `Meilleur score ${score} / ${total}`,
+    loading: "Chargement des questions…",
+    question: (n: number, total: number) => `Question ${n} sur ${total}`,
+    progressLabel: "Progression",
+    answerLabel: "Votre réponse",
+    insertGroup: "Insérer une lettre accentuée",
+    insert: (c: string) => `Insérer ${c}`,
+    sentence: "Votre phrase",
+    tapWords: "Touchez les mots ci-dessous pour faire la phrase.",
+    remove: (w: string) => `Enlever ${w}`,
+    add: (w: string) => `Ajouter ${w}`,
+    check: "Vérifier",
+    next: "Question suivante",
+    results: "Voir le résultat",
+    reset: "Effacer",
+    correct: "Bonne réponse !",
+    accents: "Presque : attention aux accents. Écrivez : ",
+    accentMatters: "Pas tout à fait. Ici, l'accent compte. Écrivez : ",
+    notQuite: "Pas tout à fait. Réponse acceptée : ",
+    finished: "Questions terminées",
+    retryFinished: "Reprise terminée",
+    missed: "Questions manquées",
+    accepted: "Réponse acceptée : ",
+    allRight: "Toutes vos réponses sont justes.",
+    retryMissed: "Refaire les questions manquées",
+    again: "Recommencer",
+  },
+} as const;
+type Strings = (typeof STRINGS)[keyof typeof STRINGS];
+
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const primaryButton = `min-h-11 rounded-full bg-accent px-6 py-2.5 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${focusRing}`;
@@ -62,7 +132,8 @@ function createRun(exercises: GradedExercise[], id: number, mode: Run["mode"]): 
 
 const scoreOf = (run: Run) => run.items.filter((i) => run.results[i.exercise.id] !== "incorrect").length;
 
-export function ExercisePlayer({ lessonId, exercises: allExercises }: { lessonId: string; exercises: Exercise[] }) {
+export function ExercisePlayer({ lessonId, exercises: allExercises, lang = "en" }: { lessonId: string; exercises: Exercise[]; lang?: "en" | "fr" }) {
+  const t = STRINGS[lang];
   // Writing tasks (C2) are never graded: they stay out of the run and the score, and render on their own.
   const exercises = useMemo(() => allExercises.filter(isGraded), [allExercises]);
   const writingTasks = useMemo(() => allExercises.filter((e): e is WritingTaskExercise => !isGraded(e)), [allExercises]);
@@ -114,17 +185,17 @@ export function ExercisePlayer({ lessonId, exercises: allExercises }: { lessonId
   }
 
   return (
-    <section id="practice" aria-labelledby="practice-heading" className="mt-16 scroll-mt-6 border-t border-border pt-10">
+    <section id="practice" lang={lang === "fr" ? "fr" : undefined} aria-labelledby="practice-heading" className="mt-16 scroll-mt-6 border-t border-border pt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="practice-heading" className="font-serif text-3xl font-semibold tracking-tight">
-          Practice
+          {t.heading}
         </h2>
         {/* Always rendered with its height reserved, so a best score arriving later shifts nothing. */}
         <p className="min-h-5 basis-full text-sm font-medium text-muted sm:basis-auto">
           {best && (
             <>
-              {isCompleted(best) && <span className="text-emerald-800">✓ Completed · </span>}
-              Best score {best.bestScore} / {best.bestTotal}
+              {isCompleted(best) && <span className="text-emerald-800">{t.completed}</span>}
+              {t.best(best.bestScore, best.bestTotal)}
             </>
           )}
         </p>
@@ -133,9 +204,10 @@ export function ExercisePlayer({ lessonId, exercises: allExercises }: { lessonId
       {exercises.length > 0 && (
       <div className="mt-5 rounded-2xl border border-border bg-card p-5 sm:p-7">
         {!run ? (
-          <p className="py-10 text-center text-muted">Loading practice…</p>
+          <p className="py-10 text-center text-muted">{t.loading}</p>
         ) : run.finished ? (
           <EndScreen
+            t={t}
             run={run}
             onRetry={() => {
               const missed = run.items.filter((i) => run.results[i.exercise.id] === "incorrect").map((i) => i.exercise);
@@ -145,6 +217,7 @@ export function ExercisePlayer({ lessonId, exercises: allExercises }: { lessonId
           />
         ) : (
           <Question
+            t={t}
             key={`${run.id}-${run.index}`}
             item={run.items[run.index]}
             number={run.index + 1}
@@ -164,6 +237,7 @@ export function ExercisePlayer({ lessonId, exercises: allExercises }: { lessonId
 }
 
 function Question({
+  t,
   item,
   number,
   total,
@@ -171,6 +245,7 @@ function Question({
   onAnswered,
   onNext,
 }: {
+  t: Strings;
   item: Item;
   number: number;
   total: number;
@@ -273,13 +348,11 @@ function Question({
   return (
     <form ref={rootRef} onSubmit={handleSubmit}>
       <div className="flex items-center justify-between gap-3 text-sm text-muted">
-        <span>
-          Question {number} of {total}
-        </span>
+        <span>{t.question(number, total)}</span>
       </div>
       <div
         role="progressbar"
-        aria-label="Practice progress"
+        aria-label={t.progressLabel}
         aria-valuemin={0}
         aria-valuemax={total}
         aria-valuenow={number}
@@ -289,23 +362,23 @@ function Question({
       </div>
 
       {exercise.type === "fill-in" ? (
-        <FillInPrompt prompt={exercise.prompt} input={<input {...inputProps} aria-label="Your answer" className={`${inputClass} w-36 max-w-full`} />} />
+        <FillInPrompt prompt={exercise.prompt} input={<input {...inputProps} aria-label={t.answerLabel} className={`${inputClass} w-36 max-w-full`} />} />
       ) : (
         <p className="mt-6 font-serif text-xl leading-snug font-semibold sm:text-2xl">{exercise.prompt}</p>
       )}
 
       {textBox && (
-        <input {...inputProps} aria-label="Your answer" className={`${inputClass} mt-4 w-full`} />
+        <input {...inputProps} aria-label={t.answerLabel} className={`${inputClass} mt-4 w-full`} />
       )}
 
       {typed && (
-        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Insert a French character">
+        <div className="mt-3 flex flex-wrap gap-1.5" role="group" aria-label={t.insertGroup}>
           {FRENCH_CHARACTERS.map((character) => (
             <button
               key={character}
               type="button"
               disabled={checked}
-              aria-label={`Insert ${character}`}
+              aria-label={t.insert(character)}
               // Keeps the input focused, so the caret position survives a mouse or touch press.
               onMouseDown={(e) => e.preventDefault()}
               onClick={(e) => insertCharacter(character, e)}
@@ -350,16 +423,16 @@ function Question({
 
       {exercise.type === "reorder" && (
         <div className="mt-4">
-          <p className="sr-only">Your sentence</p>
+          <p className="sr-only">{t.sentence}</p>
           <div className="flex min-h-16 flex-wrap items-center gap-2 rounded-xl border border-dashed border-border bg-background p-3">
-            {placed.length === 0 && <span className="text-sm text-muted">Tap the words below to build the sentence.</span>}
+            {placed.length === 0 && <span className="text-sm text-muted">{t.tapWords}</span>}
             {placed.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 lang="fr"
                 disabled={checked}
-                aria-label={`Remove ${chip.word}`}
+                aria-label={t.remove(chip.word)}
                 onClick={() => {
                   setPlaced(placed.filter((p) => p.key !== chip.key));
                   refocusAfterChip();
@@ -377,7 +450,7 @@ function Question({
                 type="button"
                 lang="fr"
                 disabled={checked}
-                aria-label={`Add ${chip.word}`}
+                aria-label={t.add(chip.word)}
                 onClick={() => {
                   setPlaced([...placed, chip]);
                   refocusAfterChip();
@@ -391,21 +464,23 @@ function Question({
         </div>
       )}
 
-      <div aria-live="polite">{result && <Feedback result={result} explanation={exercise.explanation} />}</div>
+      <div aria-live="polite">
+        {result && <Feedback t={t} result={result} explanation={exercise.explanation} paragraph={(exercise as { paragraph?: number }).paragraph} />}
+      </div>
 
       <div className="mt-5 flex flex-wrap gap-3">
         {checked ? (
           <button ref={nextRef} type="submit" className={primaryButton}>
-            {number === total ? "See results" : "Next"}
+            {number === total ? t.results : t.next}
           </button>
         ) : (
           <button type="submit" disabled={!canCheck} className={primaryButton}>
-            Check
+            {t.check}
           </button>
         )}
         {exercise.type === "reorder" && !checked && (
           <button type="button" disabled={placed.length === 0} onClick={() => setPlaced([])} className={secondaryButton}>
-            Reset
+            {t.reset}
           </button>
         )}
       </div>
@@ -424,7 +499,7 @@ function FillInPrompt({ prompt, input }: { prompt: string; input: React.ReactNod
   );
 }
 
-function Feedback({ result, explanation }: { result: AnswerResult; explanation: string }) {
+function Feedback({ t, result, explanation, paragraph }: { t: Strings; result: AnswerResult; explanation: string; paragraph?: number }) {
   const wrong = result.status === "incorrect";
   return (
     <div
@@ -433,25 +508,49 @@ function Feedback({ result, explanation }: { result: AnswerResult; explanation: 
       }`}
     >
       <p className="font-semibold">
-        {result.status === "correct" && "Correct!"}
+        {result.status === "correct" && t.correct}
         {result.status === "correct-accents" && (
           <>
-            Almost: watch the accents. Write: <span lang="fr">{result.expected}</span>
+            {t.accents}
+            <span lang="fr">{result.expected}</span>
           </>
         )}
         {wrong && (
           <>
-            {result.accentMismatch ? "Not quite. The accent matters here. Write: " : "Not quite. Accepted answer: "}
+            {result.accentMismatch ? t.accentMatters : t.notQuite}
             <span lang="fr">{result.expected}</span>
           </>
         )}
       </p>
       <p className="mt-1 text-[0.95rem] leading-relaxed">{explanation}</p>
+      {paragraph !== undefined && <ParagraphLink n={paragraph} />}
     </div>
   );
 }
 
-function EndScreen({ run, onRetry, onRestart }: { run: Run; onRetry: () => void; onRestart: () => void }) {
+/** "Voir le §N" (reading pages): scrolls to the paragraph and moves focus there, so keyboard and screen-reader users land on it. */
+function ParagraphLink({ n }: { n: number }) {
+  const id = paragraphAnchor(n);
+  return (
+    <a
+      href={`#${id}`}
+      lang="fr"
+      onClick={(e) => {
+        const target = document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        history.replaceState(null, "", `#${id}`);
+        target.scrollIntoView({ block: "center" });
+        target.focus({ preventScroll: true });
+      }}
+      className={`mt-2 inline-block text-sm font-medium underline underline-offset-2 hover:opacity-80 ${focusRing}`}
+    >
+      Voir le §{n}
+    </a>
+  );
+}
+
+function EndScreen({ t, run, onRetry, onRestart }: { t: Strings; run: Run; onRetry: () => void; onRestart: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const missed = run.items.filter((i) => run.results[i.exercise.id] === "incorrect");
 
@@ -462,7 +561,7 @@ function EndScreen({ run, onRetry, onRestart }: { run: Run; onRetry: () => void;
   return (
     <div>
       <h3 ref={headingRef} tabIndex={-1} className="font-serif text-2xl font-semibold outline-none">
-        {run.mode === "retry" ? "Retry finished" : "Practice finished"}
+        {run.mode === "retry" ? t.retryFinished : t.finished}
       </h3>
       <p className="mt-2 font-serif text-5xl font-semibold text-accent">
         {scoreOf(run)} / {run.items.length}
@@ -470,30 +569,31 @@ function EndScreen({ run, onRetry, onRestart }: { run: Run; onRetry: () => void;
 
       {missed.length > 0 ? (
         <>
-          <h4 className="mt-6 text-sm font-semibold">Questions you missed</h4>
+          <h4 className="mt-6 text-sm font-semibold">{t.missed}</h4>
           <ul className="mt-2 space-y-2">
             {missed.map(({ exercise }) => (
               <li key={exercise.id} className="rounded-xl border border-border bg-background px-4 py-3">
                 <p>{exercise.prompt}</p>
                 <p className="mt-0.5 text-sm text-muted">
-                  Accepted answer: <span lang="fr">{exercise.answers[0]}</span>
+                  {t.accepted}
+                  <span lang="fr">{exercise.answers[0]}</span>
                 </p>
               </li>
             ))}
           </ul>
         </>
       ) : (
-        <p className="mt-3 text-muted">You got every question right.</p>
+        <p className="mt-3 text-muted">{t.allRight}</p>
       )}
 
       <div className="mt-6 flex flex-wrap gap-3">
         {missed.length > 0 && (
           <button type="button" onClick={onRetry} className={primaryButton}>
-            Retry missed questions
+            {t.retryMissed}
           </button>
         )}
         <button type="button" onClick={onRestart} className={secondaryButton}>
-          Practice again
+          {t.again}
         </button>
       </div>
     </div>

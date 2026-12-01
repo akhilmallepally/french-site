@@ -1,0 +1,1924 @@
+===== content/reading/b1/au-cafe-de-la-reparation.mdx =====
+---
+id: "reading-b1-au-cafe-de-la-reparation"
+title: "Au café de la réparation"
+description: "A short local-paper article about a monthly event where volunteers help people mend broken objects."
+level: "B1"
+order: 2
+textType: "article"
+topic: "daily-life"
+access: "free"
+words: 357
+exercises:
+  - id: "reading-b1-au-cafe-de-la-reparation-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quand le café de la réparation est-il ouvert ?"
+    options: ["le premier samedi de chaque mois", "tous les samedis", "le premier dimanche de chaque mois"]
+    answers: ["le premier samedi de chaque mois"]
+    paragraph: 1
+    evidence: "Le premier samedi de chaque mois"
+    explanation: "§1 : « Le premier samedi de chaque mois, la salle des fêtes de Rochebrune se transforme. »"
+  - id: "reading-b1-au-cafe-de-la-reparation-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Patrick Morel a été électricien."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "un électricien à la retraite"
+    explanation: "§2 : « L'idée vient de Patrick Morel, un électricien à la retraite. »"
+  - id: "reading-b1-au-cafe-de-la-reparation-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Les bénévoles réparent les objets à la place des habitants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "Celui-ci ne répare pas à votre place"
+    explanation: "§3 : « Celui-ci ne répare pas à votre place : il vous explique ce qui ne marche pas et vous montre comment faire. »"
+  - id: "reading-b1-au-cafe-de-la-reparation-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que Nadia a fait des économies ?"
+    options: ["J'ai économisé de l'argent et j'ai appris quelque chose.", "Ici, on a changé un petit joint en vingt minutes.", "D'autres viennent surtout pour l'ambiance."]
+    answers: ["J'ai économisé de l'argent et j'ai appris quelque chose."]
+    paragraph: 5
+    evidence: "J'ai économisé de l'argent et j'ai appris quelque chose."
+    explanation: "§5 : « J'ai économisé de l'argent et j'ai appris quelque chose. »"
+  - id: "reading-b1-au-cafe-de-la-reparation-ex005"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Qu'est-ce qu'on a changé sur la machine à café de Nadia ? Un petit ___."
+    answers: ["joint"]
+    paragraph: 5
+    evidence: "on a changé un petit joint en vingt minutes"
+    explanation: "§5 : « Ici, on a changé un petit joint en vingt minutes. »"
+  - id: "reading-b1-au-cafe-de-la-reparation-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte ce que les nouveaux bénévoles devraient savoir réparer : des ___"
+    answers: ["vélos"]
+    paragraph: 6
+    evidence: "en particulier des personnes qui savent réparer des vélos"
+    explanation: "§6 : « Le café de la réparation cherche maintenant de nouveaux bénévoles, en particulier des personnes qui savent réparer des vélos. »"
+glossary:
+  - id: "reading-b1-au-cafe-de-la-reparation-g001"
+    fr: "un bénévole"
+    en: "a volunteer"
+  - id: "reading-b1-au-cafe-de-la-reparation-g002"
+    fr: "déchiré"
+    en: "torn"
+  - id: "reading-b1-au-cafe-de-la-reparation-g003"
+    fr: "jeter"
+    en: "to throw away"
+  - id: "reading-b1-au-cafe-de-la-reparation-g004"
+    fr: "une vis"
+    en: "a screw"
+  - id: "reading-b1-au-cafe-de-la-reparation-g005"
+    fr: "une couturière"
+    en: "a dressmaker"
+  - id: "reading-b1-au-cafe-de-la-reparation-g006"
+    fr: "un horloger"
+    en: "a watchmaker"
+  - id: "reading-b1-au-cafe-de-la-reparation-g007"
+    fr: "un joint"
+    en: "a seal (in a machine)"
+  - id: "reading-b1-au-cafe-de-la-reparation-g008"
+    fr: "bricoler"
+    en: "to do odd jobs, to tinker"
+---
+
+Le premier samedi de chaque mois, la salle des fêtes de Rochebrune se transforme. Sur les tables, il y a des lampes, des radios, des vélos d'enfant et des vêtements déchirés. Depuis un an, c'est là que le café de la réparation reçoit les habitants : des bénévoles les aident gratuitement à réparer leurs objets cassés au lieu de les jeter.
+
+L'idée vient de Patrick Morel, un électricien à la retraite. « Je voyais mes voisins jeter des appareils qui avaient souvent un tout petit problème, raconte-t-il. Un fil, une vis, un bouton… Je trouvais ça dommage, alors j'ai demandé à la mairie de nous prêter une salle. » Aujourd'hui, quinze bénévoles travaillent avec lui : une couturière, deux informaticiens, un ancien horloger et plusieurs bricoleurs.
+
+Le principe est simple. On arrive avec son objet, on donne son nom à l'entrée, puis on s'assoit à côté d'un bénévole. Celui-ci ne répare pas à votre place : il vous explique ce qui ne marche pas et vous montre comment faire. « Le but, c'est que les gens repartent avec un objet réparé, mais aussi avec un peu plus de confiance en eux », explique Patrick.
+
+Selon les bénévoles, beaucoup d'objets repartent réparés le jour même. Les autres ont souvent besoin d'une pièce qu'il faut commander, et leurs propriétaires reviennent le mois suivant. Les objets dont on s'occupe le plus souvent sont les petits appareils de cuisine, les lampes et les vêtements.
+
+Pour les habitants, l'intérêt est double. Nadia est venue avec sa machine à café. « Pour le magasin, elle n'était plus réparable : il fallait en acheter une nouvelle. Ici, on a changé un petit joint en vingt minutes. J'ai économisé de l'argent et j'ai appris quelque chose. » D'autres viennent surtout pour l'ambiance : on boit un café, on parle, on rencontre des voisins qu'on ne connaissait pas.
+
+Le café de la réparation cherche maintenant de nouveaux bénévoles, en particulier des personnes qui savent réparer des vélos. Pas besoin d'être un expert : il suffit d'aimer bricoler et d'avoir de la patience.
+
+===== content/reading/b1/des-nouvelles-de-vaulnay.mdx =====
+---
+id: "reading-b1-des-nouvelles-de-vaulnay"
+title: "Des nouvelles de Vaulnay"
+description: "A long email to a friend about the first six months of a couple's new life in the countryside."
+level: "B1"
+order: 5
+textType: "email"
+topic: "city-and-village-life"
+access: "premium"
+words: 397
+exercises:
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Depuis combien de temps Camille habite-t-elle à la campagne ?"
+    options: ["trois mois", "six mois", "un an"]
+    answers: ["six mois"]
+    paragraph: 2
+    evidence: "ça fait maintenant six mois que nous avons quitté la ville"
+    explanation: "§2 : « Ça fait maintenant six mois que nous avons quitté la ville pour Vaulnay. »"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Au début, le silence de la nuit gênait Camille."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "j'avais du mal à supporter le silence de la nuit"
+    explanation: "§3 : « Moi qui n'avais jamais vécu ailleurs qu'en ville, j'avais du mal à supporter le silence de la nuit. »"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex003"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que Camille et ses voisins s'aident les uns les autres ?"
+    options: ["Nous échangeons régulièrement des services.", "La ferme d'à côté nous a apporté des œufs.", "En ville, je ne connaissais même pas le nom de mes voisins."]
+    answers: ["Nous échangeons régulièrement des services."]
+    paragraph: 4
+    evidence: "nous échangeons régulièrement des services"
+    explanation: "§4 : « Depuis, nous échangeons régulièrement des services : je les aide avec leur site internet, et ils nous prêtent leur remorque […]. »"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Hélène a des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Hélène a des enfants."
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex005"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Le médecin le plus proche est à ___ kilomètres."
+    answers: ["quinze", "15"]
+    paragraph: 6
+    evidence: "Le médecin le plus proche est à quinze kilomètres"
+    explanation: "§6 : « Le médecin le plus proche est à quinze kilomètres. »"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Pendant le trajet en train, Camille en profite pour ___."
+    answers: ["lire"]
+    paragraph: 5
+    evidence: "j'en profite pour lire"
+    explanation: "§5 : « Le trajet dure une heure et quart, mais j'en profite pour lire, ce que je ne faisais plus depuis des années. »"
+glossary:
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g001"
+    fr: "est tombé en panne"
+    en: "broke down (tomber en panne)"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g002"
+    fr: "j'avais du mal à"
+    en: "I found it hard to (avoir du mal à)"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g003"
+    fr: "au moindre bruit"
+    en: "at the slightest noise"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g004"
+    fr: "une remorque"
+    en: "a trailer"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g005"
+    fr: "le palier"
+    en: "the landing (on a staircase)"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g006"
+    fr: "le trajet"
+    en: "the journey (to work)"
+  - id: "reading-b1-des-nouvelles-de-vaulnay-g007"
+    fr: "on se baigne"
+    en: "people swim (se baigner)"
+---
+
+Salut Hélène,
+
+Ça fait une éternité que je ne t'ai pas écrit, et je suis vraiment désolée ! Dans ton dernier message, tu me demandais comment se passait notre nouvelle vie à la campagne. Eh bien, ça fait maintenant six mois que nous avons quitté la ville pour Vaulnay, et je peux enfin te répondre honnêtement.
+
+Je ne vais pas te mentir : les débuts ont été difficiles. La maison dont nous étions tombés amoureux en été était beaucoup moins charmante en novembre ! Le chauffage est tombé en panne deux fois, et il a fallu que Romain apprenne à couper du bois en quelques jours. Moi qui n'avais jamais vécu ailleurs qu'en ville, j'avais du mal à supporter le silence de la nuit. Je me réveillais au moindre bruit.
+
+Et puis, petit à petit, les choses ont changé. Ce qui m'a le plus aidée, ce sont les voisins. Le premier mois, la ferme d'à côté nous a apporté des œufs et un pot de confiture. Depuis, nous échangeons régulièrement des services : je les aide avec leur site internet, et ils nous prêtent leur remorque ou nous donnent des conseils pour le jardin. En ville, je ne connaissais même pas le nom de mes voisins de palier !
+
+Pour le travail, ça se passe mieux que prévu. Je travaille de la maison trois jours par semaine, et les autres jours, je prends le train pour aller au bureau. Le trajet dure une heure et quart, mais j'en profite pour lire, ce que je ne faisais plus depuis des années. Romain, lui, a trouvé un poste dans un collège à vingt minutes d'ici. Il y va à vélo quand il fait beau.
+
+Bien sûr, tout n'est pas parfait. Le médecin le plus proche est à quinze kilomètres, la boulangerie du village a fermé l'année dernière, et sans voiture, on ne peut presque rien faire. Si nous avions des enfants, je crois que ce serait plus compliqué. Mais pour l'instant, je ne regrette rien.
+
+Alors, il faut absolument que tu viennes nous voir cet été ! Nous avons enfin une chambre d'amis, et je voudrais que tu découvres le marché du samedi et la rivière où l'on se baigne quand il fait chaud. Dis-moi quand tu es libre, et je viendrai te chercher à la gare.
+
+Je t'embrasse,
+
+Camille
+
+===== content/reading/b1/les-cles-oubliees.mdx =====
+---
+id: "reading-b1-les-cles-oubliees"
+title: "Les clés oubliées"
+description: "A short story about a young man locked out of his flat and the neighbour he had never really talked to."
+level: "B1"
+order: 4
+textType: "story"
+topic: "home-and-neighbours"
+access: "premium"
+words: 395
+exercises:
+  - id: "reading-b1-les-cles-oubliees-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où étaient probablement les clés de Thibault ?"
+    options: ["sur la table de la cuisine", "dans son sac à dos", "chez Anaïs"]
+    answers: ["sur la table de la cuisine"]
+    paragraph: 1
+    evidence: "Il les avait sûrement oubliées sur la table de la cuisine"
+    explanation: "§1 : « Il les avait sûrement oubliées sur la table de la cuisine en partant. »"
+  - id: "reading-b1-les-cles-oubliees-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Ce jour-là, Anaïs ne pouvait pas aider Thibault."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "elle était partie chez ses parents pour le week-end et ne rentrerait que le lundi soir"
+    explanation: "§2 : « Malheureusement, elle était partie chez ses parents pour le week-end et ne rentrerait que le lundi soir. »"
+  - id: "reading-b1-les-cles-oubliees-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Avant ce dimanche, Thibault et Monsieur Ferrand parlaient souvent ensemble."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "ils ne s'étaient jamais vraiment parlé"
+    explanation: "§3 : « Ils habitaient sur le même palier depuis trois ans, mais ils ne s'étaient jamais vraiment parlé. »"
+  - id: "reading-b1-les-cles-oubliees-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que Thibault savait déjà jouer aux échecs ?"
+    options: ["Il avait appris à jouer avec son grand-père quand il était enfant.", "Ils ont joué tout l'après-midi.", "Sur une petite table, il y avait un jeu d'échecs."]
+    answers: ["Il avait appris à jouer avec son grand-père quand il était enfant."]
+    paragraph: 5
+    evidence: "Il avait appris à jouer avec son grand-père quand il était enfant"
+    explanation: "§5 : « Il avait appris à jouer avec son grand-père quand il était enfant. »"
+  - id: "reading-b1-les-cles-oubliees-ex005"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Monsieur Ferrand a gagné ___ parties."
+    answers: ["trois", "3"]
+    paragraph: 6
+    evidence: "Monsieur Ferrand a gagné trois parties"
+    explanation: "§6 : « Monsieur Ferrand a gagné trois parties, Thibault une seule. »"
+  - id: "reading-b1-les-cles-oubliees-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le métier de la personne qui ouvre les portes quand on n'a pas de clé : un ___"
+    answers: ["serrurier"]
+    paragraph: 2
+    evidence: "Le serrurier qu'il a trouvé sur Internet"
+    explanation: "§2 : « Le serrurier qu'il a trouvé sur Internet demandait cent cinquante euros pour venir un dimanche. »"
+glossary:
+  - id: "reading-b1-les-cles-oubliees-g001"
+    fr: "chargé"
+    en: "loaded, full"
+  - id: "reading-b1-les-cles-oubliees-g002"
+    fr: "il a fouillé"
+    en: "he searched"
+  - id: "reading-b1-les-cles-oubliees-g003"
+    fr: "un double des clés"
+    en: "a spare set of keys"
+  - id: "reading-b1-les-cles-oubliees-g004"
+    fr: "découragé"
+    en: "disheartened"
+  - id: "reading-b1-les-cles-oubliees-g005"
+    fr: "le palier"
+    en: "the landing (on a staircase)"
+  - id: "reading-b1-les-cles-oubliees-g006"
+    fr: "les échecs"
+    en: "chess"
+  - id: "reading-b1-les-cles-oubliees-g007"
+    fr: "une partie"
+    en: "a game (of chess, cards…)"
+---
+
+Ce dimanche-là, Thibault rentrait du marché, les bras chargés de sacs, quand il s'est rendu compte qu'il n'avait pas ses clés. Il a fouillé ses poches, puis son sac à dos : rien. Il les avait sûrement oubliées sur la table de la cuisine en partant, comme cela lui était déjà arrivé deux fois depuis le début de l'année.
+
+Il a d'abord appelé sa colocataire, Anaïs, qui avait un double des clés. Malheureusement, elle était partie chez ses parents pour le week-end et ne rentrerait que le lundi soir. Le serrurier qu'il a trouvé sur Internet demandait cent cinquante euros pour venir un dimanche. Thibault a raccroché, découragé, et s'est assis sur les marches de l'escalier.
+
+À ce moment-là, la porte d'en face s'est ouverte. Monsieur Ferrand, le voisin du deuxième, est sorti avec son chien. Ils habitaient sur le même palier depuis trois ans, mais ils ne s'étaient jamais vraiment parlé : un bonjour dans l'escalier, rien de plus. Thibault le trouvait plutôt froid.
+
+« Vous avez oublié vos clés ? a demandé le vieil homme en voyant les sacs. Entrez donc chez moi, vous n'allez pas attendre dans le couloir. » Thibault a hésité, puis il a accepté. L'appartement de Monsieur Ferrand était plein de livres et de photos en noir et blanc. Sur une petite table, près de la fenêtre, il y avait un jeu d'échecs avec une partie commencée.
+
+« Vous jouez ? » a demandé Thibault. Il avait appris à jouer avec son grand-père quand il était enfant, mais il n'avait pas touché une pièce depuis des années. Le vieil homme a souri pour la première fois. « Avant, je jouais avec ma femme tous les soirs. Maintenant, je joue contre moi-même, et je gagne toujours ! »
+
+Ils ont joué tout l'après-midi. Monsieur Ferrand a gagné trois parties, Thibault une seule. Vers dix-huit heures, le voisin a eu une idée : son neveu, qui avait été serrurier pendant quarante ans, habitait à deux rues de là. Une heure plus tard, la porte de Thibault était ouverte, et le neveu n'avait rien voulu accepter en échange.
+
+Depuis, Thibault frappe à la porte d'en face tous les dimanches après le marché. Et il a laissé un double de ses clés chez Monsieur Ferrand. On ne sait jamais.
+
+===== content/reading/b1/une-commande-incomplete.mdx =====
+---
+id: "reading-b1-une-commande-incomplete"
+title: "Une commande incomplète"
+description: "A formal email complaining about a garden furniture delivery that arrived damaged and incomplete."
+level: "B1"
+order: 1
+textType: "email"
+topic: "shopping"
+access: "free"
+words: 351
+exercises:
+  - id: "reading-b1-une-commande-incomplete-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Claire a commandé ?"
+    options: ["une table et quatre chaises", "une table et trois chaises", "quatre chaises seulement"]
+    answers: ["une table et quatre chaises"]
+    paragraph: 2
+    evidence: "une table de jardin en bois et quatre chaises assorties"
+    explanation: "§2 : « une table de jardin en bois et quatre chaises assorties »"
+  - id: "reading-b1-une-commande-incomplete-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Claire a vérifié le contenu des cartons devant le livreur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "je n'avais pas pu vérifier le contenu devant lui"
+    explanation: "§3 : « Comme le livreur était pressé, je n'avais pas pu vérifier le contenu devant lui. »"
+  - id: "reading-b1-une-commande-incomplete-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Claire a déjà commandé sur ce site avant cette commande."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Claire avait déjà commandé sur ce site."
+  - id: "reading-b1-une-commande-incomplete-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que le colis a été abîmé pendant le transport ?"
+    options: ["Le carton était abîmé sur le côté.", "Le livreur est venu le 9 mars, comme prévu.", "Il n'y avait que trois chaises au lieu de quatre."]
+    answers: ["Le carton était abîmé sur le côté."]
+    paragraph: 3
+    evidence: "le carton était abîmé sur le côté, ce qui montre que le colis avait été mal protégé pendant le transport"
+    explanation: "§3 : « Le carton était abîmé sur le côté, ce qui montre que le colis avait été mal protégé pendant le transport. »"
+  - id: "reading-b1-une-commande-incomplete-ex005"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Claire a essayé d'appeler le service client ___ fois."
+    answers: ["trois", "3"]
+    paragraph: 4
+    evidence: "à trois reprises"
+    explanation: "§4 : « J'ai essayé de joindre votre service client par téléphone à trois reprises. »"
+  - id: "reading-b1-une-commande-incomplete-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne l'argent rendu au client : le ___"
+    answers: ["remboursement"]
+    paragraph: 7
+    evidence: "je demanderai le remboursement complet de ma commande"
+    explanation: "§7 : « Sans réponse de votre part, je demanderai le remboursement complet de ma commande. »"
+glossary:
+  - id: "reading-b1-une-commande-incomplete-g001"
+    fr: "assorti"
+    en: "matching"
+  - id: "reading-b1-une-commande-incomplete-g002"
+    fr: "le livreur"
+    en: "the delivery driver"
+  - id: "reading-b1-une-commande-incomplete-g003"
+    fr: "j'ai constaté"
+    en: "I noticed, I found"
+  - id: "reading-b1-une-commande-incomplete-g004"
+    fr: "abîmé"
+    en: "damaged"
+  - id: "reading-b1-une-commande-incomplete-g005"
+    fr: "le colis"
+    en: "the parcel"
+  - id: "reading-b1-une-commande-incomplete-g006"
+    fr: "à trois reprises"
+    en: "three times, on three occasions"
+---
+
+Madame, Monsieur,
+
+Je vous écris au sujet de la commande que j'ai passée sur votre site le 2 mars : une table de jardin en bois et quatre chaises assorties. J'avais choisi la livraison à domicile, et le livreur est venu le 9 mars, comme prévu.
+
+Malheureusement, quand j'ai ouvert les cartons, j'ai constaté plusieurs problèmes. D'abord, il n'y avait que trois chaises au lieu de quatre. Ensuite, un des pieds de la table était cassé : le carton était abîmé sur le côté, ce qui montre que le colis avait été mal protégé pendant le transport. Comme le livreur était pressé, je n'avais pas pu vérifier le contenu devant lui.
+
+J'ai essayé de joindre votre service client par téléphone à trois reprises, le 10 et le 11 mars, alors que votre site promet une réponse en moins de cinq minutes. À chaque fois, j'ai attendu plus de vingt minutes sans obtenir de réponse, puis la communication a été coupée. C'est pourquoi je vous écris aujourd'hui.
+
+Je vous demande donc de m'envoyer la quatrième chaise et un nouveau pied de table, ou une nouvelle table si la réparation n'est pas possible. Je souhaiterais aussi que votre livreur reprenne la table abîmée, car je n'ai pas de voiture pour la rapporter en magasin. Je joins à ce courriel trois photos du carton et du pied cassé, ainsi que ma facture.
+
+Si la chaise manquante n'est plus disponible, je préférerais que vous me remboursiez son prix plutôt que de recevoir un autre modèle, car je voudrais garder quatre chaises identiques. J'avais commandé ces meubles pour l'anniversaire de mon père, que nous fêterons dans mon jardin le 6 avril. Il est donc important pour moi de tout recevoir avant cette date.
+
+J'aimerais recevoir votre réponse dans les quinze jours. Sans réponse de votre part, je demanderai le remboursement complet de ma commande. Je reste bien sûr disponible si vous avez besoin d'autres informations.
+
+Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+Claire Fontanel
+
+===== content/reading/b1/une-nuit-avec-une-boulangere.mdx =====
+---
+id: "reading-b1-une-nuit-avec-une-boulangere"
+title: "Une nuit avec une boulangère"
+description: "An interview with a baker who left an office job to make bread through the night."
+level: "B1"
+order: 3
+textType: "interview"
+topic: "work-habits"
+access: "premium"
+words: 390
+exercises:
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. À quelle heure Élodie se lève-t-elle ?"
+    options: ["à deux heures et quart", "à deux heures et demie", "à six heures et demie"]
+    answers: ["à deux heures et quart"]
+    paragraph: 2
+    evidence: "Je me lève à deux heures et quart"
+    explanation: "§2 : « Je me lève à deux heures et quart, et je suis au fournil à deux heures et demie. »"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Avant d'être boulangère, Élodie travaillait dans une banque."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "Pendant dix ans, j'ai travaillé dans une banque."
+    explanation: "§3 : « Pendant dix ans, j'ai travaillé dans une banque. »"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Élodie emmène ses enfants à l'école tous les matins."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "je regrette parfois de ne pas être là le matin pour les emmener à l'école"
+    explanation: "§4 : « Je regrette parfois de ne pas être là le matin pour les emmener à l'école. »"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le mari d'Élodie travaille aussi à la boulangerie."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas où travaille le mari d'Élodie."
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne la pièce où l'on fait le pain : le ___"
+    answers: ["fournil"]
+    paragraph: 2
+    evidence: "je suis au fournil à deux heures et demie"
+    explanation: "§2 : « Je me lève à deux heures et quart, et je suis au fournil à deux heures et demie. »"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Selon Élodie, avant de tout quitter, il faut faire un ___ dans une boulangerie."
+    answers: ["stage"]
+    paragraph: 6
+    evidence: "de faire un stage dans une boulangerie avant de tout quitter"
+    explanation: "§6 : « D'abord, de faire un stage dans une boulangerie avant de tout quitter. »"
+glossary:
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g001"
+    fr: "une fournée"
+    en: "a batch (of bread)"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g002"
+    fr: "je m'ennuyais"
+    en: "I was bored (s'ennuyer)"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g003"
+    fr: "j'ai racheté"
+    en: "I bought (a business) from someone (racheter)"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g004"
+    fr: "les jours fériés"
+    en: "public holidays"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g005"
+    fr: "par cœur"
+    en: "by heart"
+  - id: "reading-b1-une-nuit-avec-une-boulangere-g006"
+    fr: "se lancer"
+    en: "to take the plunge, to start out"
+---
+
+Depuis huit ans, Élodie Marchal tient la boulangerie du quartier de la Gare, à Montrivel. Sa journée commence quand celle de la plupart des gens se termine. Nous l'avons rencontrée un mardi, à trois heures du matin, entre deux fournées.
+
+**À quelle heure commence votre journée ?** Je me lève à deux heures et quart, et je suis au fournil à deux heures et demie. Il faut que la première fournée de baguettes soit prête à six heures et demie, quand on ouvre la boutique. Le soir, je me couche vers dix-neuf heures. Mes amis trouvent ça fou, mais mon corps s'y est habitué.
+
+**Pourquoi avez-vous choisi ce métier ?** Pendant dix ans, j'ai travaillé dans une banque. J'avais un bon salaire, mais je m'ennuyais. Le week-end, je faisais du pain chez moi pour me détendre. Un jour, mon mari m'a dit : « Puisque ça te rend si heureuse, pourquoi tu n'en fais pas ton métier ? » J'ai repris des études à trente-cinq ans, et deux ans plus tard, j'ai racheté cette boulangerie à un boulanger qui partait à la retraite.
+
+**Qu'est-ce qui est le plus difficile ?** La fatigue, sans hésiter. Le métier est physique : on porte des sacs de farine très lourds, on a chaud près du four… Et puis, on travaille quand les autres se reposent : le week-end, les jours fériés. J'ai deux enfants, et je regrette parfois de ne pas être là le matin pour les emmener à l'école. Heureusement, je suis toujours à la maison quand ils rentrent.
+
+**Et qu'est-ce que vous préférez ?** Le moment où j'ouvre la porte du four et où l'odeur du pain chaud remplit la boutique. Après huit ans, ça me fait toujours le même effet. J'aime aussi le contact avec les clients. Certains viennent tous les jours depuis que j'ai ouvert, et je connais leur commande par cœur.
+
+**Quels conseils donneriez-vous à quelqu'un qui voudrait se lancer ?** D'abord, de faire un stage dans une boulangerie avant de tout quitter, pour voir si le rythme lui convient. Ensuite, de ne pas avoir peur de recommencer à zéro. Si j'avais peur du changement, je travaillerais encore dans un bureau. Je serais sans doute moins fatiguée, mais beaucoup moins heureuse !
+
+===== content/reading/b2/en-ville-le-velo-n-a-pas-toujours-raison.mdx =====
+---
+id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison"
+title: "En ville, le vélo n'a pas toujours raison"
+description: "An opinion piece by a cyclist who weighs up bike and car in town and argues for choosing by the journey."
+level: "B2"
+order: 2
+textType: "opinion"
+topic: "transport"
+access: "free"
+words: 527
+exercises:
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quelle est la position de l'auteur ?"
+    options: ["Il faut choisir le moyen de transport selon le trajet.", "Il faut interdire la voiture en ville.", "Le vélo est toujours le meilleur choix."]
+    answers: ["Il faut choisir le moyen de transport selon le trajet."]
+    paragraph: 5
+    evidence: "la vraie question n'est pas « vélo ou voiture ? », mais « quel moyen de transport pour quel trajet ? »"
+    explanation: "§5 : « Je crois que la vraie question n'est pas « vélo ou voiture ? », mais « quel moyen de transport pour quel trajet ? ». »"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'auteur ne conduit plus jamais de voiture."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 5
+    evidence: "je n'ai pas renoncé à en conduire une"
+    explanation: "§5 : « Je n'ai pas renoncé à en conduire une : j'en loue une quelques week-ends par an. »"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'auteur a des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si l'auteur a des enfants."
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que le vélo remplace une activité sportive pour l'auteur ?"
+    options: ["Mes vingt minutes de trajet quotidien remplacent la salle de sport.", "Il est souvent plus rapide que la voiture.", "Le vélo exige une certaine forme physique."]
+    answers: ["Mes vingt minutes de trajet quotidien remplacent la salle de sport."]
+    paragraph: 2
+    evidence: "mes vingt minutes de trajet quotidien remplacent la salle de sport"
+    explanation: "§2 : « Mes vingt minutes de trajet quotidien remplacent la salle de sport que je n'ai jamais eu le courage de fréquenter. »"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne le partage de voitures entre plusieurs utilisateurs : l'___"
+    answers: ["autopartage"]
+    paragraph: 5
+    evidence: "je fais partie d'un service d'autopartage"
+    explanation: "§5 : « Je fais partie d'un service d'autopartage pour les rares fois où j'en ai besoin en ville. »"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Pour la voisine, renoncer à sa voiture, ce serait perdre son ___."
+    answers: ["emploi"]
+    paragraph: 4
+    evidence: "ce serait tout simplement perdre son emploi"
+    explanation: "§4 : « Pour elle, renoncer à sa voiture ne serait pas un choix de vie, ce serait tout simplement perdre son emploi. »"
+glossary:
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g001"
+    fr: "à force d'opposer"
+    en: "by constantly setting against (à force de)"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g002"
+    fr: "les embouteillages"
+    en: "traffic jams"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g003"
+    fr: "le stationnement"
+    en: "parking"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g004"
+    fr: "se prête mal"
+    en: "isn't well suited (se prêter à)"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g005"
+    fr: "les pistes cyclables"
+    en: "cycle lanes"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g006"
+    fr: "fiables"
+    en: "reliable"
+  - id: "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-g007"
+    fr: "à proximité"
+    en: "nearby"
+---
+
+Depuis que j'ai vendu ma voiture, il y a trois ans, on me demande souvent si je le regrette. On s'attend à ce que je réponde avec l'enthousiasme du converti : le vélo, c'est la liberté, la santé, les économies. Tout cela est vrai, et pourtant ma réponse est plus nuancée. Car à force d'opposer les cyclistes aux automobilistes, comme s'il s'agissait de deux équipes rivales, on oublie que la plupart d'entre nous sont un peu des deux.
+
+Commençons par les arguments en faveur du vélo, qui sont nombreux. En ville, sur des trajets de moins de cinq kilomètres, il est souvent plus rapide que la voiture, puisqu'il ne connaît ni les embouteillages ni la recherche interminable d'une place de stationnement. Il ne fait presque pas de bruit, ne prend guère de place et coûte peu en entretien, et il permet de faire de l'exercice sans y consacrer de temps supplémentaire : mes vingt minutes de trajet quotidien remplacent la salle de sport que je n'ai jamais eu le courage de fréquenter. Enfin, il y a ce plaisir difficile à mesurer de traverser la ville le matin, quand les rues sont encore calmes.
+
+Mais il serait malhonnête de passer sous silence les inconvénients. Le vélo exige une certaine forme physique, et tout le monde ne peut pas pédaler une demi-heure sous la pluie de novembre. Il se prête mal au transport d'un enfant malade, d'une machine à laver ou des courses d'une famille de cinq personnes. Et dans certains quartiers, où les pistes cyclables s'arrêtent brusquement au milieu d'un carrefour, rouler à vélo demande plus de courage que de bon sens.
+
+Quant à la voiture, elle a mauvaise réputation, mais elle rend des services que rien ne remplace tout à fait. Ma voisine, qui habite à la campagne et travaille de nuit dans un hôpital, n'a ni bus ni train à l'heure où elle commence. Pour elle, renoncer à sa voiture ne serait pas un choix de vie, ce serait tout simplement perdre son emploi. Il en va de même pour bien des artisans, qui transportent leurs outils d'un chantier à l'autre, ou pour les personnes âgées, pour qui quelques centaines de mètres à pied représentent déjà un effort.
+
+Alors, que faire ? Je crois que la vraie question n'est pas « vélo ou voiture ? », mais « quel moyen de transport pour quel trajet ? ». Depuis que j'ai vendu ma voiture, je n'ai pas renoncé à en conduire une : j'en loue une quelques week-ends par an pour partir en vacances, et je fais partie d'un service d'autopartage pour les rares fois où j'en ai besoin en ville. Le reste du temps, je pédale, je marche ou je prends le tram.
+
+Bien sûr, cette souplesse n'est pas possible partout. Elle suppose des transports en commun fiables, des pistes cyclables sûres et des voitures à louer à proximité. Mais c'est peut-être là que devrait porter la discussion : moins sur ce que chacun doit abandonner que sur ce qu'on peut lui proposer.
+
+===== content/reading/b2/le-carnet-bleu.mdx =====
+---
+id: "reading-b2-le-carnet-bleu"
+title: "Le carnet bleu"
+description: "A story about a notebook found at a flea market and the reunion it makes possible."
+level: "B2"
+order: 5
+textType: "story"
+topic: "daily-life"
+access: "premium"
+words: 573
+exercises:
+  - id: "reading-b2-le-carnet-bleu-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Combien Inès a-t-elle payé le carnet ?"
+    options: ["deux euros", "vingt euros", "rien"]
+    answers: ["deux euros"]
+    paragraph: 2
+    evidence: "Inès l'a acheté pour deux euros"
+    explanation: "§2 : « Inès l'a acheté pour deux euros, sans trop savoir pourquoi. »"
+  - id: "reading-b2-le-carnet-bleu-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Madeleine avait été institutrice."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "Elle avait été institutrice dans un village de montagne"
+    explanation: "§3 : « Elle avait été institutrice dans un village de montagne, puis à Valmorin. »"
+  - id: "reading-b2-le-carnet-bleu-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Madeleine connaissait l'adresse de sa sœur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "je ne sais même pas où elle habite"
+    explanation: "§4 : « Je voudrais lui écrire, mais je ne sais même pas où elle habite. »"
+  - id: "reading-b2-le-carnet-bleu-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre qu'Inès a hésité avant de téléphoner ?"
+    options: ["De quel droit allait-elle se mêler de l'histoire d'une famille qu'elle ne connaissait pas ?", "Le lendemain, elle a commencé ses recherches.", "Inès a refermé le carnet et n'a pas dormi de la nuit."]
+    answers: ["De quel droit allait-elle se mêler de l'histoire d'une famille qu'elle ne connaissait pas ?"]
+    paragraph: 5
+    evidence: "de quel droit allait-elle se mêler de l'histoire d'une famille qu'elle ne connaissait pas ?"
+    explanation: "§5 : « Elle a hésité pendant plusieurs jours : de quel droit allait-elle se mêler de l'histoire d'une famille qu'elle ne connaissait pas ? »"
+  - id: "reading-b2-le-carnet-bleu-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Odette avait des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Odette avait des enfants."
+  - id: "reading-b2-le-carnet-bleu-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Pendant combien de mois Inès est-elle revenue chaque dimanche ? ___"
+    answers: ["deux", "2"]
+    paragraph: 7
+    evidence: "Inès est revenue chaque dimanche pendant deux mois."
+    explanation: "§7 : « Inès est revenue chaque dimanche pendant deux mois. »"
+glossary:
+  - id: "reading-b2-le-carnet-bleu-g001"
+    fr: "flâner"
+    en: "to wander, to browse"
+  - id: "reading-b2-le-carnet-bleu-g002"
+    fr: "le marché aux puces"
+    en: "the flea market"
+  - id: "reading-b2-le-carnet-bleu-g003"
+    fr: "ébréchée"
+    en: "chipped"
+  - id: "reading-b2-le-carnet-bleu-g004"
+    fr: "l'étal"
+    en: "the (market) stall"
+  - id: "reading-b2-le-carnet-bleu-g005"
+    fr: "penchée"
+    en: "slanting"
+  - id: "reading-b2-le-carnet-bleu-g006"
+    fr: "s'était brouillée"
+    en: "had fallen out (se brouiller)"
+  - id: "reading-b2-le-carnet-bleu-g007"
+    fr: "se mêler de"
+    en: "to interfere in"
+  - id: "reading-b2-le-carnet-bleu-g008"
+    fr: "aveugle"
+    en: "blind"
+---
+
+Le samedi matin, Inès avait pris l'habitude de flâner au marché aux puces de la place du Vieux-Marché. Elle n'y cherchait rien de précis : un vieux livre, une tasse ébréchée, une carte postale dont le timbre l'amusait. Ce jour-là, pourtant, c'est un carnet qui a attiré son attention.
+
+Il était coincé entre deux piles de magazines, sur l'étal d'un vendeur qui vidait, disait-il, la maison d'une dame morte l'hiver précédent. La couverture en tissu bleu était usée aux coins. À l'intérieur, une écriture fine et penchée remplissait chaque page : des recettes, des listes de courses, des adresses, mais aussi de courts textes datés, comme un journal tenu de temps en temps pendant plus de quarante ans. Inès l'a acheté pour deux euros, sans trop savoir pourquoi.
+
+Le soir même, elle a commencé à le lire. Celle qui l'avait écrit s'appelait Madeleine. Elle avait été institutrice dans un village de montagne, puis à Valmorin, où elle s'était installée après son mariage. Elle notait les petites choses de la vie avec un humour discret : le jour où la neige avait bloqué l'école pendant une semaine, la gourmandise de son chat, la première fois qu'elle avait vu la mer, à cinquante-deux ans. Au fil des pages, Inès avait l'impression de faire la connaissance d'une amie.
+
+Une page, pourtant, l'a troublée plus que les autres. Madeleine y racontait qu'elle s'était brouillée avec sa sœur cadette, Odette, pour une histoire d'héritage dont elle ne donnait pas les détails. « Trente ans que nous ne nous parlons plus, écrivait-elle. Je voudrais lui écrire, mais je ne sais même pas où elle habite. Si un jour quelqu'un lit ces lignes, qu'il lui dise que je ne lui en ai jamais vraiment voulu. »
+
+Inès a refermé le carnet et n'a pas dormi de la nuit. Le lendemain, elle a commencé ses recherches. Grâce au nom de famille noté sur la première page et à quelques adresses du carnet, elle a fini par trouver, dans un annuaire en ligne, une certaine Odette Ravel qui vivait dans une maison de retraite à une centaine de kilomètres. Elle a hésité pendant plusieurs jours : de quel droit allait-elle se mêler de l'histoire d'une famille qu'elle ne connaissait pas ? Puis elle a téléphoné.
+
+La directrice de la maison de retraite l'a écoutée avec attention, puis lui a proposé de venir. Odette avait quatre-vingt-onze ans. Elle était presque aveugle, mais elle avait gardé une voix claire et un regard vif. Sur la table de nuit, Inès a remarqué une photographie en noir et blanc : deux petites filles en robe claire, assises sur un muret, qui se tenaient par la main. Quand Inès lui a lu la page, elle n'a rien dit pendant un long moment. Puis elle a demandé qu'on lui lise tout le carnet, depuis le début.
+
+Inès est revenue chaque dimanche pendant deux mois. Les infirmières s'étaient habituées à la voir arriver avec le carnet sous le bras. Page après page, Odette retrouvait sa sœur, riait, corrigeait parfois une date, ajoutait un détail que Madeleine avait oublié. Le dernier dimanche, quand elles ont eu fini, elle a pris la main d'Inès et lui a dit : « Gardez-le. Maintenant, vous la connaissez presque aussi bien que moi. »
+
+===== content/reading/b2/le-grand-retour-des-jeux-de-societe.mdx =====
+---
+id: "reading-b2-le-grand-retour-des-jeux-de-societe"
+title: "Le grand retour des jeux de société"
+description: "A local-paper article about the new popularity of board games, from a games bar to a games library."
+level: "B2"
+order: 1
+textType: "article"
+topic: "culture-and-leisure"
+access: "free"
+words: 501
+exercises:
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Selon Julie Arnaud, les clients viennent jouer parce qu'ils…"
+    options: ["veulent passer du temps ensemble, loin des écrans", "veulent gagner de l'argent", "n'ont pas de jeux chez eux"]
+    answers: ["veulent passer du temps ensemble, loin des écrans"]
+    paragraph: 2
+    evidence: "Le soir, les gens ont envie de se retrouver autour d'une table, de se regarder dans les yeux et de rire ensemble."
+    explanation: "§2 : « Le soir, les gens ont envie de se retrouver autour d'une table, de se regarder dans les yeux et de rire ensemble. »"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le vendredi soir, on trouve facilement une table sans réserver."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 1
+    evidence: "il faut réserver plusieurs jours à l'avance pour obtenir une table"
+    explanation: "§1 : « Le vendredi soir, il faut réserver plusieurs jours à l'avance pour obtenir une table. »"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le bar emploie des personnes qui expliquent les règles des jeux."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 4
+    evidence: "le bar emploie deux « animateurs » qui expliquent les règles"
+    explanation: "§4 : « Le bar emploie deux animateurs qui expliquent les règles et conseillent chaque table selon ses goûts. »"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le bar vend aussi des jeux à emporter."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si le bar vend des jeux."
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne une bibliothèque où l'on emprunte des jeux : une ___"
+    answers: ["ludothèque"]
+    paragraph: 6
+    evidence: "C'est d'ailleurs l'une des raisons du succès des ludothèques, ces bibliothèques de jeux"
+    explanation: "§6 : « les ludothèques, ces bibliothèques de jeux où l'on peut emprunter une boîte pour une semaine »"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Dans un jeu coopératif, tous les joueurs gagnent ou perdent ___."
+    answers: ["ensemble"]
+    paragraph: 3
+    evidence: "dans lesquels tous les joueurs gagnent ou perdent ensemble"
+    explanation: "§3 : « des jeux coopératifs, dans lesquels tous les joueurs gagnent ou perdent ensemble »"
+glossary:
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g001"
+    fr: "prendre la poussière"
+    en: "to gather dust"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g002"
+    fr: "un regain d'intérêt"
+    en: "renewed interest"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g003"
+    fr: "ne désemplit pas"
+    en: "is never empty, is always busy"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g004"
+    fr: "un pot de départ"
+    en: "leaving drinks (for a colleague)"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g005"
+    fr: "n'est pas donné"
+    en: "isn't cheap"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g006"
+    fr: "cet engouement"
+    en: "this craze"
+  - id: "reading-b2-le-grand-retour-des-jeux-de-societe-g007"
+    fr: "pour de vrai"
+    en: "for real, in person"
+---
+
+Il y a encore quelques années, on les croyait condamnés à prendre la poussière au fond des placards, entre un vieux puzzle et une boîte de dominos incomplète. Pourtant, les jeux de société connaissent aujourd'hui un véritable regain d'intérêt. À Valmorin, un bar à jeux a ouvert ses portes il y a deux ans, et il ne désemplit pas : le vendredi soir, il faut réserver plusieurs jours à l'avance pour obtenir une table.
+
+Comment expliquer ce succès ? Pour Julie Arnaud, qui a fondé l'établissement avec son frère, la réponse tient en un mot : les écrans. « Nous passons nos journées devant un ordinateur ou un téléphone. Le soir, les gens ont envie de se retrouver autour d'une table, de se regarder dans les yeux et de rire ensemble. Un jeu de société, c'est un prétexte pour passer du temps avec les autres sans être interrompu par une notification. »
+
+Le public, lui, est bien plus varié qu'on pourrait le croire. On y croise des étudiants qui viennent après les cours, des familles le dimanche après-midi, mais aussi des collègues de bureau qui organisent leur pot de départ autour d'une partie. Les plus âgés redécouvrent les classiques de leur enfance, tandis que les plus jeunes se passionnent pour les jeux coopératifs, dans lesquels tous les joueurs gagnent ou perdent ensemble.
+
+Car l'offre a beaucoup changé. Les éditeurs proposent désormais des centaines de nouveautés chaque année : jeux d'enquête, jeux de stratégie, jeux d'ambiance où il faut faire deviner un mot en le mimant… Certains se jouent en vingt minutes, d'autres en plusieurs soirées. Pour aider les clients à s'y retrouver parmi les huit cents boîtes rangées sur les étagères, le bar emploie deux « animateurs » qui expliquent les règles et conseillent chaque table selon ses goûts.
+
+Les jeux eux-mêmes ont gagné en qualité. Le matériel est souvent soigné, les illustrations sont confiées à de véritables artistes, et les règles, autrefois interminables, sont désormais pensées pour être expliquées en quelques minutes. Certains auteurs de jeux sont devenus de petites célébrités dans le milieu, et les festivals qui leur sont consacrés attirent un public de plus en plus nombreux. À Valmorin même, le bar organise un tournoi par mois, et les places partent en quelques heures.
+
+Cette passion a pourtant un coût. Un jeu récent n'est pas donné, et les amateurs les plus passionnés finissent par manquer de place chez eux. C'est d'ailleurs l'une des raisons du succès des ludothèques, ces bibliothèques de jeux où l'on peut emprunter une boîte pour une semaine, comme on emprunterait un livre. Celle de Valmorin, gérée par une association de bénévoles, a vu ses inscriptions augmenter nettement depuis l'ouverture du bar.
+
+Reste une question : cet engouement va-t-il durer ? Julie Arnaud en est convaincue. « Tant qu'on aura besoin de se voir pour de vrai, on aura besoin de jeux. Et je ne crois pas que ce besoin disparaisse un jour. »
+
+===== content/reading/b2/rencontre-avec-une-apicultrice.mdx =====
+---
+id: "reading-b2-rencontre-avec-une-apicultrice"
+title: "Rencontre avec une apicultrice"
+description: "An interview with a former science teacher who became a beekeeper."
+level: "B2"
+order: 4
+textType: "interview"
+topic: "animals"
+access: "premium"
+words: 546
+exercises:
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Avant d'être apicultrice, Nadia Berthier était…"
+    options: ["professeure de sciences", "infirmière", "agricultrice"]
+    answers: ["professeure de sciences"]
+    paragraph: 2
+    evidence: "J'étais professeure de sciences dans un collège"
+    explanation: "§2 : « J'étais professeure de sciences dans un collège. »"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Nadia Berthier gagne mieux sa vie aujourd'hui qu'avant."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 2
+    evidence: "même si je gagne moins bien ma vie qu'avant"
+    explanation: "§2 : « Je ne le regrette pas, même si je gagne moins bien ma vie qu'avant. »"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? En hiver, Nadia Berthier vend son miel sur les marchés."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "J'en profite pour réparer le matériel et vendre mon miel sur les marchés."
+    explanation: "§3 : « En hiver […] j'en profite pour réparer le matériel et vendre mon miel sur les marchés. »"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Nadia Berthier a des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Nadia Berthier a des enfants."
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le verbe qui signifie « partir avec une partie des abeilles pour s'installer ailleurs » : ___"
+    answers: ["essaimer"]
+    paragraph: 3
+    evidence: "qu'elle ne se prépare pas à essaimer"
+    explanation: "§3 : « qu'elle ne se prépare pas à essaimer, c'est-à-dire à partir avec la moitié des abeilles pour s'installer ailleurs »"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-ex006"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Selon Nadia Berthier, avant d'acheter une ruche, un débutant devrait…"
+    options: ["suivre une formation et passer une saison avec un apiculteur", "acheter beaucoup de matériel", "installer la ruche loin de chez lui"]
+    answers: ["suivre une formation et passer une saison avec un apiculteur"]
+    paragraph: 6
+    evidence: "Il vaut mieux suivre une formation et passer au moins une saison aux côtés d'un apiculteur expérimenté."
+    explanation: "§6 : « Il vaut mieux suivre une formation et passer au moins une saison aux côtés d'un apiculteur expérimenté. »"
+glossary:
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g001"
+    fr: "une ruche"
+    en: "a beehive"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g002"
+    fr: "serrées"
+    en: "packed tightly together"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g003"
+    fr: "la récolte"
+    en: "the harvest"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g004"
+    fr: "je me garde bien de"
+    en: "I take care not to"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g005"
+    fr: "piquée"
+    en: "stung"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g006"
+    fr: "une combinaison"
+    en: "a protective suit"
+  - id: "reading-b2-rencontre-avec-une-apicultrice-g007"
+    fr: "brusques"
+    en: "sudden, abrupt"
+---
+
+Installée depuis douze ans sur les hauteurs de Valmorin, Nadia Berthier s'occupe d'une soixantaine de ruches. Entre deux visites à ses abeilles, elle a accepté de répondre à nos questions.
+
+**Comment êtes-vous devenue apicultrice ?** Un peu par hasard. J'étais professeure de sciences dans un collège, et un parent d'élève qui avait des ruches est venu présenter son métier à ma classe. Les élèves étaient fascinés, et moi aussi ! Il m'a proposé de l'accompagner un samedi, puis un autre… Au bout de deux ans, j'avais mes propres ruches au fond du jardin. À quarante ans, j'ai décidé d'en faire mon métier. J'ai d'abord gardé un mi-temps au collège pendant trois ans, le temps de m'assurer que je pourrais en vivre. Je ne le regrette pas, même si je gagne moins bien ma vie qu'avant.
+
+**À quoi ressemble une journée de travail ?** Tout dépend de la saison. En hiver, les abeilles restent dans la ruche, serrées les unes contre les autres pour garder la chaleur. J'en profite pour réparer le matériel et vendre mon miel sur les marchés. Au printemps et en été, en revanche, je passe mes journées dehors. Je vérifie que chaque colonie est en bonne santé, qu'elle a assez de place et qu'elle ne se prépare pas à essaimer, c'est-à-dire à partir avec la moitié des abeilles pour s'installer ailleurs. Et puis il y a la récolte, bien sûr, qui demande beaucoup de travail en peu de temps.
+
+**On dit souvent que les abeilles vont mal. Qu'en pensez-vous ?** Il est vrai que certaines années sont difficiles. Un printemps trop froid ou un été trop sec, et les fleurs produisent moins de nectar. Certaines colonies ne passent pas l'hiver, pour des raisons qu'on ne comprend pas toujours. Je ne suis pas chercheuse, donc je me garde bien de donner des explications définitives. Ce que je peux dire, c'est que, d'après les anciens, un apiculteur doit aujourd'hui être plus attentif qu'autrefois, et qu'il ne peut plus se contenter de récolter. Heureusement, nous échangeons beaucoup d'informations entre collègues, ce qui aide à réagir plus vite.
+
+**Avez-vous déjà été piquée ?** Des centaines de fois ! Au début, j'avais très peur. Aujourd'hui, je porte toujours une combinaison et un voile, mais je travaille souvent sans gants, parce que j'ai besoin de sentir ce que je fais. Une piqûre, ça fait mal sur le moment, puis on oublie. Le plus important, c'est d'avoir des gestes lents et calmes : les abeilles détestent les mouvements brusques. Je dis souvent à mes visiteurs que l'apiculture est une école de patience.
+
+**Que diriez-vous à quelqu'un qui rêve d'installer ses premières ruches ?** De ne pas en acheter tout de suite ! Il vaut mieux suivre une formation et passer au moins une saison aux côtés d'un apiculteur expérimenté. Beaucoup de débutants achètent du matériel coûteux, perdent leurs abeilles dès le premier hiver et se découragent. Il faut aussi penser aux voisins : avant d'installer une ruche dans son jardin, mieux vaut en parler avec eux et se renseigner sur les règles qui s'appliquent dans sa commune.
+
+===== content/reading/b2/un-chalet-sans-vue-sur-le-lac.mdx =====
+---
+id: "reading-b2-un-chalet-sans-vue-sur-le-lac"
+title: "Un chalet sans vue sur le lac"
+description: "A formal letter of complaint to a campsite after a holiday chalet that didn't match the booking."
+level: "B2"
+order: 3
+textType: "letter"
+topic: "travel-and-holidays"
+access: "premium"
+words: 494
+exercises:
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quand les Delorme avaient-ils réservé leur chalet ?"
+    options: ["en février", "en août", "le jour de leur arrivée"]
+    answers: ["en février"]
+    paragraph: 3
+    evidence: "Nous avions réservé dès le mois de février"
+    explanation: "§3 : « Nous avions réservé dès le mois de février un chalet « confort » pour quatre personnes. »"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le chalet attribué aux Delorme avait une vue sur le lac."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "il n'offrait aucune vue sur le lac"
+    explanation: "§4 : « Situé à l'entrée du camping, à quelques mètres du parking et des poubelles, il n'offrait aucune vue sur le lac. »"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le lit a été réparé avant le réfrigérateur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 5
+    evidence: "Le lit a bien été réparé le lendemain, mais nous avons dû attendre six jours"
+    explanation: "§5 : « Le lit a bien été réparé le lendemain, mais nous avons dû attendre six jours […] avant qu'un technicien vienne s'occuper du réfrigérateur. »"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Les Delorme étaient déjà venus dans ce camping."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si les Delorme étaient déjà venus dans ce camping."
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex005"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que les Delorme ont apprécié certains aspects de leur séjour ?"
+    options: ["Nous ne contestons pas la qualité de l'accueil ni la beauté du site.", "Nous estimons cependant avoir payé pour une prestation que nous n'avons pas reçue.", "Dès le premier soir, nous avons signalé ces problèmes à l'accueil."]
+    answers: ["Nous ne contestons pas la qualité de l'accueil ni la beauté du site."]
+    paragraph: 6
+    evidence: "Nous ne contestons pas la qualité de l'accueil ni la beauté du site"
+    explanation: "§6 : « Nous ne contestons pas la qualité de l'accueil ni la beauté du site, que nos enfants ont beaucoup appréciée. »"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne la somme versée au moment de la réservation : un ___"
+    answers: ["acompte"]
+    paragraph: 3
+    evidence: "Nous avions versé un acompte de trente pour cent du prix total"
+    explanation: "§3 : « Nous avions versé un acompte de trente pour cent du prix total, puis réglé le solde à notre arrivée. »"
+glossary:
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g001"
+    fr: "le solde"
+    en: "the balance (still to pay)"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g002"
+    fr: "laissait à désirer"
+    en: "left a lot to be desired"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g003"
+    fr: "les lits superposés"
+    en: "bunk beds"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g004"
+    fr: "un barreau"
+    en: "a bar, a rung"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g005"
+    fr: "relancer"
+    en: "to chase up, to remind"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g006"
+    fr: "une prestation"
+    en: "a service (that was paid for)"
+  - id: "reading-b2-un-chalet-sans-vue-sur-le-lac-g007"
+    fr: "endommagé"
+    en: "damaged"
+---
+
+Objet : réclamation concernant notre séjour du 10 au 24 août, réservation au nom de Delorme
+
+Madame, Monsieur,
+
+Nous avons séjourné dans votre camping du 10 au 24 août dernier, avec nos deux enfants. Nous avions réservé dès le mois de février un chalet « confort » pour quatre personnes, avec terrasse couverte et vue sur le lac, tel qu'il était présenté sur votre site. Nous avions choisi votre établissement en raison des excellents avis laissés par d'anciens clients, et nous attendions ces vacances avec impatience après une année particulièrement chargée. Nous avions versé un acompte de trente pour cent du prix total, puis réglé le solde à notre arrivée.
+
+Or, le chalet qui nous a été attribué ne correspondait en rien à cette description. Situé à l'entrée du camping, à quelques mètres du parking et des poubelles, il n'offrait aucune vue sur le lac. La terrasse n'était pas couverte, ce qui la rendait inutilisable aux heures les plus chaudes de la journée. Quant à l'équipement, il laissait à désirer : le réfrigérateur ne fonctionnait pas correctement et l'un des lits superposés avait un barreau cassé, ce qui était dangereux pour notre fils de six ans.
+
+Dès le premier soir, nous avons signalé ces problèmes à l'accueil. Le réceptionniste, très aimable, nous a expliqué que le camping était complet et qu'aucun autre chalet ne pouvait nous être proposé. Il s'est engagé à faire réparer le réfrigérateur et le lit dans les plus brefs délais. Le lit a bien été réparé le lendemain, mais nous avons dû attendre six jours et relancer l'accueil à trois reprises avant qu'un technicien vienne s'occuper du réfrigérateur. Entre-temps, faute de pouvoir conserver nos aliments au frais, nous avons dû prendre plusieurs repas au restaurant du camping, ce qui a représenté une dépense imprévue. Nous tenons les tickets de caisse à votre disposition.
+
+Nous ne contestons pas la qualité de l'accueil ni la beauté du site, que nos enfants ont beaucoup appréciée. Nous estimons cependant avoir payé pour une prestation que nous n'avons pas reçue. Si nous avions su que le chalet réservé n'était pas disponible, nous aurions pu choisir une autre date ou un autre établissement. Nous regrettons surtout de ne pas avoir été prévenus avant notre arrivée.
+
+C'est pourquoi nous vous demandons de bien vouloir nous rembourser la différence entre le prix du chalet « confort » et celui d'un chalet standard, ainsi qu'une partie du séjour pour les six jours passés sans réfrigérateur. Nous joignons à ce courrier une copie de notre réservation, les photos du chalet et du lit endommagé, ainsi que nos échanges de courriels avec votre service.
+
+Sans réponse de votre part dans un délai d'un mois, nous transmettrons notre dossier à une association de consommateurs.
+
+Dans l'attente de votre réponse, nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
+
+Marc et Hélène Delorme
+
+===== content/reading/c1/dans-l-atelier-d-une-luthiere.mdx =====
+---
+id: "reading-c1-dans-l-atelier-d-une-luthiere"
+title: "Dans l'atelier d'une luthière"
+description: "An interview with a violin maker about her training, her materials and the mystery of sound."
+level: "C1"
+order: 4
+textType: "interview"
+topic: "culture-and-leisure"
+access: "premium"
+words: 708
+exercises:
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce qui a donné à Camille Dorval l'envie de devenir luthière ?"
+    options: ["Elle a regardé un luthier réparer son violon.", "Ses parents étaient luthiers.", "Elle a lu un livre sur la lutherie."]
+    answers: ["Elle a regardé un luthier réparer son violon."]
+    paragraph: 2
+    evidence: "En le regardant travailler, j'ai compris que c'était ce que je voulais faire."
+    explanation: "§2 : « À dix-sept ans, mon instrument s'est fendu et je l'ai apporté chez un luthier. En le regardant travailler, j'ai compris que c'était ce que je voulais faire. »"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le bois qu'utilise Camille Dorval a séché pendant des années."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "le bois que j'utilise a séché pendant dix ou quinze ans, parfois davantage"
+    explanation: "§3 : « Le bois que j'utilise a séché pendant dix ou quinze ans, parfois davantage. »"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Camille Dorval fabrique plus d'instruments qu'elle n'en répare."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "Surtout de la réparation et de l'entretien"
+    explanation: "§4 : « Surtout de la réparation et de l'entretien, comme la plupart de mes confrères. »"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Camille Dorval joue encore du violon en concert."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Camille Dorval joue encore en concert."
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex005"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que, pour Camille Dorval, le son d'un violon ne s'explique pas entièrement ?"
+    options: ["Mais il reste une part de mystère.", "Des chercheurs étudient tout cela avec des appareils très précis.", "On connaît l'influence du bois, de l'épaisseur des tables, du vernis, du réglage."]
+    answers: ["Mais il reste une part de mystère."]
+    paragraph: 5
+    evidence: "Mais il reste une part de mystère."
+    explanation: "§5 : « Mais il reste une part de mystère. Deux violons fabriqués selon les mêmes mesures, avec le même bois, ne sonneront jamais exactement de la même façon. »"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le nom de l'arbre dont Camille Dorval garde des planches dans son grenier : l'___"
+    answers: ["érable"]
+    paragraph: 3
+    evidence: "des planches d'érable"
+    explanation: "§3 : « J'ai dans mon grenier des planches d'érable que j'ai achetées quand j'ai ouvert l'atelier. »"
+glossary:
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g001"
+    fr: "les copeaux"
+    en: "wood shavings"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g002"
+    fr: "le vernis"
+    en: "varnish"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g003"
+    fr: "un archet"
+    en: "a (violin) bow"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g004"
+    fr: "s'est fendu"
+    en: "cracked (se fendre)"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g005"
+    fr: "mes confrères"
+    en: "my colleagues (in the same trade)"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g006"
+    fr: "un chevalet"
+    en: "a bridge (on a string instrument)"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g007"
+    fr: "une fissure"
+    en: "a crack"
+  - id: "reading-c1-dans-l-atelier-d-une-luthiere-g008"
+    fr: "ratée"
+    en: "botched, spoiled"
+---
+
+Dans son atelier de la vieille ville de Clairval, entre les copeaux de bois et l'odeur du vernis, Camille Dorval fabrique et répare des violons, des altos et des violoncelles depuis bientôt vingt ans. Elle nous a reçus un matin de janvier, un archet à la main.
+
+**Comment devient-on luthière ?** Dans mon cas, par la musique. J'ai joué du violon pendant toute mon enfance, sans grand talent, je dois l'avouer. À dix-sept ans, mon instrument s'est fendu et je l'ai apporté chez un luthier. En le regardant travailler, j'ai compris que c'était ce que je voulais faire. J'ai suivi une formation de plusieurs années dans une école spécialisée, puis j'ai travaillé comme apprentie chez un maître luthier avant d'ouvrir mon propre atelier. C'est un métier qui s'apprend surtout par la pratique : on peut lire tous les livres que l'on veut, la main ne sait faire que ce qu'elle a déjà fait des centaines de fois.
+
+**Combien de temps faut-il pour fabriquer un violon ?** Entre deux et trois mois de travail, si l'on compte toutes les étapes. Mais un instrument commence bien avant que je le touche : le bois que j'utilise a séché pendant dix ou quinze ans, parfois davantage. Il faut aussi le choisir avec soin : on le tapote, on l'écoute, on observe ses veines, car deux planches du même arbre ne se ressemblent jamais tout à fait. J'ai dans mon grenier des planches d'érable que j'ai achetées quand j'ai ouvert l'atelier, et que je n'utiliserai peut-être jamais moi-même. Ce métier vous apprend la patience, et une certaine humilité : on travaille avec des arbres qui ont poussé bien plus longtemps que vous ne vivrez.
+
+**Vous faites surtout de la fabrication ou de la réparation ?** Surtout de la réparation et de l'entretien, comme la plupart de mes confrères. Les musiciens viennent me voir pour un chevalet qui penche, une fissure, un son qui ne leur plaît plus. Il y a aussi les instruments de famille, retrouvés dans un grenier après des décennies d'oubli. Je m'efforce alors de les remettre en état sans effacer leur histoire. On me demande souvent s'ils ont de la valeur. Je réponds toujours la même chose : leur valeur, c'est d'abord ce qu'ils représentent pour la famille. Sur le plan financier, les bonnes surprises sont rares, mais elles existent.
+
+**Le son d'un violon, est-ce que ça s'explique ?** En partie seulement. On connaît l'influence du bois, de l'épaisseur des tables, du vernis, du réglage. Des chercheurs étudient tout cela avec des appareils très précis, et leurs travaux nous aident beaucoup. Mais il reste une part de mystère. Deux violons fabriqués selon les mêmes mesures, avec le même bois, ne sonneront jamais exactement de la même façon. Et le musicien compte au moins autant que l'instrument : je l'ai constaté cent fois, un bon violoniste sait faire chanter un instrument médiocre, alors qu'un débutant aura du mal à tirer quoi que ce soit d'un violon exceptionnel.
+
+**Qu'est-ce qui vous plaît le plus dans votre métier ?** Le moment où je rends un instrument à son propriétaire. Il l'essaie dans l'atelier, joue quelques notes, et je vois son visage changer. Parfois, c'est un enfant qui découvre son premier violon de taille adulte, après des années de petits instruments ; parfois, c'est une musicienne professionnelle qui retrouve l'instrument qu'elle croyait perdu après une chute. Dans les deux cas, j'ai le sentiment d'avoir rendu quelque chose de plus qu'un objet. Certains clients reviennent des années plus tard avec leurs propres enfants.
+
+**Et si un jeune vous disait vouloir faire ce métier ?** Je l'encouragerais, en le prévenant que c'est un métier exigeant, où l'on gagne rarement bien sa vie les premières années. Il faut aimer le travail solitaire, accepter de recommencer une pièce ratée, et savoir écouter les musiciens, qui ne savent pas toujours décrire ce qu'ils entendent. Mais si la passion est là, je ne connais pas beaucoup de métiers qui offrent autant de satisfaction.
+
+===== content/reading/c1/eloge-de-l-ecriture-a-la-main.mdx =====
+---
+id: "reading-c1-eloge-de-l-ecriture-a-la-main"
+title: "Éloge de l'écriture à la main"
+description: "A teacher's letter to a magazine, arguing that pupils should learn to use both the pen and the keyboard."
+level: "C1"
+order: 3
+textType: "letter"
+topic: "studies"
+access: "premium"
+words: 686
+exercises:
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce qui a poussé Anne Lebrun à écrire ?"
+    options: ["une phrase d'un article sur l'école et les écrans", "une réunion de parents d'élèves", "une lettre de sa grand-mère"]
+    answers: ["une phrase d'un article sur l'école et les écrans"]
+    paragraph: 2
+    evidence: "Une phrase, toutefois, m'a fait réagir."
+    explanation: "§2 : « Votre dossier du mois dernier, consacré à l'école à l'heure des écrans […]. Une phrase, toutefois, m'a fait réagir. »"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Anne Lebrun refuse que ses élèves utilisent des ordinateurs."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "les élèves utilisent régulièrement des ordinateurs"
+    explanation: "§3 : « Dans ma classe, les élèves utilisent régulièrement des ordinateurs pour rédiger des exposés. »"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Anne Lebrun a déjà écrit à ce magazine auparavant."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Anne Lebrun avait déjà écrit au magazine."
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre qu'Anne Lebrun ne présente pas son expérience comme une vérité générale ?"
+    options: ["Je ne prétends pas que ce soit une loi générale.", "Ce qui passe pour un défaut est, à mes yeux, une qualité.", "On me répondra que ces occasions se font rares."]
+    answers: ["Je ne prétends pas que ce soit une loi générale."]
+    paragraph: 4
+    evidence: "Je ne prétends pas que ce soit une loi générale"
+    explanation: "§4 : « Je ne prétends pas que ce soit une loi générale, et je laisse aux chercheurs le soin de trancher. »"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte l'adjectif qui désigne un élève pour qui écrire à la main est lent et douloureux : ___"
+    answers: ["dysgraphique"]
+    paragraph: 3
+    evidence: "Pour un élève dysgraphique, dont l'écriture est lente et douloureuse"
+    explanation: "§3 : « Pour un élève dysgraphique, dont l'écriture est lente et douloureuse, le clavier peut même être une véritable libération. »"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Selon Anne Lebrun, il ne s'agit pas de choisir entre le stylo et le ___."
+    answers: ["clavier"]
+    paragraph: 8
+    evidence: "il ne s'agit donc pas, à mes yeux, de choisir entre le stylo et le clavier"
+    explanation: "§8 : « Il ne s'agit donc pas, à mes yeux, de choisir entre le stylo et le clavier, mais d'apprendre aux élèves à se servir de l'un comme de l'autre. »"
+glossary:
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-g001"
+    fr: "manuscrite"
+    en: "handwritten"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-g002"
+    fr: "diabolisent"
+    en: "demonize (diaboliser)"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-g003"
+    fr: "démunis"
+    en: "helpless, at a loss"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-g004"
+    fr: "singulière"
+    en: "unique, distinctive"
+  - id: "reading-c1-eloge-de-l-ecriture-a-la-main-g005"
+    fr: "les querelles"
+    en: "quarrels"
+---
+
+Madame la rédactrice en chef,
+
+Votre dossier du mois dernier, consacré à « l'école à l'heure des écrans », m'a beaucoup intéressée, et je tiens à vous remercier pour la qualité des témoignages que vous avez réunis. Une phrase, toutefois, m'a fait réagir. L'un de vos interlocuteurs y affirmait que l'écriture manuscrite était « une compétence du passé », appelée à disparaître comme la calligraphie à la plume. Permettez à une enseignante de collège qui exerce depuis vingt-cinq ans d'exprimer un avis plus nuancé.
+
+Je ne suis pas de celles qui diabolisent les outils numériques. Dans ma classe, les élèves utilisent régulièrement des ordinateurs pour rédiger des exposés, chercher des informations ou corriger leurs textes, et je constate tous les jours les services que ces outils leur rendent. Pour un élève dysgraphique, dont l'écriture est lente et douloureuse, le clavier peut même être une véritable libération. Il serait absurde de le lui refuser au nom d'une tradition, et je me réjouis que ce ne soit plus le cas.
+
+Pour autant, je ne crois pas que l'on puisse renoncer à l'écriture à la main sans y perdre quelque chose. D'abord, parce qu'elle ralentit. Ce qui passe pour un défaut est, à mes yeux, une qualité : lorsqu'il prend des notes à la main, l'élève ne peut pas tout recopier ; il est contraint de choisir, de reformuler, bref de comprendre. Combien de fois ai-je vu des élèves taper mot pour mot ce que je disais, sans que rien n'en reste à la fin de l'heure ? Je ne prétends pas que ce soit une loi générale, et je laisse aux chercheurs le soin de trancher, mais c'est ce que mon expérience m'a appris. Il en va de même pour la mémoire : chez beaucoup de mes élèves, un poème recopié à la main se retient plus facilement qu'un poème lu à l'écran.
+
+Ensuite, l'écriture manuscrite reste indispensable dans bien des situations de la vie ordinaire : remplir un formulaire au guichet, laisser un mot à un voisin, écrire une carte d'anniversaire, prendre des notes lors d'un entretien. On me répondra que ces occasions se font rares. C'est vrai. Mais qu'un geste devienne rare ne le rend pas inutile, et il serait dommage que nos élèves se trouvent démunis le jour où ils n'auront ni ordinateur ni téléphone sous la main.
+
+Enfin, et c'est peut-être l'argument le plus personnel, l'écriture à la main laisse une trace singulière. Je conserve dans un tiroir les lettres que m'écrivait ma grand-mère ; son écriture penchée me la rend plus présente que n'importe quel message tapé. Mes élèves, eux, n'auront peut-être jamais de telles traces de leurs proches. Je ne m'en indigne pas, car chaque époque a ses façons de se souvenir, mais je ne peux m'empêcher de le regretter.
+
+Je voudrais ajouter un mot sur un aspect que votre dossier n'abordait pas : le plaisir. Plusieurs de mes élèves, qui se disent fâchés avec l'écriture, découvrent avec surprise, lorsque nous travaillons sur un carnet de lecture, qu'ils aiment former des lettres, choisir une encre, soigner une page. Ce plaisir n'a rien de nostalgique ; il est concret, presque physique, et il réconcilie parfois avec l'écrit des élèves que l'exercice scolaire avait découragés. Je ne vois pas pourquoi on les en priverait.
+
+Il ne s'agit donc pas, à mes yeux, de choisir entre le stylo et le clavier, mais d'apprendre aux élèves à se servir de l'un comme de l'autre, et à savoir lequel convient à quelle situation. C'est d'ailleurs ce que font déjà, me semble-t-il, la plupart de mes collègues, loin des querelles que l'on se plaît parfois à mettre en scène.
+
+En vous remerciant de l'attention que vous voudrez bien porter à ce courrier, je vous prie d'agréer, Madame la rédactrice en chef, l'expression de mes salutations distinguées.
+
+Anne Lebrun, professeure de lettres, Clairval
+
+===== content/reading/c1/faut-il-en-finir-avec-les-bonnes-resolutions.mdx =====
+---
+id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions"
+title: "Faut-il en finir avec les bonnes résolutions ?"
+description: "An opinion piece that weighs the case against New Year's resolutions and defends a more modest version."
+level: "C1"
+order: 2
+textType: "opinion"
+topic: "daily-life"
+access: "premium"
+words: 666
+exercises:
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quelle est la position de l'autrice ?"
+    options: ["Il faut garder les résolutions, mais les prendre autrement.", "Il faut renoncer aux résolutions.", "Il faut prendre le plus de résolutions possible."]
+    answers: ["Il faut garder les résolutions, mais les prendre autrement."]
+    paragraph: 3
+    evidence: "ce qui pose problème, ce n'est pas le fait de prendre des résolutions, c'est la manière dont on les prend"
+    explanation: "§3 : « Ce qui pose problème, ce n'est pas le fait de prendre des résolutions, c'est la manière dont on les prend. »"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'autrice a tenu sa résolution de lecture l'an dernier."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 5
+    evidence: "c'est justement pour cela que j'ai tenu"
+    explanation: "§5 : « Ce n'est pas grand-chose, et c'est justement pour cela que j'ai tenu. »"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'autrice apprend l'italien."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si l'autrice apprend l'italien : c'est seulement un exemple de résolution."
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte présente un argument de ceux qui critiquent les résolutions ?"
+    options: ["Elles sont souvent trop nombreuses et trop vagues.", "Il nous oblige, une fois par an, à faire le point.", "Il en faut bien une, et celle-ci a l'avantage d'être partagée par tous."]
+    answers: ["Elles sont souvent trop nombreuses et trop vagues."]
+    paragraph: 2
+    evidence: "elles sont souvent trop nombreuses et trop vagues"
+    explanation: "§2 : « En outre, elles sont souvent trop nombreuses et trop vagues. »"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le verbe qui montre que la motivation diminue peu à peu : elle s'___"
+    answers: ["essouffle"]
+    paragraph: 2
+    evidence: "la motivation des premiers jours s'essouffle"
+    explanation: "§2 : « Rien d'étonnant, dès lors, à ce que la motivation des premiers jours s'essouffle dès que reviennent la fatigue, le froid et les obligations ordinaires. »"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Combien de pages l'autrice lisait-elle chaque soir ? ___"
+    answers: ["dix", "10"]
+    paragraph: 5
+    evidence: "de lire chaque soir dix pages avant d'éteindre la lumière"
+    explanation: "§5 : « Je m'étais promis non pas de lire davantage, mais de lire chaque soir dix pages avant d'éteindre la lumière. »"
+glossary:
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g001"
+    fr: "dressons la liste"
+    en: "draw up the list (dresser une liste)"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g002"
+    fr: "un goût amer"
+    en: "a bitter taste"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g003"
+    fr: "au gré des"
+    en: "as (circumstances) allow, following"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g004"
+    fr: "jeter le bébé avec l'eau du bain"
+    en: "to throw the baby out with the bathwater"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g005"
+    fr: "dérisoire"
+    en: "trivial, pointless"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g006"
+    fr: "la moindre entorse"
+    en: "the slightest lapse (une entorse à)"
+  - id: "reading-c1-faut-il-en-finir-avec-les-bonnes-resolutions-g007"
+    fr: "à leur juste mesure"
+    en: "down to their proper size"
+---
+
+Chaque année, la scène se répète. Dans les derniers jours de décembre, entre deux repas de fête, nous dressons la liste de ce que nous allons enfin changer : faire du sport trois fois par semaine, lire davantage, passer moins de temps sur notre téléphone, ranger enfin le garage, apprendre l'italien. Et chaque année, ou presque, la liste finit oubliée au fond d'un tiroir avant la fin janvier. Faut-il pour autant renoncer à cette tradition, comme le suggèrent ceux qui n'y voient qu'une source de culpabilité ? Je n'en suis pas si sûre.
+
+Reconnaissons d'abord que les critiques ne manquent pas de fondement. Les résolutions du premier janvier ont quelque chose d'artificiel : pourquoi le passage d'une année à l'autre nous rendrait-il soudain plus disciplinés que la veille ? En outre, elles sont souvent trop nombreuses et trop vagues. « Faire plus de sport » ne dit ni quand, ni comment, ni avec qui. Rien d'étonnant, dès lors, à ce que la motivation des premiers jours s'essouffle dès que reviennent la fatigue, le froid et les obligations ordinaires. Et l'échec, lorsqu'il survient, laisse un goût amer : on ne se contente pas d'avoir abandonné un projet, on en conclut volontiers qu'on manque de volonté, ce qui n'aide guère à en entreprendre un autre.
+
+Certains en tirent une conclusion radicale : mieux vaudrait ne rien se promettre du tout, et changer, si l'on y tient, au gré des circonstances plutôt qu'à date fixe. L'argument a sa logique, et je comprends qu'il séduise ceux qui ont accumulé les déceptions. Il a néanmoins le défaut de jeter le bébé avec l'eau du bain. Car ce qui pose problème, ce n'est pas le fait de prendre des résolutions, c'est la manière dont on les prend.
+
+Il me semble en effet que ce rituel de fin d'année remplit une fonction précieuse : il nous oblige, une fois par an, à faire le point. À une époque où les journées s'enchaînent sans nous laisser le temps de réfléchir, s'arrêter pour se demander ce qui nous a rendus heureux, ce qui nous a pesé et ce que nous aimerions changer n'a rien de dérisoire. Peu importe, au fond, que la date soit arbitraire : il en faut bien une, et celle-ci a l'avantage d'être partagée par tous. On en parle autour de soi, on compare ses projets, on s'encourage, et ce partage n'est pas pour rien dans le plaisir que l'on peut y trouver.
+
+Encore faut-il se fixer des objectifs à sa mesure. Plutôt qu'une longue liste, je m'en tiens désormais à une seule résolution, aussi précise que possible. L'an dernier, je m'étais promis non pas de « lire davantage », mais de lire chaque soir dix pages avant d'éteindre la lumière. Ce n'est pas grand-chose, et c'est justement pour cela que j'ai tenu. Douze mois plus tard, j'avais lu bien plus de livres que les années précédentes, sans jamais avoir eu le sentiment de faire un effort particulier.
+
+Il faut enfin accepter l'idée d'échouer en partie. Une résolution n'est pas un contrat dont la moindre entorse entraînerait la rupture. Si j'oublie mes dix pages un soir, rien ne m'empêche de les reprendre le lendemain. On ne renonce pas à une amitié pour un rendez-vous manqué ; pourquoi renoncerait-on à un projet pour un soir d'oubli ? C'est peut-être là le plus difficile : apprendre à juger nos propres efforts avec la même indulgence que celle que nous accordons spontanément à nos amis.
+
+Alors, faut-il en finir avec les bonnes résolutions ? Je ne le crois pas. Mais à condition de les ramener à leur juste mesure : non pas un examen que l'on risque de rater, mais une occasion, parmi d'autres, de se demander comment on a envie de vivre.
+
+===== content/reading/c1/la-sieste-au-bureau.mdx =====
+---
+id: "reading-c1-la-sieste-au-bureau"
+title: "La sieste au bureau, une idée qui fait son chemin"
+description: "An article about a company that opened a nap room, and the doubts that remain."
+level: "C1"
+order: 1
+textType: "article"
+topic: "work-habits"
+access: "premium"
+words: 635
+exercises:
+  - id: "reading-c1-la-sieste-au-bureau-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Dans l'entreprise de Montrivel, qui a eu l'idée de la salle de repos ?"
+    options: ["les salariés", "la direction", "la médecin du travail"]
+    answers: ["les salariés"]
+    paragraph: 4
+    evidence: "l'initiative est venue des salariés eux-mêmes"
+    explanation: "§4 : « Dans l'entreprise de Montrivel, l'initiative est venue des salariés eux-mêmes. »"
+  - id: "reading-c1-la-sieste-au-bureau-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Selon Claire Mounier, tout le monde a besoin de faire la sieste."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "certains n'en ont tout simplement pas besoin"
+    explanation: "§3 : « Chacun doit trouver ce qui lui convient, et certains n'en ont tout simplement pas besoin. »"
+  - id: "reading-c1-la-sieste-au-bureau-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'entreprise de Montrivel compte plus de cent salariés."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas combien de salariés compte l'entreprise."
+  - id: "reading-c1-la-sieste-au-bureau-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que certains salariés craignent le regard des autres ?"
+    options: ["Ils hésitent à fréquenter la salle de repos, de peur d'être jugés.", "La salle est rarement vide.", "On était nombreux à lutter contre le sommeil devant l'écran."]
+    answers: ["Ils hésitent à fréquenter la salle de repos, de peur d'être jugés."]
+    paragraph: 5
+    evidence: "de peur d'être jugés par leurs collègues ou leurs supérieurs"
+    explanation: "§5 : « Certains salariés hésitent à fréquenter la salle de repos, de peur d'être jugés par leurs collègues ou leurs supérieurs. »"
+  - id: "reading-c1-la-sieste-au-bureau-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte l'adverbe qui signifie « il y a quelque temps, autrefois » : ___"
+    answers: ["naguère"]
+    paragraph: 1
+    evidence: "Ce qui passait naguère pour un signe de paresse"
+    explanation: "§1 : « Ce qui passait naguère pour un signe de paresse est en train de devenir […] une pratique encouragée. »"
+  - id: "reading-c1-la-sieste-au-bureau-ex006"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Selon la conclusion de l'article, la sieste au bureau…"
+    options: ["ne résout pas tout, mais pose une question importante", "est une solution miracle contre la fatigue", "devrait devenir obligatoire dans toutes les entreprises"]
+    answers: ["ne résout pas tout, mais pose une question importante"]
+    paragraph: 6
+    evidence: "Il serait en effet naïf de voir dans la sieste une solution miracle."
+    explanation: "§6 : « Il serait en effet naïf de voir dans la sieste une solution miracle. […] Mais elle a au moins le mérite de poser une question que le monde du travail a longtemps évitée. »"
+glossary:
+  - id: "reading-c1-la-sieste-au-bureau-g001"
+    fr: "inclinables"
+    en: "reclining"
+  - id: "reading-c1-la-sieste-au-bureau-g002"
+    fr: "s'accordent à dire"
+    en: "agree in saying"
+  - id: "reading-c1-la-sieste-au-bureau-g003"
+    fr: "s'éternise"
+    en: "drags on"
+  - id: "reading-c1-la-sieste-au-bureau-g004"
+    fr: "engourdi"
+    en: "groggy, sluggish"
+  - id: "reading-c1-la-sieste-au-bureau-g005"
+    fr: "empiète"
+    en: "encroaches (empiéter sur)"
+  - id: "reading-c1-la-sieste-au-bureau-g006"
+    fr: "mal vu"
+    en: "frowned upon"
+  - id: "reading-c1-la-sieste-au-bureau-g007"
+    fr: "on a beau"
+    en: "however much (they tell us)"
+  - id: "reading-c1-la-sieste-au-bureau-g008"
+    fr: "le problème de fond"
+    en: "the underlying problem"
+---
+
+À treize heures trente, dans les bureaux d'une entreprise de logiciels installée à Montrivel, les lumières d'une petite salle baissent doucement. Trois salariés s'allongent sur des fauteuils inclinables, un masque sur les yeux, et règlent leur réveil sur vingt minutes. Le silence n'est troublé que par le ronronnement lointain de la ventilation. Personne ne s'en étonne plus : depuis un an, la direction a aménagé cette « salle de repos », ouverte à tous en début d'après-midi. Ce qui passait naguère pour un signe de paresse est en train de devenir, dans certaines entreprises, une pratique encouragée.
+
+L'idée n'a rien de nouveau. On associe volontiers la sieste aux pays du Sud, où elle a longtemps rythmé les journées d'été, et bien des Français se souviennent de celles de leur enfance, chez des grands-parents qui imposaient le silence après le déjeuner. Ce qui change aujourd'hui, c'est la manière dont on la justifie. On ne parle plus de tradition ni de chaleur, mais d'efficacité : les spécialistes du sommeil que nous avons interrogés s'accordent à dire qu'un repos bref en début d'après-midi aide bien des gens à rester attentifs jusqu'au soir.
+
+Encore faut-il que cette sieste reste courte. « Le piège, c'est de dormir trop longtemps, explique Claire Mounier, médecin du travail. Une sieste qui s'éternise peut laisser plus engourdi qu'avant, et gâcher le reste de l'après-midi. Il n'existe pas de recette universelle : chacun doit trouver ce qui lui convient, et certains n'en ont tout simplement pas besoin. » Elle insiste aussi sur un point que l'on oublie volontiers : la sieste ne compense pas des nuits trop courtes, elle les rend seulement un peu moins pénibles.
+
+Dans l'entreprise de Montrivel, l'initiative est venue des salariés eux-mêmes. « Beaucoup d'entre nous arrivaient très tôt pour éviter les embouteillages, raconte Hugo, développeur. Vers quatorze heures, on était nombreux à lutter contre le sommeil devant l'écran. On a proposé d'essayer la sieste pendant un mois, et la direction a accepté, à condition que cela n'empiète pas sur les réunions. » Ceux qui le souhaitent s'inscrivent sur un planning affiché à l'entrée, afin d'éviter que tout le monde se présente en même temps. Un an plus tard, la salle est rarement vide. La direction affirme n'avoir constaté aucune baisse de la qualité du travail, tout en reconnaissant qu'un tel effet serait bien difficile à mesurer.
+
+Tout le monde, pourtant, n'est pas convaincu. Certains salariés hésitent à fréquenter la salle de repos, de peur d'être jugés par leurs collègues ou leurs supérieurs. « Dormir au bureau, même vingt minutes, ça reste mal vu, reconnaît une employée qui préfère garder l'anonymat. On a beau nous dire que c'est encouragé, j'ai toujours l'impression qu'on va me reprocher de ne pas travailler assez. » D'autres font remarquer que la sieste ne règle pas le problème de fond : si l'on est épuisé à quatorze heures, c'est peut-être parce que les journées commencent trop tôt ou que la charge de travail est trop lourde. Offrir un fauteuil pour se reposer, disent-ils, coûte moins cher que de repenser l'organisation du travail.
+
+Il serait en effet naïf de voir dans la sieste une solution miracle. Elle ne remplace ni des nuits suffisantes ni une organisation raisonnable des journées. Mais elle a au moins le mérite de poser une question que le monde du travail a longtemps évitée : celle de la fatigue, et du droit, pour un adulte, de reconnaître qu'il en éprouve. À en juger par le succès discret de la petite salle de Montrivel, c'est une question qui mérite d'être prise au sérieux.
+
+===== content/reading/c1/le-dernier-passage.mdx =====
+---
+id: "reading-c1-le-dernier-passage"
+title: "Le dernier passage"
+description: "A story, told in the passé simple, about a village ferryman on the day a new bridge opens."
+level: "C1"
+order: 5
+textType: "story"
+topic: "city-and-village-life"
+access: "premium"
+words: 741
+exercises:
+  - id: "reading-c1-le-dernier-passage-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. De qui Joseph avait-il hérité le bac ?"
+    options: ["de son père", "de son oncle", "de la mairie"]
+    answers: ["de son père"]
+    paragraph: 2
+    evidence: "Joseph avait hérité du bac de son père"
+    explanation: "§2 : « Joseph avait hérité du bac de son père, qui l'avait lui-même reçu d'un oncle. »"
+  - id: "reading-c1-le-dernier-passage-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Joseph s'est opposé à la construction du pont."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "Joseph ne protesta pas non plus."
+    explanation: "§3 : « Joseph ne protesta pas non plus. Il se contenta de hocher la tête. »"
+  - id: "reading-c1-le-dernier-passage-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Joseph a vu le pont se construire depuis son bac."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 4
+    evidence: "De son bac, Joseph vit les piles de béton sortir de l'eau"
+    explanation: "§4 : « De son bac, Joseph vit les piles de béton sortir de l'eau. »"
+  - id: "reading-c1-le-dernier-passage-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Joseph avait des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Joseph avait des enfants."
+  - id: "reading-c1-le-dernier-passage-ex005"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte laisse entendre que Mathilde prenait le bac surtout pour voir Joseph ?"
+    options: ["Je n'ai jamais eu besoin d'aller au marché tous les mercredis.", "Elle n'avait rien à vendre ce soir-là.", "Elle monta à bord et s'assit sur le banc de bois."]
+    answers: ["Je n'ai jamais eu besoin d'aller au marché tous les mercredis."]
+    paragraph: 7
+    evidence: "je n'ai jamais eu besoin d'aller au marché tous les mercredis"
+    explanation: "§7 : « Tu sais, dit-elle enfin, je n'ai jamais eu besoin d'aller au marché tous les mercredis. »"
+  - id: "reading-c1-le-dernier-passage-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Le bac fut vendu à un musée de la ___."
+    answers: ["batellerie"]
+    paragraph: 8
+    evidence: "Le bac fut vendu l'année suivante à un musée de la batellerie."
+    explanation: "§8 : « Le bac fut vendu l'année suivante à un musée de la batellerie. »"
+glossary:
+  - id: "reading-c1-le-dernier-passage-g001"
+    fr: "un bac"
+    en: "a ferry (small, often on a cable)"
+  - id: "reading-c1-le-dernier-passage-g002"
+    fr: "le débarcadère"
+    en: "the landing stage"
+  - id: "reading-c1-le-dernier-passage-g003"
+    fr: "accostait"
+    en: "came alongside, docked (accoster)"
+  - id: "reading-c1-le-dernier-passage-g004"
+    fr: "la fonte des neiges"
+    en: "the snowmelt"
+  - id: "reading-c1-le-dernier-passage-g005"
+    fr: "le grincement"
+    en: "the creaking"
+  - id: "reading-c1-le-dernier-passage-g006"
+    fr: "en amont"
+    en: "upstream"
+  - id: "reading-c1-le-dernier-passage-g007"
+    fr: "amarrer"
+    en: "to moor"
+  - id: "reading-c1-le-dernier-passage-g008"
+    fr: "des peupliers"
+    en: "poplar trees"
+---
+
+Pendant quarante et un ans, Joseph Lemarchand fit traverser la rivière aux habitants d'Ormeval. Son bac, une large barque à fond plat guidée par un câble tendu d'une rive à l'autre, partait du petit débarcadère au bas du village et accostait, quatre minutes plus tard, au pied des prés de la Grange. On y montait à pied, à vélo, avec une vache ou une charrette ; on y parlait du temps, des récoltes, des mariages à venir. Pour beaucoup, la traversée ne durait pas assez longtemps pour finir une conversation, et c'était peut-être pour cela qu'on revenait.
+
+Joseph avait hérité du bac de son père, qui l'avait lui-même reçu d'un oncle. Il n'avait jamais imaginé faire autre chose. Il connaissait la rivière mieux que personne : ses humeurs de printemps, quand la fonte des neiges la rendait brune et rapide, ses langueurs d'août, où l'on aurait presque pu la traverser à pied, les brouillards d'automne, si épais qu'il devait guider le bac à l'oreille, en écoutant le grincement du câble. Il savait aussi tout de ses passagers, à commencer par ce qu'ils ne disaient pas. Les gens d'Ormeval prétendaient qu'il avait l'humeur de sa rivière : taciturne quand elle était haute, presque bavard quand elle s'assagissait. Il n'avait quitté la vallée que deux fois, pour aller au chef-lieu, et il en était revenu convaincu que le monde était trop grand pour qu'on prenne la peine de le parcourir. Le soir, il s'asseyait sur le débarcadère et regardait la lumière baisser sur l'eau, et ceux qui passaient par là savaient qu'il valait mieux ne pas le déranger.
+
+Le pont fut décidé un hiver, à la mairie, après des années de discussions. On le construirait un peu en amont, là où les rives se resserrent, et il permettrait enfin aux camions de rejoindre la grande route sans faire un détour de vingt kilomètres. Personne n'osa s'y opposer : c'était le progrès, et le progrès, à Ormeval comme ailleurs, ne se discutait guère. Joseph ne protesta pas non plus. Il se contenta de hocher la tête quand le maire vint le lui annoncer, et de demander quand les travaux commenceraient.
+
+Ils durèrent deux ans. De son bac, Joseph vit les piles de béton sortir de l'eau, puis le tablier s'avancer peu à peu d'une rive à l'autre, comme une main tendue qui hésite. Les passagers se firent plus rares à mesure que le chantier avançait, non qu'ils puissent déjà emprunter le pont, mais parce que chacun, sans se l'avouer, commençait à prendre congé.
+
+L'inauguration eut lieu un dimanche de juin. Il y eut des discours, une fanfare, un ruban que l'on coupa sous les applaudissements. Les enfants coururent sur le pont neuf en criant, et le maire posa pour le photographe du journal local. Joseph n'y assista pas. Ce jour-là, pour la dernière fois, il attendit au débarcadère, à l'heure habituelle, au cas où quelqu'un aurait encore besoin de lui.
+
+Vers six heures du soir, alors qu'il s'apprêtait à amarrer le bac, une silhouette apparut sur la rive d'en face. C'était la vieille Mathilde, qui habitait seule dans la dernière ferme de la Grange et qu'il avait fait traverser chaque mercredi, pendant plus de trente ans, pour qu'elle aille vendre ses œufs au marché. Elle n'avait rien à vendre ce soir-là. Elle monta à bord, s'assit sur le banc de bois, et ils firent la traversée sans un mot, dans la lumière dorée qui allongeait les ombres des peupliers.
+
+Au milieu de la rivière, Joseph ralentit. Le bac s'immobilisa presque, retenu par le câble qui vibrait doucement. Mathilde regarda le pont neuf, puis l'eau, puis le vieil homme. « Tu sais, dit-elle enfin, je n'ai jamais eu besoin d'aller au marché tous les mercredis. » Joseph sourit et reprit la manœuvre.
+
+Le bac fut vendu l'année suivante à un musée de la batellerie. Joseph, lui, continua de descendre chaque soir au débarcadère. Il s'asseyait sur la dernière marche et regardait passer les voitures sur le pont, sans regret apparent. On raconte au village que, certains soirs de brouillard, il penchait encore la tête, comme pour écouter grincer un câble qui n'existait plus.
+
+===== content/reading/c2/entretien-avec-une-compositrice-de-parfums.mdx =====
+---
+id: "reading-c2-entretien-avec-une-compositrice-de-parfums"
+title: "Entretien avec une compositrice de parfums"
+description: "An interview with a perfumer about learning to smell, inspiration and the scent she is proudest of."
+level: "C2"
+order: 4
+textType: "interview"
+topic: "culture-and-leisure"
+access: "premium"
+words: 855
+exercises:
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Selon Hélène Varga, ce qui distingue un parfumeur d'un autre, c'est surtout…"
+    options: ["son imagination et une certaine obstination", "un odorat exceptionnel de naissance", "le nombre de parfums qu'il a vendus"]
+    answers: ["son imagination et une certaine obstination"]
+    paragraph: 3
+    evidence: "ce n'est pas la finesse de son nez, c'est son imagination, et une certaine obstination"
+    explanation: "§3 : « Ce qui distingue ensuite un parfumeur d'un autre, ce n'est pas la finesse de son nez, c'est son imagination, et une certaine obstination. »"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Selon Hélène Varga, il faut être né avec un odorat exceptionnel pour devenir parfumeur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "elle est en grande partie fausse"
+    explanation: "§3 : « C'est l'idée reçue la plus répandue sur notre métier, et elle est en grande partie fausse. »"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Hélène Varga a mis plusieurs années à achever le parfum dont elle est la plus fière."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 6
+    evidence: "C'est un parfum que j'ai mis trois ans à achever"
+    explanation: "§6 : « C'est un parfum que j'ai mis trois ans à achever. »"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Hélène Varga a suivi sa formation à l'étranger."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas où Hélène Varga a suivi sa formation."
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui désigne la fine bande de papier qu'on trempe dans un parfum pour le sentir : une ___"
+    answers: ["mouillette"]
+    paragraph: 1
+    evidence: "une mouillette encore à la main"
+    explanation: "§1 : « Nous l'avons rencontrée entre deux séances d'essais, une mouillette encore à la main. »"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Selon Hélène Varga, on ne se souvient bien que de ce qu'on sait ___."
+    answers: ["nommer"]
+    paragraph: 7
+    evidence: "on ne se souvient bien que de ce qu'on sait nommer"
+    explanation: "§7 : « Le vocabulaire est essentiel, car on ne se souvient bien que de ce qu'on sait nommer. »"
+glossary:
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g001"
+    fr: "des flacons"
+    en: "small bottles"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g002"
+    fr: "les matières premières"
+    en: "raw materials"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g003"
+    fr: "l'odorat"
+    en: "the sense of smell"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g004"
+    fr: "une idée reçue"
+    en: "a common misconception"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g005"
+    fr: "restitue"
+    en: "recreates, renders (restituer)"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g006"
+    fr: "la cire"
+    en: "wax (polish)"
+  - id: "reading-c2-entretien-avec-une-compositrice-de-parfums-g007"
+    fr: "le chèvrefeuille"
+    en: "honeysuckle"
+---
+
+On l'appelle un « nez », mais elle préfère le mot « compositrice ». Depuis vingt ans, Hélène Varga crée des parfums pour des maisons de toutes tailles, dans un laboratoire baigné de lumière où s'alignent plusieurs milliers de flacons. Sur son bureau, une rangée de fines bandes de papier attendent d'être senties, chacune portant un numéro écrit à la main. Nous l'avons rencontrée entre deux séances d'essais, une mouillette encore à la main.
+
+**Comment décririez-vous votre métier à quelqu'un qui n'en a jamais entendu parler ?** Je dirais que je compose avec des odeurs comme un musicien compose avec des notes. On me confie un projet, souvent accompagné de quelques mots, d'une image, d'une couleur, parfois d'un simple souvenir, et je dois traduire cela en une formule : une liste de matières premières, avec leurs proportions exactes. Une formule peut compter une dizaine d'ingrédients ou plusieurs centaines. Puis viennent les essais, des dizaines, quelquefois des centaines, jusqu'à ce que l'odeur que j'ai dans la tête et celle qui sort du flacon se rejoignent. Il arrive qu'elles ne se rejoignent jamais, et il faut alors avoir le courage de renoncer.
+
+**Faut-il être né avec un odorat exceptionnel ?** C'est l'idée reçue la plus répandue sur notre métier, et elle est en grande partie fausse. Il faut bien sûr un odorat en bon état, mais l'essentiel s'apprend. Pendant mes années de formation, j'ai passé des heures chaque jour à sentir des matières premières, à les mémoriser, à les comparer, jusqu'à pouvoir en reconnaître plusieurs centaines les yeux fermés. C'est un travail de mémoire bien plus que de don. Ce qui distingue ensuite un parfumeur d'un autre, ce n'est pas la finesse de son nez, c'est son imagination, et une certaine obstination. Certains de mes collègues les plus brillants avaient, au départ, un nez tout à fait ordinaire.
+
+**D'où vous vient l'inspiration ?** De partout, et c'est bien le problème : je ne peux jamais m'arrêter de travailler ! Une rue après la pluie, le linge qui sèche au soleil, l'odeur d'un vieux livre, la peau d'une orange qu'on vient d'éplucher… Je garde toujours un carnet sur moi pour noter ce qui me frappe. Il m'est arrivé de passer une matinée entière à essayer de retrouver l'odeur d'une cave humide, simplement parce qu'elle m'avait rappelé quelque chose. Mais l'inspiration ne suffit pas. Entre l'émotion que l'on ressent devant un champ de lavande et un parfum qui la restitue, il y a un long travail de traduction, et la plupart des idées ne survivent pas à cette épreuve.
+
+**Votre métier a-t-il beaucoup changé en vingt ans ?** Énormément. Les contraintes se sont multipliées : certaines matières premières ne sont plus disponibles, d'autres sont désormais encadrées par des règles strictes, et il faut sans cesse adapter des formules anciennes. On travaille aussi beaucoup plus vite. Nous disposons d'appareils capables d'analyser une odeur en quelques minutes, ce qui aide beaucoup, mais ils ne vous diront jamais si un parfum est beau. Il m'arrive de regretter l'époque où l'on pouvait laisser mûrir un projet pendant des mois. En revanche, je crois que le public est plus curieux qu'autrefois. Les gens s'intéressent à la composition des parfums, posent des questions, osent des odeurs qu'ils auraient trouvées étranges il y a quelques années.
+
+**Y a-t-il un parfum dont vous êtes particulièrement fière ?** Il y en a un, oui, mais pas pour les raisons qu'on imagine. Ce n'est pas celui qui s'est le mieux vendu. C'est un parfum que j'ai mis trois ans à achever, et qui devait évoquer la maison de ma grand-mère, au bord de la mer. J'avais en tête l'odeur de la cire sur les meubles, du chèvrefeuille sur le mur et de l'air salé. Pendant longtemps, je n'arrivais qu'à des approximations. Et puis un jour, presque par hasard, en ajoutant une matière que je n'aurais jamais pensé utiliser, tout s'est mis en place. Quand ma mère l'a senti, elle s'est mise à pleurer sans rien dire. C'est la plus belle critique que j'aie jamais reçue.
+
+**Quel conseil donneriez-vous à ceux qui voudraient apprendre à mieux sentir ?** De commencer par ce qu'ils ont sous la main. Dans la cuisine, prenez le temps de sentir chaque épice, chaque herbe, et de mettre un mot sur ce que vous percevez : est-ce chaud, piquant, vert, sucré ? Sentez aussi les choses que vous croyez connaître par cœur, le café du matin, le savon, la pluie sur le trottoir : vous serez surpris de tout ce que vous n'aviez jamais remarqué. Le vocabulaire est essentiel, car on ne se souvient bien que de ce qu'on sait nommer. Et surtout, n'ayez pas peur de vous tromper. Le nez est un organe humble : il ne progresse qu'à force d'erreurs.
+
+===== content/reading/c2/la-carte-papier-n-a-pas-dit-son-dernier-mot.mdx =====
+---
+id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot"
+title: "La carte papier n'a pas dit son dernier mot"
+description: "An article on why some travellers are going back to paper maps, by taste as much as by caution."
+level: "C2"
+order: 1
+textType: "article"
+topic: "travel-and-holidays"
+access: "premium"
+words: 796
+exercises:
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Selon l'article, pourquoi certains voyageurs reviennent-ils à la carte papier ?"
+    options: ["par goût autant que par prudence", "parce qu'elle coûte moins cher qu'un téléphone", "parce que les applications ne fonctionnent pas en voiture"]
+    answers: ["par goût autant que par prudence"]
+    paragraph: 1
+    evidence: "par goût autant que par prudence"
+    explanation: "§1 : « Une partie des voyageurs revient, par goût autant que par prudence, à ces grandes feuilles qu'on ne parvient jamais à replier correctement. »"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'article affirme que les applications de navigation rendent incapable de s'orienter."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "rien ne prouve que l'usage d'une application de navigation rende incapable de s'orienter"
+    explanation: "§4 : « Il faut se garder de conclusions hâtives : rien ne prouve que l'usage d'une application de navigation rende incapable de s'orienter. »"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Les ateliers organisés par les librairies sont gratuits."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si les ateliers sont gratuits."
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte résume l'idée que la carte et le téléphone se complètent ?"
+    options: ["L'un ne remplace pas l'autre.", "Elle invite à la digression.", "Un écran noir ne sert à rien."]
+    answers: ["L'un ne remplace pas l'autre."]
+    paragraph: 6
+    evidence: "L'un ne remplace pas l'autre."
+    explanation: "§6 : « L'un ne remplace pas l'autre. Le téléphone vous dit où vous êtes ; la carte vous apprend où vous pourriez aller. »"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte l'instrument qui indique le nord et qu'on apprend à utiliser dans les ateliers : une ___"
+    answers: ["boussole"]
+    paragraph: 5
+    evidence: "à utiliser une boussole"
+    explanation: "§5 : « Certaines librairies organisent même des ateliers où l'on apprend à lire les courbes de niveau, à utiliser une boussole ou à estimer une durée de marche. »"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Les éditeurs de cartes ont longtemps été donnés pour ___."
+    answers: ["moribonds"]
+    paragraph: 5
+    evidence: "Les éditeurs de cartes, longtemps donnés pour moribonds"
+    explanation: "§5 : « Les éditeurs de cartes, longtemps donnés pour moribonds, ont su tirer parti de cet engouement. »"
+glossary:
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g001"
+    fr: "replier"
+    en: "to fold back up"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g002"
+    fr: "bien en peine de"
+    en: "hard put to"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g003"
+    fr: "les chemins de traverse"
+    en: "byways, short cuts"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g004"
+    fr: "hâtives"
+    en: "hasty"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g005"
+    fr: "tirer parti de"
+    en: "to take advantage of"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g006"
+    fr: "les courbes de niveau"
+    en: "contour lines"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g007"
+    fr: "le dénivelé"
+    en: "the difference in altitude"
+  - id: "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot-g008"
+    fr: "déplie"
+    en: "unfolds (déplier)"
+---
+
+Dans un monde où la moindre application de navigation vous indique, à la seconde près, quand tourner à gauche, il peut sembler étrange de voir s'agrandir, dans certaines librairies, les rayons consacrés aux cartes routières et aux cartes de randonnée. Le phénomène est discret, mais il est réel : depuis quelques années, une partie des voyageurs revient, par goût autant que par prudence, à ces grandes feuilles qu'on ne parvient jamais à replier correctement. Les libraires que nous avons interrogés en témoignent tous, avec une pointe d'étonnement : ce sont souvent les clients les plus jeunes qui les demandent.
+
+Prudence d'abord. Quiconque a déjà vu son téléphone s'éteindre en pleine montagne, faute de batterie ou de réseau, sait qu'un écran noir ne sert à rien. « Sur les sentiers, on croise de plus en plus de gens qui comptent uniquement sur leur téléphone, observe Bertrand Guilloux, accompagnateur en montagne depuis trente ans. Tant que tout va bien, c'est très pratique. Le jour où le signal disparaît, ils sont complètement perdus, au sens propre. » Il se souvient d'avoir ramené, un soir de brouillard, un couple qui tournait en rond depuis des heures, faute d'avoir emporté autre chose qu'un téléphone déchargé. Le constat vaut aussi, dans une moindre mesure, pour les automobilistes : les applications choisissent pour eux un itinéraire qu'ils seraient bien en peine de justifier, et dont ils ne gardent souvent aucun souvenir.
+
+Mais réduire ce retour à une affaire de sécurité serait passer à côté de l'essentiel. Ceux qui ont redécouvert la carte papier parlent surtout de la manière dont elle transforme le voyage. Là où l'écran n'affiche que le fragment de territoire qui entoure le point bleu, la carte donne à voir l'ensemble : le relief, les rivières, les villages qu'on ne traversera pas, les chemins de traverse qu'aucun algorithme ne proposerait. Elle invite à la digression. « Avec une carte, je ne vais plus seulement d'un point à un autre, résume une lectrice qui nous a écrit. Je regarde ce qu'il y a autour, et je me dis : tiens, et si on passait par là ? » Il y a aussi le plaisir, plus difficile à justifier, de préparer le voyage la veille, la carte étalée sur la table de la cuisine, en suivant du doigt les routes qu'on empruntera le lendemain.
+
+Une hypothèse, encore discutée chez les spécialistes, voudrait que l'habitude de suivre des instructions pas à pas nous dispense de nous construire une représentation mentale de l'espace. Lire une carte, au contraire, obligerait à s'orienter, à mettre en relation ce que l'on voit et ce qui est dessiné, à anticiper. Il faut se garder de conclusions hâtives : rien ne prouve que l'usage d'une application de navigation rende incapable de s'orienter. Mais beaucoup d'utilisateurs reconnaissent, à l'expérience, qu'ils retiennent mieux un trajet qu'ils ont dû chercher eux-mêmes.
+
+Les éditeurs de cartes, longtemps donnés pour moribonds, ont su tirer parti de cet engouement. Ils proposent désormais des cartes imprimées sur un papier qui résiste à l'eau, des formats de poche, des éditions illustrées qui tiennent autant de l'objet de décoration que de l'outil. Certaines librairies organisent même des ateliers où l'on apprend à lire les courbes de niveau, à utiliser une boussole ou à estimer une durée de marche à partir du dénivelé. Les participants y viennent avec la curiosité qu'on réserve d'ordinaire aux savoir-faire anciens, et repartent souvent avec le sentiment d'avoir appris à lire une langue qu'ils croyaient morte.
+
+Faut-il pour autant opposer le papier et l'écran ? La plupart des adeptes de la carte s'en gardent bien. Ils utilisent volontiers leur téléphone pour vérifier un horaire de train ou retrouver une adresse en ville, et réservent la carte aux longues journées de marche ou aux vacances sans contrainte. Ils savent aussi qu'elle a ses limites : elle vieillit, ne signale ni les travaux ni les routes fermées, et ne vous dira jamais où trouver une boulangerie ouverte le dimanche. Bertrand Guilloux lui-même recommande à ses groupes d'emporter les deux. « L'un ne remplace pas l'autre. Le téléphone vous dit où vous êtes ; la carte vous apprend où vous pourriez aller. »
+
+Peut-être est-ce là que réside le charme durable de la carte : dans cette part de liberté qu'elle laisse à celui qui la déplie. À l'heure où tant d'outils prétendent décider pour nous du chemin le plus court, elle rappelle que le plus court n'est pas toujours le plus beau, et qu'il arrive qu'on ne sache où l'on voulait aller qu'une fois arrivé.
+
+===== content/reading/c2/la-sixieme-marche.mdx =====
+---
+id: "reading-c2-la-sixieme-marche"
+title: "La sixième marche"
+description: "A literary short story, in the passé simple, about an old woman who waits out a flood on her staircase."
+level: "C2"
+order: 5
+textType: "story"
+topic: "nature-and-weather"
+access: "premium"
+words: 878
+exercises:
+  - id: "reading-c2-la-sixieme-marche-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pourquoi Marthe refuse-t-elle d'abord de partir ?"
+    options: ["Elle pense que l'eau ne montera pas plus haut qu'en soixante et un.", "Elle ne veut pas laisser son chat seul.", "Elle n'aime pas la salle des fêtes."]
+    answers: ["Elle pense que l'eau ne montera pas plus haut qu'en soixante et un."]
+    paragraph: 5
+    evidence: "Elle n'est jamais allée plus haut."
+    explanation: "§5 : « En soixante et un, l'eau est montée jusqu'à la sixième marche de cet escalier. Elle n'est jamais allée plus haut. »"
+  - id: "reading-c2-la-sixieme-marche-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Marthe avait laissé toutes ses affaires au rez-de-chaussée."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "elle avait monté au premier étage ce qui pouvait l'être"
+    explanation: "§3 : « Dès le matin, elle avait monté au premier étage ce qui pouvait l'être : les photographies, le linge de maison, les bocaux de confiture, la pendule de son mari. »"
+  - id: "reading-c2-la-sixieme-marche-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Pendant la nuit, la pluie s'est arrêtée."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 7
+    evidence: "la pluie cessa"
+    explanation: "§7 : « À un moment, sans qu'aucun d'eux s'en aperçût, la pluie cessa. »"
+  - id: "reading-c2-la-sixieme-marche-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Marthe avait des petits-enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Marthe avait des petits-enfants."
+  - id: "reading-c2-la-sixieme-marche-ex005"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que Marthe avait déjà connu des crues ?"
+    options: ["Elle avait quatre-vingt-deux ans et en avait vu d'autres.", "Elle faisait une réussite.", "Marthe sortit d'un panier un reste de pâté."]
+    answers: ["Elle avait quatre-vingt-deux ans et en avait vu d'autres."]
+    paragraph: 3
+    evidence: "Elle avait quatre-vingt-deux ans et en avait vu d'autres."
+    explanation: "§3 : « Elle avait quatre-vingt-deux ans et en avait vu d'autres. »"
+  - id: "reading-c2-la-sixieme-marche-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Cette nuit-là, l'eau s'est arrêtée à la ___ marche."
+    answers: ["sixième", "6e"]
+    paragraph: 8
+    evidence: "l'eau atteignit la sixième marche, s'y arrêta"
+    explanation: "§8 : « Vers deux heures du matin, l'eau atteignit la sixième marche, s'y arrêta, hésita, comme pour réfléchir. »"
+glossary:
+  - id: "reading-c2-la-sixieme-marche-g001"
+    fr: "sourde"
+    en: "muted, unspoken"
+  - id: "reading-c2-la-sixieme-marche-g002"
+    fr: "le chemin de halage"
+    en: "the towpath"
+  - id: "reading-c2-la-sixieme-marche-g003"
+    fr: "le lavoir"
+    en: "the (village) wash house"
+  - id: "reading-c2-la-sixieme-marche-g004"
+    fr: "les bocaux"
+    en: "jars"
+  - id: "reading-c2-la-sixieme-marche-g005"
+    fr: "une réussite"
+    en: "a game of patience (cards)"
+  - id: "reading-c2-la-sixieme-marche-g006"
+    fr: "tournoyait"
+    en: "swirled"
+  - id: "reading-c2-la-sixieme-marche-g007"
+    fr: "dépareillés"
+    en: "odd, not matching"
+  - id: "reading-c2-la-sixieme-marche-g008"
+    fr: "la vase"
+    en: "silt, river mud"
+---
+
+Il avait plu pendant neuf jours. Une pluie sans colère, presque douce, qui tombait droit sur les toits de Roncières et qu'on avait d'abord accueillie avec soulagement, après un été de sécheresse, puis avec lassitude, et enfin avec cette inquiétude sourde qui ne se dit pas. Le dixième matin, la Lisse sortit de son lit.
+
+Elle le fit sans bruit, comme on quitte une pièce où l'on n'est plus le bienvenu. L'eau gagna d'abord les prés du bas, où l'on avait rentré les vaches la veille, puis le chemin de halage, puis le jardin du notaire, dont les rangées de choux disparurent une à une avec une lenteur obstinée. À midi, elle léchait la première marche du lavoir. À trois heures, on ne voyait plus du pont que le parapet, contre lequel quelques enfants s'étaient alignés pour regarder passer les branches, une chaise de jardin, un ballon rouge que personne ne réclama. Les anciens, accoudés au parapet tant qu'on pouvait encore s'en approcher, comparaient la crue à celles qu'ils avaient connues, chacun défendant la sienne avec la mauvaise foi qu'on réserve d'ordinaire aux souvenirs de jeunesse.
+
+Marthe Aubrac habitait la dernière maison de la rue Basse, la plus proche de la rivière, celle que tout le monde, depuis toujours, appelait « la maison qui prend l'eau ». Elle avait quatre-vingt-deux ans et en avait vu d'autres. Dès le matin, elle avait monté au premier étage ce qui pouvait l'être : les photographies, le linge de maison, les bocaux de confiture, la pendule de son mari. Le reste, elle l'avait laissé à sa place, avec la philosophie de ceux qui savent qu'on ne lutte pas contre une rivière, qu'on se contente de lui céder ce qu'elle réclame et d'attendre qu'elle reparte.
+
+Ce fut le jeune Lucas, le fils du boulanger, qui s'inquiéta le premier de ne pas la voir à sa fenêtre. Avec deux voisins, il emprunta la barque du pêcheur et remonta la rue Basse, où l'eau atteignait désormais les poignées des portes. La rue n'était plus qu'un canal immobile, où flottaient des bûches, des seaux, une poupée sans bras. Ils trouvèrent Marthe assise dans son fauteuil, sur le palier du premier étage, un châle sur les épaules et un jeu de cartes étalé sur une planche posée en travers de ses genoux. Elle faisait une réussite.
+
+« Vous venez me chercher ? demanda-t-elle sans lever les yeux. C'est gentil, mais je suis très bien ici. » Lucas tenta de la convaincre : l'eau montait encore, on annonçait de la pluie pour la nuit, la salle des fêtes l'attendait avec un lit et une soupe chaude. Marthe l'écouta poliment jusqu'au bout, retourna une carte, puis une autre. « En soixante et un, dit-elle enfin, l'eau est montée jusqu'à la sixième marche de cet escalier. Elle n'est jamais allée plus haut. Quand elle arrivera à la septième, je viendrai avec vous. »
+
+Les trois hommes se regardèrent. Il n'y avait rien à répondre à cela, sinon qu'une rivière n'est pas tenue de respecter ses propres records. Ils s'assirent donc sur les marches, la barque amarrée à la rampe, et attendirent avec elle. De temps à autre, l'un d'eux descendait d'une marche pour plonger un bâton dans l'eau, puis remontait sans un mot. Lucas, qui n'avait jamais vu pareil spectacle, ne pouvait détacher son regard de l'eau brune qui tournoyait doucement dans le vestibule, emportant une pantoufle, une brosse, un vieux calendrier ouvert au mois de mars.
+
+La nuit tomba. Marthe sortit d'un panier un reste de pâté, une bouteille de cidre et quatre verres dépareillés. Elle raconta les crues d'autrefois : celle de son enfance, où son père avait sauvé un cochon en le hissant sur la table de la cuisine, et celle de soixante et un, où elle avait accouché, disait-elle, au son de l'eau qui battait contre les volets. Les voisins rirent, Lucas aussi, d'un rire nerveux qui s'apaisa peu à peu. À un moment, sans qu'aucun d'eux s'en aperçût, la pluie cessa.
+
+Vers deux heures du matin, l'eau atteignit la sixième marche, s'y arrêta, hésita, comme pour réfléchir. Puis, insensiblement, elle commença à redescendre. Marthe rangea ses cartes. « Vous voyez, dit-elle, elle me connaît. » Elle s'endormit dans son fauteuil, et les deux voisins, trop fatigués pour rentrer chez eux, s'endormirent sur les marches. Lucas, lui, ne dormit pas. Il resta longtemps à regarder l'eau se retirer, avec la conviction confuse d'assister à quelque chose qu'il raconterait toute sa vie.
+
+Au matin, la Lisse avait regagné son lit, abandonnant derrière elle une boue grise, des branches, et dans le vestibule de Marthe une odeur de vase qui mit des semaines à disparaître. On répara, on sécha, on nettoya ; le notaire replanta ses choux. Mais à Roncières, on ne raconte jamais cette crue-là sans préciser, avec une sorte de fierté, que l'eau s'arrêta cette nuit-là à la sixième marche, et qu'elle n'osa pas aller plus loin.
+
+===== content/reading/c2/le-silence-est-il-devenu-un-luxe.mdx =====
+---
+id: "reading-c2-le-silence-est-il-devenu-un-luxe"
+title: "Le silence est-il devenu un luxe ?"
+description: "An opinion piece on city noise, the value of quiet and what tires us most."
+level: "C2"
+order: 2
+textType: "opinion"
+topic: "city-and-village-life"
+access: "premium"
+words: 818
+exercises:
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pourquoi l'ami de l'auteur a-t-il changé de poste ?"
+    options: ["pour habiter un logement silencieux", "pour gagner plus d'argent", "pour se rapprocher de son travail"]
+    answers: ["pour habiter un logement silencieux"]
+    paragraph: 1
+    evidence: "pour une seule raison : son nouveau logement, au fond d'une cour, était silencieux"
+    explanation: "§1 : « Il avait accepté un poste moins bien payé, à l'autre bout de la ville, pour une seule raison : son nouveau logement, au fond d'une cour, était silencieux. »"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Selon l'auteur, tous les bruits de la ville sont désagréables."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "sont aussi ce qui la rend désirable"
+    explanation: "§4 : « Le brouhaha d'un marché, les éclats de voix d'une cour d'école, la musique qui s'échappe d'une fenêtre ouverte un soir d'été sont aussi ce qui la rend désirable. »"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'ami de l'auteur vit seul."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si l'ami de l'auteur vit seul."
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte exprime l'idée principale de l'auteur sur ce qui nous fatigue ?"
+    options: ["Ce qui nous épuise n'est peut-être pas tant le bruit que l'impossibilité d'y échapper.", "La ville est bruyante parce qu'elle est vivante.", "Ce silence soudain a quelque chose de presque inquiétant."]
+    answers: ["Ce qui nous épuise n'est peut-être pas tant le bruit que l'impossibilité d'y échapper."]
+    paragraph: 5
+    evidence: "ce qui nous épuise n'est peut-être pas tant le bruit que l'impossibilité d'y échapper"
+    explanation: "§5 : « À vrai dire, ce qui nous épuise n'est peut-être pas tant le bruit que l'impossibilité d'y échapper. »"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex005"
+    type: "fill-in"
+    prompt: "Relevez dans le texte l'adjectif qui qualifie des chambres protégées du bruit : ___"
+    answers: ["insonorisées"]
+    paragraph: 3
+    evidence: "les hôtels vantent leurs chambres « insonorisées »"
+    explanation: "§3 : « Les hôtels vantent leurs chambres insonorisées comme d'autres vantent leur vue sur la mer. »"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Depuis qu'il vit au calme, l'ami de l'auteur a recommencé à ___."
+    answers: ["lire"]
+    paragraph: 7
+    evidence: "il dit qu'il a recommencé à lire"
+    explanation: "§7 : « Il dort mieux, et il dit qu'il a recommencé à lire. »"
+glossary:
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g001"
+    fr: "l'arbitrage"
+    en: "the trade-off"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g002"
+    fr: "tendre l'oreille"
+    en: "to prick up one's ears"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g003"
+    fr: "le grondement"
+    en: "the rumble"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g004"
+    fr: "s'assourdit"
+    en: "becomes muffled"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g005"
+    fr: "tant bien que mal"
+    en: "as best they can"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g006"
+    fr: "le brouhaha"
+    en: "the hubbub"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g007"
+    fr: "le vacarme"
+    en: "the din"
+  - id: "reading-c2-le-silence-est-il-devenu-un-luxe-g008"
+    fr: "un caprice d'esthète"
+    en: "an aesthete's whim"
+---
+
+Il y a quelques semaines, un ami m'a fait une confidence qui m'a d'abord fait sourire. Après des années passées dans un appartement donnant sur un boulevard, il avait accepté un poste moins bien payé, à l'autre bout de la ville, pour une seule raison : son nouveau logement, au fond d'une cour, était silencieux. « Je n'avais pas compris à quel point le bruit me fatiguait avant d'en être privé », m'a-t-il dit. Sur le moment, j'ai trouvé l'arbitrage excessif, presque comique. Puis je me suis surpris, en rentrant chez moi ce soir-là, à tendre l'oreille.
+
+Car le bruit, en ville, est de ceux qu'on finit par ne plus entendre. Le grondement de la circulation, les sirènes, les travaux, les terrasses animées jusqu'à minuit, la ventilation des immeubles de bureaux : tout cela compose un fond sonore si constant qu'on le prend pour le silence lui-même. On ne s'aperçoit de sa présence que lorsqu'il s'interrompt, comme on ne remarque le tic-tac d'une horloge qu'au moment où elle s'arrête. Il suffit pourtant d'un dimanche matin de neige, quand la ville s'assourdit d'un coup, pour mesurer ce qu'on avait perdu. Ce silence soudain a quelque chose de presque inquiétant, tant nous en avons perdu l'habitude.
+
+Faut-il en conclure que le silence est devenu un luxe ? La formule est séduisante, et elle contient une part de vérité. Les logements calmes, loin des grands axes, se louent et se vendent plus cher ; les hôtels vantent leurs chambres « insonorisées » comme d'autres vantent leur vue sur la mer ; on paie désormais pour passer quelques jours dans des gîtes isolés, où l'on s'engage à ne pas parler. Ceux qui en ont les moyens peuvent s'offrir le calme ; les autres s'accommodent du bruit tant bien que mal. Le silence, en somme, n'est pas donné à tout le monde.
+
+Il serait toutefois trop simple de faire du bruit l'ennemi absolu, et des amateurs de silence les seuls gens raisonnables. La ville est bruyante parce qu'elle est vivante. Le brouhaha d'un marché, les éclats de voix d'une cour d'école, la musique qui s'échappe d'une fenêtre ouverte un soir d'été sont aussi ce qui la rend désirable. Bien des citadins partis s'installer à la campagne pour fuir le vacarme découvrent qu'ils supportent mal le silence des nuits, ou que celui-ci est peuplé d'autres bruits, le coq du voisin, les tracteurs à l'aube, dont personne ne les avait prévenus. Le silence absolu, d'ailleurs, n'existe guère que dans quelques laboratoires, et ceux qui en ont fait l'expérience disent qu'il devient vite pénible : on finit par entendre battre son propre cœur.
+
+À vrai dire, ce qui nous épuise n'est peut-être pas tant le bruit que l'impossibilité d'y échapper. Un bruit qu'on a choisi, celui d'une fête entre amis ou d'un concert, ne pèse guère ; celui qu'on subit, jour et nuit, sans pouvoir le faire cesser, finit par user les plus patients. Le voisin qui perce un mur le dimanche matin nous exaspère moins par le volume de sa perceuse que par le sentiment d'impuissance qu'il nous impose. Le silence dont nous manquons, ce serait alors moins une absence de sons qu'une forme de maîtrise : la possibilité de baisser le volume du monde quand on en éprouve le besoin.
+
+Cette maîtrise, chacun tente de la reconquérir à sa manière. Les uns s'équipent de casques qui étouffent les sons extérieurs, au risque de s'isoler davantage ; d'autres se lèvent à l'aube pour profiter de l'heure où la ville dort encore ; les autres se réfugient dans les bibliothèques, les musées ou les parcs, ces derniers lieux où le silence reste une règle commune. Certaines villes aménagent des « zones calmes », d'autres plantent des arbres le long des grands axes. Aucune de ces solutions n'est miraculeuse, mais toutes partent du même constat : le calme n'est pas un caprice d'esthète, c'est une condition du repos, de la concentration et, peut-être, d'une certaine qualité de vie.
+
+Mon ami, quant à lui, ne regrette pas son choix. Il gagne moins, il passe plus de temps dans les transports, mais il dort mieux, et il dit qu'il a recommencé à lire. Je ne suis pas certain que je ferais le même arbitrage. Mais depuis notre conversation, il m'arrive, le soir, d'éteindre la radio et de fermer la fenêtre, simplement pour écouter ce qui reste. Et ce qui reste, je m'en aperçois, n'est jamais tout à fait le silence, mais quelque chose qui y ressemble assez pour qu'on ait envie de le protéger.
+
+===== content/reading/c2/lettre-au-sujet-de-la-maison-des-charmes.mdx =====
+---
+id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes"
+title: "Lettre au sujet de la maison des Charmes"
+description: "A great-aunt's letter to her great-nephew about the sale of the family holiday house."
+level: "C2"
+order: 3
+textType: "letter"
+topic: "home-and-neighbours"
+access: "premium"
+words: 836
+exercises:
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Que Suzanne souhaite-t-elle garder ?"
+    options: ["une boîte en fer qui contient des lettres et des photographies", "les meubles de la chambre bleue", "les tableaux de la maison"]
+    answers: ["une boîte en fer qui contient des lettres et des photographies"]
+    paragraph: 4
+    evidence: "ce serait la boîte en fer qui se trouve, sauf erreur, sur l'étagère du haut"
+    explanation: "§4 : « Si je devais n'emporter qu'une chose, ce serait la boîte en fer […]. Elle contient les lettres que ma sœur Jeanne m'écrivait de pension, et quelques photographies. »"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? La vente de la maison surprend Suzanne."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 2
+    evidence: "Je m'y attendais depuis longtemps"
+    explanation: "§2 : « Rassure-toi. Je m'y attendais depuis longtemps. »"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Théo est fils unique."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 8
+    evidence: "dis à ta sœur que j'attends toujours la photo de son bébé"
+    explanation: "§8 : « Dis à ta sœur que j'attends toujours la photo de son bébé. » Théo a donc au moins une sœur."
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Suzanne a des enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Suzanne a des enfants."
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex005"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte exprime la crainte principale de Suzanne ?"
+    options: ["J'ai peur qu'une fois la maison vendue, chacun ne reste chez soi.", "Les meubles ne m'intéressent guère.", "Cette maison compte pour moi plus qu'aucun autre lieu au monde."]
+    answers: ["J'ai peur qu'une fois la maison vendue, chacun ne reste chez soi."]
+    paragraph: 5
+    evidence: "J'ai peur, je te l'avoue, qu'une fois la maison vendue, chacun ne reste chez soi"
+    explanation: "§5 : « J'ai peur, je te l'avoue, qu'une fois la maison vendue, chacun ne reste chez soi, et que les cousins de ta génération finissent par ne plus se connaître que de nom. »"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Selon Suzanne, pour se réunir, ce qui compte, ce n'est pas le lieu, c'est la ___."
+    answers: ["régularité"]
+    paragraph: 6
+    evidence: "ce qui compte, ce n'est pas le lieu, c'est la régularité"
+    explanation: "§6 : « Un week-end par an, une location au bord de la mer, peu importe : ce qui compte, ce n'est pas le lieu, c'est la régularité. »"
+glossary:
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g001"
+    fr: "me résoudre à"
+    en: "to bring myself to"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g002"
+    fr: "le verger"
+    en: "the orchard"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g003"
+    fr: "de pension"
+    en: "from boarding school"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g004"
+    fr: "hormis"
+    en: "apart from"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g005"
+    fr: "on s'y querellait"
+    en: "people quarrelled there"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g006"
+    fr: "il eût été"
+    en: "it would have been (literary)"
+  - id: "reading-c2-lettre-au-sujet-de-la-maison-des-charmes-g007"
+    fr: "pâlis"
+    en: "faded"
+---
+
+Mon cher Théo,
+
+Ta lettre m'est parvenue mardi, et je l'ai relue plusieurs fois avant de me résoudre à te répondre. Tu as eu la délicatesse de ne rien me demander directement, mais j'ai bien compris ce que tu n'osais pas écrire : tes parents et ton oncle ont décidé de vendre la maison des Charmes, et tu crains que la nouvelle ne m'attriste. Rassure-toi. Je m'y attendais depuis longtemps, et, à mon âge, on apprend à recevoir ce genre de nouvelles avec plus de sérénité qu'on ne l'aurait cru.
+
+Je ne te cacherai pas pour autant que cette maison compte pour moi plus qu'aucun autre lieu au monde. J'y suis arrivée à six ans, l'été où ton arrière-grand-père l'a achetée, et j'y ai passé toutes mes vacances jusqu'à mon mariage. C'est là que j'ai appris à nager, dans la rivière glacée qui coule au bas du verger, là aussi que j'ai lu, cachée dans le grenier, les romans que ma mère jugeait trop sérieux pour moi. Je pourrais encore, les yeux fermés, compter les marches de l'escalier et te dire lesquelles grincent. Je revois aussi les soirs d'août où nous dînions dehors, sous le tilleul, jusqu'à ce qu'il fasse trop sombre pour distinguer les assiettes, et ma mère qui nous envoyait au lit en prétendant que les étoiles, elles aussi, avaient besoin de dormir.
+
+Tu me demandes, à la fin de ta lettre, s'il y a quelque chose que je souhaiterais garder. J'y ai longuement réfléchi. Les meubles ne m'intéressent guère : ils sont lourds, abîmés pour la plupart, et je n'aurais pas où les mettre dans mon petit appartement. Les tableaux, je les laisse volontiers à ceux qui sauront les accrocher. Si je devais n'emporter qu'une chose, ce serait la boîte en fer qui se trouve, sauf erreur, sur l'étagère du haut, dans le placard de la chambre bleue. Elle contient les lettres que ma sœur Jeanne m'écrivait de pension, et quelques photographies dont personne, hormis moi, ne saurait plus dire qui elles représentent.
+
+Pour le reste, je voudrais te confier une chose que je n'ai jamais dite à tes parents, de peur qu'ils ne la prennent pour un reproche. Ce n'est pas la maison elle-même que je regretterai, c'est ce qu'elle rendait possible. Pendant des décennies, elle a obligé notre famille, si dispersée le reste de l'année, à se retrouver sous un même toit, à partager les repas, les corvées, les disputes et les réconciliations. On s'y ennuyait parfois, on s'y querellait souvent, mais on s'y voyait. Je me souviens d'un été, tu devais avoir quatre ou cinq ans, où nous étions vingt-deux à table pour les quatre-vingts ans de ton arrière-grand-père ; il avait fallu emprunter des chaises aux voisins, et personne n'avait trouvé cela extraordinaire. C'était ainsi, voilà tout. J'ai peur, je te l'avoue, qu'une fois la maison vendue, chacun ne reste chez soi, et que les cousins de ta génération finissent par ne plus se connaître que de nom.
+
+Je ne dis pas cela pour que vous renonciez à la vente. Je sais ce que coûtent l'entretien d'une si grande maison, les toitures à refaire et les longs trajets que personne n'a plus le temps de faire. Il eût été déraisonnable de la garder à tout prix, et je ne voudrais pour rien au monde que vous en portiez le poids par fidélité à de vieux souvenirs. Mais je voudrais que vous trouviez, toi et tes cousins, une autre manière de vous réunir. Un week-end par an, une location au bord de la mer, peu importe : ce qui compte, ce n'est pas le lieu, c'est la régularité. Je sais bien que ce genre de réunion ne s'organise pas tout seul, et qu'il faut quelqu'un pour prendre la peine d'écrire à chacun, de fixer une date, de réserver. Si tu voulais t'en charger, je crois que tu en serais capable, et je promets de venir tant que mes jambes me le permettront.
+
+Tu m'as aussi demandé si je voulais revenir une dernière fois aux Charmes avant la vente. J'ai hésité, puis j'ai décidé que non. Je préfère garder la maison telle qu'elle était l'été de mes quinze ans, pleine de voix et de portes qui claquent, plutôt que de la voir vide, avec ses murs pâlis là où pendaient les tableaux. Tu me raconteras, si tu le veux bien, comment se sera passée la dernière journée. J'aimerais seulement que quelqu'un prenne une photographie du tilleul.
+
+Embrasse tes parents pour moi, et dis à ta sœur que j'attends toujours la photo de son bébé. Je t'embrasse tendrement, mon grand.
+
+Ta grand-tante Suzanne
+

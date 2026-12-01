@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { AccessBox } from "@/components/access-box";
 import { ProgressDashboard } from "@/components/progress-dashboard";
+import { ReadingProgress, type ReadingCatalogueItem } from "@/components/reading-progress";
 import { getAllLessons, getProgressIndex, isFreeLevel, LEVEL_INFO, LEVELS } from "@/lib/lessons";
 import type { CatalogueLesson } from "@/lib/progress-summary";
+import { listReadings } from "@/lib/reading";
 
 // Personal, so never indexed (and not in the sitemap).
 export const metadata: Metadata = {
@@ -25,6 +27,7 @@ export default function ProgressPage() {
     return { id: l.id, title: l.title, href: l.href, level: l.level, unit: l.unit, type: l.type, free: isFreeLevel(l.level), ...(writingTask ? { writingTask } : {}) };
   });
   const levelNames = Object.fromEntries(LEVELS.map((level) => [level, LEVEL_INFO[level].name]));
+  const readings: ReadingCatalogueItem[] = listReadings().map((r) => ({ id: r.id, title: r.title, href: r.href, level: r.level }));
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -33,6 +36,7 @@ export default function ProgressPage() {
         <AccessBox />
       </Suspense>
       <ProgressDashboard catalogue={catalogue} levelNames={levelNames} />
+      <ReadingProgress catalogue={readings} />
     </main>
   );
 }
