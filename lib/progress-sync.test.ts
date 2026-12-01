@@ -33,7 +33,7 @@ function fakeDb(opts: { reply?: (items: SyncItem[]) => unknown; rows?: Rows } = 
     },
     async read(keys) {
       calls.read.push(keys);
-      return opts.rows ?? { lessons: [], exercises: [], writing: [] };
+      return opts.rows ?? { lessons: [], writing: [] };
     },
   };
   return { db, calls };
@@ -54,13 +54,13 @@ describe("runSync", () => {
     assert.equal(calls.apply.length, 0);
   });
 
-  test("rejected entries never reach apply_progress; the rest go in order", async () => {
+  test("rejected entries never reach apply_progress; the rest go in order; answers from old tabs are written, never read back", async () => {
     const { db, calls } = fakeDb();
     const bad = { ...attempt, key: "e2", lessonId: "a2-review-work" }; // exercise from the other "review-work"
     const reply = await runSync({ expectedUserId: USER, items: [attempt, bad, run] }, ctx(db));
     assert.equal(reply.status, "ok");
     assert.deepEqual(calls.apply[0].map((i) => i.key), ["e1", "r1"]);
-    assert.deepEqual(calls.read[0], { lessons: ["a2-review-work"], exercises: ["b1-review-work-ex003"], writing: [] });
+    assert.deepEqual(calls.read[0], { lessons: ["a2-review-work"], writing: [] });
     if (reply.status === "ok") assert.deepEqual(reply.rejected, [{ key: "e2", code: "wrong_lesson" }]);
   });
 
@@ -68,8 +68,7 @@ describe("runSync", () => {
     const { db } = fakeDb({
       reply: () => ({ applied: ["r1"], rejected: [{ key: "e1", code: "cap_reached" }] }),
       rows: {
-        lessons: [{ lesson_id: "a2-review-work", best_score: 11, best_total: 12, last_run_at: "2026-11-25T11:59:00+00:00", completed_at: "2026-11-20T08:00:00.5+00:00" }],
-        exercises: [],
+        lessons: [{ lesson_id: "a2-review-work", best_score: 11, best_total: 12, last_run_at: "2026-11-25T11:59:00+00:00", completed_at: "2026-11-20T08:00:00.5+00:00", runs: 3 }],
         writing: [],
       },
     });
@@ -80,7 +79,7 @@ describe("runSync", () => {
       rejected: [{ key: "e1", code: "cap_reached" }],
       rows: {
         exercises: {},
-        lessons: { "a2-review-work": { bestScore: 11, bestTotal: 12, lastCompletedAt: "2026-11-25T11:59:00.000Z", completedAt: "2026-11-20T08:00:00.500Z" } },
+        lessons: { "a2-review-work": { bestScore: 11, bestTotal: 12, lastCompletedAt: "2026-11-25T11:59:00.000Z", completedAt: "2026-11-20T08:00:00.500Z", runs: 3 } },
         writingTasks: {},
       },
     });
@@ -106,20 +105,20 @@ describe("runSync", () => {
       apply: async () => {
         throw Object.assign(new Error("boom"), { code: "PGRST000" });
       },
-      read: async () => ({ lessons: [], exercises: [], writing: [] }),
+      read: async () => ({ lessons: [], writing: [] }),
     };
     await assert.rejects(runSync({ expectedUserId: USER, items: [run] }, ctx(db)));
   });
 });
 
 describe("rows", () => {
-  test("rowsToProgress maps columns and sorts ticks; toIsoMs refuses garbage", () => {
+  test("rowsToProgress maps columns and sorts ticks, with no per-question records; toIsoMs refuses garbage", () => {
     const data = rowsToProgress({
-      lessons: [],
-      exercises: [{ exercise_id: "x", attempts: 3, correct_count: 1, last_result: "incorrect", last_attempt_at: "2026-11-25T10:00:00Z" }],
+      lessons: [{ lesson_id: "l", best_score: 0, best_total: 4, last_run_at: "2026-11-25T10:00:00Z", completed_at: null, runs: 0 }],
       writing: [{ exercise_id: "w", done: true, checked: [3, 1], done_at: "2026-11-25T10:00:00.120+00:00" }],
     });
-    assert.deepEqual(data.exercises.x, { attempts: 3, correct: 1, lastResult: "incorrect", lastAttemptedAt: "2026-11-25T10:00:00.000Z" });
+    assert.deepEqual(data.exercises, {}, "an old tab's parser still finds the key");
+    assert.deepEqual(data.lessons.l, { bestScore: 0, bestTotal: 4, lastCompletedAt: "2026-11-25T10:00:00.000Z", runs: 0 });
     assert.deepEqual(data.writingTasks!.w, { done: true, checked: [1, 3], doneAt: "2026-11-25T10:00:00.120Z" });
     assert.throws(() => toIsoMs("not a time"));
   });

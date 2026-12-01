@@ -2,12 +2,12 @@
 // app/actions/progress.ts (the cookie session) and scripts/check-progress-db.ts (a test account),
 // so the check exercises the same queries the action runs. No file reads, no Next.js imports.
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { ExerciseRow, LessonRow, ProgressDb, Rows, WritingRow } from "./progress-sync.ts";
+import type { LessonRow, ProgressDb, Rows, WritingRow } from "./progress-sync.ts";
 
 const PAGE = 1000; // PostgREST returns at most 1,000 rows per request by default
 
-const LESSON_COLUMNS = "lesson_id, best_score, best_total, last_run_at, completed_at";
-const EXERCISE_COLUMNS = "exercise_id, attempts, correct_count, last_result, last_attempt_at";
+// runs needs migration 0015. exercise_results is never read (progress v2).
+const LESSON_COLUMNS = "lesson_id, best_score, best_total, last_run_at, completed_at, runs";
 const WRITING_COLUMNS = "exercise_id, done, checked, done_at";
 
 /** Every row of one table for this user, a page at a time, in primary-key order. */
@@ -38,27 +38,28 @@ export function progressDb(supabase: SupabaseClient, userId: string): ProgressDb
       return data;
     },
     async read(keys): Promise<Rows> {
-      const [lessons, exercises, writing] = await Promise.all([
+      const [lessons, writing] = await Promise.all([
         readSome<LessonRow>(supabase, "lesson_progress", LESSON_COLUMNS, "lesson_id", keys.lessons, userId),
-        readSome<ExerciseRow>(supabase, "exercise_results", EXERCISE_COLUMNS, "exercise_id", keys.exercises, userId),
         readSome<WritingRow>(supabase, "writing_task_progress", WRITING_COLUMNS, "exercise_id", keys.writing, userId),
       ]);
-      return { lessons, exercises, writing };
+      return { lessons, writing };
     },
   };
 }
 
-/** All of the user's progress rows. */
+/** All of the user's progress rows (lesson records and writing tasks). */
 export async function readAllRows(supabase: SupabaseClient, userId: string): Promise<Rows> {
-  const [lessons, exercises, writing] = await Promise.all([
+  const [lessons, writing] = await Promise.all([
     readAll<LessonRow>(supabase, "lesson_progress", LESSON_COLUMNS, "lesson_id", userId),
-    readAll<ExerciseRow>(supabase, "exercise_results", EXERCISE_COLUMNS, "exercise_id", userId),
     readAll<WritingRow>(supabase, "writing_task_progress", WRITING_COLUMNS, "exercise_id", userId),
   ]);
-  return { lessons, exercises, writing };
+  return { lessons, writing };
 }
 
-/** Deletes the user's rows in the three progress tables (delete grants kept in 0006). */
+/**
+ * Deletes the user's rows in the three progress tables (delete grants kept in 0006). exercise_results
+ * included: old tabs may still have written answers there.
+ */
 export async function deleteAllRows(supabase: SupabaseClient, userId: string): Promise<void> {
   for (const table of ["exercise_results", "lesson_progress", "writing_task_progress"]) {
     const { error } = await supabase.from(table).delete().eq("user_id", userId);

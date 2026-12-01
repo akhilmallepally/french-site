@@ -72,6 +72,14 @@ describe("summarize", () => {
     assert.equal(summarize(big, many).started.length, 10);
   });
 
+  test("a fresh browser (records only, no answers): unfinished records are started, finished ones aren't", () => {
+    // Progress v2: the server keeps lesson records only; a backfilled record has runs 0.
+    const fresh: ProgressData = { exercises: {}, lessons: { "a1-one": { ...run(3, 10, 5), runs: 0 }, "a1-two": { ...run(9, 10, 7), runs: 2 } } };
+    const s = summarize(catalogue, fresh);
+    assert.deepEqual(s.started.map((r) => r.lesson.id), ["a1-one"]);
+    assert.equal(s.continueWith?.lesson.id, "a1-two");
+  });
+
   test("review lessons: unfinished ones, and unrun ones whose unit is otherwise completed", () => {
     const unitDone: ProgressData = { exercises: {}, lessons: { "a1-one": run(10, 10, 1), "a1-two": run(9, 10, 2) } };
     assert.deepEqual(summarize(catalogue, unitDone).review.map((r) => [r.lesson.id, r.reason]), [["a1-review-u1", "unit-done"]]);

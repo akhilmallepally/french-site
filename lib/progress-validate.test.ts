@@ -121,6 +121,26 @@ describe("scores and counts", () => {
     assert.equal(codeOf(importLesson({ bestScore: 13 })), "bad_score");
   });
 
+  test("run counts: addRuns 1 to 1,000 on a run, runs 1 to 100,000 on an import, each optional", () => {
+    assert.equal(codeOf(run({ addRuns: 2, completedAt: iso(NOW - 1000) })), "ok");
+    assert.equal(codeOf(run({ addRuns: 0 })), "bad_count");
+    assert.equal(codeOf(run({ addRuns: 1001 })), "bad_count");
+    assert.equal(codeOf(run({ addRuns: 1.5 })), "bad_count");
+    assert.equal(codeOf(run({ completedAt: "yesterday" })), "bad_time");
+    assert.equal(codeOf(importLesson({ runs: 100_000 })), "ok");
+    assert.equal(codeOf(importLesson({ runs: 0 })), "bad_count");
+    assert.equal(codeOf(importLesson({ runs: 100_001 })), "bad_count");
+    assert.equal(codeOf(run({ runs: 3 })), "payload:unexpected_field", "runs belongs to imports only");
+    assert.equal(codeOf(importLesson({ addRuns: 3 })), "payload:unexpected_field", "addRuns belongs to runs only");
+    const r = check([run({ addRuns: 2 }), importLesson({ runs: 4 })]);
+    assert.ok(r.ok);
+    if (!r.ok) return;
+    assert.deepEqual(
+      r.valid.map((i) => (i.kind === "run" ? i.addRuns : i.kind === "import-lesson" ? i.runs : null)),
+      [2, 4],
+    );
+  });
+
   test("attempt counts agree with the result", () => {
     assert.equal(codeOf(attempt({ addAttempts: 0, addCorrect: 0 })), "bad_count");
     assert.equal(codeOf(attempt({ addAttempts: 1001, addCorrect: 1 })), "bad_count");

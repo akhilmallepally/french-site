@@ -72,6 +72,16 @@ describe("local store: legacy data", () => {
   });
 });
 
+describe("local store: run counts", () => {
+  test("each finished run counts once; a legacy record without a count has had one run", async () => {
+    storage.setItem(KEY, JSON.stringify(legacy));
+    assert.equal((await progressStore.recordRun("a1-etre-present", 5, 12)).runs, 2);
+    assert.equal((await progressStore.recordRun("a1-etre-present", 5, 12)).runs, 3);
+    assert.equal((await progressStore.recordRun("a1-new-lesson", 1, 4)).runs, 1);
+    assert.equal((await progressStore.getAll()).exercises["a1-etre-present-ex003"].attempts, 2, "answers untouched");
+  });
+});
+
 describe("local store: lesson keys", () => {
   test("lessons that share a slug keep separate records, keyed by lesson id", async () => {
     await progressStore.recordRun("a2-review-work", 12, 12);

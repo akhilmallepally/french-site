@@ -102,6 +102,11 @@ test.describe.serial("reading", () => {
       await expect
         .poll(async () => (await db.from("lesson_progress").select("best_total").eq("user_id", userId).eq("lesson_id", PAID_ID)).data?.[0]?.best_total ?? 0, { timeout: 20_000 })
         .toBe(6);
+      // Progress v2: one record with its run count; the questions' answers stay in the browser.
+      const { data: rec } = await db.from("lesson_progress").select("runs").eq("user_id", userId).eq("lesson_id", PAID_ID);
+      expect(rec?.[0]?.runs).toBe(1);
+      const { count: answers } = await db.from("exercise_results").select("exercise_id", { count: "exact", head: true }).eq("user_id", userId).like("exercise_id", `${PAID_ID}-%`);
+      expect(answers).toBe(0);
 
       // /reading shows no lock for this account, and /progress lists the score in its Reading section.
       await page.goto("/reading");

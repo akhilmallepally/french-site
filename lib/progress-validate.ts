@@ -9,7 +9,7 @@
 // - Each entry: ids in the content index and in the right lesson, counts, scores and times. A bad
 //   entry is rejected with a code and never sent to apply_progress; the others go ahead.
 import type { AnswerStatus } from "./check-answer.ts";
-import { checkTime, isValidRun } from "./progress-merge.ts";
+import { checkTime, isValidRun, MAX_RUNS } from "./progress-merge.ts";
 
 /** The shape of lib/generated/progress-index.json (built by lib/lessons.ts buildProgressIndex). */
 export type ProgressIndexData = {
@@ -22,13 +22,13 @@ export type ProgressIndexData = {
 export type SyncItem =
   | { key: string; kind: "attempt"; lessonId: string; exerciseId: string; result: AnswerStatus; attemptedAt: string; addAttempts: number; addCorrect: number }
   | { key: string; kind: "import-exercise"; lessonId: string; exerciseId: string; lastResult: AnswerStatus; lastAttemptedAt: string; attempts: number; correct: number }
-  | { key: string; kind: "run"; lessonId: string; score: number; total: number; runAt: string }
-  | { key: string; kind: "import-lesson"; lessonId: string; bestScore: number; bestTotal: number; lastRunAt: string; completedAt?: string }
+  | { key: string; kind: "run"; lessonId: string; score: number; total: number; runAt: string; addRuns?: number; completedAt?: string }
+  | { key: string; kind: "import-lesson"; lessonId: string; bestScore: number; bestTotal: number; lastRunAt: string; completedAt?: string; runs?: number }
   | { key: string; kind: "writing"; lessonId: string; exerciseId: string; checked: number[]; doneAt: string };
 
 export type SyncKind = SyncItem["kind"];
 
-/** Per-entry codes: apply_progress's own (0006) plus unknown_id, wrong_lesson and wrong_kind. */
+/** Per-entry codes: apply_progress's own (0006, 0015) plus unknown_id, wrong_lesson and wrong_kind. */
 export type EntryCode =
   | "bad_item"
   | "bad_kind"
@@ -59,13 +59,15 @@ const MAX_LESSON_ID = 120;
 const MAX_EXERCISE_ID = 160;
 const LESSON_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RESULTS: readonly AnswerStatus[] = ["correct", "correct-accents", "incorrect"];
+const MAX_ADD_RUNS = 1000; // apply_progress's limit for one run entry (0015)
 
 /** Every field an entry of each kind may have. Anything else rejects the payload. */
 const FIELDS: Record<SyncKind, { required: readonly string[]; optional?: readonly string[] }> = {
   attempt: { required: ["key", "kind", "lessonId", "exerciseId", "result", "attemptedAt", "addAttempts", "addCorrect"] },
   "import-exercise": { required: ["key", "kind", "lessonId", "exerciseId", "lastResult", "lastAttemptedAt", "attempts", "correct"] },
-  run: { required: ["key", "kind", "lessonId", "score", "total", "runAt"] },
-  "import-lesson": { required: ["key", "kind", "lessonId", "bestScore", "bestTotal", "lastRunAt"], optional: ["completedAt"] },
+  // attempt and import-exercise come only from old tabs and old outboxes (progress v2): still accepted.
+  run: { required: ["key", "kind", "lessonId", "score", "total", "runAt"], optional: ["addRuns", "completedAt"] },
+  "import-lesson": { required: ["key", "kind", "lessonId", "bestScore", "bestTotal", "lastRunAt"], optional: ["completedAt", "runs"] },
   // No text field, by design (C2 privacy rule): a writing entry carries ids, ticks and a time only.
   writing: { required: ["key", "kind", "lessonId", "exerciseId", "checked", "doneAt"] },
 };
@@ -169,27 +171,34 @@ function checkEntry(e: Record<string, unknown>, index: ProgressIndexData, lookup
     };
   }
 
-  if (kind === "run") {
-    if (!isValidRun(e.score, e.total)) return { code: "bad_score" };
-    return { item: { key, kind, lessonId, score: e.score as number, total: e.total as number, runAt: e.runAt as string } };
-  }
-
-  if (kind === "import-lesson") {
-    if (!isValidRun(e.bestScore, e.bestTotal)) return { code: "bad_score" };
+  if (kind === "run" || kind === "import-lesson") {
+    const counts = kind === "run" ? { field: "addRuns", max: MAX_ADD_RUNS } : { field: "runs", max: MAX_RUNS };
+    const n = e[counts.field];
+    const hasCount = n !== undefined && n !== null;
+    if (hasCount && (!isInt(n) || n < 1 || n > counts.max)) return { code: "bad_count" };
+    const [score, total] = kind === "run" ? [e.score, e.total] : [e.bestScore, e.bestTotal];
+    if (!isValidRun(score, total)) return { code: "bad_score" };
     const hasCompleted = e.completedAt !== undefined && e.completedAt !== null;
     if (hasCompleted) {
       const c = checkSyncTime(e.completedAt, nowMs);
       if (c !== "ok") return { code: c };
+    }
+    const completed = hasCompleted ? { completedAt: e.completedAt as string } : {};
+    if (kind === "run") {
+      return {
+        item: { key, kind, lessonId, score: score as number, total: total as number, runAt: e.runAt as string, ...(hasCount ? { addRuns: n as number } : {}), ...completed },
+      };
     }
     return {
       item: {
         key,
         kind,
         lessonId,
-        bestScore: e.bestScore as number,
-        bestTotal: e.bestTotal as number,
+        bestScore: score as number,
+        bestTotal: total as number,
         lastRunAt: e.lastRunAt as string,
-        ...(hasCompleted ? { completedAt: e.completedAt as string } : {}),
+        ...completed,
+        ...(hasCount ? { runs: n as number } : {}),
       },
     };
   }

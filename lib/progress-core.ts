@@ -3,6 +3,7 @@
 // Everything is keyed by stable ids, never by title or slug. Only call a store from effects or
 // event handlers, never during render.
 import type { AnswerStatus } from "./check-answer";
+import { MAX_RUNS } from "./progress-merge.ts";
 
 export type ExerciseProgress = {
   attempts: number;
@@ -20,6 +21,11 @@ export type LessonProgress = {
    * Optional: records saved before it existed don't have it, and it is never invented on load.
    */
   completedAt?: string;
+  /**
+   * Finished runs (the attempt count; docs/plans/progress-v2.md). Optional: records saved before it
+   * existed don't have it, and a record with a best score has had at least one run.
+   */
+  runs?: number;
 };
 
 /**
@@ -109,6 +115,8 @@ export function nextRun(previous: LessonProgress | undefined, score: number, tot
     bestScore: beatsBest ? score : previous.bestScore,
     bestTotal: beatsBest ? total : previous.bestTotal,
     lastCompletedAt: now,
+    // An older record without a count has had at least one run.
+    runs: Math.min((previous ? (previous.runs ?? 1) : 0) + 1, MAX_RUNS),
   };
   const completedAt = firstCompletion(previous, score, total, now);
   if (completedAt) updated.completedAt = completedAt;

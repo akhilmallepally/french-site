@@ -1,6 +1,6 @@
 # Progress v2: one record per lesson and per reading text (plan, Prompt 90)
 
-Status: plan only. No code or migration is written yet.
+Status: step 1 built (Prompt 91; section 8 has what was built and your steps). Step 2 (Prompt B) comes after the backfill and a 14-day wait.
 
 ## Decisions (owner, Prompt 90, final)
 
@@ -8,6 +8,15 @@ Status: plan only. No code or migration is written yet.
 2. A record is saved whenever the learner finishes a lesson's or text's exercises, at any score. "Completed" is set once they pass.
 3. Per-question details stay in the learner's browser only.
 4. The existing per-question rows in `exercise_results` fill the per-lesson records first (best-of). Then they're deleted to free the space.
+
+## Owner's answers to the open questions (Prompt 91, final)
+
+5. **Backfill score:** a question counts as right if its **last** answer was right (`correct` or `correct-accents`).
+6. **Completion:** the backfill never marks a lesson completed from answers alone. Only lessons already recorded as completed stay completed. Because every screen decides "completed" from the best score (`isCompleted`: score / total ≥ 0.8), a lesson not recorded as completed whose answers would pass gets the highest score under the pass mark instead (for 11 questions, 8/11). Its completion still comes only from a finished run.
+7. **Writing tasks** stay in their own table, `writing_task_progress`. Nothing about them changes.
+8. **Delete, don't drop:** step 2 deletes the old rows of `exercise_results` and keeps the empty table for now. Before deleting, you export a CSV copy (section 8.3).
+9. **Wait 14 days** after the step 1 deploy before step 2.
+10. **Accepted:** "Started, not finished" (and review cards from an unfinished lesson) is counted per device.
 
 ## 1. Audit: per-question data today, and what each part uses instead
 
@@ -17,12 +26,12 @@ Status: plan only. No code or migration is written yet.
 
 | Where | What it does with per-question data today | v2 |
 |---|---|---|
-| `exercise_results` (0002, 0006) | One row per user per exercise, 6,000 cap | Backfilled into `lesson_progress`, then dropped (step 2) |
+| `exercise_results` (0002, 0006) | One row per user per exercise, 6,000 cap | Backfilled into `lesson_progress`; its rows deleted in step 2, the empty table kept (answer 8) |
 | `apply_progress()` (0006) | `attempt` and `import-exercise` entries write `exercise_results` | Step 1: still accepted and written, for old outboxes. Step 2: acknowledged as applied, nothing written |
 | RLS and grants (0003, 0006) | select and delete own rows on `exercise_results` | Go with the table |
 | lib/progress-validate.ts | Checks `attempt` and `import-exercise` entries against the index's exercise ids | Keeps accepting both kinds (old outboxes). New: `run` takes an optional `addRuns`, `import-lesson` an optional `runs` |
 | lib/progress-sync.ts | `Rows.exercises`, the read-back of touched exercise rows, `exercises` in the reply | Reply keeps `exercises: {}` (an old tab's parser expects the key) and stops reading the table |
-| lib/progress-db.ts | Reads `exercise_results` (some and all), deletes them on reset | Reads `lesson_progress` only. Reset deletes lesson rows (and writing rows until step 2) |
+| lib/progress-db.ts | Reads `exercise_results` (some and all), deletes them on reset | Reads `lesson_progress` (with `runs`) and `writing_task_progress`. Reset still deletes the rows of all three tables |
 | app/actions/progress.ts | sync, get and reset through the above | Unchanged signatures |
 | lib/generated/progress-index.json | Exercise ids per lesson (255 KB, server only) | Step 2: lesson id, kind, graded-exercise count and writing-task id (about 30 KB). The backfill uses the counts |
 | scripts/validate-content.ts | Warns at 80% of the 6,000 exercise cap | Exercise cap removed; lesson cap (600) stays; new check: at most one writing task per lesson |
@@ -53,7 +62,7 @@ Nothing reads another learner's data, and no screen needs per-question data from
 
 ### 2.1 The per-lesson record
 
-`lesson_progress` already holds most of decision 1. Step 1 adds one column and two for writing tasks:
+`lesson_progress` already holds most of decision 1. Step 1 adds one column, `runs` (writing tasks stay in their own table, answer 7):
 
 | Column | Type | Rule |
 |---|---|---|
@@ -61,9 +70,7 @@ Nothing reads another learner's data, and no screen needs per-question data from
 | best_score, best_total | int | 1 ≤ total ≤ 1,000, 0 ≤ score ≤ total, unchanged |
 | status, completed_at | text, timestamptz | "completed" once a run passes (80%), dated by the first passing run, unchanged |
 | last_run_at | timestamptz | The last attempt time: the latest finished run (for a backfilled answers-only row, the latest answer) |
-| **runs** | int, 0 to 100,000, default 0 | **New.** Finished runs (the attempt count) |
-| **writing_done_at** | timestamptz, null | **New.** C2 only, see 2.4 |
-| **writing_checked** | smallint[], at most 10 items, each 0 to 9 | **New.** C2 only |
+| **runs** | int, 0 to 100,000, default 0 | **New.** Finished runs (the attempt count). 0 only for a row the backfill made from answers |
 | updated_at | timestamptz | Unchanged |
 
 Merge rules in `apply_progress` (and the same in lib/progress-merge.ts for the cache):
@@ -71,8 +78,9 @@ Merge rules in `apply_progress` (and the same in lib/progress-merge.ts for the c
 - **Best:** a strictly higher ratio replaces the best (cross-multiplied); a tie keeps the stored one. Unchanged.
 - **Completed:** the earliest completion wins; it's never removed. Unchanged.
 - **Last attempt:** the later time wins. Unchanged.
-- **Runs:** a `run` entry adds its `addRuns` (1 by default, so an old tab's entry counts once) only when its `runAt` is later than the stored `last_run_at`. A resent entry has the same time, so it's counted once. An `import-lesson` entry takes the larger of the two counts. This is the rule `exercise_results.attempts` uses today. Its known limit: a run made offline on one device and sent after a later run from another device still improves the best score and completion, but isn't counted. The count is approximate; the score, completion and dates are exact.
-- Two runs before a flush share one pending entry: `addRuns` adds up, and the newer score and time are used, with the best kept.
+- **Runs:** a `run` entry adds its `addRuns` (1 by default, so an old tab's entry counts once) only when its `runAt` is later than the stored `last_run_at`. A resent entry has the same time, so it's counted once. An `import-lesson` entry takes the larger of the two counts (its `runs`, 1 by default: a local record exists only after a finished run). This is the rule `exercise_results.attempts` uses today. Its known limit: a run made offline on one device and sent after a later run from another device still improves the best score and completion, but isn't counted. The count is approximate; the score, completion and dates are exact.
+- Two runs before a flush share one pending entry: `addRuns` adds up; the entry carries the best score, the newest time and, as `completedAt`, the first passing time (so merging never moves a completion later).
+- Old tabs send runs as `import-lesson` without `runs`: a new row then gets 1, an existing row keeps its count.
 
 Limits per learner: 600 lesson rows (unchanged; the content uses 356, that's 326 lessons and 30 reading texts, 59%); runs up to 100,000 per row; 200 entries and 128 KiB per call, as now. The 6,000 exercise cap goes with the table.
 
@@ -86,35 +94,42 @@ For each learner and each lesson or text with rows in `exercise_results`:
 
 - **Candidate score:** the lesson's graded exercises (from the content index, current content) whose last result is accepted (`correct` or `correct-accents`), out of the lesson's graded exercise count. Rows for exercise ids no longer in the content are ignored.
 - **Candidate time:** the latest `last_attempt_at` of those rows.
-- **Merge, best-of,** with the same rules as 2.1:
-  - no record yet: create one with the candidate score, `last_run_at` = candidate time, `runs` = 0, completed (dated by the candidate time) if it passes;
-  - a record already exists: the candidate replaces the best only if its ratio is strictly higher; completion only moves earlier; `last_run_at` and `runs` stay as they are.
+- **Never completed from answers alone (answer 6):** for a lesson not recorded as completed, a candidate that passes is lowered to the highest score under the pass mark (`(4 × total − 1) div 5`).
+- **Merge, best-of:**
+  - no record yet: create one, in progress, with the candidate score, `last_run_at` = candidate time, `runs` = 0;
+  - a record already exists: the candidate replaces the best only if its ratio is strictly higher; completion, `last_run_at` and `runs` never change.
 - Existing rows get `runs = 1` in 0015: each one came from at least one finished run. Earlier counts weren't kept (`lesson_scores` was dropped in 0006, empty).
-- The graded counts come from a generated SQL values list (scripts/build-progress-backfill.ts, from the index), checked by check:sql and test:sql like every SQL file.
-- It's idempotent: running it twice changes nothing the second time. Step 2 runs it once more, inside the same transaction as the drop, so rows written after the first run are folded in too.
+- The graded exercises come from a generated SQL values list (scripts/build-progress-backfill.mjs, from the index; `npm run build:progress-backfill`). test:sql fails when the files are out of date with the index, and runs them on fixtures.
+- It's idempotent: running it twice changes nothing the second time. It's one statement, so it applies whole or not at all.
+- **Old tabs:** answers an old tab still sends after the deploy are written to `exercise_results` and folded in the same way by a later run. Step 2 runs it once more, in the same transaction as the deletion.
 
 ### 2.4 C2 writing tasks
 
-`writing_task_progress` is also a per-exercise table (25 tasks, at most one per lesson). The plan folds it into the lesson record (`writing_done_at`, `writing_checked`), with the same merge rules as now (the later "done" wins, ticks as sent). In step 1 `apply_progress` writes both places, so the server code deployed at that moment keeps seeing them. Step 2 drops the old table. Text is never stored, as now. (Open question 3.)
+`writing_task_progress` stays as it is (answer 7): 25 tasks at most per learner, the same table, the same `writing` entries and merge rules. Text is never stored, as now.
 
 ## 3. The safe order
 
 At every point a learner's progress is in at least one place the running code reads.
 
-1. **0015 (additive), run by you, before the deploy.** It adds `runs` (existing rows get 1) and the two writing columns, copies `writing_task_progress` into them, and replaces `apply_progress` with a version that accepts every current entry kind plus `addRuns` and `runs`. `attempt` and `import-exercise` are still written to `exercise_results`; writing entries go to both places. The old deployed code works unchanged against it: same function name and input, same tables.
+1. **0015 (additive), run by you, before the deploy.** It adds `runs` (existing rows get 1) and replaces `apply_progress` with a version that accepts every current entry kind plus `addRuns` and `completedAt` on a run and `runs` on an import. `attempt` and `import-exercise` are still written to `exercise_results`; writing entries are unchanged. The old deployed code works unchanged against it: same function name and input, same tables.
 2. **Deploy step 1 code.** New tabs send only `run`, `import-lesson` and `writing`. Answers stay in the browser. The server stops reading `exercise_results`; its reply keeps an empty `exercises`.
    - Old tabs: after a deploy their server-action ids may no longer exist, and they then pause sync until the next page load (lib/progress-store.ts, "server action not found"). Their outbox stays in localStorage. On that next load the new code reads it: `run` entries are sent (counted once), and `attempt` and `import-exercise` entries go into local detail and leave the outbox. If an old tab can still reach the server, its per-question entries are written to `exercise_results` as before, and the backfill picks them up.
 3. **Backfill, run by you** (supabase/backfill/progress-v2-backfill.sql). It ends with the count report (section 3.1). Re-running is harmless.
-4. **Wait** (I suggest 14 days; open question 5), then check the counts again.
-5. **0016, run by you after checking the counts.** In one transaction: `apply_progress` stops writing per-question data (those entries are acknowledged as applied); the backfill runs again; a guard stops the whole file if any check in 3.1 fails; then `exercise_results` and `writing_task_progress` are dropped. Dropping frees the disk at once; deleting rows would only mark the space reusable until a full vacuum. That's why the plan drops them (open question 4).
+4. **Wait 14 days** (answer 9), then check the counts again.
+5. **Export, then 0016, run by you after checking the counts.** First the CSV copy of `exercise_results` (section 8.3). Then 0016, in one transaction: `apply_progress` stops writing per-question data (those entries are acknowledged as applied); the backfill runs again; a guard stops the whole file if any check in 3.1 fails; then the rows of `exercise_results` are deleted. The empty table stays (answer 8); `writing_task_progress` is untouched (answer 7). Deleting rows marks their space reusable for the table; it isn't returned to the database until a `vacuum full public.exercise_results`, which step 2 will offer as an optional step.
 
 ### 3.1 Count report (part of the backfill and of 0016's guard)
 
-- learners with `exercise_results` rows; (learner, lesson) pairs in it whose lesson is in the content;
-- of those pairs, how many have no `lesson_progress` row (**must be 0**);
-- how many have a stored ratio below the candidate ratio (**must be 0**);
-- `lesson_progress` rows before and after, and how many were created by the backfill;
-- `writing_task_progress` rows without matching lesson columns (**must be 0**).
+supabase/backfill/progress-v2-counts.sql, read-only, one table of 8 rows (n, what, value, expected):
+
+1. learners with `exercise_results` rows;
+2. (learner, lesson) pairs with answers to current exercises;
+3. of those pairs, how many have no `lesson_progress` row (**0 after the backfill**);
+4. how many have a stored best below the answers' score, as section 2.3 computes it (**0 after**);
+5. `lesson_progress` rows (after = before + row 3's "before" value);
+6. rows with `runs = 0`, the ones the backfill made (after = before + row 3's "before" value);
+7. completed lessons (**the same before and after**: answer 6);
+8. rows whose best passes but that aren't completed (**always 0**).
 
 ## 4. The browser
 
@@ -135,24 +150,26 @@ Per-row sizes from docs/plans/progress.md §4 (about 270 B per exercise row, 250
 | | Before | After |
 |---|---|---|
 | Typical learner (20 A1 lessons, 240 answers) | 240 × 270 + 20 × 250 ≈ **70 KB** | 20 × 260 ≈ **5 KB** |
-| Heavy learner (everything: 4,800 questions incl. 180 reading, 356 lessons and texts, 25 writing tasks) | 1.30 MB + 89 KB + 8 KB ≈ **1.39 MB** | 356 × 260 + 25 × 40 ≈ **94 KB** |
+| Heavy learner (everything: 4,800 questions incl. 180 reading, 356 lessons and texts, 25 writing tasks) | 1.30 MB + 89 KB + 8 KB ≈ **1.39 MB** | 356 × 260 + 25 × 310 ≈ **100 KB** |
 | 1,000 typical learners | **70 MB** | **5 MB** |
-| 1,000 heavy learners | **1.39 GB** (2.8 times the free plan's 500 MB) | **94 MB** |
+| 1,000 heavy learners | **1.39 GB** (2.8 times the free plan's 500 MB) | **100 MB** |
+
+The "after" figures hold once the deleted rows' space is reused or returned by `vacuum full` (answer 8).
 
 - After v2, review cards are the larger table: about 69 KB for a typical learner and 1.1 MB for one with every card (docs/plans/review.md). They aren't part of this plan.
-- New per-learner limits: 600 lesson rows, 100,000 runs per row, 10 ticks per writing task; no exercise cap.
+- New per-learner limits: 600 lesson rows, 100,000 runs per row; writing tasks as now (200 rows, 10 ticks); no exercise cap after step 2.
 - Measure with the SQL in docs/plans/progress.md §13.4 before step 1 and after step 2.
 
 ## 6. Tests
 
-- **Backfill (test:sql, PGlite):** answers only → new record with the right score, total, time and `runs` 0; record plus better answers → best replaced, completion moved earlier only; record plus worse answers → unchanged; exercises no longer in the content → ignored; a reading text's questions → its record; running twice → no change; the count report on a fixture with known numbers; 0016's guard stops on a missing row and drops nothing.
+- **Backfill (test:sql, PGlite):** answers only → new record with the right score, total, time and `runs` 0; answers only and passing → in progress, under the pass mark (answer 6); completed record plus better answers → best replaced, completion, time and runs unchanged; in-progress record plus passing answers → raised, under the pass mark; record plus worse answers → unchanged; exercises no longer in the content → ignored; a reading text's questions → its record; running twice → no change; the count report on a fixture with known numbers (step 1, done); 0016's guard stops on a missing row and deletes nothing (step 2).
 - **Old entries from old tabs:** after 0015, `attempt` and `import-exercise` are written as today; after 0016 they're acknowledged as applied and nothing is written; a `run` without `addRuns` counts once; a resent run counts once; an older run from another device improves the best but not the count.
 - **Sync (test:progress):** a full run sends one `run` entry and no `attempt`; answers land in the local detail only; two runs before a flush send `addRuns: 2`; a snapshot never removes local detail; an old outbox with `attempt` entries is moved to local detail and never sent; the reply's empty `exercises` is accepted by the old parser (a fixture of the current client code).
 - **Import (test:progress):** signed-out lesson records are sent with `runs`; signed-out answers are merged into the account's local detail and not sent; the claim and the marker as today; local detail is kept at sign-out and never shown to another account.
 - **Summary and review:** "Started, not finished" and `practisedLessons` read local detail plus records; on a fresh browser only records count.
 - **e2e (test:progress-e2e):** progress.spec and reading.spec expect a `lesson_progress` row with `runs` 1, then 2 after a second run, and no `exercise_results` rows from the new code; per-question state survives a reload on the same browser.
 - **prod smoke and subscription preview:** step 4 checks the lesson row and `runs`; "progress kept after access ends" counts lesson rows.
-- **RLS (supabase/tests/rls.sql):** policies on the new columns are the table's own; after 0016 the dropped tables are gone from the checks.
+- **RLS (supabase/tests/rls.sql):** policies on the new column are the table's own; the run-count rules (step 1, done); after 0016, old entries write nothing (step 2).
 - Full checks after each step.
 
 ## 7. Rollout
@@ -160,13 +177,35 @@ Per-row sizes from docs/plans/progress.md §4 (about 270 B per exercise row, 250
 Two prompts, with your SQL runs between them:
 
 1. **Prompt A (step 1):** 0015 and its rollback, the backfill SQL with the count report, the new client and server code, the tests above, and docs. You then: run 0015 → deploy → run the backfill and read its counts → wait.
-2. **Prompt B (step 2):** 0016 (function swap, final backfill, guard, drop), the slimmer index, removal of the old-entry code paths that write per-question data, test and doc updates (db-setup, the progress plan's size section, project-state). You run 0016 after checking the counts, then deploy.
+2. **Prompt B (step 2):** 0016 (function swap, final backfill, guard, deletion of the rows after your CSV copy), the slimmer index, removal of the old-entry code paths that write per-question data, test and doc updates (db-setup, the progress plan's size section, project-state). You run 0016 after checking the counts, then deploy.
 
-### Open questions
+The open questions were answered in Prompt 91 (answers 5 to 10 at the top).
 
-1. Backfill score: count exercises whose **last** answer was accepted (recommended; it matches what a run scores now), or those **ever** answered correctly?
-2. May the backfill mark a lesson completed when the answers alone reach 80% (dated by the latest answer)? Recommended: yes.
-3. Writing tasks: fold into the lesson record (recommended), or keep `writing_task_progress` (25 rows per learner at most)?
-4. Drop the two tables (frees the space now, recommended), or delete their rows? And do you want a CSV export of `exercise_results` first?
-5. How long to wait between the deploy and 0016? Recommended: 14 days.
-6. Is it acceptable that an unfinished lesson shows as "started", and adds review cards, only on the device where it was practised? (It follows from decisions 2 and 3.)
+## 8. Step 1 as built (Prompt 91)
+
+### 8.1 What changed
+
+- **SQL:** supabase/migrations/0015_progress_runs.sql and supabase/rollback/0015_progress_runs.sql; supabase/backfill/progress-v2-backfill.sql and progress-v2-counts.sql, generated by scripts/build-progress-backfill.mjs. rls.sql checks the `runs` column and the count rules; test:sql runs the backfill and the count check on fixtures (every case in section 6), 0015 on a database with rows, its rollback and a re-run.
+- **Server:** lib/progress-validate.ts (`addRuns` and `completedAt` on run, `runs` on import-lesson), lib/progress-sync.ts and lib/progress-db.ts (`exercise_results` never read; `runs` read back; replies keep `exercises: {}`). Old tabs' `attempt` and `import-exercise` entries are still accepted and written by 0015, and the backfill folds them into the lesson records.
+- **Browser:** lib/progress-store.ts keeps answers in the account's local detail (`parlons-progress-v1:local:<userId>`), never queued, kept at sign-out, shown only to that account, merged into every read. Runs go out as `run` entries with `addRuns` (lib/progress-outbox.ts). Old `attempt` and `import-exercise` entries, and an old cache's answers, move into the local detail and are never sent. Imports send lessons (with `runs`) and writing tasks; signed-out answers merge into the local detail. Local records count their runs (lib/progress-core.ts).
+- **Checks:** scripts/check-progress-db.ts, e2e/progress.spec.ts and reading.spec.ts (one record with `runs` 1, then 2; no `exercise_results` rows; answers kept after a reload), e2e/production-smoke.spec.ts step 4, e2e/subscription-preview.spec.ts (lesson rows kept).
+
+### 8.2 Your steps, in order
+
+1. **Before deploying**, in the Supabase SQL editor: paste all of supabase/migrations/0015_progress_runs.sql and Run; it should say "Success". Then paste all of supabase/tests/rls.sql and Run; it should end with "PASS: ALL RLS CHECKS PASSED".
+2. From PowerShell in the project folder: `npm run test:progress-e2e` (it needs 0015), then `npm run build`.
+3. **Deploy** the step 1 code to Vercel.
+4. **Counts before:** paste all of supabase/backfill/progress-v2-counts.sql and Run. Keep the 8 values.
+5. **Backfill:** paste all of supabase/backfill/progress-v2-backfill.sql and Run; it says "Success. No rows returned".
+6. **Counts after:** run progress-v2-counts.sql again. Rows 3, 4 and 8 must be 0; row 7 unchanged; rows 5 and 6 up by row 3's "before" value.
+7. `npm run test:prod-smoke` against the live site.
+8. Wait 14 days, then run the counts (and the backfill, then the counts) once more, and ask for step 2.
+
+### 8.3 The CSV copy before step 2 deletes the rows
+
+Supabase's table view exports only the rows on screen, so use the SQL editor:
+
+1. Open **SQL Editor**, **New query**, and run: `select * from public.exercise_results order by user_id, exercise_id;`
+2. Check the row count under the result against `select count(*) from public.exercise_results;` run in a second query. If they match, click **Export**, then **Download CSV**.
+3. If the editor caps the rows shown, run the select once per range instead, adding `limit 50000 offset 0`, then `offset 50000`, and so on, and download each part.
+4. Keep the file(s) somewhere private: they hold learners' answers by user id.

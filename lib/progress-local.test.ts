@@ -7,8 +7,8 @@ import path from "node:path";
 import { describe, test } from "node:test";
 import { createBrowserClient } from "@supabase/ssr";
 import { LocalProgressStore, STORAGE_KEY } from "./progress-core.ts";
-import { importExerciseKey, parseOutbox, queueImport, emptyOutbox } from "./progress-outbox.ts";
-import { ACTION_TIMEOUT_MS, BrowserLocalStore, cacheKey, IMPORT_OWNER_KEY, localKey, outboxKey, SupabaseProgressStore } from "./progress-store.ts";
+import { importLessonKey, mergeAnswers, parseOutbox, queueImport, emptyOutbox } from "./progress-outbox.ts";
+import { ACTION_TIMEOUT_MS, BrowserLocalStore, cacheKey, IMPORT_OWNER_KEY, localKey, outboxKey, readLocalData, SupabaseProgressStore } from "./progress-store.ts";
 import { summarize, type CatalogueLesson } from "./progress-summary.ts";
 import { storedSessionUserId } from "./supabase-session-cookie.ts";
 import { A, B, ex, facadeWorld, FakeStorage, settle, world } from "./progress-test-fakes.ts";
@@ -43,18 +43,20 @@ describe("flag off, signed in: practice belongs to the account", () => {
   test("flag on, then off: the account's synced copy and unsent changes still show to that account", async () => {
     const f = facadeWorld(A);
     (globalThis as { localStorage?: unknown }).localStorage = f.w.storage;
-    f.w.server.behaviour = "unavailable"; // one answer stays unsent
+    f.w.server.behaviour = "unavailable"; // one run stays unsent for a while
     await f.facade.recordRun("a1-alphabet-and-accents", 5, 11);
     f.w.server.behaviour = "ok";
     await f.w.clock.advance(RETRY());
-    await f.facade.recordAttempt(ex(3), "correct");
+    await f.facade.recordAttempt(ex(3), "correct"); // answers stay in the local detail
+    await f.facade.recordRun("a1-greetings", 4, 11);
     f.w.server.behaviour = "unavailable";
     await f.w.clock.advance(1000);
     assert.ok(f.w.storage.getItem(cacheKey(A)) && f.w.storage.getItem(outboxKey(A)));
     // The flag goes off (a new build): the browser-only store answers.
     const off = browserLocal(f.w.storage, () => A);
     assert.equal((await off.getLessonProgress("a1-alphabet-and-accents"))?.bestScore, 5, "synced practice still shows");
-    assert.ok((await off.getAll()).exercises[ex(3)], "unsent practice still shows");
+    assert.equal((await off.getLessonProgress("a1-greetings"))?.bestScore, 4, "unsent practice still shows");
+    assert.ok((await off.getAll()).exercises[ex(3)], "answers still show");
     assert.equal((await browserLocal(f.w.storage, () => null).getAll()).lessons["a1-alphabet-and-accents"], undefined, "not to a signed-out visitor");
   });
 
@@ -72,9 +74,10 @@ describe("flag off, signed in: practice belongs to the account", () => {
     assert.equal((await on.facade.getLessonProgress("a1-alphabet-and-accents"))?.bestScore, 5, "shows at once with the flag on");
     await w.clock.advance(1000);
     assert.equal(w.server.rows(A).lessons[0]?.best_score, 5, "sent to A");
-    assert.equal(w.server.rows(A).exercises.length, 1);
-    assert.equal(w.storage.getItem(localKey(A)), null, "the local key is cleared once queued");
-    assert.deepEqual(w.server.rows(B), { lessons: [], exercises: [], writing: [] }, "B (the claim owner) receives none of A's practice");
+    const kept = readLocalData(w.storage, A);
+    assert.deepEqual([Object.keys(kept.lessons), Object.keys(kept.exercises)], [[], ["a1-alphabet-and-accents-ex002"]], "the lesson leaves the local key once queued; the answer stays there");
+    assert.deepEqual(w.server.answersOf(A), {}, "answers are never sent");
+    assert.deepEqual(w.server.rows(B), { lessons: [], writing: [] }, "B (the claim owner) receives none of A's practice");
     await on.switchTo(null);
     await on.switchTo(B);
     await w.clock.advance(1000);
@@ -102,7 +105,7 @@ describe("sending never hangs", () => {
     const actions = w.server.actionsFor(w.clock);
     let hang = true;
     const store = new SupabaseProgressStore(A, { ...actions, sync: (input) => (hang ? new Promise(() => {}) : actions.sync(input)) }, w.env);
-    await store.recordAttempt(ex(0), "correct");
+    await store.recordRun("a1-greetings", 3, 11);
     await w.clock.advance(1000);
     assert.ok(w.locks!.held.has("parlons-progress-flush"), "held while the call is pending");
     hang = false;
@@ -110,7 +113,7 @@ describe("sending never hangs", () => {
     assert.equal(w.locks!.held.has("parlons-progress-flush"), false, "released after the timeout");
     await w.clock.advance(60_000);
     assert.equal(w.storage.getItem(outboxKey(A)), null, "sent on the retry");
-    assert.equal(w.server.rows(A).exercises.length, 1);
+    assert.equal(w.server.rows(A).lessons.length, 1);
   });
 });
 
@@ -122,13 +125,23 @@ describe("importing lessons never passed", () => {
 });
 
 describe("imports from two sources merge", () => {
-  test("the same exercise queued twice keeps the best of both (max counts, newer result)", () => {
-    const one = queueImport(emptyOutbox(A), { exercises: { [ex(0)]: { attempts: 5, correct: 1, lastResult: "incorrect", lastAttemptedAt: "2026-11-20T09:00:00.000Z" } }, lessons: {} }, -Infinity);
-    const two = queueImport(one.outbox, { exercises: { [ex(0)]: { attempts: 2, correct: 2, lastResult: "correct", lastAttemptedAt: "2026-11-21T09:00:00.000Z" } }, lessons: {} }, -Infinity);
-    const slot = parseOutbox(JSON.stringify(two.outbox), A).slots[importExerciseKey(ex(0))];
-    assert.equal(slot.pending?.kind, "import-exercise");
-    if (slot.pending?.kind !== "import-exercise") return;
-    assert.deepEqual(slot.pending.record, { attempts: 5, correct: 2, lastResult: "correct", lastAttemptedAt: "2026-11-21T09:00:00.000Z" });
+  test("the same lesson queued twice keeps the best of both (best score, earliest completion, larger count)", () => {
+    const lesson = "a1-alphabet-and-accents";
+    const one = queueImport(emptyOutbox(A), { exercises: {}, lessons: { [lesson]: { bestScore: 9, bestTotal: 11, lastCompletedAt: "2026-11-20T09:00:00.000Z", completedAt: "2026-11-19T09:00:00.000Z", runs: 2 } } }, -Infinity);
+    const two = queueImport(one.outbox, { exercises: {}, lessons: { [lesson]: { bestScore: 5, bestTotal: 11, lastCompletedAt: "2026-11-21T09:00:00.000Z", runs: 6 } } }, -Infinity);
+    const slot = parseOutbox(JSON.stringify(two.outbox), A).slots[importLessonKey(lesson)];
+    assert.equal(slot.pending?.kind, "import-lesson");
+    if (slot.pending?.kind !== "import-lesson") return;
+    assert.deepEqual(slot.pending.record, { bestScore: 9, bestTotal: 11, lastCompletedAt: "2026-11-21T09:00:00.000Z", completedAt: "2026-11-19T09:00:00.000Z", runs: 6 });
+  });
+
+  test("the same answer from two sources keeps the best of both locally (max counts, newer result), and isn't queued", () => {
+    const answers = { exercises: { [ex(0)]: { attempts: 5, correct: 1, lastResult: "incorrect" as const, lastAttemptedAt: "2026-11-20T09:00:00.000Z" } }, lessons: {} };
+    assert.deepEqual(queueImport(emptyOutbox(A), answers, -Infinity).keys, []);
+    const one = mergeAnswers({}, answers, -Infinity);
+    const two = mergeAnswers(one.exercises, { exercises: { [ex(0)]: { attempts: 2, correct: 2, lastResult: "correct", lastAttemptedAt: "2026-11-21T09:00:00.000Z" } }, lessons: {} }, -Infinity);
+    assert.deepEqual(two.exercises[ex(0)], { attempts: 5, correct: 2, lastResult: "correct", lastAttemptedAt: "2026-11-21T09:00:00.000Z" });
+    assert.equal(two.newestMs, Date.parse("2026-11-21T09:00:00.000Z"));
   });
 });
 

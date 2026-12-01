@@ -1,14 +1,16 @@
 // Importing this browser's signed-out progress at sign-in (docs/plans/progress.md, section 8), the
 // one-time notice, and the non-blocking first load. Fakes: lib/progress-test-fakes.ts.
+// Progress v2: lesson records (with their run counts) and writing tasks are sent; answers to single
+// questions are merged into the account's local detail and never sent.
 // Run: npm run test:progress
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
 import { LocalProgressStore, STORAGE_KEY, type ProgressData } from "./progress-core.ts";
-import { IMPORT_NOTICE, IMPORT_NOTICE_PARTIAL, IMPORT_OWNER_KEY, IMPORTED_MARKER_KEY, outboxKey, type SupabaseProgressStore } from "./progress-store.ts";
+import { IMPORT_NOTICE, IMPORT_NOTICE_PARTIAL, IMPORT_OWNER_KEY, IMPORTED_MARKER_KEY, outboxKey, readLocalData, type SupabaseProgressStore } from "./progress-store.ts";
 import { MAX_PAYLOAD_BYTES } from "./progress-validate.ts";
-import { A, ALL_EXERCISES, B, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
+import { A, ALL_EXERCISES, ALL_LESSONS, B, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
 
 const T = (s: number) => new Date(Date.UTC(2026, 10, 20, 9, 0, s)).toISOString();
 
@@ -38,8 +40,9 @@ describe("claiming", () => {
     await f.w.clock.advance(1000);
     assert.equal(f.w.storage.getItem(IMPORT_OWNER_KEY), A);
     const rowsA = f.w.server.rows(A);
-    assert.equal(rowsA.exercises.length, 2);
-    assert.equal(rowsA.lessons[0].best_score, 11);
+    assert.deepEqual(Object.keys(readLocalData(f.w.storage, A).exercises).sort(), ["a2-review-work-ex001", "b1-review-work-ex002"], "answers: A's local detail");
+    assert.deepEqual(f.w.server.answersOf(A), {}, "never sent");
+    assert.deepEqual([rowsA.lessons[0].best_score, rowsA.lessons[0].runs], [11, 1], "a record without a count counts one run");
     assert.equal(rowsA.lessons[0].completed_at, T(0), "earliest completion kept");
     assert.deepEqual(rowsA.writing[0].checked, [0, 2]);
 
@@ -47,7 +50,8 @@ describe("claiming", () => {
     await f.switchTo(B);
     await f.w.clock.advance(5000);
     assert.equal(f.w.storage.getItem(IMPORT_OWNER_KEY), A, "the claim never changes");
-    assert.deepEqual(f.w.server.rows(B), { lessons: [], exercises: [], writing: [] }, "B receives nothing");
+    assert.deepEqual(f.w.server.rows(B), { lessons: [], writing: [] }, "B receives nothing");
+    assert.deepEqual(readLocalData(f.w.storage, B).exercises, {}, "not even locally");
     assert.ok(f.w.server.calls.filter((c) => c.expectedUserId === B).every((c) => c.items.every((i) => !i.key.startsWith("i"))), "no import entry ever sent as B");
     assert.equal(await f.facade.importNotice(), null, "B never sees the notice");
   });
@@ -58,7 +62,8 @@ describe("claiming", () => {
     await f.facade.getAll(); // the first page load: the facade starts already signed in
     await f.w.clock.advance(1000);
     assert.equal(f.w.storage.getItem(IMPORT_OWNER_KEY), A);
-    assert.equal(f.w.server.rows(A).exercises.length, 2);
+    assert.equal(f.w.server.rows(A).lessons.length, 1);
+    assert.equal(Object.keys(readLocalData(f.w.storage, A).exercises).length, 2);
   });
 
   test("the claim is set once even when two tabs sign in at the same time", async () => {
@@ -70,25 +75,31 @@ describe("claiming", () => {
     await w.clock.advance(5000);
     const keys = w.server.calls.flatMap((c) => c.items.map((i) => i.key)).filter((k) => k.startsWith("i"));
     assert.equal(keys.length, new Set(keys).size, "each import entry sent once");
-    assert.equal(keys.length, 4);
+    assert.deepEqual(keys.sort(), ["il:a2-review-work", "iw:c2-review-form-ex017"]);
   });
 });
 
 describe("what's imported and how", () => {
-  test("merge rules: max of the counts, best score, earliest completion, later writing record", async () => {
+  test("merge rules: best score, earliest completion, larger run count, later writing record; answers merged locally", async () => {
     const w = world();
-    // The account already has progress from another device.
-    w.server.rows(A).exercises.push({ exercise_id: "a2-review-work-ex001", attempts: 5, correct_count: 1, last_result: "incorrect", last_attempt_at: T(9) });
-    w.server.rows(A).lessons.push({ lesson_id: "a2-review-work", best_score: 12, best_total: 12, last_run_at: T(9), completed_at: T(5) });
+    // The account already has progress from another device, and answers on this one.
+    w.server.rows(A).lessons.push({ lesson_id: "a2-review-work", best_score: 12, best_total: 12, last_run_at: T(9), completed_at: T(5), runs: 3 });
     w.server.rows(A).writing.push({ exercise_id: "c2-review-form-ex017", done: true, checked: [1], done_at: T(9) });
-    anonymous(w, sample());
+    w.storage.setItem(
+      "parlons-progress-v1:local:" + A,
+      JSON.stringify({ userId: A, data: { exercises: { "a2-review-work-ex001": { attempts: 5, correct: 1, lastResult: "incorrect", lastAttemptedAt: T(9) } }, lessons: {} } }),
+    );
+    const data = sample();
+    data.lessons["b1-review-work"] = { bestScore: 2, bestTotal: 14, lastCompletedAt: T(3), runs: 7 };
+    anonymous(w, data);
     const f = facadeWorld(A, w);
     await f.facade.getAll();
     await w.clock.advance(1000);
-    const ex = w.server.rows(A).exercises.find((e) => e.exercise_id === "a2-review-work-ex001")!;
-    assert.deepEqual([ex.attempts, ex.correct_count, ex.last_result], [5, 2, "incorrect"], "max counts; the newer result (the server's)");
-    const lesson = w.server.rows(A).lessons[0];
-    assert.deepEqual([lesson.best_score, lesson.completed_at], [12, T(0)], "best 12/12 kept; earlier completion from this browser");
+    const ex = readLocalData(w.storage, A).exercises["a2-review-work-ex001"];
+    assert.deepEqual([ex.attempts, ex.correct, ex.lastResult], [5, 2, "incorrect"], "max counts; the newer result");
+    const lesson = w.server.rows(A).lessons.find((l) => l.lesson_id === "a2-review-work")!;
+    assert.deepEqual([lesson.best_score, lesson.completed_at, lesson.runs], [12, T(0), 3], "best 12/12 kept; earlier completion from this browser; the larger count");
+    assert.equal(w.server.rows(A).lessons.find((l) => l.lesson_id === "b1-review-work")!.runs, 7, "a local count is sent");
     assert.deepEqual(w.server.rows(A).writing[0].checked, [1], "the later writing record (the server's) wins");
   });
 
@@ -105,29 +116,32 @@ describe("what's imported and how", () => {
     assert.deepEqual(Object.keys(writing).sort(), ["checked", "doneAt", "exerciseId", "key", "kind", "lessonId"]);
   });
 
-  test("a big history goes out in batches of at most 200 entries and 128 KiB", async () => {
+  test("a big history goes out in batches of at most 200 entries and 128 KiB; its answers stay local", async () => {
     const w = world();
     const data: ProgressData = { exercises: {}, lessons: {} };
     for (let i = 0; i < 450; i++) data.exercises[ALL_EXERCISES[i]] = { attempts: 2, correct: 1, lastResult: "correct", lastAttemptedAt: T(i % 50) };
+    for (const id of ALL_LESSONS) data.lessons[id] = { bestScore: 1, bestTotal: 2, lastCompletedAt: T(1), runs: 2 };
     anonymous(w, data);
     const f = facadeWorld(A, w);
     await f.facade.getAll();
     await w.clock.advance(1000);
-    assert.deepEqual(w.server.calls.map((c) => c.items.length), [200, 200, 50]);
+    assert.deepEqual(w.server.calls.map((c) => c.items.length), [200, ALL_LESSONS.length - 200]);
     for (const c of w.server.calls) assert.ok(new TextEncoder().encode(JSON.stringify(c)).length <= MAX_PAYLOAD_BYTES);
-    assert.equal(w.server.rows(A).exercises.length, 450);
+    assert.equal(w.server.rows(A).lessons.length, ALL_LESSONS.length);
+    assert.equal(Object.keys(readLocalData(w.storage, A).exercises).length, 450);
   });
 
   test("partial rejection: the rest still imports, nothing local is deleted, and the notice says so", async () => {
     const w = world();
     const data = sample();
-    data.exercises["a1-old-lesson-ex001"] = { attempts: 1, correct: 1, lastResult: "correct", lastAttemptedAt: T(6) }; // removed from the content
+    data.lessons["a1-old-lesson"] = { bestScore: 1, bestTotal: 5, lastCompletedAt: T(6) }; // removed from the content
     anonymous(w, data);
     const before = w.storage.getItem(STORAGE_KEY);
     const f = facadeWorld(A, w);
     await f.facade.getAll();
     await w.clock.advance(1000);
-    assert.equal(w.server.rows(A).exercises.length, 2, "the two known exercises imported");
+    assert.deepEqual(w.server.rows(A).lessons.map((l) => l.lesson_id), ["a2-review-work"], "the known lesson imported");
+    assert.equal(w.server.rows(A).writing.length, 1);
     assert.equal(w.storage.getItem(STORAGE_KEY), before, "the signed-out data is untouched");
     assert.deepEqual(await f.facade.importNotice(), { text: IMPORT_NOTICE_PARTIAL });
   });
@@ -154,7 +168,8 @@ describe("resuming and duplicates", () => {
     const store2 = (await second.facade.currentStore()) as SupabaseProgressStore;
     assert.equal(await store2.importAnonymous(), 0, "nothing new to import");
     const rows = w.server.rows(A);
-    assert.equal(rows.exercises.find((e) => e.exercise_id === "a2-review-work-ex001")!.attempts, 3, "counts not doubled by the resend");
+    assert.equal(rows.lessons[0].runs, 1, "the run count not doubled by the resend");
+    assert.equal(readLocalData(w.storage, A).exercises["a2-review-work-ex001"].attempts, 3, "answer counts not doubled locally");
     const applied = w.server.calls.filter((c) => c.items.length).length;
     assert.ok(applied >= 2, "sent once on the failed load, once on the next");
   });
@@ -169,10 +184,12 @@ describe("resuming and duplicates", () => {
     await f.switchTo(null);
     const local = new LocalProgressStore();
     await local.recordAttempt("a1-greetings-ex001", "correct"); // signed-out work, later
+    await local.recordRun("a1-greetings", 3, 11);
     await f.switchTo(A);
     await w.clock.advance(1000);
     const newItems = w.server.calls.flatMap((c) => c.items).slice(sentBefore);
-    assert.deepEqual(newItems.map((i) => i.key), ["ie:a1-greetings-ex001"]);
+    assert.deepEqual(newItems.map((i) => i.key), ["il:a1-greetings"]);
+    assert.ok(readLocalData(w.storage, A).exercises["a1-greetings-ex001"], "the new answer joins A's local detail");
   });
 });
 
@@ -254,16 +271,17 @@ describe("re-import after a session ends", () => {
     // Another account signs in on this browser first: it gets nothing.
     await day2.switchTo(B);
     await w.clock.advance(1000);
-    assert.deepEqual(w.server.rows(B).exercises, []);
     assert.deepEqual(w.server.rows(B).lessons, []);
+    assert.deepEqual(readLocalData(w.storage, B).exercises, {});
     await day2.switchTo(null);
 
     // The claiming account signs back in: only the new practice goes up.
     await day2.switchTo(A);
     await w.clock.advance(1000);
     const newItems = w.server.calls.filter((c) => c.expectedUserId === A).flatMap((c) => c.items).slice(firstImport);
-    assert.deepEqual(newItems.map((i) => i.key).sort(), ["ie:a1-greetings-ex002", "il:a1-greetings"]);
+    assert.deepEqual(newItems.map((i) => i.key).sort(), ["il:a1-greetings"]);
     assert.equal(w.server.rows(A).lessons.find((l) => l.lesson_id === "a1-greetings")!.best_score, 9);
+    assert.ok(readLocalData(w.storage, A).exercises["a1-greetings-ex002"], "the answer joins A's local detail");
     assert.equal(w.storage.getItem(IMPORT_OWNER_KEY), A);
   });
 
@@ -280,7 +298,8 @@ describe("re-import after a session ends", () => {
     const reload = facadeWorld(A, w);
     await reload.facade.getAll();
     await w.clock.advance(1000);
-    assert.ok(w.server.rows(A).exercises.some((e) => e.exercise_id === "a1-greetings-ex003"));
+    assert.ok(readLocalData(w.storage, A).exercises["a1-greetings-ex003"]);
+    assert.ok((await reload.facade.getAll()).exercises["a1-greetings-ex003"], "and shows");
   });
 });
 

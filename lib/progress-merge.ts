@@ -1,7 +1,7 @@
 // Progress merge rules (docs/plans/progress.md, sections 7 and 8). Pure TypeScript, no I/O.
 //
 // Two families of functions:
-// - apply*(stored, entry): exactly what apply_progress (supabase/migrations/0006_progress_sync.sql)
+// - apply*(stored, entry): exactly what apply_progress (supabase/migrations/0015_progress_runs.sql)
 //   does to a stored row, including "a tie keeps the stored row". Use these to predict the server's
 //   result (the store's cache, step 4).
 // - merge*(a, b): the same rules made symmetric with a fixed tie-break, so merging is commutative,
@@ -13,6 +13,9 @@ import type { AnswerStatus } from "./check-answer.ts";
 import type { ExerciseProgress, LessonProgress, ProgressData, WritingTaskProgress } from "./progress-core.ts";
 
 // ---------- Validation shared with apply_progress ----------
+
+/** The most runs a lesson record counts (lesson_progress.runs, 0015). */
+export const MAX_RUNS = 100_000;
 
 /** apply_progress rejects a time more than this far ahead of server time ("future_time"). */
 export const MAX_AHEAD_MS = 24 * 60 * 60 * 1000;
@@ -77,6 +80,16 @@ function compareTimes(a: string, b: string): number {
 const withCompleted = (p: Omit<LessonProgress, "completedAt">, completedAt: string | undefined): LessonProgress =>
   completedAt === undefined ? { ...p } : { ...p, completedAt };
 
+/** The larger of two run counts; a record without one has none to give. */
+const maxRuns = (a: number | undefined, b: number | undefined): number | undefined =>
+  a === undefined ? b : b === undefined ? a : Math.max(a, b);
+
+const withRuns = (p: LessonProgress, runs: number | undefined): LessonProgress => {
+  const { runs: _drop, ...rest } = p;
+  void _drop;
+  return runs === undefined ? rest : { ...rest, runs };
+};
+
 // ---------- Lessons (run, import-lesson) ----------
 
 /** A finished run as a lesson record: completed at its own time if it passes. */
@@ -86,33 +99,56 @@ export function lessonFromRun(score: number, total: number, runAt: string): Less
 
 /**
  * An imported local record: completed only if its best passes, at completedAt when present,
- * otherwise at its last run (the best date the old format has). As in 0006.
+ * otherwise at its last run (the best date the old format has). Its run count, 1 when it has none
+ * (a record exists only after a finished run). As in 0015.
  */
 export function lessonFromImport(local: LessonProgress): LessonProgress {
   const done = passes(local.bestScore, local.bestTotal) ? (local.completedAt ?? local.lastCompletedAt) : undefined;
-  return withCompleted({ bestScore: local.bestScore, bestTotal: local.bestTotal, lastCompletedAt: local.lastCompletedAt }, done);
+  const runs = Number.isInteger(local.runs) && local.runs! >= 1 ? Math.min(local.runs!, MAX_RUNS) : 1;
+  return withCompleted({ bestScore: local.bestScore, bestTotal: local.bestTotal, lastCompletedAt: local.lastCompletedAt, runs }, done);
 }
 
-/** apply_progress on lesson_progress: best by ratio (a tie keeps the stored row), later run, earlier completion. */
+/**
+ * apply_progress for import-lesson: best by ratio (a tie keeps the stored row), later run, earlier
+ * completion, the larger run count.
+ */
 export function applyLesson(stored: LessonProgress | undefined, entry: LessonProgress): LessonProgress {
   if (!stored) return withCompleted(entry, entry.completedAt);
   const best = beats(entry, stored) ? entry : stored;
-  return withCompleted(
-    { bestScore: best.bestScore, bestTotal: best.bestTotal, lastCompletedAt: later(stored.lastCompletedAt, entry.lastCompletedAt) },
-    earlier(stored.completedAt, entry.completedAt),
+  return withRuns(
+    withCompleted(
+      { bestScore: best.bestScore, bestTotal: best.bestTotal, lastCompletedAt: later(stored.lastCompletedAt, entry.lastCompletedAt) },
+      earlier(stored.completedAt, entry.completedAt),
+    ),
+    maxRuns(stored.runs, entry.runs),
   );
 }
 
-/** Symmetric: on a ratio tie (4/5 and 8/10) the larger total wins, whichever side it's on. */
+/**
+ * apply_progress for run: as applyLesson for the best, times and completion; the entry's addRuns
+ * are added only when its time is strictly later than the stored last run (a resent or older run
+ * isn't counted).
+ */
+export function applyRun(stored: LessonProgress | undefined, entry: LessonProgress, addRuns: number): LessonProgress {
+  if (!stored) return withRuns(withCompleted(entry, entry.completedAt), addRuns);
+  const merged = applyLesson(withRuns(stored, undefined), withRuns(entry, undefined));
+  const newer = compareTimes(entry.lastCompletedAt, stored.lastCompletedAt) > 0;
+  return withRuns(merged, newer ? Math.min((stored.runs ?? 0) + addRuns, MAX_RUNS) : stored.runs);
+}
+
+/** Symmetric: on a ratio tie (4/5 and 8/10) the larger total wins, whichever side it's on; the larger run count. */
 export function mergeLessons(a: LessonProgress, b: LessonProgress): LessonProgress {
   const best = beats(a, b) ? a : beats(b, a) ? b : a.bestTotal >= b.bestTotal ? a : b;
-  return withCompleted(
-    { bestScore: best.bestScore, bestTotal: best.bestTotal, lastCompletedAt: later(a.lastCompletedAt, b.lastCompletedAt) },
-    earlier(a.completedAt, b.completedAt),
+  return withRuns(
+    withCompleted(
+      { bestScore: best.bestScore, bestTotal: best.bestTotal, lastCompletedAt: later(a.lastCompletedAt, b.lastCompletedAt) },
+      earlier(a.completedAt, b.completedAt),
+    ),
+    maxRuns(a.runs, b.runs),
   );
 }
 
-// ---------- Exercises (import-exercise) ----------
+// ---------- Exercises (local detail; import-exercise from old outboxes) ----------
 
 // Only used to break an exact tie on time, so the merge doesn't depend on argument order.
 const RESULT_RANK: Record<AnswerStatus, number> = { correct: 2, "correct-accents": 1, incorrect: 0 };

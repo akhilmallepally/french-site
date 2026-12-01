@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LocalProgressStore, STORAGE_KEY } from "./progress-core.ts";
-import { cacheKey, LAST_USER_KEY, outboxKey, SupabaseProgressStore, SyncFacade } from "./progress-store.ts";
+import { cacheKey, LAST_USER_KEY, localKey, outboxKey, SupabaseProgressStore, SyncFacade } from "./progress-store.ts";
 import { hasSessionCookie, storedSessionUserId } from "./supabase-session-cookie.ts";
 import { A, B, ex, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
 
@@ -55,16 +55,18 @@ describe("no session cookie: the wiring chunk isn't loaded (Prompt 90)", () => {
     await settle();
     assert.equal(b.loads(), 0, "no wiring");
     assert.equal(shown.lessons["b2-review-work"], undefined);
+    assert.equal(shown.exercises[ex(0)], undefined, "nor A's answers");
+    assert.ok(w.storage.getItem(localKey(A)), "which stay for A");
     assert.equal(await b.facade.mode(), "browser-signed-out");
     assert.equal(w.storage.getItem(cacheKey(A)), null, "A's synced copy is deleted");
     assert.equal(w.storage.getItem(LAST_USER_KEY), null);
-    assert.ok(w.storage.getItem(outboxKey(A)), "A's unsent answer stays");
+    assert.ok(w.storage.getItem(outboxKey(A)), "A's unsent run stays");
 
     visible(); // shown again, still no cookie: still nothing
     await settle();
     assert.equal(b.loads(), 0);
 
-    // A signs in in another tab; this tab is shown again: the full start-up runs and A's answer goes out.
+    // A signs in in another tab; this tab is shown again: the full start-up runs and A's run goes out.
     cookie = true;
     await b.switchTo(A);
     visible();
@@ -72,11 +74,12 @@ describe("no session cookie: the wiring chunk isn't loaded (Prompt 90)", () => {
     await w.clock.advance(1000);
     assert.equal(b.loads(), 1, "the wiring loads once a cookie appears");
     assert.equal(await b.facade.mode(), "account");
-    assert.equal(w.server.rows(A).exercises.find((e) => e.exercise_id === ex(0))?.attempts, 1);
+    assert.equal(w.server.rows(A).lessons.find((l) => l.lesson_id === "a1-greetings")?.runs, 1);
+    assert.equal((await b.facade.getAll()).exercises[ex(0)]?.attempts, 1, "A sees A's answers again");
   });
 });
 
-/** A uses the site, with sync on, and leaves a synced copy and an unsent answer behind. */
+/** A uses the site, with sync on, and leaves a synced copy, an unsent run and an answer (local detail) behind. */
 async function aWasHere(): Promise<World> {
   const w = world();
   (globalThis as { localStorage?: unknown }).localStorage = w.storage;
@@ -85,11 +88,12 @@ async function aWasHere(): Promise<World> {
   const a = facadeWorld(A, w);
   await a.facade.getAll();
   await w.clock.advance(1000);
-  w.server.behaviour = "unavailable"; // A's last answer never makes it
+  w.server.behaviour = "unavailable"; // A's last run never makes it
   await a.facade.recordAttempt(ex(0), "correct");
+  await a.facade.recordRun("a1-greetings", 3, 11);
   await w.clock.advance(1000);
   assert.ok(w.storage.getItem(cacheKey(A)), "A's synced copy is in the browser");
-  assert.ok(w.storage.getItem(outboxKey(A)), "and an unsent answer");
+  assert.ok(w.storage.getItem(outboxKey(A)), "and an unsent run");
   ((await a.facade.currentStore()) as SupabaseProgressStore).stop(); // A closes the tab
   w.server.behaviour = "ok";
   return w;
@@ -108,9 +112,10 @@ describe("A's session expires; B opens the site signed out", () => {
     await settle();
     assert.equal(shown.lessons["b2-review-work"], undefined);
     assert.equal((await b.facade.getAll()).lessons["b2-review-work"], undefined);
+    assert.equal((await b.facade.getAll()).exercises[ex(0)], undefined, "nor A's answers");
     assert.equal(w.storage.getItem(cacheKey(A)), null, "A's synced copy is deleted, as at sign-out");
     assert.equal(w.storage.getItem(LAST_USER_KEY), null);
-    assert.ok(w.storage.getItem(outboxKey(A)), "A's unsent answer stays");
+    assert.ok(w.storage.getItem(outboxKey(A)), "A's unsent run stays");
     assert.ok(w.server.calls.every((c) => c.expectedUserId === A), "nothing went out under anyone else");
   });
 
@@ -119,9 +124,10 @@ describe("A's session expires; B opens the site signed out", () => {
     w.cookieUser = B;
     const stuck = new SyncFacade(() => new Promise(() => {}), () => w.env, new LocalProgressStore());
     assert.equal((await stuck.getAll()).lessons["b2-review-work"], undefined);
+    assert.equal((await stuck.getAll()).exercises[ex(0)], undefined);
   });
 
-  test("A comes back: A's unsent answer is sent under A, and only A", async () => {
+  test("A comes back: A's unsent run is sent under A, and only A", async () => {
     const w = await aWasHere();
     w.cookieUser = null;
     const b = facadeWorld(null, w);
@@ -131,10 +137,10 @@ describe("A's session expires; B opens the site signed out", () => {
     await b.switchTo(A);
     await w.clock.advance(1000);
     const sent = w.server.calls.slice(before);
-    assert.ok(sent.some((c) => c.items.some((i) => i.key === `e:${ex(0)}`)));
+    assert.ok(sent.some((c) => c.items.some((i) => i.key === "l:a1-greetings")));
     assert.ok(sent.every((c) => c.expectedUserId === A));
     assert.equal(w.storage.getItem(outboxKey(A)), null);
-    assert.equal(w.server.rows(A).exercises.find((e) => e.exercise_id === ex(0))?.attempts, 1);
+    assert.equal(w.server.rows(A).lessons.find((l) => l.lesson_id === "a1-greetings")?.best_score, 3);
   });
 });
 
@@ -147,10 +153,10 @@ describe("the server says signed-out mid-session", () => {
     await w.clock.advance(1000);
     a.setVerify(async () => null); // getUser: the session is invalid
     w.server.sessionUser = null; // the actions answer "signed-out"
-    await a.facade.recordAttempt(ex(1), "correct");
+    await a.facade.recordRun("a1-greetings", 3, 11);
     await w.clock.advance(1000);
     assert.equal(w.storage.getItem(cacheKey(A)), null, "A's synced copy is deleted");
-    assert.ok(w.storage.getItem(outboxKey(A)), "the unsent answer stays for A");
+    assert.ok(w.storage.getItem(outboxKey(A)), "the unsent run stays for A");
     assert.ok((await a.facade.currentStore()) instanceof LocalProgressStore, "signed-out progress answers now");
   });
 
@@ -164,7 +170,7 @@ describe("the server says signed-out mid-session", () => {
       throw new TypeError("fetch failed");
     });
     w.server.sessionUser = null;
-    await a.facade.recordAttempt(ex(1), "correct");
+    await a.facade.recordRun("a1-greetings", 3, 11);
     await w.clock.advance(1000);
     assert.ok(w.storage.getItem(cacheKey(A)), "kept");
     assert.ok(((await a.facade.currentStore()) as SupabaseProgressStore).userId === A);

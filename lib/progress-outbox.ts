@@ -1,30 +1,43 @@
 // The outbox of the synced store (docs/plans/progress.md, section 6). Pure: no storage, no locks,
 // no network. lib/progress-store.ts runs every change here under the outbox Web Lock.
 //
-// Per key (one exercise, one lesson or one writing task) there are at most two entries:
-// - inFlight: sent and not yet confirmed. Frozen: a new answer never changes it.
-// - pending: written since. New answers for the key are folded into it.
+// Per key (one lesson or one writing task) there are at most two entries:
+// - inFlight: sent and not yet confirmed. Frozen: a new run never changes it.
+// - pending: written since. New runs for the key are folded into it.
 // Each outbox belongs to one user and says so; an outbox read under another user id is ignored.
+//
+// Progress v2 (docs/plans/progress-v2.md): answers to single questions are never queued; they stay
+// in the browser (the account's local detail, lib/progress-store.ts). Outboxes written before v2 may
+// still hold attempt and import-exercise entries: they are never sent (takeBatch skips them) and the
+// store moves them into local detail (drainAnswers).
 import type { AnswerStatus } from "./check-answer.ts";
 import type { ExerciseProgress, LessonProgress, ProgressData, WritingTaskProgress } from "./progress-core.ts";
-import { applyAttempt, applyExerciseImport, applyLesson, applyWriting, lessonFromImport, lessonFromRun, mergeExercises, mergeLessons, mergeWriting } from "./progress-merge.ts";
+import { applyAttempt, applyExerciseImport, applyLesson, applyRun, applyWriting, lessonFromImport, lessonFromRun, mergeExercises, mergeLessons, mergeWriting } from "./progress-merge.ts";
 import type { Rejection, SyncItem } from "./progress-validate.ts";
 
+/** Before v2 only: one answered question. Read from old outboxes, never written or sent. */
 export type AttemptEntry = { kind: "attempt"; seq: number; lessonId: string; exerciseId: string; result: AnswerStatus; attemptedAt: string; addAttempts: number; addCorrect: number };
-/** Every run since the last send, merged by the server's rule and sent as one import-lesson entry. */
-export type LessonEntry = { kind: "lesson"; seq: number; lessonId: string; record: LessonProgress };
+/**
+ * Every run since the last send, merged by the server's rule (the best kept, the newest time, the
+ * first passing time) and sent as one run entry with addRuns, the number of runs it holds (absent in
+ * entries written before v2: those count once).
+ */
+export type LessonEntry = { kind: "lesson"; seq: number; lessonId: string; record: LessonProgress; addRuns?: number };
 export type WritingEntry = { kind: "writing"; seq: number; lessonId: string; exerciseId: string; checked: number[]; doneAt: string };
-/** Signed-out progress imported at sign-in (section 8). Its own keys (ie:, il:, iw:), so live answers never fold into it. */
+/** Signed-out progress imported at sign-in (section 8). Its own keys (il:, iw:), so live runs never fold into it. ie: entries are from before v2 only. */
 export type ImportExerciseEntry = { kind: "import-exercise"; seq: number; lessonId: string; exerciseId: string; record: ExerciseProgress };
 export type ImportLessonEntry = { kind: "import-lesson"; seq: number; lessonId: string; record: LessonProgress };
 export type OutboxEntry = AttemptEntry | LessonEntry | WritingEntry | ImportExerciseEntry | ImportLessonEntry;
+/** Per-question entries left by code from before v2. */
+export type AnswerEntry = AttemptEntry | ImportExerciseEntry;
+const isAnswerEntry = (e: OutboxEntry | undefined): e is AnswerEntry => e?.kind === "attempt" || e?.kind === "import-exercise";
 
 export type Slot = { inFlight?: OutboxEntry; pending?: OutboxEntry };
 export type Outbox = { v: 1; userId: string; seq: number; slots: Record<string, Slot> };
 
 export const BATCH_MAX_ITEMS = 200; // syncProgressAction's limit (MAX_ITEMS)
 export const BATCH_MAX_BYTES = 120 * 1024; // under the action's 128 KiB, leaving room for the wrapper
-const MAX_ADD_ATTEMPTS = 1000; // apply_progress's limit for one attempt entry
+const MAX_ADD_RUNS = 1000; // apply_progress's limit for one run entry (0015)
 
 export const emptyOutbox = (userId: string): Outbox => ({ v: 1, userId, seq: 0, slots: {} });
 
@@ -59,27 +72,49 @@ export function entryTime(e: OutboxEntry): string {
 
 // ---------- Writes (into the pending entry, never the in-flight one) ----------
 
-export function queueAttempt(outbox: Outbox, exerciseId: string, result: AnswerStatus, at: string): Outbox {
-  const out = clone(outbox);
-  const key = attemptKey(exerciseId);
-  const slot = (out.slots[key] ??= {});
-  const prev = slot.pending?.kind === "attempt" ? slot.pending : undefined;
-  const addAttempts = Math.min((prev?.addAttempts ?? 0) + 1, MAX_ADD_ATTEMPTS);
-  let addCorrect = (prev?.addCorrect ?? 0) + (result === "incorrect" ? 0 : 1);
-  // The counts must agree with the last result, as apply_progress checks: never more correct than
-  // attempts, and an incorrect last answer means at least one miss. (Only matters past 1,000 answers.)
-  addCorrect = Math.min(addCorrect, result === "incorrect" ? addAttempts - 1 : addAttempts);
-  slot.pending = { kind: "attempt", seq: prev?.seq ?? ++out.seq, lessonId: lessonIdOf(exerciseId), exerciseId, result, attemptedAt: at, addAttempts, addCorrect };
-  return out;
-}
-
+/** A finished run. Two runs before a send share one pending entry: addRuns adds up, the best is kept. */
 export function queueRun(outbox: Outbox, lessonId: string, score: number, total: number, at: string): Outbox {
   const out = clone(outbox);
   const key = lessonKey(lessonId);
   const slot = (out.slots[key] ??= {});
   const run = lessonFromRun(score, total, at);
   const prev = slot.pending?.kind === "lesson" ? slot.pending : undefined;
-  slot.pending = { kind: "lesson", seq: prev?.seq ?? ++out.seq, lessonId, record: prev ? applyLesson(prev.record, run) : run };
+  slot.pending = {
+    kind: "lesson",
+    seq: prev?.seq ?? ++out.seq,
+    lessonId,
+    record: prev ? applyLesson(prev.record, run) : run,
+    addRuns: Math.min((prev ? (prev.addRuns ?? 1) : 0) + 1, MAX_ADD_RUNS),
+  };
+  return out;
+}
+
+/**
+ * Takes every per-question entry (attempt, import-exercise) out of an outbox written before v2, so
+ * the store can move it into local detail. Never sent.
+ */
+export function drainAnswers(outbox: Outbox): { outbox: Outbox; answers: AnswerEntry[] } {
+  const out = clone(outbox);
+  const answers: AnswerEntry[] = [];
+  for (const [key, slot] of Object.entries(out.slots)) {
+    for (const which of ["inFlight", "pending"] as const) {
+      const e = slot[which];
+      if (isAnswerEntry(e)) {
+        answers.push(e);
+        delete slot[which];
+      }
+    }
+    if (!slot.inFlight && !slot.pending) delete out.slots[key];
+  }
+  return { outbox: out, answers: answers.sort((a, b) => a.seq - b.seq) };
+}
+
+/** Old per-question entries applied to the answers they describe, by apply_progress's own rules. */
+export function applyAnswers(exercises: Record<string, ExerciseProgress>, answers: AnswerEntry[]): Record<string, ExerciseProgress> {
+  const out = { ...exercises };
+  for (const e of answers) {
+    out[e.exerciseId] = e.kind === "attempt" ? applyAttempt(out[e.exerciseId], e) : applyExerciseImport(out[e.exerciseId], e.record);
+  }
   return out;
 }
 
@@ -94,26 +129,15 @@ export function queueWriting(outbox: Outbox, exerciseId: string, checked: number
 
 // ---------- Sending ----------
 
-/** The entry as syncProgressAction expects it, with the outbox key as its key. Never any text. */
-export function toWire(key: string, e: OutboxEntry): SyncItem {
-  if (e.kind === "attempt") {
-    return { key, kind: "attempt", lessonId: e.lessonId, exerciseId: e.exerciseId, result: e.result, attemptedAt: e.attemptedAt, addAttempts: e.addAttempts, addCorrect: e.addCorrect };
-  }
+/** The entry as syncProgressAction expects it, with the outbox key as its key. Never any text, never a single answer. */
+export function toWire(key: string, e: Exclude<OutboxEntry, AnswerEntry>): SyncItem {
   if (e.kind === "writing") return { key, kind: "writing", lessonId: e.lessonId, exerciseId: e.exerciseId, checked: [...e.checked], doneAt: e.doneAt };
-  if (e.kind === "import-exercise") {
-    const x = e.record;
-    return { key, kind: "import-exercise", lessonId: e.lessonId, exerciseId: e.exerciseId, lastResult: x.lastResult, lastAttemptedAt: x.lastAttemptedAt, attempts: x.attempts, correct: x.correct };
-  }
   const r = e.record;
-  return {
-    key,
-    kind: "import-lesson",
-    lessonId: e.lessonId,
-    bestScore: r.bestScore,
-    bestTotal: r.bestTotal,
-    lastRunAt: r.lastCompletedAt,
-    ...(r.completedAt ? { completedAt: r.completedAt } : {}),
-  };
+  const completed = r.completedAt ? { completedAt: r.completedAt } : {};
+  if (e.kind === "lesson") {
+    return { key, kind: "run", lessonId: e.lessonId, score: r.bestScore, total: r.bestTotal, runAt: r.lastCompletedAt, addRuns: e.addRuns ?? 1, ...completed };
+  }
+  return { key, kind: "import-lesson", lessonId: e.lessonId, bestScore: r.bestScore, bestTotal: r.bestTotal, lastRunAt: r.lastCompletedAt, ...completed, runs: lessonFromImport(r).runs! };
 }
 
 const bytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
@@ -132,6 +156,7 @@ export function takeBatch(outbox: Outbox): { outbox: Outbox; items: SyncItem[] }
   for (const [key, slot] of [...inFlight, ...pending]) {
     if (items.length >= BATCH_MAX_ITEMS) break;
     const entry = slot.inFlight ?? slot.pending!;
+    if (isAnswerEntry(entry)) continue; // from before v2: never sent (the store drains them first)
     const wire = toWire(key, entry);
     const add = bytes(wire) + 1; // the comma
     if (size + add > BATCH_MAX_BYTES) break;
@@ -168,7 +193,8 @@ export const hasWork = (o: Outbox) => Object.values(o.slots).some((s) => s.inFli
 function applyEntry(data: ProgressData, e: OutboxEntry): void {
   if (e.kind === "attempt") data.exercises[e.exerciseId] = applyAttempt(data.exercises[e.exerciseId], e);
   else if (e.kind === "import-exercise") data.exercises[e.exerciseId] = applyExerciseImport(data.exercises[e.exerciseId], e.record);
-  else if (e.kind === "lesson" || e.kind === "import-lesson") data.lessons[e.lessonId] = applyLesson(data.lessons[e.lessonId], e.record);
+  else if (e.kind === "lesson") data.lessons[e.lessonId] = applyRun(data.lessons[e.lessonId], e.record, e.addRuns ?? 1);
+  else if (e.kind === "import-lesson") data.lessons[e.lessonId] = applyLesson(data.lessons[e.lessonId], lessonFromImport(e.record));
   else {
     data.writingTasks ??= {};
     data.writingTasks[e.exerciseId] = applyWriting(data.writingTasks[e.exerciseId], { done: true, checked: e.checked, doneAt: e.doneAt });
@@ -202,9 +228,11 @@ const timeOf = (t: unknown) => (typeof t === "string" ? Date.parse(t) : Number.N
 
 /**
  * Queues every signed-out record newer than `sinceMs` as an import entry (pending, in course of
- * the usual flush). Exercises become import-exercise, lessons import-lesson (completion: completedAt,
- * else the last run if the best passes), writing tasks writing entries with their ticks only, never
- * text. Malformed records are skipped. Returns the keys queued and the newest time imported.
+ * the usual flush). Lessons become import-lesson (completion: completedAt, else the last run if the
+ * best passes; runs: the record's count, 1 when it has none), writing tasks writing entries with
+ * their ticks only, never text. Answers to single questions are not queued (v2): mergeAnswers puts
+ * them in the account's local detail. Malformed records are skipped. Returns the keys queued and
+ * the newest time imported (answers included).
  */
 export function queueImport(outbox: Outbox, anonymous: ProgressData, sinceMs: number): { outbox: Outbox; keys: string[]; newestMs: number } {
   const out = clone(outbox);
@@ -216,8 +244,7 @@ export function queueImport(outbox: Outbox, anonymous: ProgressData, sinceMs: nu
     // local practice): merge with a pending import of the same kind instead of replacing it.
     const prev = slot.pending;
     let merged: OutboxEntry = entry;
-    if (prev?.kind === "import-exercise" && entry.kind === "import-exercise") merged = { ...entry, record: mergeExercises(prev.record, entry.record) };
-    else if (prev?.kind === "import-lesson" && entry.kind === "import-lesson") merged = { ...entry, record: mergeLessons(prev.record, entry.record) };
+    if (prev?.kind === "import-lesson" && entry.kind === "import-lesson") merged = { ...entry, record: mergeLessons(prev.record, entry.record) };
     else if (prev?.kind === "writing" && entry.kind === "writing") {
       const w = mergeWriting({ done: true, checked: prev.checked, doneAt: prev.doneAt }, { done: true, checked: entry.checked, doneAt: entry.doneAt });
       merged = { ...entry, checked: w.checked, doneAt: w.doneAt };
@@ -226,11 +253,7 @@ export function queueImport(outbox: Outbox, anonymous: ProgressData, sinceMs: nu
     keys.push(key);
     newestMs = Math.max(newestMs, ms);
   };
-  for (const [id, x] of Object.entries(anonymous.exercises ?? {})) {
-    const ms = timeOf(x?.lastAttemptedAt);
-    if (!(ms > sinceMs) || !Number.isInteger(x.attempts) || !Number.isInteger(x.correct) || typeof x.lastResult !== "string") continue;
-    put(importExerciseKey(id), { kind: "import-exercise", seq: 0, lessonId: lessonIdOf(id), exerciseId: id, record: { ...x } }, ms);
-  }
+  newestMs = Math.max(newestMs, mergeAnswers({}, anonymous, sinceMs).newestMs);
   for (const [id, l] of Object.entries(anonymous.lessons ?? {})) {
     // The newest of its times. A lesson never passed has no completedAt: ignore it (NaN would make
     // Math.max NaN and the lesson would be skipped, which dropped every unpassed lesson before).
@@ -247,6 +270,26 @@ export function queueImport(outbox: Outbox, anonymous: ProgressData, sinceMs: nu
   return { outbox: out, keys, newestMs };
 }
 
+/**
+ * Signed-out (or account-local) answers newer than `sinceMs` merged into `detail` (max counts,
+ * the newer result). Malformed records are skipped. Returns the merged answers and the newest time.
+ */
+export function mergeAnswers(
+  detail: Record<string, ExerciseProgress>,
+  from: ProgressData,
+  sinceMs: number,
+): { exercises: Record<string, ExerciseProgress>; newestMs: number } {
+  const exercises = { ...detail };
+  let newestMs = sinceMs;
+  for (const [id, x] of Object.entries(from.exercises ?? {})) {
+    const ms = timeOf(x?.lastAttemptedAt);
+    if (!(ms > sinceMs) || !Number.isInteger(x.attempts) || !Number.isInteger(x.correct) || typeof x.lastResult !== "string") continue;
+    exercises[id] = exercises[id] ? mergeExercises(exercises[id], x) : { ...x };
+    newestMs = Math.max(newestMs, ms);
+  }
+  return { exercises, newestMs };
+}
+
 // ---------- Reading back from storage ----------
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
@@ -254,7 +297,7 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === "object
 function validEntry(e: unknown): e is OutboxEntry {
   if (!isObj(e) || typeof e.seq !== "number" || typeof e.lessonId !== "string") return false;
   if (e.kind === "attempt") return typeof e.exerciseId === "string" && typeof e.attemptedAt === "string" && typeof e.addAttempts === "number" && typeof e.addCorrect === "number";
-  if (e.kind === "lesson") return isObj(e.record) && typeof e.record.bestScore === "number" && typeof e.record.lastCompletedAt === "string";
+  if (e.kind === "lesson") return isObj(e.record) && typeof e.record.bestScore === "number" && typeof e.record.lastCompletedAt === "string" && (e.addRuns === undefined || typeof e.addRuns === "number");
   if (e.kind === "writing") return typeof e.exerciseId === "string" && Array.isArray(e.checked) && typeof e.doneAt === "string";
   if (e.kind === "import-exercise") return typeof e.exerciseId === "string" && isObj(e.record) && typeof e.record.lastAttemptedAt === "string";
   if (e.kind === "import-lesson") return isObj(e.record) && typeof e.record.bestScore === "number" && typeof e.record.lastCompletedAt === "string";

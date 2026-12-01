@@ -3,6 +3,9 @@
 //
 // The site signs in with Google only, so the test signs in with the account's password through
 // @supabase/ssr itself and gives the browser exactly the cookies the site would have.
+//
+// Progress v2 (needs migration 0015): one lesson_progress row per lesson with its run count, no
+// exercise_results rows from this code, and the answers kept in the browser.
 import { expect, test, type Page } from "@playwright/test";
 import { doFullRun, signIn, type testClient } from "./helpers.ts";
 
@@ -64,12 +67,27 @@ test.describe.serial("progress sync, signed in as the test account", () => {
     await expect(page.locator("#practice")).toBeInViewport();
     await expect.poll(() => page.evaluate(() => document.activeElement?.id)).toBe("practice-heading");
 
-    // The row is in Supabase (sent within a few seconds of the last answer).
-    await expect
-      .poll(async () => (await db.from("lesson_progress").select("best_score, best_total").eq("user_id", userId).eq("lesson_id", LESSON_ID)).data?.length ?? 0, { timeout: 20_000 })
-      .toBe(1);
-    const { count } = await db.from("exercise_results").select("exercise_id", { count: "exact", head: true }).eq("user_id", userId);
-    expect(count).toBeGreaterThan(0);
+    // The row is in Supabase (sent within a few seconds of the run), with one run, and no answers.
+    const runsOf = async () => (await db.from("lesson_progress").select("runs").eq("user_id", userId).eq("lesson_id", LESSON_ID)).data?.[0]?.runs ?? 0;
+    await expect.poll(runsOf, { timeout: 20_000 }).toBe(1);
+    const answersOnServer = async () => (await db.from("exercise_results").select("exercise_id", { count: "exact", head: true }).eq("user_id", userId)).count;
+    expect(await answersOnServer()).toBe(0);
+
+    // The answers stay in this browser (the account's local detail), and survive a reload.
+    const localAnswers = () =>
+      page.evaluate(
+        ([user, lesson]) => Object.keys(JSON.parse(localStorage.getItem(`parlons-progress-v1:local:${user}`) ?? "{}").data?.exercises ?? {}).filter((id) => id.startsWith(`${lesson}-ex`)).length,
+        [userId, LESSON_ID],
+      );
+    expect(await localAnswers()).toBeGreaterThan(0);
+    await page.reload();
+    expect(await localAnswers()).toBeGreaterThan(0);
+
+    // A second full run: the count goes to 2, still no answers on the server.
+    await page.goto(LESSON);
+    await doFullRun(page);
+    await expect.poll(runsOf, { timeout: 20_000 }).toBe(2);
+    expect(await answersOnServer()).toBe(0);
 
     // Sign out from the header: the account's progress is hidden.
     await page.getByRole("button", { name: "Sign out" }).click();

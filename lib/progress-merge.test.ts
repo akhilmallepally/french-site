@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import {
   applyExerciseImport,
   applyLesson,
+  applyRun,
   applyWriting,
   checkTime,
   isValidRun,
@@ -109,6 +110,33 @@ describe("lessons", () => {
     const entry = lessonFromRun(9, 10, T(9));
     const once = applyLesson(L(5, 10, 3), entry);
     assert.deepEqual(applyLesson(once, entry), once);
+  });
+});
+
+describe("run counts (0015)", () => {
+  const R = (l: LessonProgress, runs: number): LessonProgress => ({ ...l, runs });
+
+  test("a run adds its addRuns only when it is the newest; a resent or older run isn't counted", () => {
+    assert.equal(applyRun(undefined, lessonFromRun(3, 10, T(5)), 2).runs, 2, "a new record starts at addRuns");
+    const stored = R(L(5, 10, 10), 3);
+    assert.equal(applyRun(stored, lessonFromRun(4, 10, T(20)), 2).runs, 5, "newer: added");
+    assert.equal(applyRun(stored, lessonFromRun(4, 10, T(10)), 1).runs, 3, "resent (same time): not added");
+    const older = applyRun(stored, lessonFromRun(10, 10, T(1)), 1);
+    assert.deepEqual(older, R(L(10, 10, 10, 1), 3), "older: the best and completion improve, the count doesn't");
+    assert.equal(applyRun(L(5, 10, 10), lessonFromRun(4, 10, T(20)), 1).runs, 1, "a stored record without a count starts from 0");
+  });
+
+  test("an import takes the larger count; a local record without one counts one run", () => {
+    assert.equal(lessonFromImport(L(5, 10, 10)).runs, 1);
+    assert.equal(lessonFromImport(R(L(5, 10, 10), 7)).runs, 7);
+    assert.equal(applyLesson(R(L(5, 10, 10), 3), lessonFromImport(R(L(1, 10, 1), 7))).runs, 7);
+    assert.equal(applyLesson(R(L(5, 10, 10), 9), lessonFromImport(L(1, 10, 1))).runs, 9);
+  });
+
+  test("merging keeps the larger count, and invents none", () => {
+    assert.equal(mergeLessons(R(L(5, 10, 10), 2), R(L(1, 10, 20), 6)).runs, 6);
+    assert.equal(mergeLessons(L(5, 10, 10), R(L(1, 10, 20), 6)).runs, 6);
+    assert.equal("runs" in mergeLessons(L(5, 10, 10), L(1, 10, 20)), false);
   });
 });
 

@@ -110,6 +110,10 @@ In the SQL Editor, for each file below, paste the whole file, click **Run**, and
 
 14. `supabase/migrations/0014_provider_cancellations.sql`: the subscriptions the webhook cancels in Dodo after a refund or a lost dispute (Prompt 84), so a failed cancel is never lost (docs/payments-recovery.md, section 6). Only the service role reads and writes it. Run it before deploying the webhook code that uses it.
 
+15. `supabase/migrations/0015_progress_runs.sql`: progress v2, step 1 (docs/plans/progress-v2.md, Prompt 91). It adds `lesson_progress.runs` (finished runs; rows that exist when it first runs get 1, later rows start at 0) and replaces `apply_progress()` with a version that also takes `addRuns` and `completedAt` on a run and `runs` on an import. Everything the deployed code sends still works, so it runs before the deploy. Answers to single questions are still written to `exercise_results` when an old tab sends them.
+
+**Progress v2 step 1 (0015 and the backfill), your steps:** see docs/plans/progress-v2.md, section 8 ("Your steps"). In short: 0015 and rls.sql, then the deploy, then `supabase/backfill/progress-v2-counts.sql`, `supabase/backfill/progress-v2-backfill.sql` and the counts again. Undo: `supabase/rollback/0015_progress_runs.sql` (deploy the code from before Prompt 91 first).
+
 **Provider cancellations (0014), your steps in the Supabase SQL editor:**
 
 1. Paste the whole of `supabase/migrations/0014_provider_cancellations.sql`, click **Run**, and check it says "Success".
@@ -291,8 +295,8 @@ The progress tables mirror `lib/progress.ts`, so a later `SupabaseProgressStore`
 | Table | One row per | Columns | Why |
 |---|---|---|---|
 | `profiles` | user | `id`, `display_name`, `avatar_url`, `created_at`, `updated_at`, `last_active_at` | Name and picture from Google, and "last active" for streaks later. Created by the sign-up trigger. |
-| `lesson_progress` | user and lesson | `lesson_id`, `status` (`in_progress` or `completed`), `best_score`, `best_total`, `last_run_at`, `completed_at`, `updated_at` | `LessonProgress` in lib/progress.ts: `bestScore`, `bestTotal` and `lastCompletedAt` (= `last_run_at`). `status` and `completed_at` record when the best run first reached the pass mark (score / total ≥ 0.8). |
-| `exercise_results` | user and exercise | `lesson_id`, `exercise_id`, `correct`, `attempts`, `correct_count`, `last_result`, `last_attempt_at`, `updated_at` | `ExerciseProgress`: `attempts`, `correct` (a count, = `correct_count`), `lastResult` (`correct`, `correct-accents` or `incorrect`) and `lastAttemptedAt` (= `last_attempt_at`, the client's time of the latest counted attempt). `correct` is true when the last answer was accepted. |
+| `lesson_progress` | user and lesson or reading text | `lesson_id`, `status` (`in_progress` or `completed`), `best_score`, `best_total`, `last_run_at`, `completed_at`, `runs` (0015), `updated_at` | `LessonProgress` in lib/progress.ts: `bestScore`, `bestTotal`, `lastCompletedAt` (= `last_run_at`) and `runs` (finished runs; 0 for a row the progress v2 backfill made from answers). `status` and `completed_at` record when the best run first reached the pass mark (score / total ≥ 0.8). |
+| `exercise_results` | user and exercise | `lesson_id`, `exercise_id`, `correct`, `attempts`, `correct_count`, `last_result`, `last_attempt_at`, `updated_at` | Before progress v2: `ExerciseProgress` per answered question. Since Prompt 91 the app keeps answers in the browser and never reads this table; only old tabs still write to it, and the backfill folds it into `lesson_progress`. Its rows are deleted in progress v2 step 2 (the table stays, empty). |
 | `writing_task_progress` | user and C2 writing task | `exercise_id`, `lesson_id`, `done`, `checked`, `done_at`, `updated_at` | "Done" and the ticked checklist indices (0 to 9). **No text column, by design**: the learner's text stays in the browser (lib/writing-draft.ts). A row exists only once the task is marked done; the app has no way to un-mark it. |
 | `saved_vocab` | user and vocab entry | `vocab_id`, `lesson_id`, `saved_at` | Words saved for review (for spaced repetition later). Not used by the app yet. |
 | `purchases` | purchase | `id`, `user_id`, `product`, `status`, `provider`, `provider_order_id`, `amount`, `currency`, `created_at`, `updated_at`, `refunded_at` | Lifetime entitlements and payment order history. Written strictly by server webhooks via service role key. |
@@ -394,6 +398,7 @@ select count(*) as card_rows,
 
 ## 9. Undo
 
+- `supabase/rollback/0015_progress_runs.sql`: puts back the 0006 `apply_progress()` and drops `lesson_progress.runs` (**every run count is lost**; scores, completions and backfilled rows stay). Deploy the code from before Prompt 91 first: the step 1 code reads `runs`.
 - `supabase/rollback/0008_review_cards.sql`: drops `apply_review()` and `review_cards`, **deleting every learner's daily-review card states**. Nothing else is touched.
 - `supabase/rollback/0007_service_role_grants.sql`: drops `unmatched_payment_events` (export unresolved rows first) and `find_user_id_by_email()`, and revokes service_role's privileges on `purchases`. **After it, the webhook fails with 42501 again**, unless the project's default privileges grant them.
 - `supabase/rollback/0006_progress_sync.sql`: drops `apply_progress()`, `writing_task_progress` (deleting writing-task records) and `exercise_results.last_attempt_at`; restores the index and the direct insert and update grants; recreates an empty `lesson_scores`. `lesson_progress` and `exercise_results` rows are kept.

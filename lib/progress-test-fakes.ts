@@ -3,8 +3,8 @@
 // Used by lib/progress-store.test.ts and lib/progress-import.test.ts (not a test file itself).
 import fs from "node:fs";
 import path from "node:path";
-import { LocalProgressStore, type ProgressData } from "./progress-core.ts";
-import { applyAttempt, applyExerciseImport, applyLesson, applyWriting, lessonFromImport } from "./progress-merge.ts";
+import { LocalProgressStore, type ExerciseProgress, type ProgressData } from "./progress-core.ts";
+import { applyAttempt, applyExerciseImport, applyLesson, applyRun, applyWriting, lessonFromImport } from "./progress-merge.ts";
 import { parseOutbox, type Outbox } from "./progress-outbox.ts";
 import { BrowserLocalStore, outboxKey, SupabaseProgressStore, SyncFacade, type FacadeEnv, type LocksLike, type StorageLike, type SyncActions, type Wiring } from "./progress-store.ts";
 import { rowsToProgress, runSync, type ProgressDb, type Rows } from "./progress-sync.ts";
@@ -96,6 +96,8 @@ export type Behaviour = "ok" | "network" | "not-found" | "unavailable" | "malfor
 /** The server: one in-memory database per user, the real runSync in front of it. */
 export class FakeServer {
   db = new Map<string, Rows>();
+  /** exercise_results: written only by per-question entries from old tabs, never read back (v2). */
+  answers = new Map<string, Record<string, ExerciseProgress>>();
   sessionUser: string | null = A;
   behaviour: Behaviour = "ok";
   rejectKeys = new Map<string, string>(); // key → code, as apply_progress would reject it
@@ -117,8 +119,13 @@ export class FakeServer {
   private blocked: (() => void)[] = [];
 
   rows(user: string): Rows {
-    if (!this.db.has(user)) this.db.set(user, { lessons: [], exercises: [], writing: [] });
+    if (!this.db.has(user)) this.db.set(user, { lessons: [], writing: [] });
     return this.db.get(user)!;
+  }
+
+  answersOf(user: string): Record<string, ExerciseProgress> {
+    if (!this.answers.has(user)) this.answers.set(user, {});
+    return this.answers.get(user)!;
   }
 
   private dbFor(user: string, clock: Clock): ProgressDb {
@@ -128,16 +135,20 @@ export class FakeServer {
         const applied: string[] = [];
         const rejected: { key: string; code: string }[] = [];
         const data = rowsToProgress(rows);
+        const answers = this.answersOf(user);
         for (const i of items) {
           if (this.rejectKeys.has(i.key)) {
             rejected.push({ key: i.key, code: this.rejectKeys.get(i.key)! });
             continue;
           }
-          if (i.kind === "attempt") data.exercises[i.exerciseId] = applyAttempt(data.exercises[i.exerciseId], i);
+          if (i.kind === "attempt") answers[i.exerciseId] = applyAttempt(answers[i.exerciseId], i);
           else if (i.kind === "import-exercise")
-            data.exercises[i.exerciseId] = applyExerciseImport(data.exercises[i.exerciseId], { attempts: i.attempts, correct: i.correct, lastResult: i.lastResult, lastAttemptedAt: i.lastAttemptedAt });
-          else if (i.kind === "import-lesson" || i.kind === "run") {
-            const rec = i.kind === "run" ? { bestScore: i.score, bestTotal: i.total, lastCompletedAt: i.runAt } : { bestScore: i.bestScore, bestTotal: i.bestTotal, lastCompletedAt: i.lastRunAt, ...(i.completedAt ? { completedAt: i.completedAt } : {}) };
+            answers[i.exerciseId] = applyExerciseImport(answers[i.exerciseId], { attempts: i.attempts, correct: i.correct, lastResult: i.lastResult, lastAttemptedAt: i.lastAttemptedAt });
+          else if (i.kind === "run") {
+            const rec = lessonFromImport({ bestScore: i.score, bestTotal: i.total, lastCompletedAt: i.runAt, ...(i.completedAt ? { completedAt: i.completedAt } : {}) });
+            data.lessons[i.lessonId] = applyRun(data.lessons[i.lessonId], rec, i.addRuns ?? 1);
+          } else if (i.kind === "import-lesson") {
+            const rec = { bestScore: i.bestScore, bestTotal: i.bestTotal, lastCompletedAt: i.lastRunAt, ...(i.completedAt ? { completedAt: i.completedAt } : {}), ...(i.runs ? { runs: i.runs } : {}) };
             data.lessons[i.lessonId] = applyLesson(data.lessons[i.lessonId], lessonFromImport(rec));
           } else if (i.kind === "writing") data.writingTasks![i.exerciseId] = applyWriting(data.writingTasks![i.exerciseId], { done: true, checked: i.checked, doneAt: i.doneAt });
           applied.push(i.key);
@@ -150,7 +161,6 @@ export class FakeServer {
         const r = this.rows(user);
         return {
           lessons: r.lessons.filter((x) => keys.lessons.includes(x.lesson_id)),
-          exercises: r.exercises.filter((x) => keys.exercises.includes(x.exercise_id)),
           writing: r.writing.filter((x) => keys.writing.includes(x.exercise_id)),
         };
       },
@@ -193,8 +203,14 @@ export class FakeServer {
 
 export function toRows(d: ProgressData): Rows {
   return {
-    lessons: Object.entries(d.lessons).map(([id, l]) => ({ lesson_id: id, best_score: l.bestScore, best_total: l.bestTotal, last_run_at: l.lastCompletedAt, completed_at: l.completedAt ?? null })),
-    exercises: Object.entries(d.exercises).map(([id, e]) => ({ exercise_id: id, attempts: e.attempts, correct_count: e.correct, last_result: e.lastResult, last_attempt_at: e.lastAttemptedAt })),
+    lessons: Object.entries(d.lessons).map(([id, l]) => ({
+      lesson_id: id,
+      best_score: l.bestScore,
+      best_total: l.bestTotal,
+      last_run_at: l.lastCompletedAt,
+      completed_at: l.completedAt ?? null,
+      runs: l.runs ?? 0,
+    })),
     writing: Object.entries(d.writingTasks ?? {}).map(([id, w]) => ({ exercise_id: id, done: true, checked: w.checked, done_at: w.doneAt })),
   };
 }
@@ -216,6 +232,9 @@ export function world(opts: { locks?: boolean } = {}): World {
 export const storeFor = (w: World, user = A, onWrongUser?: () => void) => new SupabaseProgressStore(user, w.server.actionsFor(w.clock), w.env, onWrongUser);
 export const outboxOf = (w: World, user = A): Outbox => parseOutbox(w.storage.getItem(outboxKey(user)), user);
 export const ex = (n: number) => ALL_EXERCISES[n];
+export const ALL_LESSONS = Object.keys(INDEX.lessons);
+/** The nth lesson or reading text id of the content index. */
+export const lid = (n: number) => ALL_LESSONS[n];
 
 /** A facade with a fake session. Pass `existing` to share storage and server, like a reload or a second tab. */
 export function facadeWorld(initialUser: string | null, existing?: World) {

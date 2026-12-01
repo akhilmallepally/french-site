@@ -128,12 +128,13 @@ test("progress sync on the live site", async ({ browser, baseURL }) => {
       console.log(`  step 3: units per level ${units.map((u) => `${u.level} ${u.names.length}`).join(", ")}`);
     });
 
-    await test.step("4. the server has the data (the account's own session, RLS)", async () => {
-      await expect.poll(async () => (await rowsFor("exercise_results")).length, { timeout: 30_000 }).toBeGreaterThan(0);
+    await test.step("4. the server has the data (the account's own session, RLS): one lesson record, no answers", async () => {
       await expect.poll(async () => (await rowsFor("lesson_progress")).length, { timeout: 30_000 }).toBe(1);
-      const lesson = (await rowsFor("lesson_progress"))[0] as { best_score: number; best_total: number };
+      const lesson = (await rowsFor("lesson_progress"))[0] as { best_score: number; best_total: number; runs: number };
       expect(`Best score ${lesson.best_score} / ${lesson.best_total}`).toBe(best);
-      console.log(`  step 4: ${(await rowsFor("exercise_results")).length} exercise rows, lesson ${lesson.best_score}/${lesson.best_total}`);
+      expect(lesson.runs, "progress v2: the run is counted (needs migration 0015)").toBeGreaterThanOrEqual(1);
+      expect((await rowsFor("exercise_results")).length, "progress v2: answers stay in the browser").toBe(0);
+      console.log(`  step 4: lesson ${lesson.best_score}/${lesson.best_total}, ${lesson.runs} run(s), no exercise rows`);
     });
 
     await test.step("5. a second device sees the same lesson", async () => {

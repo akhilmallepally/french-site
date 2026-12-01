@@ -2,8 +2,9 @@
 -- Proves the RLS rules (0003, 0005), the progress write path (0006), the service-role grants
 -- (0007), the daily-review write path (0008), the founder deadline (0009) and the subscriptions with
 -- their entitlement (0010), the subscription webhooks' additions (0011), the yearly price (0012), no
--- grace after a cancellation (0013) and the provider cancellations (0014) on every table and every
--- operation. Run it in the Supabase SQL editor (or psql) AFTER migrations 0001 to 0014. It runs in
+-- grace after a cancellation (0013), the provider cancellations (0014) and the run counts (0015) on
+-- every table and every operation. Run it in the Supabase SQL editor (or psql) AFTER migrations 0001
+-- to 0015. It runs in
 -- one transaction that ends in ROLLBACK, so it leaves nothing behind: no users, no rows, no test
 -- schema.
 --
@@ -382,6 +383,42 @@ begin
       'select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and best_score = 4 and status = %L and completed_at = now() - interval %L and last_run_at = now() - interval %L',
       me, 'cap-lesson-2', 'completed', '4 days', '1 day'), 1);
   end loop;
+
+  -- 0015: run counts. A run adds addRuns (1 when absent) only when it is the newest; an import
+  -- takes the larger count (1 when absent). Seeded rows start at 0, last run 1 day ago.
+  perform rls_test.expect_apply('user C run without addRuns', jsonb_build_array(rls_test.run('n1', 'cap-lesson-3', 2, 5, '-12 hours')), 1);
+  perform rls_test.expect_rows('user C a run without addRuns counts once', format('select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 1 and last_run_at = now() - interval %L', me, 'cap-lesson-3', '12 hours'), 1);
+  perform rls_test.expect_apply('user C resends the run', jsonb_build_array(rls_test.run('n1', 'cap-lesson-3', 2, 5, '-12 hours')), 1);
+  perform rls_test.expect_rows('user C a resent run is not counted again', format('select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 1', me, 'cap-lesson-3'), 1);
+  perform rls_test.expect_apply('user C two runs merged into one entry', jsonb_build_array(rls_test.run('n2', 'cap-lesson-3', 3, 5, '-6 hours') || '{"addRuns": 2}'::jsonb), 1);
+  perform rls_test.expect_rows('user C addRuns 2 adds two runs', format('select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 3 and best_score = 3', me, 'cap-lesson-3'), 1);
+  perform rls_test.expect_apply('user C an older, better run from another device', jsonb_build_array(rls_test.run('n3', 'cap-lesson-3', 5, 5, '-20 hours')), 1);
+  perform rls_test.expect_rows('user C the older run improves the best and completion, not the count', format(
+    'select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 3 and best_score = 5 and status = %L and completed_at = now() - interval %L and last_run_at = now() - interval %L',
+    me, 'cap-lesson-3', 'completed', '20 hours', '6 hours'), 1);
+  perform rls_test.expect_apply('user C a merged run with its first passing time', jsonb_build_array(
+    rls_test.run('n4', 'cap-lesson-4', 4, 5, '-2 hours') || jsonb_build_object('addRuns', 2, 'completedAt', rls_test.ts('-3 hours'))), 1);
+  perform rls_test.expect_rows('user C completedAt dates the completion of a merged run', format(
+    'select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 2 and status = %L and completed_at = now() - interval %L and last_run_at = now() - interval %L',
+    me, 'cap-lesson-4', 'completed', '3 hours', '2 hours'), 1);
+  for i in 1 .. 2 loop
+    perform rls_test.expect_apply('user C imports a record with 10 runs (' || i || ')', jsonb_build_array(jsonb_build_object(
+        'key', 'ir', 'kind', 'import-lesson', 'lessonId', 'cap-lesson-5', 'bestScore', 1, 'bestTotal', 5, 'lastRunAt', rls_test.ts('-2 days'), 'runs', 10)), 1);
+    perform rls_test.expect_rows('user C an import takes the larger count, older time ignored (' || i || ')', format(
+      'select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 10 and last_run_at = now() - interval %L', me, 'cap-lesson-5', '1 day'), 1);
+  end loop;
+  perform rls_test.expect_apply('user C imports smaller counts, and one without runs', jsonb_build_array(
+      jsonb_build_object('key', 'ir2', 'kind', 'import-lesson', 'lessonId', 'cap-lesson-5', 'bestScore', 1, 'bestTotal', 5, 'lastRunAt', rls_test.ts('-2 days'), 'runs', 5),
+      jsonb_build_object('key', 'ir3', 'kind', 'import-lesson', 'lessonId', 'cap-lesson-5', 'bestScore', 1, 'bestTotal', 5, 'lastRunAt', rls_test.ts('-2 days'))), 2);
+  perform rls_test.expect_rows('user C the count stays 10', format('select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 10', me, 'cap-lesson-5'), 1);
+  perform rls_test.expect_apply('user C bad run counts', jsonb_build_array(
+      rls_test.run('nb1', 'cap-lesson-6', 1, 5, '-1 hour') || '{"addRuns": 0}'::jsonb,
+      rls_test.run('nb2', 'cap-lesson-6', 1, 5, '-1 hour') || '{"addRuns": 1001}'::jsonb,
+      jsonb_build_object('key', 'nb3', 'kind', 'import-lesson', 'lessonId', 'cap-lesson-6', 'bestScore', 1, 'bestTotal', 5, 'lastRunAt', rls_test.ts('-1 hour'), 'runs', 0),
+      jsonb_build_object('key', 'nb4', 'kind', 'import-lesson', 'lessonId', 'cap-lesson-6', 'bestScore', 1, 'bestTotal', 5, 'lastRunAt', rls_test.ts('-1 hour'), 'runs', 100001),
+      rls_test.run('nb5', 'cap-lesson-6', 4, 5, '-1 hour') || jsonb_build_object('completedAt', 'yesterday')), 0,
+    array['bad_count', 'bad_count', 'bad_count', 'bad_count', 'bad_time']);
+  perform rls_test.expect_rows('user C bad run counts wrote nothing', format('select 1 from public.lesson_progress where user_id = %L and lesson_id = %L and runs = 0 and best_score = 1 and last_run_at = now() - interval %L', me, 'cap-lesson-6', '1 day'), 1);
 end;
 $$;
 
@@ -727,6 +764,20 @@ begin
     raise exception 'FAIL: apply_progress() execute is not authenticated-only';
   end if;
   raise notice 'PASS: apply_progress() is security definer, search_path empty, authenticated-only';
+
+  -- 0015: lesson_progress.runs, not null, default 0, 0 to 100,000.
+  if not exists (
+    select 1 from information_schema.columns
+     where table_schema = 'public' and table_name = 'lesson_progress' and column_name = 'runs'
+       and data_type = 'integer' and is_nullable = 'NO' and column_default = '0'
+  ) or not exists (
+    select 1 from pg_catalog.pg_constraint
+     where conrelid = 'public.lesson_progress'::regclass and contype = 'c'
+       and pg_catalog.pg_get_constraintdef(oid) like '%runs >= 0%' and pg_catalog.pg_get_constraintdef(oid) like '%runs <= 100000%'
+  ) then
+    raise exception 'FAIL: lesson_progress.runs is missing, nullable, not defaulting to 0 or not checked to 0..100000';
+  end if;
+  raise notice 'PASS: lesson_progress.runs is an int, not null, default 0, checked to 0..100000';
 
   -- 0008: apply_review() has the same properties.
   if not exists (

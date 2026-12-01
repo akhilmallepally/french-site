@@ -8,6 +8,9 @@
 //   resolves at once; a flush sends the outbox later.
 // - Per user: the cache, the outbox and the rejection log are keyed by the user id and carry it
 //   inside, so nothing is ever sent or shown under another account.
+// - Progress v2 (docs/plans/progress-v2.md): the server keeps one record per lesson or reading text.
+//   Answers to single questions stay in this browser, in the account's local detail (localKey),
+//   which server snapshots never overwrite and sign-out keeps. Reads combine the two.
 import type { AnswerStatus } from "./check-answer.ts";
 import {
   LocalProgressStore,
@@ -23,13 +26,14 @@ import {
   type WritingTaskProgress,
 } from "./progress-core.ts";
 import {
-  attemptKey,
+  applyAnswers,
+  drainAnswers,
   hasWork,
   keysOfRows,
   lastTimeFor,
+  mergeAnswers,
   overlay,
   parseOutbox,
-  queueAttempt,
   queueImport,
   queueRun,
   queueWriting,
@@ -39,7 +43,7 @@ import {
   type Outbox,
   type OutboxEntry,
 } from "./progress-outbox.ts";
-import { mergeProgress } from "./progress-merge.ts";
+import { mergeExercises, mergeProgress } from "./progress-merge.ts";
 import type { Rejection, SyncItem } from "./progress-validate.ts";
 import { hasSessionCookie, storedSessionUserId } from "./supabase-session-cookie.ts";
 
@@ -80,12 +84,34 @@ export const cacheKey = (userId: string) => `parlons-progress-v1:u:${userId}`;
 export const outboxKey = (userId: string) => `parlons-progress-outbox-v1:${userId}`;
 export const rejectedKey = (userId: string) => `parlons-progress-rejected-v1:${userId}`;
 /**
- * Practice saved by the browser-only store while this account was signed in (sync off, a build
- * without the flag, or the facade's fallback). It belongs to that account, not to this browser's
- * signed-out progress: shown only to that account's valid session, and imported into it by the
- * synced store (whatever the import claim says) the next time it's selected.
+ * The account's own local data, shown only to that account's valid session:
+ * - its answers to single questions (the local detail, progress v2): they never go to the server,
+ *   so this key is kept at sign-out and never deleted after an import;
+ * - lesson records and writing tasks saved by the browser-only store while this account was signed
+ *   in (sync off, a build without the flag, or the facade's fallback). The synced store imports
+ *   them into the account (whatever the import claim says) the next time it's selected, and then
+ *   removes them from here.
  */
 export const localKey = (userId: string) => `parlons-progress-v1:local:${userId}`;
+
+/** The account's local data (see localKey); empty when there's none or it names another user. */
+export function readLocalData(storage: StorageLike, userId: string): ProgressData {
+  try {
+    const saved = JSON.parse(storage.getItem(localKey(userId)) ?? "null");
+    if (isObj(saved) && saved.userId === userId && isProgressData(saved.data)) return { writingTasks: {}, ...saved.data };
+  } catch {
+    // Corrupted: start from empty.
+  }
+  return emptyData();
+}
+
+function writeLocalData(storage: StorageLike, userId: string, data: ProgressData): void {
+  try {
+    storage.setItem(localKey(userId), JSON.stringify({ userId, data }));
+  } catch {
+    // Storage blocked or full: as in the local store, the change just isn't saved.
+  }
+}
 /** The import's progress and its notice, per user. */
 export const importKey = (userId: string) => `parlons-progress-import-v1:${userId}`;
 /** The account that owns this browser's signed-out progress (section 8). Set once, never changed. */
@@ -186,6 +212,26 @@ export class SupabaseProgressStore implements ProgressStore {
     return parseOutbox(this.env.storage.getItem(outboxKey(this.userId)), this.userId);
   }
 
+  private readDetail(): ProgressData {
+    return readLocalData(this.env.storage, this.userId);
+  }
+
+  /**
+   * Answers left where code from before v2 kept them go into the local detail: per-question entries
+   * in the outbox (never sent now), and answers in the synced cache (a snapshot would drop them).
+   */
+  private moveOldAnswers(): void {
+    const { outbox, answers } = drainAnswers(this.readOutbox());
+    const cache = this.readCache();
+    const cached = Object.keys(cache.exercises).length > 0;
+    if (!answers.length && !cached) return;
+    const detail = this.readDetail();
+    detail.exercises = applyAnswers(mergeAnswers(detail.exercises, cache, Number.NEGATIVE_INFINITY).exercises, answers);
+    writeLocalData(this.env.storage, this.userId, detail);
+    if (answers.length) this.writeOutbox(outbox);
+    if (cached) this.writeCache({ ...cache, exercises: {} });
+  }
+
   private writeOutbox(outbox: Outbox): void {
     this.safe(() =>
       hasWork(outbox) ? this.env.storage.setItem(outboxKey(this.userId), JSON.stringify(outbox)) : this.env.storage.removeItem(outboxKey(this.userId)),
@@ -268,7 +314,7 @@ export class SupabaseProgressStore implements ProgressStore {
    */
   private readable(): ProgressData {
     void this.ensureSnapshot();
-    return this.readCache();
+    return mergeProgress(this.readCache(), this.readDetail());
   }
 
   subscribe(listener: () => void): () => void {
@@ -306,7 +352,10 @@ export class SupabaseProgressStore implements ProgressStore {
         const reply = await this.timed(this.actions.get(this.userId));
         if (isObj(reply) && reply.status === "ok" && isProgressData(reply.data)) {
           const data = reply.data;
-          await this.withOutboxLock(() => this.writeCache(overlay(this.withKept({ writingTasks: {}, ...data }), this.readOutbox())));
+          await this.withOutboxLock(() => {
+            this.moveOldAnswers();
+            this.writeCache(overlay(this.withKept({ writingTasks: {}, ...data, exercises: {} }), this.readOutbox()));
+          });
           this.snapshotAt = this.env.now();
           this.notify();
         } else if (isObj(reply) && reply.status === "wrong-user") {
@@ -324,16 +373,16 @@ export class SupabaseProgressStore implements ProgressStore {
 
   // ----- writes: local first, then a flush -----
 
+  /** One answer: into the account's local detail only. Nothing is queued or sent (progress v2). */
   async recordAttempt(exerciseId: string, result: AnswerStatus): Promise<void> {
     await this.withOutboxLock(() => {
-      const data = this.readCache();
-      const outbox = this.readOutbox();
-      const at = this.timeAfter(lastTimeFor(outbox, attemptKey(exerciseId)), data.exercises[exerciseId]?.lastAttemptedAt);
-      data.exercises[exerciseId] = nextAttempt(data.exercises[exerciseId], result, at);
-      this.writeOutbox(queueAttempt(outbox, exerciseId, result, at));
-      this.writeCache(data);
+      const detail = this.readDetail();
+      const cached = this.readCache().exercises[exerciseId];
+      const own = detail.exercises[exerciseId];
+      const previous = cached && own ? mergeExercises(cached, own) : (cached ?? own);
+      detail.exercises[exerciseId] = nextAttempt(previous, result, this.timeAfter(previous?.lastAttemptedAt));
+      writeLocalData(this.env.storage, this.userId, detail);
     });
-    this.scheduleFlush(DEBOUNCE_MS);
   }
 
   async recordRun(lessonId: string, score: number, total: number): Promise<LessonProgress> {
@@ -365,11 +414,12 @@ export class SupabaseProgressStore implements ProgressStore {
     return entry;
   }
 
-  /** Deletes this user's cache and outbox here, and their rows on the server. No UI calls it yet. */
+  /** Deletes this user's cache, outbox and local detail here, and their rows on the server. No UI calls it yet. */
   async reset(): Promise<void> {
     await this.withOutboxLock(() => {
       this.safe(() => this.env.storage.removeItem(cacheKey(this.userId)));
       this.safe(() => this.env.storage.removeItem(outboxKey(this.userId)));
+      this.safe(() => this.env.storage.removeItem(localKey(this.userId)));
     });
     try {
       await this.actions.reset({ expectedUserId: this.userId, confirm: "reset" });
@@ -419,6 +469,7 @@ export class SupabaseProgressStore implements ProgressStore {
         for (;;) {
           if (this.stopped || this.paused) return;
           const items = await this.withOutboxLock(() => {
+            this.moveOldAnswers(); // an old tab may still be writing per-question entries
             const { outbox, items } = takeBatch(this.readOutbox());
             if (items.length) this.writeOutbox(outbox);
             return items;
@@ -474,7 +525,6 @@ export class SupabaseProgressStore implements ProgressStore {
         this.trackImport(applied as string[], rejected as Rejection[]);
         // The server's rows replace the cache's records (the server wins), then the outbox goes on top.
         const cache = this.readCache();
-        Object.assign(cache.exercises, rows.exercises);
         Object.assign(cache.lessons, rows.lessons);
         cache.writingTasks = { ...(cache.writingTasks ?? {}), ...(rows.writingTasks ?? {}) };
         this.writeCache(overlay(cache, outbox, keysOfRows(rows)));
@@ -528,7 +578,8 @@ export class SupabaseProgressStore implements ProgressStore {
    * Puts this browser's signed-out progress into this account's outbox, if this account owns it:
    * the first account to sign in here claims it, once, and later accounts never get it. Only records
    * newer than the marker go in, and the entries and the marker are written together under the lock,
-   * so a closed tab or a failed send resumes from the outbox and nothing is queued twice. The
+   * so a closed tab or a failed send resumes from the outbox and nothing is queued twice. Answers to
+   * single questions are merged into the account's local detail instead, and never sent. The
    * signed-out data itself stays where it is. Returns how many entries were queued.
    */
   async importAnonymous(): Promise<number> {
@@ -547,9 +598,12 @@ export class SupabaseProgressStore implements ProgressStore {
       const marker = Date.parse(storage.getItem(IMPORTED_MARKER_KEY) ?? "");
       const since = Number.isFinite(marker) ? marker : Number.NEGATIVE_INFINITY;
       const { outbox, keys, newestMs } = queueImport(this.readOutbox(), anonymous, since);
+      const detail = this.readDetail();
+      const answers = mergeAnswers(detail.exercises, anonymous, since);
+      if (answers.newestMs > since) writeLocalData(storage, this.userId, { ...detail, exercises: answers.exercises });
+      if (newestMs > since) this.safe(() => storage.setItem(IMPORTED_MARKER_KEY, new Date(newestMs).toISOString()));
       if (!keys.length) return 0;
       this.writeOutbox(outbox);
-      this.safe(() => storage.setItem(IMPORTED_MARKER_KEY, new Date(newestMs).toISOString()));
       const state = this.readImport();
       state.keys = [...new Set([...state.keys, ...keys])];
       this.writeImport(state);
@@ -565,26 +619,23 @@ export class SupabaseProgressStore implements ProgressStore {
   }
 
   /**
-   * This account's own local practice (localKey: saved while signed in but not synced) goes into its
-   * outbox, whatever the import claim says, because it was made under this account's session. The
-   * key is removed once queued: the outbox holds it until the server confirms it.
+   * On selection. First, answers left by code from before v2 (old outbox entries, the old cache's
+   * answers) move into the local detail. Then this account's own local lesson records and writing
+   * tasks (localKey: saved while signed in but not synced) go into its outbox, whatever the import
+   * claim says, because they were made under this account's session; once queued they leave the
+   * key (the outbox holds them until the server confirms them). The answers stay in the key.
    */
   async importLocal(): Promise<number> {
     const queued = await this.withOutboxLock(() => {
-      const storage = this.env.storage;
-      let local: unknown;
-      try {
-        local = JSON.parse(storage.getItem(localKey(this.userId)) ?? "null");
-      } catch {
-        return 0;
-      }
-      if (!isObj(local) || local.userId !== this.userId || !isProgressData(local.data)) return 0;
-      const { outbox, keys } = queueImport(this.readOutbox(), local.data, Number.NEGATIVE_INFINITY);
+      this.moveOldAnswers();
+      const local = this.readDetail();
+      if (!Object.keys(local.lessons).length && !Object.keys(local.writingTasks ?? {}).length) return 0;
+      const { outbox, keys } = queueImport(this.readOutbox(), { exercises: {}, lessons: local.lessons, writingTasks: local.writingTasks }, Number.NEGATIVE_INFINITY);
       if (keys.length) {
         this.writeOutbox(outbox);
         this.writeCache(overlay(this.readCache(), outbox, keys));
       }
-      this.safe(() => storage.removeItem(localKey(this.userId)));
+      writeLocalData(this.env.storage, this.userId, { exercises: local.exercises, lessons: {}, writingTasks: {} });
       return keys.length;
     });
     if (queued) {
@@ -634,7 +685,10 @@ export class SupabaseProgressStore implements ProgressStore {
     this.flushTimer = null;
   }
 
-  /** Sign-out: delete this user's cache; keep a non-empty outbox for their next sign-in here. */
+  /**
+   * Sign-out: delete this user's cache; keep a non-empty outbox for their next sign-in here, and the
+   * local detail (the server has no copy of it), shown again only to this account.
+   */
   async signOut(): Promise<void> {
     this.stop();
     await this.withOutboxLock(() => {
@@ -722,7 +776,8 @@ export class SyncFacade implements ProgressStore {
     void this.ensureInit();
     const hint = this.trustedHint();
     if (!hint) return null; // answer from the local store
-    return readCachedProgress(this.envNow().storage, hint) ?? emptyData();
+    const storage = this.envNow().storage;
+    return mergeProgress(readCachedProgress(storage, hint) ?? emptyData(), readLocalData(storage, hint));
   }
 
   /**
@@ -981,21 +1036,11 @@ export class BrowserLocalStore extends LocalProgressStore {
   }
 
   private readLocal(u: { id: string; storage: StorageLike }): ProgressData {
-    try {
-      const saved = JSON.parse(u.storage.getItem(localKey(u.id)) ?? "null");
-      if (isObj(saved) && saved.userId === u.id && isProgressData(saved.data)) return { writingTasks: {}, ...saved.data };
-    } catch {
-      // Corrupted: start from empty.
-    }
-    return emptyData();
+    return readLocalData(u.storage, u.id);
   }
 
   private writeLocal(u: { id: string; storage: StorageLike }, data: ProgressData): void {
-    try {
-      u.storage.setItem(localKey(u.id), JSON.stringify({ userId: u.id, data }));
-    } catch {
-      // Storage blocked or full: as in the local store, the change just isn't saved.
-    }
+    writeLocalData(u.storage, u.id, data);
   }
 
   /** What U sees: U's synced copy with U's unsent changes, and U's local practice. */

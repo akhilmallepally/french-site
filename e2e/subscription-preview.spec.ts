@@ -69,7 +69,8 @@ async function counts(db: Db) {
     if (error) throw new Error(`${table} count failed: ${error.code}`);
     return count ?? 0;
   };
-  return { lessons: await n("lesson_progress"), exercises: await n("exercise_results"), cards: await n("review_cards") };
+  // Progress v2: lesson records only (answers stay in the browser, exercise_results is no longer written).
+  return { lessons: await n("lesson_progress"), cards: await n("review_cards") };
 }
 /** Polls the account's own rows until `ok` holds (Dodo's webhooks take a moment). */
 async function until<T>(what: string, read: () => Promise<T>, ok: (v: T) => boolean, timeoutMs: number): Promise<T> {
@@ -87,7 +88,6 @@ function expectKept(c: Awaited<ReturnType<typeof counts>>) {
   if (!fs.existsSync(STATE_FILE)) return say("No saved counts (run the subscribe phase first): progress and cards not compared.");
   const saved = JSON.parse(fs.readFileSync(STATE_FILE, "utf8"));
   expect(c.lessons, "lesson progress kept").toBeGreaterThanOrEqual(saved.lessons);
-  expect(c.exercises, "exercise results kept").toBeGreaterThanOrEqual(saved.exercises);
   expect(c.cards, "review cards kept").toBeGreaterThanOrEqual(saved.cards);
 }
 

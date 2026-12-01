@@ -12,8 +12,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { migrationFiles, PGlite, readMigration, SUPABASE_STANDINS } from "./sql-harness.mjs";
+import { BACKFILL_FILE, COUNTS_FILE, readIndex, REGENERATE_COMMAND, staleBackfillFiles } from "./build-progress-backfill.mjs";
 
 const root = process.cwd();
+const readFile = (file) => fs.readFileSync(path.isAbsolute(file) ? file : path.join(root, file), "utf8");
 
 const db = new PGlite();
 let failed = 0;
@@ -92,6 +94,135 @@ if (leftAfterTime.rows[0].n !== 0) {
     console.log(`FAIL  the clean-up removed the wrong rows: ${JSON.stringify(a)}`);
   } else console.log("OK    the clean-up removed only the second account's subscriptions and payments");
   await run("cleanup: remove the seeded accounts", `delete from auth.users where id in ('${second}', '${first}');`);
+}
+
+// Progress v2 (Prompt 91): the backfill and its count check against fixtures with known results.
+{
+  const stale = staleBackfillFiles();
+  if (stale.length) {
+    failed++;
+    console.log(`FAIL  ${stale.join(", ")} out of date with the content index. Run: ${REGENERATE_COMMAND}`);
+  } else console.log("OK    the backfill files match the content index");
+
+  const index = readIndex();
+  const graded = (id) => index.lessons[id].exercises;
+  const lessonIds = Object.keys(index.lessons).filter((id) => !index.lessons[id].kind && graded(id).length >= 10);
+  const [L1, L2, L3, L4, L5] = lessonIds;
+  const R1 = Object.keys(index.lessons).find((id) => index.lessons[id].kind === "reading");
+  const n = (id) => graded(id).length;
+  const U1 = "d0000000-0000-4000-8000-000000000001";
+  const U2 = "d0000000-0000-4000-8000-000000000002";
+  const at = (h) => `now() - interval '${h} hours'`;
+  const answer = (u, lesson, exId, result, h) =>
+    `('${u}', '${lesson}', '${exId}', ${result !== "incorrect"}, 2, 1, '${result}', ${at(h)})`;
+  const answers = [];
+  // L1, U1: answers only, 5 of the first 6 right (one correct-accents), the last one 3 hours ago.
+  graded(L1).slice(0, 6).forEach((id, i) => answers.push(answer(U1, L1, id, i === 5 ? "incorrect" : i === 4 ? "correct-accents" : "correct", 3 + i)));
+  // ...plus an exercise no longer in the content (ignored), and a lesson no longer in the content.
+  answers.push(answer(U1, L1, `${L1}-ex999`, "correct", 1), answer(U1, "a1-removed-lesson", "a1-removed-lesson-ex001", "correct", 1));
+  // L2, U1: answers only, every one right: passes, but is never completed from answers alone.
+  graded(L2).forEach((id) => answers.push(answer(U1, L2, id, "correct", 5)));
+  // L3, U1: completed 8/10-ish record; every answer right: the best rises, completion stays.
+  graded(L3).forEach((id) => answers.push(answer(U1, L3, id, "correct", 30)));
+  // L4, U2: in-progress record 1/n; every answer right: raised, but kept under the pass mark.
+  graded(L4).forEach((id) => answers.push(answer(U2, L4, id, "correct", 30)));
+  // L5, U2: completed n/n record; worse answers: unchanged.
+  graded(L5).slice(0, 2).forEach((id) => answers.push(answer(U2, L5, id, "correct", 30)));
+  // R1, U2: a reading text's questions, 2 right.
+  graded(R1).slice(0, 3).forEach((id, i) => answers.push(answer(U2, R1, id, i < 2 ? "correct" : "incorrect", 2)));
+  const pass = (t) => Math.ceil((4 * t) / 5);
+  const seed = `
+    insert into auth.users (id, email, aud, role) values ('${U1}', 'v2-backfill-1@example.invalid', 'authenticated', 'authenticated'),
+      ('${U2}', 'v2-backfill-2@example.invalid', 'authenticated', 'authenticated');
+    insert into public.exercise_results (user_id, lesson_id, exercise_id, correct, attempts, correct_count, last_result, last_attempt_at) values
+      ${answers.join(",\n      ")};
+    insert into public.lesson_progress (user_id, lesson_id, status, best_score, best_total, last_run_at, completed_at, runs) values
+      ('${U1}', '${L3}', 'completed', ${pass(n(L3))}, ${n(L3)}, ${at(48)}, ${at(50)}, 4),
+      ('${U2}', '${L4}', 'in_progress', 1, ${n(L4)}, ${at(48)}, null, 2),
+      ('${U2}', '${L5}', 'completed', ${n(L5)}, ${n(L5)}, ${at(48)}, ${at(48)}, 1);`;
+  await run("progress v2 backfill: seed two learners", seed);
+
+  const counts = async () => Object.fromEntries((await db.query(readFile(COUNTS_FILE))).rows.map((r) => [r.n, Number(r.value)]));
+  const snapshot = async () =>
+    JSON.stringify((await db.query(`select * from public.lesson_progress where user_id in ('${U1}', '${U2}') order by user_id, lesson_id`)).rows);
+  const expectEq = (label, got, want) => {
+    if (JSON.stringify(got) === JSON.stringify(want)) console.log(`OK    ${label}`);
+    else {
+      failed++;
+      console.log(`FAIL  ${label}: got ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+    }
+  };
+
+  const before = await counts();
+  // 2 learners; pairs L1, L2, L3, L4, L5, R1; missing L1, L2, R1; L3, L4 below; 3 rows, 2 completed.
+  expectEq("count check before the backfill", [before[1], before[2], before[3], before[4], before[5], before[6], before[7], before[8]], [2, 6, 3, 2, 3, 0, 2, 0]);
+  await run("supabase/backfill/progress-v2-backfill.sql", readFile(BACKFILL_FILE));
+  const rows = Object.fromEntries(
+    (await db.query(`select user_id, lesson_id, status, best_score, best_total, runs, completed_at is not null as done,
+                            extract(epoch from now() - last_run_at)::int / 3600 as hours_ago
+                       from public.lesson_progress where user_id in ('${U1}', '${U2}')`)).rows.map((r) => [r.lesson_id, r]),
+  );
+  const pick = (r) => r && [r.status, r.best_score, r.best_total, r.runs, r.done, r.hours_ago];
+  const under = (t) => Math.floor((4 * t - 1) / 5);
+  expectEq("answers only: a new row, last answers right, runs 0, the latest answer's time", pick(rows[L1]), ["in_progress", 5, n(L1), 0, false, 3]);
+  expectEq("answers only, all right: never completed, kept under the pass mark", pick(rows[L2]), ["in_progress", under(n(L2)), n(L2), 0, false, 5]);
+  expectEq("completed record, better answers: the best rises, completion, time and runs stay", pick(rows[L3]), ["completed", n(L3), n(L3), 4, true, 48]);
+  expectEq("in-progress record, passing answers: raised, under the pass mark", pick(rows[L4]), ["in_progress", under(n(L4)), n(L4), 2, false, 48]);
+  expectEq("completed record, worse answers: unchanged", pick(rows[L5]), ["completed", n(L5), n(L5), 1, true, 48]);
+  expectEq("a reading text's questions make its record", pick(rows[R1]), ["in_progress", 2, n(R1), 0, false, 2]);
+  expectEq("exercises and lessons no longer in the content are ignored", rows["a1-removed-lesson"], undefined);
+
+  const once = await snapshot();
+  await run("supabase/backfill/progress-v2-backfill.sql (again)", readFile(BACKFILL_FILE));
+  expectEq("running the backfill twice changes nothing", await snapshot(), once);
+  const after = await counts();
+  expectEq("count check after the backfill", [after[1], after[2], after[3], after[4], after[5], after[6], after[7], after[8]], [2, 6, 0, 0, 6, 3, 2, 0]);
+  await run("progress v2 backfill: remove the seeded learners", `delete from auth.users where id in ('${U1}', '${U2}');`);
+}
+
+// 0015 on a database that already has progress, then its rollback and a re-run.
+{
+  const up = new PGlite();
+  const exec = async (label, sql) => {
+    try {
+      await up.exec(sql);
+      console.log(`OK    0015 upgrade: ${label}`);
+    } catch (e) {
+      failed++;
+      console.log(`FAIL  0015 upgrade: ${label}: ${e.message}`);
+    }
+  };
+  const runsOf = async () => (await up.query("select lesson_id, runs from public.lesson_progress order by lesson_id")).rows.map((r) => `${r.lesson_id}:${r.runs}`).join(" ");
+  const U = "e0000000-0000-4000-8000-000000000001";
+  await exec("stand-ins", SUPABASE_STANDINS);
+  for (const m of migrations.filter((m) => m < "0015")) await exec(m, readMigration(m));
+  await exec("an existing row", `insert into auth.users (id) values ('${U}');
+    insert into public.lesson_progress (user_id, lesson_id, status, best_score, best_total, last_run_at) values ('${U}', 'old-row', 'in_progress', 1, 5, now() - interval '1 day');`);
+  await exec("0015", readMigration("0015_progress_runs.sql"));
+  await exec("a backfilled row", `insert into public.lesson_progress (user_id, lesson_id, status, best_score, best_total, last_run_at) values ('${U}', 'zz-new-row', 'in_progress', 1, 5, now());`);
+  await exec("0015 again", readMigration("0015_progress_runs.sql"));
+  const counted = await runsOf();
+  if (counted !== "old-row:1 zz-new-row:0") {
+    failed++;
+    console.log(`FAIL  0015 upgrade: existing rows get 1, new rows 0, a re-run changes neither (got ${counted})`);
+  } else console.log("OK    0015 upgrade: existing rows get runs 1, new rows 0, and a re-run changes neither");
+  const claims = `select set_config('request.jwt.claims', '{"sub":"${U}","role":"authenticated"}', false); set role authenticated;`;
+  const applyRun = async (key, at) => {
+    const r = await up.query(`select public.apply_progress('[{"key":"${key}","kind":"run","lessonId":"old-row","score":2,"total":5,"runAt":"${at}"}]'::jsonb) as r`);
+    return r.rows[0].r;
+  };
+  await exec("rollback/0015_progress_runs.sql", readFile(path.join("supabase", "rollback", "0015_progress_runs.sql")));
+  await exec("rollback again", readFile(path.join("supabase", "rollback", "0015_progress_runs.sql")));
+  const cols = (await up.query("select count(*)::int as n from information_schema.columns where table_name = 'lesson_progress' and column_name = 'runs'")).rows[0].n;
+  await up.exec(claims);
+  const old = await applyRun("r1", new Date(Date.now() - 3600_000).toISOString());
+  await up.exec("reset role;");
+  if (cols !== 0 || old.applied?.[0] !== "r1") {
+    failed++;
+    console.log(`FAIL  0015 rollback: the column is dropped and the 0006 apply_progress() works (columns ${cols}, reply ${JSON.stringify(old)})`);
+  } else console.log("OK    0015 rollback: runs dropped, and the 0006 apply_progress() works again");
+  await exec("0015 after its rollback", readMigration("0015_progress_runs.sql"));
+  await up.close();
 }
 
 // The full undo, then a clean re-apply: rollback_all.sql really removes everything the migrations made.
