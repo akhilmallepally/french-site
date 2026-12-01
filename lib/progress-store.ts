@@ -41,7 +41,7 @@ import {
 } from "./progress-outbox.ts";
 import { mergeProgress } from "./progress-merge.ts";
 import type { Rejection, SyncItem } from "./progress-validate.ts";
-import { storedSessionUserId } from "./supabase-session-cookie.ts";
+import { hasSessionCookie, storedSessionUserId } from "./supabase-session-cookie.ts";
 
 // ---------- Injected environment ----------
 
@@ -661,6 +661,12 @@ export type FacadeEnv = StoreEnv & {
   on(event: "online" | "visible", callback: () => void): void;
   /** The user of a stored, unexpired Supabase session, read synchronously (no client, no network). */
   storedSessionUser(): string | null;
+  /**
+   * Whether any Supabase session cookie is present, expired or not (no client, no network). When
+   * there's none, nobody can be signed in, so the wiring chunk (the Supabase client and the
+   * actions) isn't loaded until one appears. Optional: without it, the wiring always loads.
+   */
+  hasSessionCookie?(): boolean;
 };
 
 /**
@@ -738,7 +744,25 @@ export class SyncFacade implements ProgressStore {
   private ensureInit(): Promise<void> {
     this.init ??= (async () => {
       try {
-        this.envNow();
+        const env = this.envNow();
+        if (env.hasSessionCookie && !env.hasSessionCookie()) {
+          // Nobody is signed in on this browser: the local store answers, as it would after
+          // getUserId() returned null, and the wiring isn't loaded. A session cookie that appears
+          // later (a sign-in in another tab) starts the full start-up when this tab is shown again.
+          this.forgetLastUser();
+          let waiting = true;
+          env.on("visible", () => {
+            if (waiting && env.hasSessionCookie!()) {
+              waiting = false;
+              this.init = null;
+              this.initDone = false;
+              void this.ensureInit();
+            }
+          });
+          this.initDone = true;
+          this.notify();
+          return;
+        }
         this.wiring = await this.loadWiring();
         // Listen first, then read the session, so a sign-in that lands meanwhile isn't missed
         // (selections run one at a time, in order).
@@ -791,6 +815,16 @@ export class SyncFacade implements ProgressStore {
       store.start();
     }
     this.notify(); // another store answers now: readers should read again
+  }
+
+  /** What selecting nobody does locally: no account's synced copy stays readable, no last user. */
+  private forgetLastUser(): void {
+    this.sweepCaches(null);
+    try {
+      this.env!.storage.removeItem(LAST_USER_KEY);
+    } catch {
+      // Storage blocked: early reads just use the local store.
+    }
   }
 
   private sweepCaches(keepUserId: string | null): void {
@@ -1029,6 +1063,7 @@ export function browserEnv(): FacadeEnv {
     },
     // Written out in full so Next.js inlines it.
     storedSessionUser: () => storedSessionUserId(document.cookie, process.env.NEXT_PUBLIC_SUPABASE_URL, Date.now()),
+    hasSessionCookie: () => hasSessionCookie(document.cookie, process.env.NEXT_PUBLIC_SUPABASE_URL),
   };
 }
 

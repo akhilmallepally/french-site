@@ -343,11 +343,11 @@ describe("first load never waits for the network", () => {
   });
 
   test("the lesson player and the writing task start without waiting for a store read", () => {
-    const player = fs.readFileSync(path.join(process.cwd(), "components", "exercise-player.tsx"), "utf8");
+    const player = fs.readFileSync(path.join(process.cwd(), "components", "exercise-player.tsx"), "utf8").replace(/\r\n/g, "\n");
     const runEffect = player.slice(player.indexOf("useEffect(() => {\n    setRun"), player.indexOf("}, [exercises]);"));
     assert.ok(runEffect.includes("createRun(exercises, 1, \"full\")") && !runEffect.includes("progressStore"), "the run starts in its own effect, not after a read");
     assert.match(player, /min-h-5 basis-full[^"]*sm:basis-auto/, "the best-score line keeps its space");
-    const writing = fs.readFileSync(path.join(process.cwd(), "components", "writing-task.tsx"), "utf8");
+    const writing = fs.readFileSync(path.join(process.cwd(), "components", "writing-task.tsx"), "utf8").replace(/\r\n/g, "\n");
     const draftEffect = writing.slice(writing.indexOf("useEffect(() => {\n    setText(loadDraft"), writing.indexOf("}, [exercise.id]);"));
     assert.ok(draftEffect.includes("setLoaded(true)") && !draftEffect.includes("progressStore"), "the draft loads without a store read");
   });

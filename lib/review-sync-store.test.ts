@@ -8,7 +8,7 @@ import { IMPORT_OWNER_KEY, type Wiring } from "./progress-store.ts";
 import { cardKey, REVIEW_IMPORTED_MARKER_KEY, reviewCacheKey, reviewOutboxKey, reviewRejectedKey } from "./review-outbox.ts";
 import { calendarFor, type CardState } from "./review-scheduler.ts";
 import { LocalReviewStore, parseReviewData, REVIEW_KEY, reviewLocalKey } from "./review-store.ts";
-import { createReviewStore, ReviewSyncFacade, SupabaseReviewStore } from "./review-sync-store.ts";
+import { createReviewStore, ReviewSyncFacade, SNAPSHOT_RETRY_MS, SupabaseReviewStore } from "./review-sync-store.ts";
 import { A, B, FREE_IDS, PAID_IDS, reviewFacadeWorld, reviewOutboxOf, reviewStoreFor, reviewWorld, settle } from "./review-test-fakes.ts";
 
 const CAL = calendarFor("Europe/Paris");
@@ -129,6 +129,88 @@ describe("synced review store: local first and the outbox", () => {
       assert.equal(w.storage.getItem(reviewOutboxKey(A)), null);
     });
   }
+
+  test("offline, then back without an online event: the first read that reaches the server sends the outbox at once (Prompt 90)", async () => {
+    const w = reviewWorld();
+    w.server.behaviour = "network";
+    w.server.getsFail = true;
+    const s = reviewStoreFor(w);
+    await s.getAll(); // the server's copy can't be read
+    await practise(s, w.clock.now);
+    await w.clock.advance(1000);
+    assert.equal(w.server.calls.length, 1, "the send failed");
+    assert.deepEqual(w.clock.pending(), [30_000], "and waits on its backoff");
+    // The connection is back (no browser event). Answers keep coming; reads retry the server copy.
+    w.server.behaviour = "ok";
+    w.server.getsFail = false;
+    await s.recordAnswer(C2, "knew", w.clock.now, CAL);
+    await w.clock.advance(SNAPSHOT_RETRY_MS);
+    assert.equal(w.server.of(A).size, 0, "nothing new without a read");
+    const gets = w.server.gets;
+    await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, gets + 1, "the read tried the server again");
+    await w.clock.advance(0);
+    assert.equal(w.server.of(A).size, 2, "sent long before the 30 s backoff");
+    assert.equal(w.server.of(A).get(C2)?.box, 1);
+    assert.equal(w.storage.getItem(reviewOutboxKey(A)), null);
+  });
+
+  test("resume(): the page reached the server, so the outbox goes at once and the copy is re-read (Prompt 90)", async () => {
+    const w = reviewWorld();
+    w.server.behaviour = "network";
+    w.server.getsFail = true;
+    const s = reviewStoreFor(w);
+    await s.getAll();
+    await practise(s, w.clock.now);
+    await w.clock.advance(1000);
+    assert.deepEqual(w.clock.pending(), [30_000], "the send waits on its backoff");
+    w.server.behaviour = "ok";
+    w.server.getsFail = false;
+    // Answers given right after, then the page sits idle: without resume() they'd wait 30 s.
+    await s.recordAnswer(C2, "knew", w.clock.now, CAL);
+    const gets = w.server.gets;
+    s.resume();
+    await w.clock.advance(0);
+    await settle();
+    assert.equal(w.server.gets, gets + 1, "the server copy is read again");
+    assert.equal(w.server.of(A).size, 2, "sent at once");
+    assert.equal(w.storage.getItem(reviewOutboxKey(A)), null);
+    // And the next answer goes after the usual 1 s debounce, not a backoff.
+    await s.recordAnswer(C1, "knew", w.clock.now, CAL);
+    await w.clock.advance(1000);
+    assert.equal(w.server.of(A).get(C1)?.reviews, 2);
+  });
+
+  test("resume() on the browser-only store does nothing", () => {
+    new LocalReviewStore(() => null, () => { throw new Error("never read"); }).resume();
+  });
+
+  test("while the server copy can't be read, reads retry it at most every 5 s", async () => {
+    const w = reviewWorld();
+    w.server.getsFail = true;
+    const s = reviewStoreFor(w);
+    await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, 1);
+    for (let i = 0; i < 5; i++) await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, 1, "no retry within 5 s");
+    await w.clock.advance(SNAPSHOT_RETRY_MS);
+    await s.getAll();
+    await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, 2, "one retry after 5 s");
+    w.server.getsFail = false;
+    await w.clock.advance(SNAPSHOT_RETRY_MS);
+    await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, 3);
+    await w.clock.advance(SNAPSHOT_RETRY_MS);
+    await s.getAll();
+    await settle();
+    assert.equal(w.server.gets, 3, "once read, the copy isn't re-read on every read");
+  });
 
   test("a call that never answers times out after 25 s and is retried", async () => {
     const w = reviewWorld();

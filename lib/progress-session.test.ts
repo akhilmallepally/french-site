@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { LocalProgressStore, STORAGE_KEY } from "./progress-core.ts";
 import { cacheKey, LAST_USER_KEY, outboxKey, SupabaseProgressStore, SyncFacade } from "./progress-store.ts";
-import { storedSessionUserId } from "./supabase-session-cookie.ts";
+import { hasSessionCookie, storedSessionUserId } from "./supabase-session-cookie.ts";
 import { A, B, ex, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
 
 const URL_ = "https://abcdefgh.supabase.co";
@@ -28,6 +28,51 @@ describe("storedSessionUserId (the Supabase auth cookie, read synchronously)", (
     assert.equal(storedSessionUserId("", URL_, NOW), null);
     assert.equal(storedSessionUserId("sb-abcdefgh-auth-token=base64-%%%", URL_, NOW), null);
     assert.equal(storedSessionUserId(`sb-abcdefgh-auth-token=base64-${b64url(session(A, 600))}`, undefined, NOW), null, "no Supabase URL");
+  });
+});
+
+describe("hasSessionCookie (any Supabase session cookie, expired or not)", () => {
+  test("plain, chunked and expired cookies count; another project's, none or no URL don't", () => {
+    assert.equal(hasSessionCookie(`a=1; sb-abcdefgh-auth-token=base64-${b64url(session(A, 600))}`, URL_), true);
+    assert.equal(hasSessionCookie("sb-abcdefgh-auth-token.0=x; sb-abcdefgh-auth-token.1=y", URL_), true);
+    assert.equal(hasSessionCookie(`sb-abcdefgh-auth-token=base64-${b64url(session(A, -600))}`, URL_), true, "expired: may still be refreshed");
+    assert.equal(hasSessionCookie("sb-zzzzzzzz-auth-token=x", URL_), false, "another project");
+    assert.equal(hasSessionCookie("sb-abcdefgh-auth-token-code-verifier=x", URL_), false, "the sign-in verifier isn't a session");
+    assert.equal(hasSessionCookie("", URL_), false);
+    assert.equal(hasSessionCookie("sb-abcdefgh-auth-token=x", undefined), false, "no Supabase URL");
+  });
+});
+
+describe("no session cookie: the wiring chunk isn't loaded (Prompt 90)", () => {
+  test("signed-out progress answers, A's synced copy is swept as at sign-out, and nothing is sent", async () => {
+    const w = await aWasHere();
+    w.cookieUser = null;
+    let visible: () => void = () => {};
+    let cookie = false;
+    w.env = { ...w.env, hasSessionCookie: () => cookie, on: (event, cb) => void (event === "visible" && (visible = cb)) };
+    const b = facadeWorld(null, w);
+    const shown = await b.facade.getAll();
+    await settle();
+    assert.equal(b.loads(), 0, "no wiring");
+    assert.equal(shown.lessons["b2-review-work"], undefined);
+    assert.equal(await b.facade.mode(), "browser-signed-out");
+    assert.equal(w.storage.getItem(cacheKey(A)), null, "A's synced copy is deleted");
+    assert.equal(w.storage.getItem(LAST_USER_KEY), null);
+    assert.ok(w.storage.getItem(outboxKey(A)), "A's unsent answer stays");
+
+    visible(); // shown again, still no cookie: still nothing
+    await settle();
+    assert.equal(b.loads(), 0);
+
+    // A signs in in another tab; this tab is shown again: the full start-up runs and A's answer goes out.
+    cookie = true;
+    await b.switchTo(A);
+    visible();
+    await settle();
+    await w.clock.advance(1000);
+    assert.equal(b.loads(), 1, "the wiring loads once a cookie appears");
+    assert.equal(await b.facade.mode(), "account");
+    assert.equal(w.server.rows(A).exercises.find((e) => e.exercise_id === ex(0))?.attempts, 1);
   });
 });
 

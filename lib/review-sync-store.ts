@@ -63,6 +63,13 @@ export type ReviewWiring = { auth: Wiring["auth"]; actions: ReviewActions };
 const OUTBOX_LOCK = "parlons-review-outbox";
 const FLUSH_LOCK = "parlons-review-flush";
 const MAX_REJECTIONS_KEPT = 500;
+/**
+ * After the server's copy couldn't be read, the next read tries again, at most this often. A read
+ * that succeeds proves the server is reachable, so a send waiting on its backoff goes at once
+ * (Prompt 90: answers given offline used to wait up to the full backoff, 30 s to 5 min, after the
+ * connection was back, when no "online" or visibility event came).
+ */
+export const SNAPSHOT_RETRY_MS = 5_000;
 
 type KeptRejection = { key: string; code: string; at: string; entry?: ReviewEntry };
 
@@ -80,6 +87,8 @@ export class SupabaseReviewStore implements ReviewStore {
   private flushTimer: unknown = null;
   private snapshot: Promise<void> | null = null;
   private snapshotAt = 0;
+  private snapshotFailedAt = 0;
+  private snapshotRunning = false;
   private readonly listeners = new Set<() => void>();
 
   readonly userId: string;
@@ -200,7 +209,8 @@ export class SupabaseReviewStore implements ReviewStore {
   }
 
   async getAll(): Promise<ReviewData> {
-    void this.ensureSnapshot();
+    const retry = !this.snapshotRunning && this.snapshotFailedAt > 0 && this.env.now() - this.snapshotFailedAt >= SNAPSHOT_RETRY_MS;
+    void this.ensureSnapshot(retry);
     const c = this.readCache();
     return c.today ? { cards: c.cards, today: c.today } : { cards: c.cards };
   }
@@ -209,6 +219,8 @@ export class SupabaseReviewStore implements ReviewStore {
   ensureSnapshot(force = false): Promise<void> {
     if (this.snapshot && !force) return this.snapshot;
     this.snapshot = (async () => {
+      this.snapshotRunning = true;
+      this.snapshotFailedAt = 0;
       try {
         const reply = await this.timed(this.actions.get(this.userId));
         if (isObj(reply) && reply.status === "ok" && isCards(reply.cards)) {
@@ -219,6 +231,14 @@ export class SupabaseReviewStore implements ReviewStore {
           });
           this.snapshotAt = this.env.now();
           this.notify();
+          // The server answered: a send waiting on its backoff goes now.
+          if (this.retryAt > this.env.now()) {
+            this.retryMs = 0;
+            this.retryAt = 0;
+            this.scheduleFlush(0, true);
+          }
+        } else if (isObj(reply) && reply.status === "unavailable") {
+          this.snapshotFailedAt = this.env.now();
         } else if (isObj(reply) && reply.status === "wrong-user") {
           this.stop();
           this.onWrongUser();
@@ -226,7 +246,10 @@ export class SupabaseReviewStore implements ReviewStore {
           this.onSignedOut();
         }
       } catch {
-        // Offline or Supabase down: the cache stays as it is.
+        // Offline or Supabase down: the cache stays as it is, and a later read tries again.
+        this.snapshotFailedAt = this.env.now();
+      } finally {
+        this.snapshotRunning = false;
       }
     })();
     return this.snapshot;
@@ -483,6 +506,16 @@ export class SupabaseReviewStore implements ReviewStore {
     void this.flush();
   }
 
+  resume(): void {
+    if (this.stopped) return;
+    if (this.snapshotFailedAt > 0 && !this.snapshotRunning) void this.ensureSnapshot(true);
+    if (this.retryAt > this.env.now()) {
+      this.retryMs = 0;
+      this.retryAt = 0;
+    }
+    this.scheduleFlush(0, true);
+  }
+
   onVisible(): void {
     if (this.env.now() - this.snapshotAt > SNAPSHOT_EVERY_MS) void this.ensureSnapshot(true);
     void this.flush();
@@ -689,6 +722,10 @@ export class ReviewSyncFacade implements ReviewStore {
   }
   async recordDrawn(cardIds: string[], nowMs: number, cal: Calendar) {
     return (await this.store()).recordDrawn(cardIds, nowMs, cal);
+  }
+  resume(): void {
+    // Only once a store is chosen: before that, the start-up sends anyway.
+    if (this.initDone) (this.remote ?? this.local).resume();
   }
 }
 

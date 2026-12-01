@@ -8,15 +8,34 @@
 // base64url-encoded JSON (older versions wrote the JSON as is). The JSON is the session:
 // { access_token, refresh_token, expires_at (seconds), user: { id, … } }.
 
-/** The user id of a stored session that hasn't expired yet, or null (none, expired, unreadable). */
-export function storedSessionUserId(cookieHeader: string, supabaseUrl: string | undefined, nowMs: number): string | null {
-  if (!supabaseUrl || !cookieHeader) return null;
-  let key: string;
+/**
+ * Whether the browser holds any Supabase session cookie at all, expired or not (an expired one may
+ * still be refreshed). When it doesn't, nobody is signed in on this browser, so callers can skip
+ * loading the Supabase client entirely (Prompt 90: it's about a quarter of a page's JavaScript).
+ */
+export function hasSessionCookie(cookieHeader: string, supabaseUrl: string | undefined): boolean {
+  const key = cookieKey(supabaseUrl);
+  if (!key || !cookieHeader) return false;
+  return cookieHeader.split(";").some((part) => {
+    const name = part.slice(0, Math.max(0, part.indexOf("="))).trim();
+    return name === key || name === `${key}.0`;
+  });
+}
+
+function cookieKey(supabaseUrl: string | undefined): string | null {
+  if (!supabaseUrl) return null;
   try {
-    key = `sb-${new URL(supabaseUrl).hostname.split(".")[0]}-auth-token`;
+    return `sb-${new URL(supabaseUrl).hostname.split(".")[0]}-auth-token`;
   } catch {
     return null;
   }
+}
+
+/** The user id of a stored session that hasn't expired yet, or null (none, expired, unreadable). */
+export function storedSessionUserId(cookieHeader: string, supabaseUrl: string | undefined, nowMs: number): string | null {
+  if (!cookieHeader) return null;
+  const key = cookieKey(supabaseUrl);
+  if (!key) return null;
   const cookies = new Map<string, string>();
   for (const part of cookieHeader.split(";")) {
     const eq = part.indexOf("=");

@@ -49,6 +49,11 @@ export interface ReviewStore {
   recordDrawn(cardIds: string[], nowMs: number, cal: Calendar): Promise<void>;
   /** Called when what getAll returns may have changed (a server copy arrived, another store took over). */
   subscribe(listener: () => void): () => void;
+  /**
+   * The page just reached the server (Retry, or a batch's card text loaded): send now anything
+   * waiting on a backoff, and re-read the server's copy if it couldn't be read. Browser-only: nothing.
+   */
+  resume(): void;
 }
 
 type Packed = [number, number, number, number, number];
@@ -194,6 +199,10 @@ export class LocalReviewStore implements ReviewStore {
       changed = true;
     }
     if (changed) this.write(w, data);
+  }
+
+  resume(): void {
+    // Nothing is sent from this store.
   }
 
   async recordAnswer(cardId: string, grade: Grade, nowMs: number, cal: Calendar): Promise<CardState | null> {

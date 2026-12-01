@@ -1065,3 +1065,29 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 **An intermittent failure, not from this prompt:** review.spec.ts's paid-learner test sometimes finds 0 or 4 review cards in Supabase instead of 10 after the offline-and-Retry step. It failed twice on the committed Prompt 87 code with none of this work, and passed on the final full run. Worth a look in the review outbox's retry after an aborted sync.
 
 **Checks:** all pass. validate:content, test:content and test:reading (27), test:checker (36), test:review (91), test:progress (140), test:progress-e2e (12 of 12, then npm run build), tsc, build, test:no-supabase-env, test:gating (on a fresh server, stopped afterwards), test:webhook, test:checkout (93), test:safe-next (7), check:sql and test:sql (unchanged).
+
+## Page size, review sync after offline, progress v2 plan (Prompt 90)
+
+**/reading JavaScript (Part A.1):** /reading wasn't heavier than other pages. Measured the same way (everything loaded until network idle, flag-on build), every page was about 253 KB gzipped: /reading 904 KB (253 KB gz), /lessons 910 KB (254 KB), /review 892 KB (249 KB). The 84 KB figure in Prompts 62 and 66 used a different method. The shared cost was the Supabase client (254 KB, 67 KB gz), loaded on every page by the header's sign-in button.
+- components/auth-button.tsx: loads the Supabase client only when the browser has a Supabase session cookie, or on Sign in or Sign out. With no cookie the header shows "Sign in" at once. If a cookie appears later (a sign-in in another tab), the client loads when the tab is shown again.
+- lib/supabase-session-cookie.ts: `hasSessionCookie()` (any session cookie, expired or not, since an expired one may still be refreshed).
+- lib/progress-store.ts: with sync on, the facade no longer loads its wiring chunk (the Supabase client and the actions) when there's no session cookie. It does locally what selecting "nobody" did (the synced copy is swept, the last user is cleared), and starts up fully if a cookie appears and the tab is shown again.
+- After: /reading 651 KB (187 KB gz), a free or premium text page the same, /lessons 659 KB (188 KB gz), home 671 KB (193 KB gz), a lesson 677 KB (195 KB gz). No premium text in the client (test:reading and test:gating pass). What's left is mostly React and Next.js (about 120 KB gz) plus the /review and /progress code that Next.js prefetches for the header links (about 24 KB gz), not loaded by the page itself.
+- e2e/reading.spec.ts: the size test now fails if a signed-out /reading loads the Supabase client or goes over 215 KB gzipped.
+
+**Daily review after offline (Part A.2):** a real sync delay, not only test timing. Answers weren't lost: entries cut off mid-send stay in the outbox. But after a failed send the store waited on its backoff (30 s, doubling to 5 min), and new answers didn't trigger a send meanwhile. A failed read of the server's copy was also never retried, and Retry only reloaded the card text. In the test, the sync of the first four answers was cut off by the two reloads, failed offline, and the backoff ended after the 20 s check, so the test found 0 (or 4) of 10.
+- lib/review-sync-store.ts: a failed server read is retried on the next read, at most every 5 s (`SNAPSHOT_RETRY_MS`). A successful read clears the backoff and sends at once. New `resume()`: send now, and re-read the server's copy if needed.
+- lib/review-store.ts: `resume()` on the interface (a no-op for the browser-only store); the facade forwards it.
+- components/review-session.tsx: calls `reviewStore.resume()` when a batch's card text has just loaded from the server (Retry included).
+- Worst case, tab open: at once on the browser's online event, on returning to the tab, on Retry or the next batch, or within about 5 s of the next answer. Otherwise at the next backoff retry: 30 s after the first failure, at most 5 min after repeated failures (plus up to the 25 s action timeout). Tab closed: on the next visit to /review or /progress.
+- Tests: lib/review-sync-store.test.ts (+4: back online without an event, `resume()`, the 5 s retry spacing, browser-only no-op). review.spec.ts passed 5 times in a row (about 16 s each, against 29 s or more when it failed), then again in the full run.
+
+**Also fixed:** lib/progress-import.test.ts read component source with Windows line endings and failed on a checkout with git autocrlf (it failed on committed code too); it now normalizes them. lib/progress-session.test.ts: +2 tests (the cookie check, and no wiring without a cookie).
+
+**Plan (Part B):** docs/plans/progress-v2.md. Main points:
+- `lesson_progress` already holds most of decision 1; it gains `runs` (the attempt count) and, if approved, the C2 writing-task fields. Reading texts already use the same table.
+- Per-question data feeds the server and three browser features: "Started, not finished", review deck additions and the import. In the browser they keep working from local detail. On a new device, only finished lessons count.
+- Safe order: an additive migration with both entry kinds accepted, deploy, backfill (idempotent, with a count report), wait, then the drop in one guarded transaction run by the owner. Two prompts.
+- Storage: a typical learner goes from about 70 KB to 5 KB, a heavy one from about 1.39 MB to 94 KB; 1,000 heavy learners from about 1.39 GB to 94 MB.
+
+**Checks:** all pass. validate:content, test:content and test:reading (27), test:checker (36), test:review (95), test:progress (142), test:progress-e2e (12 of 12, then npm run build), tsc, build, test:no-supabase-env, test:gating (fresh server, stopped afterwards), test:webhook, test:checkout (93), test:safe-next (7), check:sql and test:sql.

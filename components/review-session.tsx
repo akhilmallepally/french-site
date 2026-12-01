@@ -96,8 +96,11 @@ export function ReviewSession() {
         let ids = prov.ids;
         if (ids.length) {
           setView({ kind: "loading" });
-          const reply = await fetchTexts(ids.filter((id) => !texts.current.has(id)));
+          const needed = ids.filter((id) => !texts.current.has(id));
+          const reply = await fetchTexts(needed);
           if (reply.status !== "ok") throw new Error(reply.code);
+          // The server answered: answers waiting on a retry after a failed send go now (Prompt 90).
+          if (needed.length) reviewStore.resume();
           for (const [id, t] of Object.entries(reply.cards)) texts.current.set(id, t);
           if (reply.access !== null) {
             access.current = reply.access;

@@ -3,9 +3,16 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { User } from '@supabase/supabase-js'
-import { createClient } from '@/lib/supabase/client'
 import { getSupabaseEnv } from '@/lib/supabase/env'
 import { safeNext } from '@/lib/safe-next'
+import { hasSessionCookie } from '@/lib/supabase-session-cookie'
+
+// The Supabase client is about a quarter of a page's JavaScript (Prompt 90), so it's loaded only
+// when it's needed: a session cookie is present, or someone clicks Sign in or Sign out.
+const loadClient = () => import('@/lib/supabase/client').then((m) => m.createClient())
+
+/** Any Supabase session cookie in this browser (written out in full so Next.js inlines the URL). */
+const sessionCookiePresent = () => hasSessionCookie(document.cookie, process.env.NEXT_PUBLIC_SUPABASE_URL)
 
 const linkStyle = 'text-sm font-medium text-muted transition-colors hover:text-accent'
 
@@ -13,7 +20,7 @@ const linkStyle = 'text-sm font-medium text-muted transition-colors hover:text-a
 async function startGoogleSignIn(next: string) {
   const origin = window.location.origin
   const target = safeNext(next, origin)
-  const supabase = createClient()
+  const supabase = await loadClient()
   if (!supabase) throw new Error('Sign-in is not available right now')
   await supabase.auth.signInWithOAuth({
     provider: 'google',
@@ -29,22 +36,47 @@ export default function AuthButton() {
   const [user, setUser] = useState<User | null | undefined>(() => (getSupabaseEnv() ? undefined : null))
 
   useEffect(() => {
-    const supabase = createClient()
     // Not configured: the initial state is already signed out.
-    if (!supabase) return
-    supabase.auth
-      .getUser()
-      .then(({ data }) => setUser(data.user))
-      .catch(() => setUser(null))
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => setUser(session?.user ?? null))
-    return () => subscription.unsubscribe()
+    if (!getSupabaseEnv()) return
+    let active = true
+    let started = false
+    let unsubscribe = () => {}
+    const start = () => {
+      started = true
+      loadClient()
+        .then((supabase) => {
+          if (!active || !supabase) return
+          supabase.auth
+            .getUser()
+            .then(({ data }) => active && setUser(data.user))
+            .catch(() => active && setUser(null))
+          const {
+            data: { subscription },
+          } = supabase.auth.onAuthStateChange((_event, session) => active && setUser(session?.user ?? null))
+          unsubscribe = () => subscription.unsubscribe()
+        })
+        .catch(() => active && setUser(null))
+    }
+    // No session cookie: nobody is signed in on this browser, so nothing is loaded. If one appears
+    // later (a sign-in in another tab), the client loads when this tab is shown again.
+    const recheck = () => {
+      if (!started && document.visibilityState === 'visible' && sessionCookiePresent()) start()
+    }
+    if (sessionCookiePresent()) start()
+    else {
+      void Promise.resolve().then(() => active && setUser(null))
+      document.addEventListener('visibilitychange', recheck)
+    }
+    return () => {
+      active = false
+      unsubscribe()
+      document.removeEventListener('visibilitychange', recheck)
+    }
   }, [])
 
   async function signOut() {
     try {
-      await createClient()?.auth.signOut()
+      await (await loadClient())?.auth.signOut()
     } catch {
       // The auth server is unreachable: still clear the local state below.
     }

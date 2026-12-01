@@ -149,15 +149,15 @@ test.describe.serial("reading", () => {
     await context.close();
   });
 
-  test("/reading's JavaScript size (reported)", async ({ browser }) => {
+  test("/reading's JavaScript size (reported, and no Supabase client for a signed-out visitor)", async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
-    const sizes: { url: string; raw: number; gzip: number }[] = [];
+    const sizes: { url: string; raw: number; gzip: number; supabase: boolean }[] = [];
     page.on("response", async (r) => {
       if (r.request().resourceType() !== "script") return;
       try {
         const body = await r.body();
-        sizes.push({ url: r.url(), raw: body.length, gzip: zlib.gzipSync(body).length });
+        sizes.push({ url: r.url(), raw: body.length, gzip: zlib.gzipSync(body).length, supabase: body.includes("GoTrueClient") });
       } catch {
         /* a script that failed to load isn't counted */
       }
@@ -169,6 +169,10 @@ test.describe.serial("reading", () => {
     console.log(`  /reading JavaScript: ${sizes.length} files, ${kb(raw)} (${kb(gzip)} gzipped)`);
     test.info().annotations.push({ type: "js-size", description: `${kb(raw)} raw, ${kb(gzip)} gzipped, ${sizes.length} files` });
     expect(sizes.length).toBeGreaterThan(0);
+    // Prompt 90: 253 KB gzipped before, 187 KB after (the Supabase client loads only with a session
+    // cookie or on Sign in). The ceiling leaves room for small changes, not for the client coming back.
+    expect(sizes.filter((s) => s.supabase).map((s) => s.url), "no Supabase client without a session").toEqual([]);
+    expect(gzip, "gzipped JavaScript on /reading").toBeLessThan(215 * 1024);
     await context.close();
   });
 });

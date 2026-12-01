@@ -36,6 +36,8 @@ export class ReviewFakeServer {
   rejectKeys = new Map<string, string>();
   calls: { expectedUserId: string; items: ReviewItem[] }[] = [];
   gets = 0;
+  /** Reads of the server's copy fail as if offline (sends follow `behaviour`). */
+  getsFail = false;
   private blocked: (() => void)[] = [];
 
   of(user: string): Map<string, CardState> {
@@ -90,6 +92,7 @@ export class ReviewFakeServer {
       },
       get: async (expectedUserId) => {
         this.gets++;
+        if (this.getsFail) throw new TypeError("fetch failed");
         if (!this.sessionUser) return { status: "signed-out" };
         if (this.sessionUser !== expectedUserId) return { status: "wrong-user" };
         const u = this.sessionUser;
