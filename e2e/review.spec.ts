@@ -8,7 +8,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { doFullRun, signIn, type testClient } from "./helpers.ts";
+import { doFullRun, signedOut, signIn, type testClient } from "./helpers.ts";
 
 const LESSON = "/lessons/a1/alphabet-and-accents";
 const TABLES = ["review_cards", "lesson_progress", "writing_task_progress"];
@@ -93,7 +93,7 @@ test.describe.serial("daily review", () => {
 
       // Sign out from the header: the account's cards are hidden, and /review explains it's part of lifetime access.
       await page.getByRole("button", { name: "Sign out" }).click();
-      await page.waitForTimeout(1000);
+      await signedOut(page);
       await page.goto("/review");
       await expect(page.getByText(LOCKED)).toBeVisible({ timeout: 15_000 });
       await expect(fr(page)).toHaveCount(0);
@@ -128,7 +128,7 @@ test.describe.serial("daily review", () => {
     await expect(page.getByText(LOCKED)).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole("link", { name: "See pricing", exact: true })).toHaveAttribute("href", "/pricing");
     await expect(fr(page)).toHaveCount(0);
-    await page.waitForTimeout(1500);
+    await page.waitForLoadState("networkidle"); // every request the page makes has answered
     const html = await page.content();
     for (const t of [FREE.fr, FREE.en, PAID.fr, PAID.en]) {
       expect(html).not.toContain(t);

@@ -1282,3 +1282,25 @@ Checks for the privacy change: tsc, test:checkout (94, its privacy test now expe
 **JS size:** /conjugation loads 17 scripts, 672 KB raw, 194 KB gzipped (/reading: 203 KB).
 
 **Checks:** validate:content, test:content, test:checker (36), test:reading (29), test:review (96), test:progress (159), tsc, build, test:no-supabase-env, test:webhook, test:checkout (94), test:safe-next (7), check:sql, test:sql: all pass. test:gating passes (one failure on the first run, not captured, then three clean runs on fresh servers). test:progress-e2e: two full runs each had one different failure in a spec this change doesn't touch (placement "paid" once, listen "375 px layout" once); each passed alone (placement 4/4, listen 24/24 over 3 repeats), and the conjugation and header tests passed in both runs. Normal build restored after.
+
+## Reliable test suites (Prompt 100)
+
+**Diagnosable failures:** test:gating writes test-output/gating/<time>/ (git-ignored): server.log and, on failure, failures.md with each failing check's request, headers, status, time and a response excerpt (the founder-offer API and server-action checks attach their own responses). test:progress-e2e keeps each failure's Playwright trace and screenshot in test-output/e2e/. Both print where.
+
+**Fresh servers, nothing left over:** scripts/server-control.mjs. test:gating starts its own `next start` on a free port (unless BASE_URL is set), waits until it answers a page (not a fixed sleep), and stops it on exit; a server left by a killed run is stopped first (only if that PID still listens on its port). test:progress-e2e stops anything on Playwright's port 3200 first, and Playwright starts `node …/next start` instead of npx, so stopping it leaves no orphaned next-server on Windows.
+
+**Reproduction (before the fixes):** test:gating 5 runs: 5 failed "an unknown verb is a 404" (status 200), and 3 hid an ECONNRESET behind a silent retry. test:progress-e2e 3 runs: all 3 failed the Listen "no layout shift" test (desktop). Placement and review sync didn't fail in these runs.
+
+**Causes and fixes:**
+- *Unknown verb 404 (gating):* with Partial Prefetching, a path generateStaticParams didn't list streams its shell (200) before notFound() runs, the first time a server sees it. Next adds noindex, and later requests get the cached 404 (Next 16 docs: not-found.md and loading.md, "Status codes"). The same holds for unknown lesson and reading paths. So it failed on a fresh server and passed on a warm one. The check now requires the not-found page with a 404, or a 200 with noindex. Not changed in the app (see below).
+- *ECONNRESET (gating):* seconds of disk scanning between two batches of requests left the test's keep-alive connection idle past the server's 5-second keep-alive, so the next request met a closed socket. The old code retried silently. The scans now run before the first request (each level's folder walked once), and network errors are no longer retried: they fail the check and are listed in failures.md.
+- *Listen layout (e2e):* the test measured "before" once one element in main had React attached. On a warm server that came while the practice question was still being put in place (0 × 0), though its space was reserved and nothing moved, so it isn't a layout shift in the app. `hydrated()` now waits until the page has settled: React attached, no streamed part still hidden, the practice question laid out, fonts loaded.
+- *Placement "paid" (e2e, seen in Prompt 99):* signed in, /placement shows a loading box until getPlacementStatusAction answers (Supabase calls), and the test gave "Start the test" the default 5 s. It now waits for the page's decision (the loading box gone, 20 s, the same allowance as the prompts in that spec).
+- *Fixed waits that could race:* signIn waited a flat 200 ms for the session cookies (it now waits until they're written and fails clearly if not); after "Sign out", progress.spec and review.spec waited a flat 1 s (signedOut() now waits until the session cookie is gone and the header offers Sign in); review.spec's 1.5 s before the no-card-text check is now "network idle". The earlier Daily review sync failure didn't recur; the sign-out wait is the likely cause.
+- *test:gating hang (found while fixing):* the own server kept Node alive after a passing run; the child is unref'd and the script exits explicitly, which stops the server.
+
+**Real app bug:** none found. Worth knowing: a first visit to an unknown /lessons, /reading or /conjugation path answers 200 + noindex (a soft 404) until that server has rendered it once. This is documented Next behaviour; a Proxy check could make it a hard 404 if wanted.
+
+**Proof:** test:gating 5 runs in a row, each on its own fresh server: 5 passed, no network errors, no server left running. test:progress-e2e 3 runs in a row: 3 passed (32/32 each). Full checks all pass: validate:content, test:content, test:checker (36), test:reading (29), test:review (96), test:progress (159), tsc, build, test:no-supabase-env, test:webhook, test:checkout (94), test:safe-next (7), check:sql, test:sql.
+
+docs/auth-setup.md: test:gating no longer needs a server started by hand.

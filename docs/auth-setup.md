@@ -45,7 +45,7 @@ A1 and A2 are free with no login. Every other level (B1, B2, C1, C2 and any leve
 ## Automated checks
 
 - `npm run test:safe-next`: unit tests for the redirect rules.
-- `npm run test:gating`: needs a running server (`npm run build` and then `npm start`).
+- `npm run test:gating`: run after `npm run build`; it starts its own fresh server on a free port and stops it at the end (set `BASE_URL` to test a running site instead). Failure details and the server log go in test-output/gating/.
   - For every gated lesson, it fetches the HTML, the RSC payload, the prefetch and every segment-prefetch variant with no cookie. It fails if a marker sentence or an accepted answer appears.
   - It scans `.next/static` and the prerendered lesson files.
   - It checks that a sample of A1 and A2 lessons is complete, and that `/auth/callback` with a hostile `next` stays on the same origin.

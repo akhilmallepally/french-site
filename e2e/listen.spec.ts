@@ -99,10 +99,20 @@ const listen = (page: Page) => page.locator("[data-listen]");
 const slow = (page: Page) => page.getByRole("switch");
 
 /** Waits for hydration (the stub's listener is attached when the first Listen part subscribes). */
+/**
+ * The page has settled: React is attached, every streamed part is in place, the practice question (if
+ * the page has one) is laid out, and the web fonts have loaded. Layout comparisons measure only after
+ * this (Prompt 100): on a warm server, "one element hydrated" came while the practice question was
+ * still being put in place (0 × 0), which failed the no-shift tests now and then.
+ */
 async function hydrated(page: Page) {
   await page.waitForFunction(() => {
     const el = document.querySelector("main button, main a");
-    return !!el && Object.keys(el).some((k) => k.startsWith("__react"));
+    if (!el || !Object.keys(el).some((k) => k.startsWith("__react"))) return false;
+    if (document.querySelector('div[hidden][id^="S:"]')) return false; // a streamed part not yet revealed
+    const question = document.querySelector("#practice form p, #practice form button");
+    if (document.querySelector("#practice") && (!question || question.getBoundingClientRect().height === 0)) return false;
+    return document.fonts.status === "loaded";
   }, undefined, { timeout: 20_000 });
 }
 

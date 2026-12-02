@@ -7,7 +7,7 @@
 // Progress v2 (needs migrations 0015 and 0016): one lesson_progress row per lesson with its run
 // count, no exercise_results rows, and the answers kept in the browser.
 import { expect, test, type Page } from "@playwright/test";
-import { doFullRun, signIn, type testClient } from "./helpers.ts";
+import { doFullRun, signedOut, signIn, type testClient } from "./helpers.ts";
 
 const LESSON = "/lessons/a1/alphabet-and-accents";
 const LESSON_ID = "a1-alphabet-and-accents";
@@ -94,7 +94,7 @@ test.describe.serial("progress sync, signed in as the test account", () => {
 
     // Sign out from the header: the account's progress is hidden.
     await page.getByRole("button", { name: "Sign out" }).click();
-    await page.waitForTimeout(1000);
+    await signedOut(page);
     await page.goto("/progress");
     await expect(page.getByText("Your progress is saved in this browser only.")).toBeVisible();
     await expect(page.getByRole("link", { name: /The alphabet and accents/ })).toHaveCount(0);

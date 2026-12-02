@@ -50,3 +50,6 @@ dodo-payloads.txt
 
 # The subscription preview test's saved counts (Prompt 82)
 .subscription-preview-state.json
+
+# Test output: gating failure details and server logs, Playwright traces and screenshots (Prompt 100)
+/test-output/

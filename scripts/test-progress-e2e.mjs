@@ -8,6 +8,10 @@
 // It leaves a flag-on build in .next: run `npm run build` afterwards before deploying or testing
 // anything else.
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import { freeThePort } from "./server-control.mjs";
+
+const E2E_PORT = 3200; // playwright.config.ts
 
 const isWin = process.platform === "win32";
 for (const name of ["NEXT_PUBLIC_SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "PROGRESS_TEST_EMAIL", "PROGRESS_TEST_PASSWORD"]) {
@@ -27,6 +31,13 @@ if (build.status !== 0) {
   process.exit(1);
 }
 
-const run = spawnSync("npx", ["playwright", "test"], { env, stdio: "inherit", shell: isWin });
+// A server another run left on Playwright's port would stop it starting its own (or test the wrong build).
+const stopped = await freeThePort(E2E_PORT);
+if (stopped.length) console.log(`Stopped a server left on port ${E2E_PORT} (pid ${stopped.join(", ")}).`);
+fs.rmSync("test-output/e2e", { recursive: true, force: true });
+
+// Extra arguments go to Playwright (for example a spec file).
+const run = spawnSync("npx", ["playwright", "test", ...process.argv.slice(2)], { env, stdio: "inherit", shell: isWin });
+if (run.status !== 0) console.log("\nFailures keep their trace and screenshot in test-output/e2e/ (open a trace with: npx playwright show-trace <its trace.zip>).");
 console.log("\nNote: .next now holds a build with the sync flags on. Run `npm run build` before anything else.");
 process.exit(run.status ?? 1);

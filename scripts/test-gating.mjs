@@ -1,6 +1,11 @@
 // Proves that gated lessons (every level except A1 and A2) don't reach a visitor without a session.
-// Needs a running production server: npm run build && npm start, then npm run test:gating.
-// BASE_URL defaults to http://localhost:3000; set it to the production URL after a deploy.
+// Run after npm run build: it starts its own fresh `next start` on a free port (stopping the one a
+// previous run left, if any) and stops it at the end. Set BASE_URL to test a running site instead
+// (the production URL after a deploy); then no server is started.
+//
+// Diagnosable (Prompt 100): each run writes test-output/gating/<time>/ (git-ignored): server.log (its
+// own server's output) and, on failure, failures.md with each failing check's request, status, time
+// and a response excerpt. The path is printed at the end.
 //
 // For each gated lesson it takes a marker sentence (from the En résumé, else the first teaching
 // paragraph) and one accepted answer, then fetches the page with no cookie as HTML, as an RSC
@@ -22,8 +27,32 @@ import {
   SAMPLE_FREE_CARD,
   SAMPLE_PAID_CARD,
 } from "./progress-action-http.mjs";
+import { freePort, killTree, OUTPUT_DIR, pidsOnPort, runDir, startNext } from "./server-control.mjs";
 
-const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+const RUN_DIR = runDir("gating");
+// A server a previous run couldn't stop (the run was killed) is stopped before this one starts.
+const PID_FILE = path.join(OUTPUT_DIR, "gating", "server.pid");
+let ownServer = null;
+if (!process.env.BASE_URL) {
+  if (fs.existsSync(PID_FILE)) {
+    // Only if that process still listens on its port: a PID can be reused by another program.
+    const left = JSON.parse(fs.readFileSync(PID_FILE, "utf8"));
+    if (pidsOnPort(left.port).includes(left.pid)) {
+      killTree(left.pid);
+      console.log(`Stopped the server a previous run left (pid ${left.pid}, port ${left.port}).`);
+    }
+    fs.rmSync(PID_FILE, { force: true });
+  }
+  const port = await freePort();
+  ownServer = await startNext({ port, logFile: path.join(RUN_DIR, "server.log") });
+  fs.writeFileSync(PID_FILE, JSON.stringify({ pid: ownServer.pid, port }));
+  process.on("exit", () => {
+    killTree(ownServer.pid);
+    fs.rmSync(PID_FILE, { force: true });
+  });
+  console.log(`Started next start on port ${port} (ready in ${ownServer.readyMs} ms).`);
+}
+const BASE_URL = (process.env.BASE_URL || ownServer.url).replace(/\/$/, "");
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, "content", "lessons");
 const NEXT_DIR = path.join(ROOT, ".next");
@@ -118,23 +147,31 @@ function normalize(text) {
     .replace(/\\"/g, '"');
 }
 
+/** The last response fetched: a failing check with no response of its own reports this one. */
+let lastResponse = null;
+const networkErrors = [];
+
+/**
+ * One GET. A network error isn't a pass and isn't retried (a retry hid the ECONNRESET of Prompt 100):
+ * it's reported as status 0 with no body, so the check judging it fails, and failures.md lists it.
+ */
 async function get(url, headers = {}) {
-  for (let attempt = 1; ; attempt++) {
-    try {
-      let res = await fetch(url, { headers, redirect: "manual" });
-      // RSC requests need a matching _rsc cache-busting query; Next answers 307 with the right one.
-      // Follow it (same origin only) with the same headers, so the real payload is checked.
-      for (let hop = 0; hop < 3 && res.status >= 300 && res.status < 400; hop++) {
-        const loc = res.headers.get("location") || "";
-        const target = new URL(loc, url);
-        if (target.origin !== new URL(url).origin || !target.searchParams.has("_rsc")) break;
-        res = await fetch(target, { headers, redirect: "manual" });
-      }
-      return { status: res.status, location: res.headers.get("location"), text: normalize(await res.text()) };
-    } catch (err) {
-      // A network error isn't a pass: report it as status 0 with no body.
-      if (attempt >= 3) return { status: 0, location: null, text: "", error: String(err?.cause?.code ?? err) };
+  const started = Date.now();
+  try {
+    let res = await fetch(url, { headers, redirect: "manual" });
+    // RSC requests need a matching _rsc cache-busting query; Next answers 307 with the right one.
+    // Follow it (same origin only) with the same headers, so the real payload is checked.
+    for (let hop = 0; hop < 3 && res.status >= 300 && res.status < 400; hop++) {
+      const loc = res.headers.get("location") || "";
+      const target = new URL(loc, url);
+      if (target.origin !== new URL(url).origin || !target.searchParams.has("_rsc")) break;
+      res = await fetch(target, { headers, redirect: "manual" });
     }
+    return (lastResponse = { url, headers, status: res.status, location: res.headers.get("location"), text: normalize(await res.text()), ms: Date.now() - started });
+  } catch (err) {
+    const code = String(err?.cause?.code ?? err);
+    networkErrors.push(`${url} ${JSON.stringify(headers)}: ${code}`);
+    return (lastResponse = { url, headers, status: 0, location: null, text: "", error: code, ms: Date.now() - started });
   }
 }
 
@@ -186,43 +223,60 @@ function filesUnder(dir) {
 
 const rows = [];
 const failures = [];
-const record = (check, ok, detail = "") => {
+const evidence = [];
+/** `res`: the response the check judged (by default the last one fetched), kept for failures.md. */
+const record = (check, ok, detail = "", res = lastResponse) => {
   let row = rows.find((r) => r.check === check);
   if (!row) rows.push((row = { check, pass: 0, fail: 0 }));
   if (ok) row.pass++;
   else {
     row.fail++;
     failures.push(`${check}: ${detail}`);
+    evidence.push({ check, detail, res, at: new Date().toISOString() });
   }
 };
+
+/** failures.md: every failing check with the request it judged, the status, the time and an excerpt. */
+function writeFailures() {
+  const NL = "\n";
+  const excerpt = (text) => (text.length > 4000 ? `${text.slice(0, 2000)}${NL}…${NL}${text.slice(-2000)}` : text);
+  const parts = evidence.map(({ check, detail, res, at }, i) =>
+    [
+      `## ${i + 1}. ${check}`,
+      `- Detail: ${detail}`,
+      `- At: ${at}`,
+      res
+        ? [
+            `- Request: GET ${res.url}`,
+            `- Headers: ${JSON.stringify(res.headers ?? {})}`,
+            `- Status: ${res.status}${res.error ? ` (${res.error})` : ""}${res.location ? `, location ${res.location}` : ""}`,
+            `- Time: ${res.ms ?? "?"} ms`,
+            "",
+            "```",
+            excerpt(res.text ?? ""),
+            "```",
+          ].join(NL)
+        : "- No response recorded (a file or manifest check).",
+    ].join(NL),
+  );
+  if (networkErrors.length) parts.push(`## Network errors${NL}${networkErrors.map((r) => `- ${r}`).join(NL)}`);
+  fs.writeFileSync(path.join(RUN_DIR, "failures.md"), `# test:gating failures against ${BASE_URL}${NL}${NL}${parts.join(NL + NL)}${NL}`);
+}
 
 const lessons = readLessons();
 const gated = lessons.filter((l) => !FREE.has(l.folder));
 const free = lessons.filter((l) => FREE.has(l.folder));
 
-try {
-  await fetch(BASE_URL, { redirect: "manual" });
-} catch {
-  console.error(`No server at ${BASE_URL}. Run npm run build && npm start first.`);
-  process.exit(1);
-}
-
-for (const l of gated) {
-  record("gated lesson has a marker and an answer", !!l.marker && !!l.answer, `${l.path} (marker ${!!l.marker}, answer ${!!l.answer})`);
-  for (const v of variants(l)) {
-    const r = await get(BASE_URL + l.path, v.headers);
-    const leaked = [l.marker, l.answer].filter((m) => m && r.text.includes(m));
-    record(`no content in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, r.status !== 0 && leaked.length === 0, `${l.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
-    if (v.name === "html") record("sign-in panel in html", r.status === 200 && r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}`);
-  }
-}
-
-// Build output: client chunks and prerendered lesson files.
+// Build output: client chunks and prerendered lesson files. Scanned before the first request (Prompt
+// 100): these seconds of disk work, in the middle of the requests, left the test's keep-alive connection
+// idle past the server's 5-second keep-alive, so the next request met a closed socket (ECONNRESET).
 const staticFiles = filesUnder(path.join(NEXT_DIR, "static")).filter((f) => /\.(js|css|json|html|rsc|txt)$/.test(f));
 const staticText = staticFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n");
+const prerenderedByLevel = new Map();
 for (const l of gated) {
-  if (l.marker) record("no marker in .next/static", !staticText.includes(l.marker), `${l.path}`);
-  const prerendered = filesUnder(path.join(NEXT_DIR, "server", "app", "lessons", l.folder)).filter((f) => {
+  if (!prerenderedByLevel.has(l.folder)) prerenderedByLevel.set(l.folder, filesUnder(path.join(NEXT_DIR, "server", "app", "lessons", l.folder)));
+  if (l.marker) record("no marker in .next/static", !staticText.includes(l.marker), `${l.path}`, null);
+  const prerendered = prerenderedByLevel.get(l.folder).filter((f) => {
     const base = path.basename(f);
     return base.startsWith(l.slug + ".") || f.includes(`${path.sep}${l.slug}.segments${path.sep}`);
   });
@@ -230,7 +284,24 @@ for (const l of gated) {
     const t = normalize(fs.readFileSync(f, "utf8"));
     return (l.marker && t.includes(l.marker)) || (l.answer && t.includes(l.answer));
   });
-  record("no content in prerendered files", leaked.length === 0, `${l.path}: ${leaked.map((f) => path.relative(ROOT, f)).join(", ")}`);
+  record("no content in prerendered files", leaked.length === 0, `${l.path}: ${leaked.map((f) => path.relative(ROOT, f)).join(", ")}`, null);
+}
+
+try {
+  await fetch(BASE_URL, { redirect: "manual" });
+} catch {
+  console.error(`No server at ${BASE_URL}.`);
+  process.exit(1);
+}
+
+for (const l of gated) {
+  record("gated lesson has a marker and an answer", !!l.marker && !!l.answer, `${l.path} (marker ${!!l.marker}, answer ${!!l.answer})`, null);
+  for (const v of variants(l)) {
+    const r = await get(BASE_URL + l.path, v.headers);
+    const leaked = [l.marker, l.answer].filter((m) => m && r.text.includes(m));
+    record(`no content in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, r.status !== 0 && leaked.length === 0, `${l.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
+    if (v.name === "html") record("sign-in panel in html", r.status === 200 && r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}`);
+  }
 }
 
 // Free levels: a sample still returns the full lesson with no session.
@@ -329,7 +400,13 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   record("a premium verb page is noindex with no table", paid.status === 200 && /<meta name="robots" content="noindex/.test(paid.text) && !paid.text.includes("nous envoyons"), `status ${paid.status}`);
   const data = await get(BASE_URL + "/conjugation/index.json");
   record("/conjugation/index.json is the static file", data.status === 200 && data.text.trimStart().startsWith("{") && data.text.includes('"freeTenses"'), `status ${data.status}`);
-  record("an unknown verb is a 404", (await get(BASE_URL + "/conjugation/not-a-verb")).status === 404, "");
+  // A path generateStaticParams didn't list streams its shell (200) before notFound() runs, the first
+  // time a server sees it; Next adds noindex, and once rendered it's a cached 404 (Next 16 docs,
+  // not-found.md and loading.md, "Status codes"). So a fresh server gives 200 + noindex, a warm one 404.
+  const unknown = await get(BASE_URL + "/conjugation/not-a-verb");
+  const notFoundPage = /This page could not be found/.test(unknown.text) && !/data-testid="verb-table"/.test(unknown.text);
+  const softOk = unknown.status === 200 && /<meta name="robots" content="noindex"/.test(unknown.text);
+  record("an unknown verb is the not-found page (404, or 200 with noindex on a server's first visit)", notFoundPage && (unknown.status === 404 || softOk), `status ${unknown.status}`, unknown);
 }
 
 // The shared (cached) price is part of the prerendered shell; only per-visitor slots stream.
@@ -377,26 +454,34 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   // Every prerendered route is static, with no revalidate, except /pricing (its price, 60 s, as before Prompt 76).
   const manifest = JSON.parse(fs.readFileSync(path.join(NEXT_DIR, "prerender-manifest.json"), "utf8"));
   const revalidating = Object.entries(manifest.routes).filter(([r, v]) => v.initialRevalidateSeconds !== false && r !== "/pricing").map(([r]) => r);
-  record("pages are static again: no prerendered route revalidates except /pricing", revalidating.length === 0, revalidating.slice(0, 8).join(", "));
+  record("pages are static again: no prerendered route revalidates except /pricing", revalidating.length === 0, revalidating.slice(0, 8).join(", "), null);
   const lessonRoutes = Object.keys(manifest.routes).filter((r) => r.startsWith("/lessons/"));
-  record("every prerendered lesson route is static (no revalidate)", lessonRoutes.length > 200 && lessonRoutes.every((r) => manifest.routes[r].initialRevalidateSeconds === false), `${lessonRoutes.length} lesson routes`);
+  record("every prerendered lesson route is static (no revalidate)", lessonRoutes.length > 200 && lessonRoutes.every((r) => manifest.routes[r].initialRevalidateSeconds === false), `${lessonRoutes.length} lesson routes`, null);
 
   // The banner's data: a small cached route the browser fetches, agreeing with the facts in the page.
+  const apiStarted = Date.now();
   const apiRes = await fetch(BASE_URL + "/api/founder-offer");
-  const api = await apiRes.json().catch(() => null);
-  record("/api/founder-offer is cacheable for 60 s and sets no cookie", apiRes.status === 200 && /s-maxage=60/.test(apiRes.headers.get("cache-control") ?? "") && !apiRes.headers.get("set-cookie"), `${apiRes.status} ${apiRes.headers.get("cache-control")}`);
+  const apiText = await apiRes.text();
+  let api = null;
+  try {
+    api = JSON.parse(apiText);
+  } catch {
+    /* not JSON: the checks below fail and failures.md shows the body */
+  }
+  const apiEvidence = { url: BASE_URL + "/api/founder-offer", headers: {}, status: apiRes.status, ms: Date.now() - apiStarted, text: `cache-control: ${apiRes.headers.get("cache-control")}, set-cookie: ${apiRes.headers.get("set-cookie")}\n\n${apiText}` };
+  record("/api/founder-offer is cacheable for 60 s and sets no cookie", apiRes.status === 200 && /s-maxage=60/.test(apiRes.headers.get("cache-control") ?? "") && !apiRes.headers.get("set-cookie"), `${apiRes.status} ${apiRes.headers.get("cache-control")}`, apiEvidence);
   if (live) {
-    record("/api/founder-offer agrees with the facts in the page (lib/founder-constants.ts)", api?.state === "founder" && api.founderCents === 800 && api.yearlyCents === 1200 && api.founderEndsAt === FOUNDER_ENDS_AT, JSON.stringify(api));
-    record("/pricing: the countdown and the static sentence for screen readers", /Founding offer ends in /.test(pricing.text) && plain(pricing.text).includes("The founding offer ends on 31 December 2026 at 11:59 a.m. ET."), `status ${pricing.status}`);
-    record("/pricing: the ending date, rendered in US Eastern time", pricing.text.includes("Ends 31 Dec, 11:59 a.m. ET") && !/Bangkok/.test(pricing.text), "");
-    record("/pricing: the honest comparison under the founder price", plain(pricing.text).includes("From 1 January: $12 per year."), "");
+    record("/api/founder-offer agrees with the facts in the page (lib/founder-constants.ts)", api?.state === "founder" && api.founderCents === 800 && api.yearlyCents === 1200 && api.founderEndsAt === FOUNDER_ENDS_AT, JSON.stringify(api), apiEvidence);
+    record("/pricing: the countdown and the static sentence for screen readers", /Founding offer ends in /.test(pricing.text) && plain(pricing.text).includes("The founding offer ends on 31 December 2026 at 11:59 a.m. ET."), `status ${pricing.status}`, pricing);
+    record("/pricing: the ending date, rendered in US Eastern time", pricing.text.includes("Ends 31 Dec, 11:59 a.m. ET") && !/Bangkok/.test(pricing.text), "", pricing);
+    record("/pricing: the honest comparison under the founder price", plain(pricing.text).includes("From 1 January: $12 per year."), "", pricing);
     for (const [name, r] of [["/", home], ["/lessons/a1/greetings", lesson]]) {
-      record("the banner is in static pages, with its comparison line and the pre-paint script", /role="region" aria-label="Founding offer"/.test(r.text) && plain(r.text).includes(banner) && r.text.includes("data-founder-banner"), `${name} status ${r.status}`);
+      record("the banner is in static pages, with its comparison line and the pre-paint script", /role="region" aria-label="Founding offer"/.test(r.text) && plain(r.text).includes(banner) && r.text.includes("data-founder-banner"), `${name} status ${r.status}`, r);
     }
-    record("no banner on /pricing itself", !/aria-label="Founding offer"/.test(pricing.text), "");
-    record("the banner's Dismiss is a real button", /<button type="button"[^>]*>Dismiss<\/button>/.test(home.text), "");
+    record("no banner on /pricing itself", !/aria-label="Founding offer"/.test(pricing.text), "", pricing);
+    record("the banner's Dismiss is a real button", /<button type="button"[^>]*>Dismiss<\/button>/.test(home.text), "", home);
   } else {
-    record("after the deadline: the ended state, and the API says ended", pricing.text.includes("New plan coming soon") && api?.state === "ended", "");
+    record("after the deadline: the ended state, and the API says ended", pricing.text.includes("New plan coming soon") && api?.state === "ended", "", pricing);
   }
 }
 
@@ -409,18 +494,18 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
 // Progress actions: a signed-out caller (no session cookie) is refused and gets no progress data.
 for (const [name, args] of PROGRESS_CALLS) {
   const r = await callProgressAction(BASE_URL, name, args);
-  record("progress action refuses a signed-out caller", refusedSignedOut(r), `${name} -> ${r.status} ${r.text.slice(-80)}`);
+  record("progress action refuses a signed-out caller", refusedSignedOut(r), `${name} -> ${r.status} ${r.text.slice(-80)}`, { ...r, url: `server action ${name}` });
 }
 
 // Review actions (/review loads them): every one refuses a signed-out caller with no card data.
 for (const [name, args] of REVIEW_CALLS) {
   const id = reviewActionId(name);
   if (!id) {
-    record("review action refuses a signed-out caller", false, `${name} isn't in the build's manifest`);
+    record("review action refuses a signed-out caller", false, `${name} isn't in the build's manifest`, null);
     continue;
   }
   const r = await callReviewAction(BASE_URL, id, args, "/review");
-  record("review action refuses a signed-out caller", reviewRefusedSignedOut(r), `${name} -> ${r.status} ${r.text.slice(-80)}`);
+  record("review action refuses a signed-out caller", reviewRefusedSignedOut(r), `${name} -> ${r.status} ${r.text.slice(-80)}`, { ...r, url: `server action ${name}` });
 }
 // The card-text read is the exception: free text for anyone, paid text never without access.
 {
@@ -430,9 +515,9 @@ for (const [name, args] of REVIEW_CALLS) {
     // The daily review is part of lifetime access (Prompt 76): no card text without it, free cards included.
     const r = await callReviewAction(BASE_URL, id, [[SAMPLE_FREE_CARD.id, SAMPLE_PAID_CARD.id]], "/review");
     const leaks = [SAMPLE_FREE_CARD.fr, SAMPLE_FREE_CARD.en, SAMPLE_PAID_CARD.fr, SAMPLE_PAID_CARD.en].filter((t) => r.text.includes(JSON.stringify(t).slice(1, -1)));
-    record("card text: a signed-out caller gets no card text, free or paid", r.status === 200 && leaks.length === 0 && /"cards":\{\}/.test(r.text) && /"access":false/.test(r.text), `${r.text.slice(-120)}`);
+    record("card text: a signed-out caller gets no card text, free or paid", r.status === 200 && leaks.length === 0 && /"cards":\{\}/.test(r.text) && /"access":false/.test(r.text), `${r.text.slice(-120)}`, { ...r, url: "server action getCardTextAction" });
     const many = await callReviewAction(BASE_URL, id, [Array.from({ length: 41 }, (_, i) => `a1-greetings-v${String(i + 1).padStart(3, "0")}`)], "/review");
-    record("card text: more than 40 ids is refused", /"code":"too_many_ids"/.test(many.text), many.text.slice(-80));
+    record("card text: more than 40 ids is refused", /"code":"too_many_ids"/.test(many.text), many.text.slice(-80), { ...many, url: "server action getCardTextAction (41 ids)" });
   }
 }
 
@@ -450,9 +535,16 @@ console.log(`\nGating test against ${BASE_URL}: ${gated.length} gated lessons, $
 console.log("| Check | Pass | Fail |\n|---|---|---|");
 for (const r of rows) console.log(`| ${r.check} | ${r.pass} | ${r.fail} |`);
 const total = rows.reduce((n, r) => n + r.fail, 0);
+const where = (f) => path.relative(process.cwd(), path.join(RUN_DIR, f));
+if (total) writeFailures();
+if (networkErrors.length) console.log(`\n${networkErrors.length} network error(s), listed in ${where("failures.md")}.`);
 if (total) {
   console.log(`\n${total} failure(s). First 15:`);
   for (const f of failures.slice(0, 15)) console.log(`  ${f}`);
+  console.log(`\nDetails (request, status, time, response excerpt): ${where("failures.md")}`);
+  if (ownServer) console.log(`Server log: ${where("server.log")}`);
   process.exit(1);
 }
 console.log("\nAll gating checks passed.");
+// Exit explicitly, so the exit handler stops this run's own server.
+process.exit(0);

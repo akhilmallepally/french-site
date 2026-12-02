@@ -1,7 +1,7 @@
 // Shared by the real-browser specs (npm run test:progress-e2e): the TEST account's sign-in and a full
 // practice run. The site signs in with Google only, so the test signs in with the account's password
 // through @supabase/ssr itself and gives the browser exactly the cookies the site would have.
-import type { BrowserContext, Page } from "@playwright/test";
+import { expect, type BrowserContext, type Page } from "@playwright/test";
 import { createServerClient } from "@supabase/ssr";
 
 export function testClient() {
@@ -20,9 +20,18 @@ export async function signIn(context: BrowserContext, account = { email: process
   const { client, jar } = testClient();
   const { data, error } = await client.auth.signInWithPassword(account);
   if (error || !data.user) throw new Error(`test account sign-in failed: ${error?.code ?? "no user"}`);
-  await new Promise((r) => setTimeout(r, 200)); // the session cookies are written on the SIGNED_IN event
+  // The session cookies are written on the SIGNED_IN event, after signInWithPassword resolves: wait for
+  // them (a fixed wait could hand the browser no session, and the test would run signed out).
+  for (let i = 0; i < 100 && ![...jar.keys()].some((k) => /^sb-.+-auth-token(\.0)?$/.test(k)); i++) await new Promise((r) => setTimeout(r, 50));
+  if (![...jar.keys()].some((k) => /^sb-.+-auth-token(\.0)?$/.test(k))) throw new Error("test account sign-in: no session cookie was written");
   await context.addCookies([...jar].map(([name, value]) => ({ name, value, domain: "localhost", path: "/", sameSite: "Lax" as const })));
   return { client, userId: data.user.id };
+}
+
+/** After clicking "Sign out": waits until the session cookie is gone and the header offers Sign in. */
+export async function signedOut(page: Page) {
+  await expect.poll(async () => (await page.context().cookies()).some((c) => /^sb-.+-auth-token/.test(c.name)), { message: "the session cookie is cleared" }).toBe(false);
+  await expect(page.locator("header").getByRole("button", { name: /^Sign in/ })).toBeVisible();
 }
 
 /** Answers every exercise of the run (whatever the answer) until "Practice finished". */

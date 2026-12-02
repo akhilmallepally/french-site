@@ -175,6 +175,10 @@ test.describe("placement test", () => {
       expect(await promptState(page, "/")).toBe("hidden");
       expect(await promptState(page, "/lessons")).toBe("hidden");
       await page.goto("/placement");
+      // Signed in, the page shows a loading box until getPlacementStatusAction answers (Supabase: the
+      // user, access, the saved result). Wait for that decision, with the same allowance as the prompts
+      // above, before checking what it decided; the default 5 s was shorter than that server call.
+      await expect(page.locator('main [aria-busy="true"]')).toHaveCount(0, { timeout: 20_000 });
       await expect(page.getByRole("button", { name: "Start the test" })).toBeVisible();
       await context.close();
     } finally {

@@ -14,10 +14,13 @@ export default defineConfig({
   retries: 0,
   timeout: 120_000,
   reporter: [["list"]],
-  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
+  // Failures keep their trace and screenshot here (git-ignored); test-progress-e2e.mjs prints the path.
+  outputDir: "test-output/e2e",
+  use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure", screenshot: "only-on-failure" },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: `npx next start -p ${PORT}`,
+    // The server itself, not npx: stopping it then leaves no orphaned next-server on Windows.
+    command: `node node_modules/next/dist/bin/next start -p ${PORT}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
     timeout: 120_000,
