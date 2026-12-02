@@ -5,7 +5,7 @@
 //
 // Pricing v2 (Prompt 76): the founding offer ($8 once, lifetime access) is live only while founder
 // spots remain AND the time is before founder_ends_at (migration 0009: 2026-12-31T16:59:00Z, 23:59 in
-// Bangkok). After that (the switch, Prompt 80), new buyers get the yearly subscription at
+// Bangkok, shown to customers as 11:59 a.m. ET). After that (the switch, Prompt 80), new buyers get the yearly subscription at
 // pricing_settings.subscription_price_cents (0012), when the yearly product is configured
 // (PAYMENTS_YEARLY_PRODUCT_ID). Without it the offer is "ended": "New plan coming soon", nothing to buy.
 
@@ -189,7 +189,7 @@ export function zoneCity(timeZone: string): string {
   return city.replace(/_/g, " ");
 }
 
-/** "Ends 31 Dec, 23:59 Bangkok time", in the given zone (the visitor's, once known in the browser). */
+/** "Ends 31 Dec, 17:59 Paris time", in the given zone (the visitor's, once known in the browser). */
 export function endsLabel(founderEndsAt: string, timeZone: string): string {
   const d = new Date(founderEndsAt);
   const day = new Intl.DateTimeFormat("en-GB", { timeZone, day: "numeric", month: "short" }).format(d);
@@ -197,10 +197,29 @@ export function endsLabel(founderEndsAt: string, timeZone: string): string {
   return `Ends ${day}, ${time} ${timeZone === "UTC" || timeZone === "Etc/UTC" ? "UTC" : `${zoneCity(timeZone)} time`}`;
 }
 
-/** The deadline's own zone: the server renders in it, and the browser switches to the visitor's. */
-export const DEADLINE_ZONE = "Asia/Bangkok";
+/**
+ * The zone customers see the deadline in by default (Prompt 95: US Eastern time). The deadline itself
+ * is unchanged (2026-12-31T16:59:00Z, 23:59 in Bangkok, where it was set); only its wording is.
+ */
+export const DEADLINE_ZONE = "America/New_York";
 
-/** "31 December 2026" (in Bangkok), for pages that state the date. */
+/** "11:59 a.m. ET": the deadline's time in US Eastern time. */
+export function deadlineTimeET(founderEndsAt: string): string {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: DEADLINE_ZONE, hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(new Date(founderEndsAt));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  return `${get("hour")}:${get("minute")} ${get("dayPeriod").toUpperCase() === "PM" ? "p.m." : "a.m."} ET`;
+}
+
+/**
+ * The default countdown line, "Ends 31 Dec, 11:59 a.m. ET": what the server renders and the browser
+ * shows first, before it switches to the visitor's own zone (endsLabel).
+ */
+export function defaultEndsLabel(founderEndsAt: string): string {
+  const day = new Intl.DateTimeFormat("en-GB", { timeZone: DEADLINE_ZONE, day: "numeric", month: "short" }).format(new Date(founderEndsAt));
+  return `Ends ${day}, ${deadlineTimeET(founderEndsAt)}`;
+}
+
+/** "31 December 2026" (in US Eastern time, like the rest of the deadline's wording), for pages that state the date. */
 export function deadlineDate(founderEndsAt: string): string {
   return new Intl.DateTimeFormat("en-GB", { timeZone: DEADLINE_ZONE, day: "numeric", month: "long", year: "numeric" }).format(new Date(founderEndsAt));
 }

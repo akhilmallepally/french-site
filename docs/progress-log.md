@@ -1170,3 +1170,21 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 **Tests:** scripts/reading.test.ts: access by order up to 10, complete levels (A1 needs 10), order 11 refused, the site has 45 texts in order, and the phone-number check (fiction ranges accepted in every format, other numbers refused, times, dates and prices not taken for numbers).
 
 **Checks:** validate:content, test:content (28), test:reading (28; leak scan of 1,256 premium needles from 33 texts), tsc, build, test:progress (159), and test:sql (the backfill files match the index): all pass.
+
+## Reading texts 6 to 10 for B2 to C2, deadline in US time, pricing card wording (Prompt 95)
+
+**Texts:** 15 new premium texts, written as in docs/reading-writing-log.md ("Texts 6 to 10: B2, C1 and C2": types, topics, word counts, quality checks). B2: *Le levain, nouvel ami des cuisines*, *Faut-il répondre aux messages le soir ?*, *Une proposition pour la cour*, *Apprendre à nager à l'âge adulte*, *La dernière rangée*. C1: *Le grand retour des conserves maison*, *Faut-il tout photographier ?*, *Lettre au sujet du cerisier*, *Une saison au refuge*, *Les martinets de la rue Haute*. C2: *Le retour de l'amertume*, *Faut-il tout mesurer ?*, *Lettre à une jeune collègue*, *Entretien avec un verbicruciste*, *La dernière veillée*.
+
+**Rule and totals:** lib/reading.ts `TEXTS_PER_LEVEL` is 10 at every level; free texts unchanged (A1 1–4, A2 1–4, B1 1–2, B2 1–2). `EXPECTED_READING_TOTALS` 60 texts, 360 questions. Generated: reading-published-ids.json, progress-index.json and the three supabase/backfill files (15 new rows each; nothing to run).
+
+**Deadline wording** (the deadline, timer and logic are unchanged: 2026-12-31T16:59:00Z): lib/pricing-offer.ts (`DEADLINE_ZONE` America/New_York, `deadlineTimeET`, `defaultEndsLabel`), components/founder-offer.tsx (the server and first render show "Ends 31 Dec, 11:59 a.m. ET", then the visitor's own zone as before; the screen-reader sentence says "at 11:59 a.m. ET"), the /pricing FAQ, /terms (section 3, "11:59 a.m. ET (16:59 UTC)"), /refund, public/llms.txt. The banner and the sign-in panel give only the date, which is the same in ET. Internal docs keep Bangkok.
+
+**Pricing card:** lib/plan-features.ts holds the bullets. Introductory: "Beginner lessons (A1 & A2)", "A few free reading texts to try", "Exercises with instant feedback". Lifetime: the bold lead-in "Everything in Introductory, plus:", then the five bullets in the given order; the last becomes "Renews yearly; cancel any time" after the switch ("A new yearly plan is coming soon" when nothing can be sold, as before). The paywall's footer no longer says "Try all A1 & A2 lessons free before unlocking". validate:content checks "220+" against the B1–C2 lesson count (221) and "60" against the reading texts (60).
+
+**Wording:** /reading ("ten per level"), llms.txt (60 texts); /practice needed no change.
+
+**Docs:** CLAUDE.md (reading counts), docs/plans/reading.md (section 12), docs/reading-writing-log.md, docs/review-needed.md (the 15 titles and points to confirm), docs/reviewer-brief.md, docs/review/reading-b2-c2-6-10.txt.
+
+**Tests:** scripts/reading.test.ts (10 texts per level, access pattern, 60 texts), scripts/test-validate-content.ts (the pricing numbers), lib/pricing-offer.test.ts (the ET label), lib/manage-subscription.test.ts, e2e/pricing.spec.ts and scripts/test-gating.mjs (ET wording, card bullets in order, old bullets gone).
+
+**Checks:** validate:content, test:content (28, with test:reading; leak scan of 2,027 needles from 48 premium texts), tsc, build, test:progress (159), test:checkout (94), test:gating (2,940 checks, fresh server, stopped afterwards), test:progress-e2e (14 of 14, then npm run build): all pass.

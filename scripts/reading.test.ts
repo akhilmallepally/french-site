@@ -128,15 +128,16 @@ describe("reading format and validation", () => {
       (["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((l) =>
         Array.from({ length: TEXTS_PER_LEVEL[l] }, (_, i) => (expectedAccess(l, i + 1) === "free" ? "F" : "P")).join(""),
       ),
-      ["FFFFPPPPPP", "FFFFPPPPPP", "FFPPPPPPPP", "FFPPP", "PPPPP", "PPPPP"],
+      ["FFFFPPPPPP", "FFFFPPPPPP", "FFPPPPPPPP", "FFPPPPPPPP", "PPPPPPPPPP", "PPPPPPPPPP"],
     );
     expectError(changed(PREMIUM_FILE, (t) => t.replace('access: "premium"', 'access: "free"')), /access is "free", but text 5 of A1 must be "premium"/);
     expectError(changed(FREE_FILE, (t) => t.replace('access: "free"', 'access: "premium"')), /access is "premium", but text 1 of A1 must be "free"/);
   });
 
-  test("in between rollout steps: fewer texts is fine, unless the level is listed as complete (A1 10, B2 5)", () => {
+  test("in between rollout steps: fewer texts is fine, unless the level is listed as complete (every level 10)", () => {
     assert.deepEqual(errorsFor(fixture), []);
     expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 10/, { completeLevels: ["A1"] });
+    expectError(fixture, /reading b2\/: 0 texts, but B2 is complete: it needs exactly 10/, { completeLevels: ["B2"] });
     expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 1")), /order 1 is already used in A1/);
     assert.deepEqual(errorsFor(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 10"))), [], "A1 has texts 1 to 10");
     expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 11")), /"order" must be a whole number from 1 to 10/);
@@ -277,9 +278,9 @@ describe("the gate (per text; the proof only from lib/reading-gate.ts)", () => {
     assert.equal(full.paragraphs.length, 6);
   });
 
-  test("the site has every level: A1, A2 and B1 10 texts each (Prompt 94), B2 to C2 5, in order, free by order", () => {
+  test("the site has every level: 10 texts each (A1 to B1 in Prompt 94, B2 to C2 in Prompt 95), in order, free by order", () => {
     const all = listReadings();
-    assert.equal(all.length, 45);
+    assert.equal(all.length, 60);
     for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"] as const) {
       const inLevel = all.filter((r) => r.level === level);
       assert.deepEqual(inLevel.map((r) => r.order), Array.from({ length: TEXTS_PER_LEVEL[level] }, (_, i) => i + 1));

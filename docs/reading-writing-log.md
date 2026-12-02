@@ -103,3 +103,37 @@ The record that docs/plans/reading.md (section 7 and rollout step 2) asks for. O
 - **Premium leak scan** (scripts/reading-bundle.test.ts): three strings matched free lesson pages by coincidence, so they changed: *Je voudrais aller au cinéma.* (a sentence of a1-modal-verbs) became *Il y a La Maison sur la plage au cinéma, un film français.* (*On va au cinéma ?*, tried first, is in a1-writing-a-short-message); the glossary entry *les fleurs* ("flowers", on an A2 lesson page) was dropped, so *fleurs* is the one A1 word left unglossed in *Le marché du dimanche*; the gloss of *dans son coin* is now "in their own corner, apart" ("on their own" is on an A2 page).
 - **Questions:** each "On ne sait pas" answer was checked against the whole text; *Karim aime les comédies* (he wants to see the film on Sunday) was replaced by *Karim a une voiture*. Every distractor is contradicted by the text or plainly absent from it.
 - **Sensitive wording:** *les vacances de la Toussaint* (A2) was replaced by "une semaine à la fin du mois d'octobre" (festivals stay in a non-religious frame).
+
+## Texts 6 to 10: B2, C1 and C2 (Prompt 95)
+
+**Originality.** All 15 texts were written new, from a blank page, on invented situations: not copied, adapted or paraphrased from any book, article, website or exam. Names, places (Aubrelle, Castelbrune, Montclarey, Pontivard, Merlanges, Sarzières, la Pézière) and organizations are invented; no real people, brands or news events, no prices, laws or statistics. The opinion pieces argue about everyday choices and give both sides. No setting, character or situation repeats texts 1 to 5 of the same level, and each text's topic is one its level hadn't used. The crossword clues in the C2 interview are our own. Phone numbers come from Arcep's fiction ranges.
+
+**The texts** (all premium):
+
+| Level | # | Title | Type | Topic | Words |
+|---|---|---|---|---|---|
+| B2 | 6 | Le levain, nouvel ami des cuisines | article | food-and-cooking | 583 |
+| B2 | 7 | Faut-il répondre aux messages le soir ? | opinion | work-habits | 591 |
+| B2 | 8 | Une proposition pour la cour | letter (formal) | home-and-neighbours | 600 |
+| B2 | 9 | Apprendre à nager à l'âge adulte | interview | hobbies-and-sport | 611 |
+| B2 | 10 | La dernière rangée | story | festivals-and-traditions | 626 |
+| C1 | 6 | Le grand retour des conserves maison | article | food-and-cooking | 753 |
+| C1 | 7 | Faut-il tout photographier ? | opinion | technology-in-daily-life | 772 |
+| C1 | 8 | Lettre au sujet du cerisier | letter (to a neighbour) | home-and-neighbours | 773 |
+| C1 | 9 | Une saison au refuge | interview | nature-and-weather | 787 |
+| C1 | 10 | Les martinets de la rue Haute | story (passé simple) | animals | 796 |
+| C2 | 6 | Le retour de l'amertume | article | food-and-cooking | 896 |
+| C2 | 7 | Faut-il tout mesurer ? | opinion | health-habits | 904 |
+| C2 | 8 | Lettre à une jeune collègue | letter (personal) | studies | 917 |
+| C2 | 9 | Entretien avec un verbicruciste | interview | hobbies-and-sport | 922 |
+| C2 | 10 | La dernière veillée | story (passé simple) | festivals-and-traditions | 934 |
+
+**Difficulty.** Each text is longer than text 5 of its level (B2 573, C1 741, C2 878) and within its ±15% range; length rises from text 6 to 10. B2 uses the subjunctive after *pourvu que*, *craindre que* (with the expletive *ne*) and *souhaiter que*, *à condition de*, the conditionnel in indirect questions, *si bien que*, *d'autant plus*, a formal letter's closing formula, and a story in the passé composé and imparfait. C1 adds the passé simple in narrative (*Les martinets*), *ne… pas sans*, *n'en… pas moins*, concessive *si beau soit-il*, inversion after *du moins*, and denser abstract vocabulary. C2 adds *aussi perfectionné soit-il*, *peut-être l'essentiel est-il ailleurs*, a literary passé simple narrative with a present frame, and one imparfait du subjonctif (*sussent*, glossed, recognition only; no question asks for it).
+
+**Quality checks (scratch scripts, not committed):**
+- **Structures:** check:structures rules run on each text at the end of its level: no hits. The rules above B2 are few (the imparfait du subjonctif and the passé antérieur), so B2 texts were also checked by hand for C1 forms: *Encore faut-il* (B2 opinion) was rewritten as *Il faut aussi*.
+- **Glossary:** compared with every vocab entry up to the text's level. Removed because already taught: *le local*, *l'ordre du jour* (B2 letter), *la terminale* (C2 letter). Kept, with "here:" in the gloss where needed, because the course teaches another meaning: *couper* (switch off), *une bûche* (a log). Words a question asks the learner to find (*fournil*, *noir sur blanc*, *immuable*, *de vive voix*, *retors*…) aren't glossed.
+- **Similarity:** 8-word runs shared with any lesson or other reading text: one, *ou me laisser un mot dans ma boîte aux lettres* (B2 and C1 letters); the C1 letter now says *ou glisser un mot sous ma porte*.
+- **Premium leak scan** (scripts/reading-bundle.test.ts): four strings matched public pages by coincidence and were changed: two prompts of *Faut-il répondre aux messages le soir ?* were word for word those of the free B2 opinion piece (*Quelle est la position de l'auteur ?*, *L'auteur a des enfants.*); the glossary entries *un verbicruciste* (in the public title) and *une chemise* (on A1 pages, as "a shirt") were dropped.
+- **Questions:** each evidence quote is checked word for word against its paragraph (validate:content). Each "On ne sait pas" answer was checked against the whole text (for example, the B2 story's *Les étudiants sont payés pour vendanger*); every distractor is contradicted by the text or absent from it. Prompts that refer to the narrator of *La dernière veillée* avoid gender, since the text never gives it.
+- **Sensitive wording:** the refuge interview first had a paragraph on retreating glaciers; it was replaced by one on how walkers have changed, to keep away from contested topics. Health and food-safety sentences give no advice (docs/review-needed.md).

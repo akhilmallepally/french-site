@@ -23,8 +23,8 @@ export default function RefundPolicyPage() {
             are <strong>final and non-refundable</strong> once unlocked.
           </p>
           <p>
-            Lifetime access is sold during the founding offer only, which ends on 31 December 2026 at 23:59 Bangkok
-            time, or earlier once all founder places are taken. A purchase made during the founding offer follows this
+            Lifetime access is sold during the founding offer only, which ends on 31 December 2026 at 11:59 a.m. ET,
+            or earlier once all founder places are taken. A purchase made during the founding offer follows this
             policy after the offer ends, too.
           </p>
           <p>

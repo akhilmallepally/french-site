@@ -29,6 +29,7 @@ import { checkCards, type ReviewTotals } from "../lib/review-catalogue.ts";
 import { READING_DIR } from "../lib/reading.ts";
 import type { Level } from "../lib/lessons.ts";
 import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
+import { checkPlanClaims } from "../lib/plan-features.ts";
 
 export const SYLLABUS_FILE = path.join(process.cwd(), "docs", "syllabus.md");
 
@@ -58,6 +59,8 @@ export type ValidationOptions = {
   expectedReadingTotals?: ReadingTotals;
   /** Levels whose 5 reading texts must all exist. */
   completeReadingLevels?: readonly Level[];
+  /** Check the pricing card's numbers ("220+ lessons", "All 60 reading texts") against the content (the real site). */
+  checkPlanClaims?: boolean;
 };
 
 /** The site's content today (docs/plans/progress.md, section 2). Change it here when lessons are added. */
@@ -65,14 +68,15 @@ export const EXPECTED_TOTALS: ContentTotals = { lessons: 326, exercises: 4620, w
 
 /**
  * The reading texts today (docs/plans/reading.md): step 2 wrote A1, A2 and B1, step 3 wrote B2, C1 and C2
- * (30 texts, 180 questions), and Prompt 94 added texts 6 to 10 for A1, A2 and B1, all premium
- * (45 texts, 270 questions; every level complete: TEXTS_PER_LEVEL in lib/reading.ts).
+ * (30 texts, 180 questions), Prompt 94 added texts 6 to 10 for A1, A2 and B1 (45 texts, 270
+ * questions), and Prompt 95 texts 6 to 10 for B2, C1 and C2, all premium (60 texts, 360 questions;
+ * every level complete: TEXTS_PER_LEVEL in lib/reading.ts).
  * The in-between state: step 2 (A1 to B1) set 15 texts and 90 questions and listed A1, A2
  * and B1 in COMPLETE_READING_LEVELS; step 3 (B2 to C2) set 30 and 180 and listed every level. Until
  * a level is listed, it may have fewer texts than TEXTS_PER_LEVEL, but never more, and each text's
  * access must already follow the rule by its order.
  */
-export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 45, questions: 270 };
+export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 60, questions: 360 };
 export const COMPLETE_READING_LEVELS: readonly Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 /** The reading ids published so far (never removed): regenerate with npm run build:reading-ids. */
@@ -301,6 +305,13 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
   errors.push(...reading.errors);
   warnings.push(...reading.warnings);
 
+  // 11c. The pricing card's numbers (lib/plan-features.ts): "220+" at or below the B1–C2 lesson count,
+  //      "All 60 reading texts" equal to the reading texts.
+  if (options.checkPlanClaims) {
+    const paidLessons = lessons.filter((l) => l.level !== "A1" && l.level !== "A2").length;
+    errors.push(...checkPlanClaims({ paidLessons, readingTexts: reading.totals.readings }));
+  }
+
   // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.
   //     One record per lesson or reading text (600 per learner), one per writing task (200), and a
   //     run's total of 1 to 1,000 graded exercises. At most one writing task per lesson is checked
@@ -425,6 +436,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           readingPublishedFile: READING_PUBLISHED_FILE,
           expectedReadingTotals: EXPECTED_READING_TOTALS,
           completeReadingLevels: COMPLETE_READING_LEVELS,
+          checkPlanClaims: true,
         }
       : {},
   );

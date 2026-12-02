@@ -329,6 +329,17 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   const priceAt = r.text.search(/one-time · lifetime access<\/span><\/div><p class="mt-2 text-sm text-muted">Founder price|<span class="font-serif text-4xl font-semibold">\$/);
   record("/pricing: the lifetime price is in the first pass, with the free card", r.status === 200 && priceAt >= 0 && priceAt < firstStreamed(r.text), `status ${r.status}, price at ${priceAt}, first streamed part at ${firstStreamed(r.text)}`);
   record("/pricing: the signed-out visitor's slot is the sign-in link", r.text.includes("Sign in with Google to unlock"), `status ${r.status}`);
+  // The card bullets (Prompt 95): lib/plan-features.ts; validate:content checks their numbers against the content.
+  const cardText = r.text.replace(/<!-- -->/g, "").replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
+  const bullets = [
+    "Beginner lessons (A1 & A2)", "A few free reading texts to try", "Exercises with instant feedback", "Everything in Introductory, plus:",
+    "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 60 reading texts with comprehension questions, A1 to C2",
+    "Daily review to lock in the words you've learned", "Every future lesson and update included", "Pay once, keep it forever (founding offer)",
+  ];
+  const at = bullets.map((b) => cardText.indexOf(b));
+  record("/pricing: the card bullets, in order", at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), bullets.filter((_, n) => at[n] < 0).join(" | "));
+  const gone = ["Complete A1 & A2 levels", "Every vocab table and pronunciation guide", "Prerendered and fast", "Try all A1 & A2 lessons free", "One-time payment during the founding offer", "240+"];
+  record("/pricing: the old bullets are gone", gone.every((g) => !cardText.includes(g)), gone.filter((g) => cardText.includes(g)).join(" | "));
   const p = await get(BASE_URL + "/practice");
   const listAt = p.text.indexOf('id="a1-getting-started"');
   record("/practice: the list is in the first pass; only the paid-level locks stream", listAt >= 0 && listAt < firstStreamed(p.text), `list at ${listAt}, first streamed part at ${firstStreamed(p.text)}`);
@@ -361,8 +372,8 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   record("/api/founder-offer is cacheable for 60 s and sets no cookie", apiRes.status === 200 && /s-maxage=60/.test(apiRes.headers.get("cache-control") ?? "") && !apiRes.headers.get("set-cookie"), `${apiRes.status} ${apiRes.headers.get("cache-control")}`);
   if (live) {
     record("/api/founder-offer agrees with the facts in the page (lib/founder-constants.ts)", api?.state === "founder" && api.founderCents === 800 && api.yearlyCents === 1200 && api.founderEndsAt === FOUNDER_ENDS_AT, JSON.stringify(api));
-    record("/pricing: the countdown and the static sentence for screen readers", /Founding offer ends in /.test(pricing.text) && plain(pricing.text).includes("The founding offer ends on 31 December 2026 at 23:59 Bangkok time."), `status ${pricing.status}`);
-    record("/pricing: the ending date, rendered in Bangkok time", pricing.text.includes("Ends 31 Dec, 23:59 Bangkok time"), "");
+    record("/pricing: the countdown and the static sentence for screen readers", /Founding offer ends in /.test(pricing.text) && plain(pricing.text).includes("The founding offer ends on 31 December 2026 at 11:59 a.m. ET."), `status ${pricing.status}`);
+    record("/pricing: the ending date, rendered in US Eastern time", pricing.text.includes("Ends 31 Dec, 11:59 a.m. ET") && !/Bangkok/.test(pricing.text), "");
     record("/pricing: the honest comparison under the founder price", plain(pricing.text).includes("From 1 January: $12 per year."), "");
     for (const [name, r] of [["/", home], ["/lessons/a1/greetings", lesson]]) {
       record("the banner is in static pages, with its comparison line and the pre-paint script", /role="region" aria-label="Founding offer"/.test(r.text) && plain(r.text).includes(banner) && r.text.includes("data-founder-banner"), `${name} status ${r.status}`);

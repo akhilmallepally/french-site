@@ -10,6 +10,7 @@ import { AccessUnknown } from "@/components/access-unknown";
 import { PricingUnavailable } from "@/components/price-offer";
 import { getPriceOffer, type PriceOffer } from "@/lib/pricing-offer";
 import { accessLine } from "@/lib/access-wording";
+import { INTRODUCTORY_FEATURES, PAID_FEATURES, PAID_LAST_FEATURE, PAID_LEAD_IN } from "@/lib/plan-features";
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -54,46 +55,9 @@ export default function PricingPage() {
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-muted">
-              <li className="flex items-center gap-3">
-                <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Complete A1 & A2 levels (80+ lessons)
-              </li>
-              <li className="flex items-center gap-3">
-                <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Every vocab table and pronunciation guide
-              </li>
-              <li className="flex items-center gap-3">
-                <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Interactive exercises with instant feedback
-              </li>
-              <li className="flex items-center gap-3">
-                <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-                  <path
-                    fillRule="evenodd"
-                    d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-                Prerendered and fast, no sign-in required
-              </li>
+              {INTRODUCTORY_FEATURES.map((f) => (
+                <CheckItem key={f}>{f}</CheckItem>
+              ))}
             </ul>
           </div>
 
@@ -118,7 +82,7 @@ export default function PricingPage() {
           <div>
             <h3 className="font-semibold text-foreground">Is it a one-time payment or a subscription?</h3>
             <p className="mt-1 text-sm text-muted">
-              Until 31 December 2026 (23:59 Bangkok time), or until the founder places are taken if that comes first, B1–C2
+              Until 31 December 2026 (11:59 a.m. ET), or until the founder places are taken if that comes first, B1–C2
               is a one-time payment for lifetime access, with no recurring charges. After that, new learners get yearly
               access: a subscription that renews automatically each year until you cancel. Cancel any time, and your
               access runs to the end of the year you&apos;ve paid for. Everyone who already has lifetime access keeps it.
@@ -277,60 +241,13 @@ function LifetimePlanCard() {
         </Suspense>
 
         <ul className="mt-8 space-y-3 text-sm text-muted">
-          <li className="flex items-center gap-3">
-            <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-            Full access to B1, B2, C1, and C2 levels (240+ lessons)
-          </li>
-          <li className="flex items-center gap-3">
-            <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-            All future written lessons and curriculum updates included
-          </li>
-          <li className="flex items-center gap-3">
-            <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-            <SharedSwitch
-              founder={<>One-time payment during the founding offer</>}
-              yearly={<>Renews yearly; cancel any time</>}
-              soon={<>A new yearly plan is coming soon</>}
-            />
-          </li>
-          <li className="flex items-center gap-3">
-            <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-            Daily review: a few minutes a day to keep the words you&apos;ve learned
-          </li>
-          <li className="flex items-center gap-3">
-            <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor">
-              <path
-                fillRule="evenodd"
-                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
-                clipRule="evenodd"
-              />
-            </svg>
-            Try all A1 & A2 lessons free before unlocking
-          </li>
+          <li className="font-semibold text-foreground">{PAID_LEAD_IN}</li>
+          {PAID_FEATURES.map((f) => (
+            <CheckItem key={f}>{f}</CheckItem>
+          ))}
+          <CheckItem>
+            <SharedSwitch founder={<>{PAID_LAST_FEATURE.founder}</>} yearly={<>{PAID_LAST_FEATURE.yearly}</>} soon={<>{PAID_LAST_FEATURE.soon}</>} />
+          </CheckItem>
         </ul>
       </div>
 
@@ -341,6 +258,22 @@ function LifetimePlanCard() {
         </Suspense>
       </div>
     </section>
+  );
+}
+
+/** One bullet on a pricing card, with its check mark (the wording is in lib/plan-features.ts). */
+function CheckItem({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex items-center gap-3">
+      <svg className="h-4 w-4 shrink-0 text-accent" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path
+          fillRule="evenodd"
+          d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+          clipRule="evenodd"
+        />
+      </svg>
+      <span>{children}</span>
+    </li>
   );
 }
 

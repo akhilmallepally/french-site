@@ -2420,6 +2420,29 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Reading texts B2 to C2, texts 6 to 10 (Prompt 95)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium. All names, places and organizations are invented (Aubrelle, Castelbrune, Montclarey, Pontivard, Merlanges, Sarzières, the hamlet of la Pézière, the refuge du Grand Pierrier, the résidence du Moulin); confirm none is a real place or business. The texts are bundled in docs/review/reading-b2-c2-6-10.txt.
+
+- **B2:** *Le levain, nouvel ami des cuisines* · *Faut-il répondre aux messages le soir ?* · *Une proposition pour la cour* · *Apprendre à nager à l'âge adulte* · *La dernière rangée*
+- **C1:** *Le grand retour des conserves maison* · *Faut-il tout photographier ?* · *Lettre au sujet du cerisier* · *Une saison au refuge* · *Les martinets de la rue Haute*
+- **C2:** *Le retour de l'amertume* · *Faut-il tout mesurer ?* · *Lettre à une jeune collègue* · *Entretien avec un verbicruciste* · *La dernière veillée*
+
+Points to confirm (riskiest first; all hedged in the text, no figures):
+- *Le retour de l'amertume* (C2), said by an invented researcher: "Dans la nature, l'amertume signale souvent une substance qu'il vaut mieux éviter. Il n'est pas étonnant que le petit enfant la rejette spontanément." and "chacun […] perçoit l'amertume avec une intensité qui lui est propre". Confirm both are fair as general statements.
+- *Le grand retour des conserves maison* (C1): "Une conserve de légumes mal faite, en revanche, peut rendre malade." It gives no method or advice; confirm it doesn't read as food-safety guidance.
+- *Faut-il tout mesurer ?* (C2): "Lorsqu'un médecin demande à un patient de surveiller un paramètre précis, pendant une durée limitée et pour une raison claire, personne ne songe à s'en offusquer". Confirm it doesn't read as health advice.
+- *Les martinets de la rue Haute* (C1): swifts arrive "à la fin d'avril" and leave "au début du mois d'août"; "les martinets reviennent d'une année sur l'autre au même nid, et qu'un couple qui ne le retrouve pas peut errer longtemps avant de s'installer ailleurs" (given as something the character read); the young "se laissèrent d'abord tomber comme des pierres, puis leurs ailes s'ouvrirent". Confirm the natural history.
+- *Lettre au sujet du cerisier* (C1): pruning a cherry tree "se fait de préférence après la cueillette". Confirm.
+- *Une saison au refuge* (C1): "presque tout ce que nous consommons est monté par hélicoptère en début de saison, puis à dos d'homme". Confirm it's a fair description of a mountain hut.
+- *Le levain, nouvel ami des cuisines* (B2): "Les boulangers l'utilisaient bien avant que cette levure existe" and a sourdough loaf "reste bon quatre ou cinq jours". Confirm.
+- *Une proposition pour la cour* (B2): the residents' committee ("le conseil syndical"), "l'assemblée générale" and the closing formula "je vous prie d'agréer, Mesdames et Messieurs, l'expression de mes salutations distinguées". Confirm the copropriété vocabulary is used correctly and nothing reads as legal information.
+- *La dernière rangée* (B2): the custom of the last row ("celui qui coupe la toute dernière grappe doit la porter jusqu'à la maison, où on l'accroche au-dessus de la porte") is invented for the village of Montclarey; confirm it reads as a local custom, not as a national one.
+- *La dernière veillée* (C2): *sussent* (imparfait du subjonctif, recognition only, glossed; no question asks for it). Confirm the passé simple narrative and the frame in the present read naturally.
+- *Entretien avec un verbicruciste* (C2): the three crossword clues are our own: « Elle file sans jamais partir » (araignée), « Passe son temps à se faire mousser » (savon), « Fait la queue sans jamais s'impatienter » (comète). Confirm they work in French and aren't well-known published clues.
+- **Glossary entries with a new meaning** (the course teaches the other one): *couper* "to switch off" (B2; A2 teaches "to cut"), *une bûche* "a log" (C2; A2 teaches the Yule log).
+- **Phone numbers:** *Une proposition pour la cour* (06 39 98 41 27) and *Lettre au sujet du cerisier* (05 36 49 27 83), both in Arcep's fiction ranges.
+
 ## Reading texts A1 to B1, texts 6 to 10 (Prompt 94)
 
 The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium. All names, places and organizations are invented; the texts are bundled in docs/review/reading-a1-b1-6-10.txt.

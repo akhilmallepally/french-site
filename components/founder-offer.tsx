@@ -3,7 +3,7 @@
 // the deadline on an open page, without a reload, to the yearly plan (Prompt 80) or, when it can't be
 // sold here, to "New plan coming soon".
 // - The server renders them for a time it knows (the request's, or when the shared price was read)
-//   and in the deadline's own zone (Bangkok); the first browser render uses the same props, so there
+//   with the deadline in US Eastern time ("Ends 31 Dec, 11:59 a.m. ET"); the first browser render uses the same props, so there
 //   is no hydration mismatch. After mounting, the browser's clock and time zone take over, and the
 //   countdown is updated each minute (and exactly at the deadline).
 // - Screen readers get one static sentence with the date; the ticking text is hidden from them, so
@@ -19,8 +19,9 @@ import { autoRenewLine, PriceRow, YearlyRow } from "@/components/price-offer";
 import { FOUNDER_ENDS_AT } from "@/lib/founder-constants";
 import {
   beforeDeadline,
-  DEADLINE_ZONE,
   deadlineDate,
+  deadlineTimeET,
+  defaultEndsLabel,
   endsLabel,
   formatPrice,
   offerPhase,
@@ -31,14 +32,15 @@ import {
 
 type Decided = Exclude<PriceOffer, { state: "unavailable" }>;
 
-/** The deadline's zone first (as the server rendered), then the visitor's own. */
-function useVisitorZone(): string {
-  const [zone, setZone] = useState(DEADLINE_ZONE);
+/** Null first (the server's render: US Eastern time), then the visitor's own zone. */
+function useVisitorZone(): string | null {
+  const [zone, setZone] = useState<string | null>(null);
   useEffect(() => {
     try {
-      setZone(Intl.DateTimeFormat().resolvedOptions().timeZone || DEADLINE_ZONE);
+      const visitor = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (visitor) setZone(visitor);
     } catch {
-      // Keep Bangkok time.
+      // Keep US Eastern time.
     }
   }, []);
   return zone;
@@ -80,7 +82,7 @@ export function OfferSwitch({
   return <>{unavailable ?? (beforeDeadline(FOUNDER_ENDS_AT, now) ? founder : soon)}</>;
 }
 
-/** The countdown lines: "Founding offer ends in 12 days 4 hours" and "Ends 31 Dec, 23:59 Bangkok time". */
+/** The countdown lines: "Founding offer ends in 12 days 4 hours" and "Ends 31 Dec, 11:59 a.m. ET" (then the visitor's own time). */
 export function Countdown({
   founderEndsAt,
   nowMs,
@@ -98,12 +100,12 @@ export function Countdown({
   if (!left) return null;
   return (
     <div className={`mt-3 text-sm ${centered ? "text-center" : ""}`} data-testid="founder-countdown" data-switches-to={switchesTo}>
-      <p className="sr-only">The founding offer ends on {deadlineDate(founderEndsAt)} at 23:59 Bangkok time.</p>
+      <p className="sr-only">The founding offer ends on {deadlineDate(founderEndsAt)} at {deadlineTimeET(founderEndsAt)}.</p>
       <p aria-hidden="true" className="font-medium text-accent">
         Founding offer ends in <span data-testid="founder-time-left">{left}</span>
       </p>
       <p aria-hidden="true" className="mt-0.5 text-xs text-muted">
-        {endsLabel(founderEndsAt, zone)}
+        {zone ? endsLabel(founderEndsAt, zone) : defaultEndsLabel(founderEndsAt)}
       </p>
     </div>
   );

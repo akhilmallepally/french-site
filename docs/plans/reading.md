@@ -242,3 +242,10 @@ In audit:content (they warn, for a person to judge):
 - **Access:** unchanged rule: the first texts by order are free (A1 1–4, A2 1–4, B1 1–2, B2 1–2) and every other text is premium, so texts 6 to 10 are premium.
 - **Phone numbers:** a reading text may only use a French phone number from the ranges France's regulator keeps for fiction: Arcep decision 2018-0881 as modified (national numbering plan, version of 1 January 2026), "Numéros pour oeuvres audiovisuelles", the numbers starting 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49 and 06 39 98 (then 4 digits), which Arcep never assigns. validate:content finds French numbers (0X XX XX XX XX with spaces, dots, hyphens or none, and +33 or 0033 forms) in the title, description, text, questions, evidence and glossary, and rejects any other number. Four texts were changed to fit (ids unchanged): *La fête de la rue des Lilas*, *Les cours de cuisine de Margot*, *Peux-tu garder Pacha ?* and *Travaux dans l'immeuble*, plus the two test fixtures.
 - **The texts:** docs/reading-writing-log.md, "Texts 6 to 10".
+
+## 12. Texts 6 to 10 for B2, C1 and C2 (Prompt 95)
+
+- **Counts:** `TEXTS_PER_LEVEL` is 10 at every level; `EXPECTED_READING_TOTALS` is 60 texts and 360 questions, and every level is complete.
+- **Access:** unchanged: A1 1–4, A2 1–4, B1 1–2 and B2 1–2 are free, everything else is premium (so every text 6 to 10, and all of C1 and C2).
+- **Pricing card:** "All 60 reading texts" and "220+ lessons from B1 to C2" are checked by validate:content against the real counts (lib/plan-features.ts).
+- **The texts:** docs/reading-writing-log.md, "Texts 6 to 10: B2, C1 and C2".

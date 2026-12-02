@@ -27,10 +27,11 @@ export const TARGET_WORDS: Record<Level, number> = { A1: 150, A2: 250, B1: 400, 
 export const WORD_TOLERANCE = 0.15;
 
 /**
- * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1), and how many of
- * them (the first by order) are free. Every text after the free ones is premium, so texts 6 to 10 are.
+ * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1, Prompt 95 for B2,
+ * C1 and C2), and how many of them (the first by order) are free. Every text after the free ones is
+ * premium, so texts 6 to 10 are.
  */
-export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 10, A2: 10, B1: 10, B2: 5, C1: 5, C2: 5 };
+export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 10, A2: 10, B1: 10, B2: 10, C1: 10, C2: 10 };
 export const FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
 const MAX_TEXTS_PER_LEVEL = Math.max(...Object.values(TEXTS_PER_LEVEL));
 

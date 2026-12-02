@@ -52,7 +52,6 @@ export function PaywallPanel({ offer, nowMs }: PaywallPanelProps) {
       </div>
 
       <p className="mt-4 text-xs text-muted">
-        Try all A1 & A2 lessons free before unlocking ·{" "}
         <Link href="/pricing" className="underline underline-offset-2 hover:text-accent">
           Pricing details
         </Link>{" "}

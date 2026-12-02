@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { checkSyllabusOrder, validateContent } from "./validate-content.ts";
+import { checkPlanClaims } from "../lib/plan-features.ts";
 
 const fixture = path.join(process.cwd(), "scripts", "fixtures", "planned-ids");
 const { errors, warnings } = validateContent(path.join(fixture, "lessons"), path.join(fixture, "syllabus.md"));
@@ -53,4 +54,15 @@ assert.deepEqual(checkSyllabusOrder(path.join(process.cwd(), "scripts", "fixture
 ]);
 assert.deepEqual(checkSyllabusOrder(path.join(process.cwd(), "docs", "syllabus.md"), ["b2"]), []);
 
-console.log("Validator tests passed: planned ids allowed in related/LessonLink, rejected in prerequisites; B2 exercise types checked; C2 writing tasks and source-text sections checked; B2 syllabus order consistent.");
+// The pricing card's numbers (Prompt 95): "220+" at or below the B1–C2 lessons, "60" exactly the reading texts.
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 60 }), []);
+assert.deepEqual(checkPlanClaims({ paidLessons: 220, readingTexts: 60 }), [], "220+ holds with exactly 220");
+assert.deepEqual(checkPlanClaims({ paidLessons: 219, readingTexts: 60 }), [
+  'pricing card says "220+ lessons from B1 to C2", but B1 to C2 has 219 lessons (lib/plan-features.ts)',
+]);
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 59 }), [
+  'pricing card says "All 60 reading texts", but the site has 59 (lib/plan-features.ts)',
+]);
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 61 }).length, 1);
+
+console.log("Validator tests passed: pricing card numbers checked; planned ids allowed in related/LessonLink, rejected in prerequisites; B2 exercise types checked; C2 writing tasks and source-text sections checked; B2 syllabus order consistent.");

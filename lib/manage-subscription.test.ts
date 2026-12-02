@@ -159,7 +159,7 @@ describe("the pages", () => {
   test("pricing: the description and FAQ cover both phases; the refund FAQ matches the policy", () => {
     const p = page("app", "pricing", "page.tsx");
     assert.ok(p.includes("a one-time payment for lifetime access during the founding offer (until 31 December 2026), then yearly access"));
-    assert.ok(p.includes("Until 31 December 2026 (23:59 Bangkok time), or until the founder places are taken if that comes first"));
+    assert.ok(p.includes("Until 31 December 2026 (11:59 a.m. ET), or until the founder places are taken if that comes first"));
     assert.ok(p.includes("After that, new learners get yearly access"));
     assert.ok(p.includes("lifetime purchases and yearly subscription payments for B1–C2 are final once unlocked"));
     assert.ok(p.includes("A refund ends access at once. Cancelling a subscription isn't a refund"));

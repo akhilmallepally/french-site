@@ -46,7 +46,7 @@ export default function TermsPage() {
           </p>
           <p>
             Lifetime access is sold during the founding offer only. The founding offer ends on 31 December 2026 at
-            23:59 Bangkok time (16:59 UTC), or earlier once all founder places are taken, whichever comes first. The
+            11:59 a.m. ET (16:59 UTC), or earlier once all founder places are taken, whichever comes first. The
             deadline is the same for everyone and is not extended for individual learners. Everyone who has bought
             lifetime access keeps it under these terms after the founding offer ends.
           </p>

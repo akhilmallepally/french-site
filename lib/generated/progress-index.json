@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 45,
-    "questions": 270
+    "readings": 60,
+    "questions": 360
   },
   "lessons": {
     "a1-greetings": {
@@ -7426,6 +7426,76 @@
       ],
       "kind": "reading"
     },
+    "reading-b2-le-levain-nouvel-ami-des-cuisines": {
+      "slug": "le-levain-nouvel-ami-des-cuisines",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex001",
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex002",
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex003",
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex004",
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex005",
+        "reading-b2-le-levain-nouvel-ami-des-cuisines-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-faut-il-repondre-aux-messages-le-soir": {
+      "slug": "faut-il-repondre-aux-messages-le-soir",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex001",
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex002",
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex003",
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex004",
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex005",
+        "reading-b2-faut-il-repondre-aux-messages-le-soir-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-une-proposition-pour-la-cour": {
+      "slug": "une-proposition-pour-la-cour",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-une-proposition-pour-la-cour-ex001",
+        "reading-b2-une-proposition-pour-la-cour-ex002",
+        "reading-b2-une-proposition-pour-la-cour-ex003",
+        "reading-b2-une-proposition-pour-la-cour-ex004",
+        "reading-b2-une-proposition-pour-la-cour-ex005",
+        "reading-b2-une-proposition-pour-la-cour-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-apprendre-a-nager-a-l-age-adulte": {
+      "slug": "apprendre-a-nager-a-l-age-adulte",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex001",
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex002",
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex003",
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex004",
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex005",
+        "reading-b2-apprendre-a-nager-a-l-age-adulte-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-la-derniere-rangee": {
+      "slug": "la-derniere-rangee",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-la-derniere-rangee-ex001",
+        "reading-b2-la-derniere-rangee-ex002",
+        "reading-b2-la-derniere-rangee-ex003",
+        "reading-b2-la-derniere-rangee-ex004",
+        "reading-b2-la-derniere-rangee-ex005",
+        "reading-b2-la-derniere-rangee-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-c1-la-sieste-au-bureau": {
       "slug": "la-sieste-au-bureau",
       "level": "C1",
@@ -7496,6 +7566,76 @@
       ],
       "kind": "reading"
     },
+    "reading-c1-le-grand-retour-des-conserves-maison": {
+      "slug": "le-grand-retour-des-conserves-maison",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-le-grand-retour-des-conserves-maison-ex001",
+        "reading-c1-le-grand-retour-des-conserves-maison-ex002",
+        "reading-c1-le-grand-retour-des-conserves-maison-ex003",
+        "reading-c1-le-grand-retour-des-conserves-maison-ex004",
+        "reading-c1-le-grand-retour-des-conserves-maison-ex005",
+        "reading-c1-le-grand-retour-des-conserves-maison-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-faut-il-tout-photographier": {
+      "slug": "faut-il-tout-photographier",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-faut-il-tout-photographier-ex001",
+        "reading-c1-faut-il-tout-photographier-ex002",
+        "reading-c1-faut-il-tout-photographier-ex003",
+        "reading-c1-faut-il-tout-photographier-ex004",
+        "reading-c1-faut-il-tout-photographier-ex005",
+        "reading-c1-faut-il-tout-photographier-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-lettre-au-sujet-du-cerisier": {
+      "slug": "lettre-au-sujet-du-cerisier",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-lettre-au-sujet-du-cerisier-ex001",
+        "reading-c1-lettre-au-sujet-du-cerisier-ex002",
+        "reading-c1-lettre-au-sujet-du-cerisier-ex003",
+        "reading-c1-lettre-au-sujet-du-cerisier-ex004",
+        "reading-c1-lettre-au-sujet-du-cerisier-ex005",
+        "reading-c1-lettre-au-sujet-du-cerisier-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-une-saison-au-refuge": {
+      "slug": "une-saison-au-refuge",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-une-saison-au-refuge-ex001",
+        "reading-c1-une-saison-au-refuge-ex002",
+        "reading-c1-une-saison-au-refuge-ex003",
+        "reading-c1-une-saison-au-refuge-ex004",
+        "reading-c1-une-saison-au-refuge-ex005",
+        "reading-c1-une-saison-au-refuge-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-les-martinets-de-la-rue-haute": {
+      "slug": "les-martinets-de-la-rue-haute",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-les-martinets-de-la-rue-haute-ex001",
+        "reading-c1-les-martinets-de-la-rue-haute-ex002",
+        "reading-c1-les-martinets-de-la-rue-haute-ex003",
+        "reading-c1-les-martinets-de-la-rue-haute-ex004",
+        "reading-c1-les-martinets-de-la-rue-haute-ex005",
+        "reading-c1-les-martinets-de-la-rue-haute-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot": {
       "slug": "la-carte-papier-n-a-pas-dit-son-dernier-mot",
       "level": "C2",
@@ -7563,6 +7703,76 @@
         "reading-c2-la-sixieme-marche-ex004",
         "reading-c2-la-sixieme-marche-ex005",
         "reading-c2-la-sixieme-marche-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-le-retour-de-l-amertume": {
+      "slug": "le-retour-de-l-amertume",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-le-retour-de-l-amertume-ex001",
+        "reading-c2-le-retour-de-l-amertume-ex002",
+        "reading-c2-le-retour-de-l-amertume-ex003",
+        "reading-c2-le-retour-de-l-amertume-ex004",
+        "reading-c2-le-retour-de-l-amertume-ex005",
+        "reading-c2-le-retour-de-l-amertume-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-faut-il-tout-mesurer": {
+      "slug": "faut-il-tout-mesurer",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-faut-il-tout-mesurer-ex001",
+        "reading-c2-faut-il-tout-mesurer-ex002",
+        "reading-c2-faut-il-tout-mesurer-ex003",
+        "reading-c2-faut-il-tout-mesurer-ex004",
+        "reading-c2-faut-il-tout-mesurer-ex005",
+        "reading-c2-faut-il-tout-mesurer-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-lettre-a-une-jeune-collegue": {
+      "slug": "lettre-a-une-jeune-collegue",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-lettre-a-une-jeune-collegue-ex001",
+        "reading-c2-lettre-a-une-jeune-collegue-ex002",
+        "reading-c2-lettre-a-une-jeune-collegue-ex003",
+        "reading-c2-lettre-a-une-jeune-collegue-ex004",
+        "reading-c2-lettre-a-une-jeune-collegue-ex005",
+        "reading-c2-lettre-a-une-jeune-collegue-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-entretien-avec-un-verbicruciste": {
+      "slug": "entretien-avec-un-verbicruciste",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-entretien-avec-un-verbicruciste-ex001",
+        "reading-c2-entretien-avec-un-verbicruciste-ex002",
+        "reading-c2-entretien-avec-un-verbicruciste-ex003",
+        "reading-c2-entretien-avec-un-verbicruciste-ex004",
+        "reading-c2-entretien-avec-un-verbicruciste-ex005",
+        "reading-c2-entretien-avec-un-verbicruciste-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-la-derniere-veillee": {
+      "slug": "la-derniere-veillee",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-la-derniere-veillee-ex001",
+        "reading-c2-la-derniere-veillee-ex002",
+        "reading-c2-la-derniere-veillee-ex003",
+        "reading-c2-la-derniere-veillee-ex004",
+        "reading-c2-la-derniere-veillee-ex005",
+        "reading-c2-la-derniere-veillee-ex006"
       ],
       "kind": "reading"
     }

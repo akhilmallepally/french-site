@@ -6,6 +6,8 @@ import {
   PRICING_UNAVAILABLE_MESSAGE,
   beforeDeadline,
   deadlineDate,
+  deadlineTimeET,
+  defaultEndsLabel,
   endsLabel,
   formatPrice,
   getPriceOffer,
@@ -16,7 +18,7 @@ import {
   type PricingInput,
 } from "./pricing-offer.ts";
 
-/** The real deadline (migration 0009): 31 Dec 2026, 23:59 in Bangkok. */
+/** The real deadline (migration 0009): 31 Dec 2026, 23:59 in Bangkok, shown as 11:59 a.m. ET. */
 const ENDS = "2026-12-31T16:59:00.000Z";
 const ENDS_MS = Date.parse(ENDS);
 const BEFORE = Date.parse("2026-12-19T12:59:00Z"); // 12 days 4 hours before
@@ -143,5 +145,12 @@ describe("the countdown", () => {
     assert.equal(endsLabel(ENDS, "UTC"), "Ends 31 Dec, 16:59 UTC");
     assert.equal(zoneCity("America/Argentina/Buenos_Aires"), "Buenos Aires");
     assert.equal(deadlineDate(ENDS), "31 December 2026");
+  });
+
+  test("the default wording, before the browser knows the zone: US Eastern time (Prompt 95)", () => {
+    assert.equal(defaultEndsLabel(ENDS), "Ends 31 Dec, 11:59 a.m. ET");
+    assert.equal(deadlineTimeET(ENDS), "11:59 a.m. ET");
+    assert.equal(deadlineTimeET("2026-12-31T23:30:00Z"), "6:30 p.m. ET");
+    assert.equal(defaultEndsLabel("2026-07-01T03:15:00Z"), "Ends 30 Jun, 11:15 p.m. ET", "summer time is still ET");
   });
 });

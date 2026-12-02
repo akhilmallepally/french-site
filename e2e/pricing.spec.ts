@@ -58,7 +58,7 @@ test.describe("founding offer", () => {
     await page.goto("/pricing");
     await expect(page.getByTestId("founder-time-left").first()).toHaveText("12 days 4 hours");
     await expect(page.getByText("Ends 31 Dec, 17:59 Paris time").first()).toBeVisible();
-    await expect(page.locator("p.sr-only", { hasText: "The founding offer ends on 31 December 2026 at 23:59 Bangkok time." }).first()).toHaveCount(1);
+    await expect(page.locator("p.sr-only", { hasText: "The founding offer ends on 31 December 2026 at 11:59 a.m. ET." }).first()).toHaveCount(1);
     await expect(page.locator("[aria-live]").filter({ hasText: /ends in/ })).toHaveCount(0);
     expect(errors).toEqual([]);
     await context.close();
