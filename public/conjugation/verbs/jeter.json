@@ -1,0 +1,18 @@
+{
+  "slug": "jeter", "inf": "jeter", "en": "to throw (away)", "rank": 94, "free": false, "pronominal": false, "aux": "avoir", "pp": "jeté",
+  "tenses": {
+    "present": ["je jette","tu jettes","il jette","nous jetons","vous jetez","ils jettent"],
+    "imperatif": ["jette","jetons","jetez"],
+    "passe-compose": ["j'ai jeté","tu as jeté","il a jeté","nous avons jeté","vous avez jeté","ils ont jeté"],
+    "imparfait": ["je jetais","tu jetais","il jetait","nous jetions","vous jetiez","ils jetaient"],
+    "futur-proche": ["je vais jeter","tu vas jeter","il va jeter","nous allons jeter","vous allez jeter","ils vont jeter"],
+    "passe-recent": ["je viens de jeter","tu viens de jeter","il vient de jeter","nous venons de jeter","vous venez de jeter","ils viennent de jeter"],
+    "futur-simple": ["je jetterai","tu jetteras","il jettera","nous jetterons","vous jetterez","ils jetteront"],
+    "conditionnel-present": ["je jetterais","tu jetterais","il jetterait","nous jetterions","vous jetteriez","ils jetteraient"],
+    "plus-que-parfait": ["j'avais jeté","tu avais jeté","il avait jeté","nous avions jeté","vous aviez jeté","ils avaient jeté"],
+    "subjonctif-present": ["que je jette","que tu jettes","qu'il jette","que nous jetions","que vous jetiez","qu'ils jettent"],
+    "futur-anterieur": ["j'aurai jeté","tu auras jeté","il aura jeté","nous aurons jeté","vous aurez jeté","ils auront jeté"],
+    "conditionnel-passe": ["j'aurais jeté","tu aurais jeté","il aurait jeté","nous aurions jeté","vous auriez jeté","ils auraient jeté"],
+    "subjonctif-passe": ["que j'aie jeté","que tu aies jeté","qu'il ait jeté","que nous ayons jeté","que vous ayez jeté","qu'ils aient jeté"]
+  }
+}

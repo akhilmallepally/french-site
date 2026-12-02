@@ -1,0 +1,18 @@
+{
+  "slug": "descendre", "inf": "descendre", "en": "to go down, to get off", "rank": 65, "free": false, "pronominal": false, "aux": "être", "auxAlso": "avoir", "pp": "descendu",
+  "tenses": {
+    "present": ["je descends","tu descends","il descend","nous descendons","vous descendez","ils descendent"],
+    "imperatif": ["descends","descendons","descendez"],
+    "passe-compose": [["je suis descendu","j'ai descendu"],["tu es descendu","tu as descendu"],["il est descendu","il a descendu"],["nous sommes descendus","nous avons descendu"],["vous êtes descendus","vous avez descendu"],["ils sont descendus","ils ont descendu"]],
+    "imparfait": ["je descendais","tu descendais","il descendait","nous descendions","vous descendiez","ils descendaient"],
+    "futur-proche": ["je vais descendre","tu vas descendre","il va descendre","nous allons descendre","vous allez descendre","ils vont descendre"],
+    "passe-recent": ["je viens de descendre","tu viens de descendre","il vient de descendre","nous venons de descendre","vous venez de descendre","ils viennent de descendre"],
+    "futur-simple": ["je descendrai","tu descendras","il descendra","nous descendrons","vous descendrez","ils descendront"],
+    "conditionnel-present": ["je descendrais","tu descendrais","il descendrait","nous descendrions","vous descendriez","ils descendraient"],
+    "plus-que-parfait": [["j'étais descendu","j'avais descendu"],["tu étais descendu","tu avais descendu"],["il était descendu","il avait descendu"],["nous étions descendus","nous avions descendu"],["vous étiez descendus","vous aviez descendu"],["ils étaient descendus","ils avaient descendu"]],
+    "subjonctif-present": ["que je descende","que tu descendes","qu'il descende","que nous descendions","que vous descendiez","qu'ils descendent"],
+    "futur-anterieur": [["je serai descendu","j'aurai descendu"],["tu seras descendu","tu auras descendu"],["il sera descendu","il aura descendu"],["nous serons descendus","nous aurons descendu"],["vous serez descendus","vous aurez descendu"],["ils seront descendus","ils auront descendu"]],
+    "conditionnel-passe": [["je serais descendu","j'aurais descendu"],["tu serais descendu","tu aurais descendu"],["il serait descendu","il aurait descendu"],["nous serions descendus","nous aurions descendu"],["vous seriez descendus","vous auriez descendu"],["ils seraient descendus","ils auraient descendu"]],
+    "subjonctif-passe": [["que je sois descendu","que j'aie descendu"],["que tu sois descendu","que tu aies descendu"],["qu'il soit descendu","qu'il ait descendu"],["que nous soyons descendus","que nous ayons descendu"],["que vous soyez descendus","que vous ayez descendu"],["qu'ils soient descendus","qu'ils aient descendu"]]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "oublier", "inf": "oublier", "en": "to forget", "rank": 67, "free": false, "pronominal": false, "aux": "avoir", "pp": "oublié",
+  "tenses": {
+    "present": ["j'oublie","tu oublies","il oublie","nous oublions","vous oubliez","ils oublient"],
+    "imperatif": ["oublie","oublions","oubliez"],
+    "passe-compose": ["j'ai oublié","tu as oublié","il a oublié","nous avons oublié","vous avez oublié","ils ont oublié"],
+    "imparfait": ["j'oubliais","tu oubliais","il oubliait","nous oubliions","vous oubliiez","ils oubliaient"],
+    "futur-proche": ["je vais oublier","tu vas oublier","il va oublier","nous allons oublier","vous allez oublier","ils vont oublier"],
+    "passe-recent": ["je viens d'oublier","tu viens d'oublier","il vient d'oublier","nous venons d'oublier","vous venez d'oublier","ils viennent d'oublier"],
+    "futur-simple": ["j'oublierai","tu oublieras","il oubliera","nous oublierons","vous oublierez","ils oublieront"],
+    "conditionnel-present": ["j'oublierais","tu oublierais","il oublierait","nous oublierions","vous oublieriez","ils oublieraient"],
+    "plus-que-parfait": ["j'avais oublié","tu avais oublié","il avait oublié","nous avions oublié","vous aviez oublié","ils avaient oublié"],
+    "subjonctif-present": ["que j'oublie","que tu oublies","qu'il oublie","que nous oubliions","que vous oubliiez","qu'ils oublient"],
+    "futur-anterieur": ["j'aurai oublié","tu auras oublié","il aura oublié","nous aurons oublié","vous aurez oublié","ils auront oublié"],
+    "conditionnel-passe": ["j'aurais oublié","tu aurais oublié","il aurait oublié","nous aurions oublié","vous auriez oublié","ils auraient oublié"],
+    "subjonctif-passe": ["que j'aie oublié","que tu aies oublié","qu'il ait oublié","que nous ayons oublié","que vous ayez oublié","qu'ils aient oublié"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "tomber", "inf": "tomber", "en": "to fall", "rank": 44, "free": false, "pronominal": false, "aux": "être", "pp": "tombé",
+  "tenses": {
+    "present": ["je tombe","tu tombes","il tombe","nous tombons","vous tombez","ils tombent"],
+    "imperatif": ["tombe","tombons","tombez"],
+    "passe-compose": ["je suis tombé","tu es tombé","il est tombé","nous sommes tombés","vous êtes tombés","ils sont tombés"],
+    "imparfait": ["je tombais","tu tombais","il tombait","nous tombions","vous tombiez","ils tombaient"],
+    "futur-proche": ["je vais tomber","tu vas tomber","il va tomber","nous allons tomber","vous allez tomber","ils vont tomber"],
+    "passe-recent": ["je viens de tomber","tu viens de tomber","il vient de tomber","nous venons de tomber","vous venez de tomber","ils viennent de tomber"],
+    "futur-simple": ["je tomberai","tu tomberas","il tombera","nous tomberons","vous tomberez","ils tomberont"],
+    "conditionnel-present": ["je tomberais","tu tomberais","il tomberait","nous tomberions","vous tomberiez","ils tomberaient"],
+    "plus-que-parfait": ["j'étais tombé","tu étais tombé","il était tombé","nous étions tombés","vous étiez tombés","ils étaient tombés"],
+    "subjonctif-present": ["que je tombe","que tu tombes","qu'il tombe","que nous tombions","que vous tombiez","qu'ils tombent"],
+    "futur-anterieur": ["je serai tombé","tu seras tombé","il sera tombé","nous serons tombés","vous serez tombés","ils seront tombés"],
+    "conditionnel-passe": ["je serais tombé","tu serais tombé","il serait tombé","nous serions tombés","vous seriez tombés","ils seraient tombés"],
+    "subjonctif-passe": ["que je sois tombé","que tu sois tombé","qu'il soit tombé","que nous soyons tombés","que vous soyez tombés","qu'ils soient tombés"]
+  }
+}

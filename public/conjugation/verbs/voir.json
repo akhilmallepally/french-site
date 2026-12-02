@@ -1,0 +1,18 @@
+{
+  "slug": "voir", "inf": "voir", "en": "to see", "rank": 7, "free": true, "pronominal": false, "aux": "avoir", "pp": "vu",
+  "tenses": {
+    "present": ["je vois","tu vois","il voit","nous voyons","vous voyez","ils voient"],
+    "imperatif": ["vois","voyons","voyez"],
+    "passe-compose": ["j'ai vu","tu as vu","il a vu","nous avons vu","vous avez vu","ils ont vu"],
+    "imparfait": ["je voyais","tu voyais","il voyait","nous voyions","vous voyiez","ils voyaient"],
+    "futur-proche": ["je vais voir","tu vas voir","il va voir","nous allons voir","vous allez voir","ils vont voir"],
+    "passe-recent": ["je viens de voir","tu viens de voir","il vient de voir","nous venons de voir","vous venez de voir","ils viennent de voir"],
+    "futur-simple": ["je verrai","tu verras","il verra","nous verrons","vous verrez","ils verront"],
+    "conditionnel-present": ["je verrais","tu verrais","il verrait","nous verrions","vous verriez","ils verraient"],
+    "plus-que-parfait": ["j'avais vu","tu avais vu","il avait vu","nous avions vu","vous aviez vu","ils avaient vu"],
+    "subjonctif-present": ["que je voie","que tu voies","qu'il voie","que nous voyions","que vous voyiez","qu'ils voient"],
+    "futur-anterieur": ["j'aurai vu","tu auras vu","il aura vu","nous aurons vu","vous aurez vu","ils auront vu"],
+    "conditionnel-passe": ["j'aurais vu","tu aurais vu","il aurait vu","nous aurions vu","vous auriez vu","ils auraient vu"],
+    "subjonctif-passe": ["que j'aie vu","que tu aies vu","qu'il ait vu","que nous ayons vu","que vous ayez vu","qu'ils aient vu"]
+  }
+}

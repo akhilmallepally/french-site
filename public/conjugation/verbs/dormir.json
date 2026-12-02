@@ -1,0 +1,18 @@
+{
+  "slug": "dormir", "inf": "dormir", "en": "to sleep", "rank": 71, "free": false, "pronominal": false, "aux": "avoir", "pp": "dormi",
+  "tenses": {
+    "present": ["je dors","tu dors","il dort","nous dormons","vous dormez","ils dorment"],
+    "imperatif": ["dors","dormons","dormez"],
+    "passe-compose": ["j'ai dormi","tu as dormi","il a dormi","nous avons dormi","vous avez dormi","ils ont dormi"],
+    "imparfait": ["je dormais","tu dormais","il dormait","nous dormions","vous dormiez","ils dormaient"],
+    "futur-proche": ["je vais dormir","tu vas dormir","il va dormir","nous allons dormir","vous allez dormir","ils vont dormir"],
+    "passe-recent": ["je viens de dormir","tu viens de dormir","il vient de dormir","nous venons de dormir","vous venez de dormir","ils viennent de dormir"],
+    "futur-simple": ["je dormirai","tu dormiras","il dormira","nous dormirons","vous dormirez","ils dormiront"],
+    "conditionnel-present": ["je dormirais","tu dormirais","il dormirait","nous dormirions","vous dormiriez","ils dormiraient"],
+    "plus-que-parfait": ["j'avais dormi","tu avais dormi","il avait dormi","nous avions dormi","vous aviez dormi","ils avaient dormi"],
+    "subjonctif-present": ["que je dorme","que tu dormes","qu'il dorme","que nous dormions","que vous dormiez","qu'ils dorment"],
+    "futur-anterieur": ["j'aurai dormi","tu auras dormi","il aura dormi","nous aurons dormi","vous aurez dormi","ils auront dormi"],
+    "conditionnel-passe": ["j'aurais dormi","tu aurais dormi","il aurait dormi","nous aurions dormi","vous auriez dormi","ils auraient dormi"],
+    "subjonctif-passe": ["que j'aie dormi","que tu aies dormi","qu'il ait dormi","que nous ayons dormi","que vous ayez dormi","qu'ils aient dormi"]
+  }
+}

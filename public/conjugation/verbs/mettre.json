@@ -1,0 +1,18 @@
+{
+  "slug": "mettre", "inf": "mettre", "en": "to put", "rank": 16, "free": true, "pronominal": false, "aux": "avoir", "pp": "mis",
+  "tenses": {
+    "present": ["je mets","tu mets","il met","nous mettons","vous mettez","ils mettent"],
+    "imperatif": ["mets","mettons","mettez"],
+    "passe-compose": ["j'ai mis","tu as mis","il a mis","nous avons mis","vous avez mis","ils ont mis"],
+    "imparfait": ["je mettais","tu mettais","il mettait","nous mettions","vous mettiez","ils mettaient"],
+    "futur-proche": ["je vais mettre","tu vas mettre","il va mettre","nous allons mettre","vous allez mettre","ils vont mettre"],
+    "passe-recent": ["je viens de mettre","tu viens de mettre","il vient de mettre","nous venons de mettre","vous venez de mettre","ils viennent de mettre"],
+    "futur-simple": ["je mettrai","tu mettras","il mettra","nous mettrons","vous mettrez","ils mettront"],
+    "conditionnel-present": ["je mettrais","tu mettrais","il mettrait","nous mettrions","vous mettriez","ils mettraient"],
+    "plus-que-parfait": ["j'avais mis","tu avais mis","il avait mis","nous avions mis","vous aviez mis","ils avaient mis"],
+    "subjonctif-present": ["que je mette","que tu mettes","qu'il mette","que nous mettions","que vous mettiez","qu'ils mettent"],
+    "futur-anterieur": ["j'aurai mis","tu auras mis","il aura mis","nous aurons mis","vous aurez mis","ils auront mis"],
+    "conditionnel-passe": ["j'aurais mis","tu aurais mis","il aurait mis","nous aurions mis","vous auriez mis","ils auraient mis"],
+    "subjonctif-passe": ["que j'aie mis","que tu aies mis","qu'il ait mis","que nous ayons mis","que vous ayez mis","qu'ils aient mis"]
+  }
+}

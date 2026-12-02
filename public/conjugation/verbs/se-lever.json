@@ -1,0 +1,18 @@
+{
+  "slug": "se-lever", "inf": "se lever", "en": "to get up", "rank": 86, "free": false, "pronominal": true, "aux": "être", "pp": "levé",
+  "tenses": {
+    "present": ["je me lève","tu te lèves","il se lève","nous nous levons","vous vous levez","ils se lèvent"],
+    "imperatif": ["lève-toi","levons-nous","levez-vous"],
+    "passe-compose": ["je me suis levé","tu t'es levé","il s'est levé","nous nous sommes levés","vous vous êtes levés","ils se sont levés"],
+    "imparfait": ["je me levais","tu te levais","il se levait","nous nous levions","vous vous leviez","ils se levaient"],
+    "futur-proche": ["je vais me lever","tu vas te lever","il va se lever","nous allons nous lever","vous allez vous lever","ils vont se lever"],
+    "passe-recent": ["je viens de me lever","tu viens de te lever","il vient de se lever","nous venons de nous lever","vous venez de vous lever","ils viennent de se lever"],
+    "futur-simple": ["je me lèverai","tu te lèveras","il se lèvera","nous nous lèverons","vous vous lèverez","ils se lèveront"],
+    "conditionnel-present": ["je me lèverais","tu te lèverais","il se lèverait","nous nous lèverions","vous vous lèveriez","ils se lèveraient"],
+    "plus-que-parfait": ["je m'étais levé","tu t'étais levé","il s'était levé","nous nous étions levés","vous vous étiez levés","ils s'étaient levés"],
+    "subjonctif-present": ["que je me lève","que tu te lèves","qu'il se lève","que nous nous levions","que vous vous leviez","qu'ils se lèvent"],
+    "futur-anterieur": ["je me serai levé","tu te seras levé","il se sera levé","nous nous serons levés","vous vous serez levés","ils se seront levés"],
+    "conditionnel-passe": ["je me serais levé","tu te serais levé","il se serait levé","nous nous serions levés","vous vous seriez levés","ils se seraient levés"],
+    "subjonctif-passe": ["que je me sois levé","que tu te sois levé","qu'il se soit levé","que nous nous soyons levés","que vous vous soyez levés","qu'ils se soient levés"]
+  }
+}

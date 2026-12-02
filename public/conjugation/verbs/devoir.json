@@ -1,0 +1,18 @@
+{
+  "slug": "devoir", "inf": "devoir", "en": "to have to, must; to owe", "rank": 11, "free": true, "pronominal": false, "aux": "avoir", "pp": "dû",
+  "tenses": {
+    "present": ["je dois","tu dois","il doit","nous devons","vous devez","ils doivent"],
+    "imperatif": ["dois","devons","devez"],
+    "passe-compose": ["j'ai dû","tu as dû","il a dû","nous avons dû","vous avez dû","ils ont dû"],
+    "imparfait": ["je devais","tu devais","il devait","nous devions","vous deviez","ils devaient"],
+    "futur-proche": ["je vais devoir","tu vas devoir","il va devoir","nous allons devoir","vous allez devoir","ils vont devoir"],
+    "passe-recent": ["je viens de devoir","tu viens de devoir","il vient de devoir","nous venons de devoir","vous venez de devoir","ils viennent de devoir"],
+    "futur-simple": ["je devrai","tu devras","il devra","nous devrons","vous devrez","ils devront"],
+    "conditionnel-present": ["je devrais","tu devrais","il devrait","nous devrions","vous devriez","ils devraient"],
+    "plus-que-parfait": ["j'avais dû","tu avais dû","il avait dû","nous avions dû","vous aviez dû","ils avaient dû"],
+    "subjonctif-present": ["que je doive","que tu doives","qu'il doive","que nous devions","que vous deviez","qu'ils doivent"],
+    "futur-anterieur": ["j'aurai dû","tu auras dû","il aura dû","nous aurons dû","vous aurez dû","ils auront dû"],
+    "conditionnel-passe": ["j'aurais dû","tu aurais dû","il aurait dû","nous aurions dû","vous auriez dû","ils auraient dû"],
+    "subjonctif-passe": ["que j'aie dû","que tu aies dû","qu'il ait dû","que nous ayons dû","que vous ayez dû","qu'ils aient dû"]
+  }
+}

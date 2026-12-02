@@ -1,0 +1,18 @@
+{
+  "slug": "rire", "inf": "rire", "en": "to laugh", "rank": 98, "free": false, "pronominal": false, "aux": "avoir", "pp": "ri",
+  "tenses": {
+    "present": ["je ris","tu ris","il rit","nous rions","vous riez","ils rient"],
+    "imperatif": ["ris","rions","riez"],
+    "passe-compose": ["j'ai ri","tu as ri","il a ri","nous avons ri","vous avez ri","ils ont ri"],
+    "imparfait": ["je riais","tu riais","il riait","nous riions","vous riiez","ils riaient"],
+    "futur-proche": ["je vais rire","tu vas rire","il va rire","nous allons rire","vous allez rire","ils vont rire"],
+    "passe-recent": ["je viens de rire","tu viens de rire","il vient de rire","nous venons de rire","vous venez de rire","ils viennent de rire"],
+    "futur-simple": ["je rirai","tu riras","il rira","nous rirons","vous rirez","ils riront"],
+    "conditionnel-present": ["je rirais","tu rirais","il rirait","nous ririons","vous ririez","ils riraient"],
+    "plus-que-parfait": ["j'avais ri","tu avais ri","il avait ri","nous avions ri","vous aviez ri","ils avaient ri"],
+    "subjonctif-present": ["que je rie","que tu ries","qu'il rie","que nous riions","que vous riiez","qu'ils rient"],
+    "futur-anterieur": ["j'aurai ri","tu auras ri","il aura ri","nous aurons ri","vous aurez ri","ils auront ri"],
+    "conditionnel-passe": ["j'aurais ri","tu aurais ri","il aurait ri","nous aurions ri","vous auriez ri","ils auraient ri"],
+    "subjonctif-passe": ["que j'aie ri","que tu aies ri","qu'il ait ri","que nous ayons ri","que vous ayez ri","qu'ils aient ri"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "choisir", "inf": "choisir", "en": "to choose", "rank": 82, "free": false, "pronominal": false, "aux": "avoir", "pp": "choisi",
+  "tenses": {
+    "present": ["je choisis","tu choisis","il choisit","nous choisissons","vous choisissez","ils choisissent"],
+    "imperatif": ["choisis","choisissons","choisissez"],
+    "passe-compose": ["j'ai choisi","tu as choisi","il a choisi","nous avons choisi","vous avez choisi","ils ont choisi"],
+    "imparfait": ["je choisissais","tu choisissais","il choisissait","nous choisissions","vous choisissiez","ils choisissaient"],
+    "futur-proche": ["je vais choisir","tu vas choisir","il va choisir","nous allons choisir","vous allez choisir","ils vont choisir"],
+    "passe-recent": ["je viens de choisir","tu viens de choisir","il vient de choisir","nous venons de choisir","vous venez de choisir","ils viennent de choisir"],
+    "futur-simple": ["je choisirai","tu choisiras","il choisira","nous choisirons","vous choisirez","ils choisiront"],
+    "conditionnel-present": ["je choisirais","tu choisirais","il choisirait","nous choisirions","vous choisiriez","ils choisiraient"],
+    "plus-que-parfait": ["j'avais choisi","tu avais choisi","il avait choisi","nous avions choisi","vous aviez choisi","ils avaient choisi"],
+    "subjonctif-present": ["que je choisisse","que tu choisisses","qu'il choisisse","que nous choisissions","que vous choisissiez","qu'ils choisissent"],
+    "futur-anterieur": ["j'aurai choisi","tu auras choisi","il aura choisi","nous aurons choisi","vous aurez choisi","ils auront choisi"],
+    "conditionnel-passe": ["j'aurais choisi","tu aurais choisi","il aurait choisi","nous aurions choisi","vous auriez choisi","ils auraient choisi"],
+    "subjonctif-passe": ["que j'aie choisi","que tu aies choisi","qu'il ait choisi","que nous ayons choisi","que vous ayez choisi","qu'ils aient choisi"]
+  }
+}

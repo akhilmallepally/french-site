@@ -1,0 +1,18 @@
+{
+  "slug": "aider", "inf": "aider", "en": "to help", "rank": 83, "free": false, "pronominal": false, "aux": "avoir", "pp": "aidé",
+  "tenses": {
+    "present": ["j'aide","tu aides","il aide","nous aidons","vous aidez","ils aident"],
+    "imperatif": ["aide","aidons","aidez"],
+    "passe-compose": ["j'ai aidé","tu as aidé","il a aidé","nous avons aidé","vous avez aidé","ils ont aidé"],
+    "imparfait": ["j'aidais","tu aidais","il aidait","nous aidions","vous aidiez","ils aidaient"],
+    "futur-proche": ["je vais aider","tu vas aider","il va aider","nous allons aider","vous allez aider","ils vont aider"],
+    "passe-recent": ["je viens d'aider","tu viens d'aider","il vient d'aider","nous venons d'aider","vous venez d'aider","ils viennent d'aider"],
+    "futur-simple": ["j'aiderai","tu aideras","il aidera","nous aiderons","vous aiderez","ils aideront"],
+    "conditionnel-present": ["j'aiderais","tu aiderais","il aiderait","nous aiderions","vous aideriez","ils aideraient"],
+    "plus-que-parfait": ["j'avais aidé","tu avais aidé","il avait aidé","nous avions aidé","vous aviez aidé","ils avaient aidé"],
+    "subjonctif-present": ["que j'aide","que tu aides","qu'il aide","que nous aidions","que vous aidiez","qu'ils aident"],
+    "futur-anterieur": ["j'aurai aidé","tu auras aidé","il aura aidé","nous aurons aidé","vous aurez aidé","ils auront aidé"],
+    "conditionnel-passe": ["j'aurais aidé","tu aurais aidé","il aurait aidé","nous aurions aidé","vous auriez aidé","ils auraient aidé"],
+    "subjonctif-passe": ["que j'aie aidé","que tu aies aidé","qu'il ait aidé","que nous ayons aidé","que vous ayez aidé","qu'ils aient aidé"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "decider", "inf": "décider", "en": "to decide", "rank": 91, "free": false, "pronominal": false, "aux": "avoir", "pp": "décidé",
+  "tenses": {
+    "present": ["je décide","tu décides","il décide","nous décidons","vous décidez","ils décident"],
+    "imperatif": ["décide","décidons","décidez"],
+    "passe-compose": ["j'ai décidé","tu as décidé","il a décidé","nous avons décidé","vous avez décidé","ils ont décidé"],
+    "imparfait": ["je décidais","tu décidais","il décidait","nous décidions","vous décidiez","ils décidaient"],
+    "futur-proche": ["je vais décider","tu vas décider","il va décider","nous allons décider","vous allez décider","ils vont décider"],
+    "passe-recent": ["je viens de décider","tu viens de décider","il vient de décider","nous venons de décider","vous venez de décider","ils viennent de décider"],
+    "futur-simple": ["je déciderai","tu décideras","il décidera","nous déciderons","vous déciderez","ils décideront"],
+    "conditionnel-present": ["je déciderais","tu déciderais","il déciderait","nous déciderions","vous décideriez","ils décideraient"],
+    "plus-que-parfait": ["j'avais décidé","tu avais décidé","il avait décidé","nous avions décidé","vous aviez décidé","ils avaient décidé"],
+    "subjonctif-present": ["que je décide","que tu décides","qu'il décide","que nous décidions","que vous décidiez","qu'ils décident"],
+    "futur-anterieur": ["j'aurai décidé","tu auras décidé","il aura décidé","nous aurons décidé","vous aurez décidé","ils auront décidé"],
+    "conditionnel-passe": ["j'aurais décidé","tu aurais décidé","il aurait décidé","nous aurions décidé","vous auriez décidé","ils auraient décidé"],
+    "subjonctif-passe": ["que j'aie décidé","que tu aies décidé","qu'il ait décidé","que nous ayons décidé","que vous ayez décidé","qu'ils aient décidé"]
+  }
+}

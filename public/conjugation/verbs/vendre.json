@@ -1,0 +1,18 @@
+{
+  "slug": "vendre", "inf": "vendre", "en": "to sell", "rank": 96, "free": false, "pronominal": false, "aux": "avoir", "pp": "vendu",
+  "tenses": {
+    "present": ["je vends","tu vends","il vend","nous vendons","vous vendez","ils vendent"],
+    "imperatif": ["vends","vendons","vendez"],
+    "passe-compose": ["j'ai vendu","tu as vendu","il a vendu","nous avons vendu","vous avez vendu","ils ont vendu"],
+    "imparfait": ["je vendais","tu vendais","il vendait","nous vendions","vous vendiez","ils vendaient"],
+    "futur-proche": ["je vais vendre","tu vas vendre","il va vendre","nous allons vendre","vous allez vendre","ils vont vendre"],
+    "passe-recent": ["je viens de vendre","tu viens de vendre","il vient de vendre","nous venons de vendre","vous venez de vendre","ils viennent de vendre"],
+    "futur-simple": ["je vendrai","tu vendras","il vendra","nous vendrons","vous vendrez","ils vendront"],
+    "conditionnel-present": ["je vendrais","tu vendrais","il vendrait","nous vendrions","vous vendriez","ils vendraient"],
+    "plus-que-parfait": ["j'avais vendu","tu avais vendu","il avait vendu","nous avions vendu","vous aviez vendu","ils avaient vendu"],
+    "subjonctif-present": ["que je vende","que tu vendes","qu'il vende","que nous vendions","que vous vendiez","qu'ils vendent"],
+    "futur-anterieur": ["j'aurai vendu","tu auras vendu","il aura vendu","nous aurons vendu","vous aurez vendu","ils auront vendu"],
+    "conditionnel-passe": ["j'aurais vendu","tu aurais vendu","il aurait vendu","nous aurions vendu","vous auriez vendu","ils auraient vendu"],
+    "subjonctif-passe": ["que j'aie vendu","que tu aies vendu","qu'il ait vendu","que nous ayons vendu","que vous ayez vendu","qu'ils aient vendu"]
+  }
+}

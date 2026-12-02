@@ -1,0 +1,18 @@
+{
+  "slug": "partir", "inf": "partir", "en": "to leave", "rank": 32, "free": false, "pronominal": false, "aux": "être", "pp": "parti",
+  "tenses": {
+    "present": ["je pars","tu pars","il part","nous partons","vous partez","ils partent"],
+    "imperatif": ["pars","partons","partez"],
+    "passe-compose": ["je suis parti","tu es parti","il est parti","nous sommes partis","vous êtes partis","ils sont partis"],
+    "imparfait": ["je partais","tu partais","il partait","nous partions","vous partiez","ils partaient"],
+    "futur-proche": ["je vais partir","tu vas partir","il va partir","nous allons partir","vous allez partir","ils vont partir"],
+    "passe-recent": ["je viens de partir","tu viens de partir","il vient de partir","nous venons de partir","vous venez de partir","ils viennent de partir"],
+    "futur-simple": ["je partirai","tu partiras","il partira","nous partirons","vous partirez","ils partiront"],
+    "conditionnel-present": ["je partirais","tu partirais","il partirait","nous partirions","vous partiriez","ils partiraient"],
+    "plus-que-parfait": ["j'étais parti","tu étais parti","il était parti","nous étions partis","vous étiez partis","ils étaient partis"],
+    "subjonctif-present": ["que je parte","que tu partes","qu'il parte","que nous partions","que vous partiez","qu'ils partent"],
+    "futur-anterieur": ["je serai parti","tu seras parti","il sera parti","nous serons partis","vous serez partis","ils seront partis"],
+    "conditionnel-passe": ["je serais parti","tu serais parti","il serait parti","nous serions partis","vous seriez partis","ils seraient partis"],
+    "subjonctif-passe": ["que je sois parti","que tu sois parti","qu'il soit parti","que nous soyons partis","que vous soyez partis","qu'ils soient partis"]
+  }
+}

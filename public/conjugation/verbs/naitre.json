@@ -1,0 +1,18 @@
+{
+  "slug": "naitre", "inf": "naître", "en": "to be born", "rank": 99, "free": false, "pronominal": false, "aux": "être", "pp": "né",
+  "tenses": {
+    "present": ["je nais","tu nais",["il naît","il nait"],"nous naissons","vous naissez","ils naissent"],
+    "imperatif": ["nais","naissons","naissez"],
+    "passe-compose": ["je suis né","tu es né","il est né","nous sommes nés","vous êtes nés","ils sont nés"],
+    "imparfait": ["je naissais","tu naissais","il naissait","nous naissions","vous naissiez","ils naissaient"],
+    "futur-proche": [["je vais naître","je vais naitre"],["tu vas naître","tu vas naitre"],["il va naître","il va naitre"],["nous allons naître","nous allons naitre"],["vous allez naître","vous allez naitre"],["ils vont naître","ils vont naitre"]],
+    "passe-recent": [["je viens de naître","je viens de naitre"],["tu viens de naître","tu viens de naitre"],["il vient de naître","il vient de naitre"],["nous venons de naître","nous venons de naitre"],["vous venez de naître","vous venez de naitre"],["ils viennent de naître","ils viennent de naitre"]],
+    "futur-simple": [["je naîtrai","je naitrai"],["tu naîtras","tu naitras"],["il naîtra","il naitra"],["nous naîtrons","nous naitrons"],["vous naîtrez","vous naitrez"],["ils naîtront","ils naitront"]],
+    "conditionnel-present": [["je naîtrais","je naitrais"],["tu naîtrais","tu naitrais"],["il naîtrait","il naitrait"],["nous naîtrions","nous naitrions"],["vous naîtriez","vous naitriez"],["ils naîtraient","ils naitraient"]],
+    "plus-que-parfait": ["j'étais né","tu étais né","il était né","nous étions nés","vous étiez nés","ils étaient nés"],
+    "subjonctif-present": ["que je naisse","que tu naisses","qu'il naisse","que nous naissions","que vous naissiez","qu'ils naissent"],
+    "futur-anterieur": ["je serai né","tu seras né","il sera né","nous serons nés","vous serez nés","ils seront nés"],
+    "conditionnel-passe": ["je serais né","tu serais né","il serait né","nous serions nés","vous seriez nés","ils seraient nés"],
+    "subjonctif-passe": ["que je sois né","que tu sois né","qu'il soit né","que nous soyons nés","que vous soyez nés","qu'ils soient nés"]
+  }
+}

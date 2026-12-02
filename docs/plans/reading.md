@@ -233,7 +233,7 @@ In audit:content (they warn, for a person to judge):
   - lib/reading-access.ts (server-only) runs it with `getCurrentUser()` and `hasActiveEntitlement`. Only it calls `loadReadingFull`.
 - **The proof:**
   - scripts/reading-imports.test.ts: no client module reaches lib/reading.ts, the gate or the access check; only lib/reading.ts names content/reading; only lib/reading-access.ts loads full texts; only lib/reading-gate.ts creates the proof.
-  - scripts/reading-bundle.test.ts scans .next/static, public/ and every prerendered page for each premium text's sentences, prompts and glossary words (glossary words that are already free lesson vocabulary are public). It covers both the site's premium texts (none yet) and the premium fixture, and its detector is tested on a planted leak.
+  - scripts/reading-bundle.test.ts scans .next/static, public/ and every prerendered page for each premium text's sentences, prompts and glossary words (glossary words that are already free lesson vocabulary are public). It covers both the site's premium texts (none yet) and the premium fixture, and its detector is tested on a planted leak. It skips public/conjugation, which holds public verb tables by the owner's decision (docs/plans/conjugation.md) and is kept to that format by scripts/conjugation-format.ts.
 - **Tests:** `npm run test:reading` (scripts/reading.test.ts, reading-imports.test.ts, reading-bundle.test.ts), also run by test:content. They use two fixtures in scripts/fixtures/reading (one free, one premium); no real texts are in content/.
 
 ## 11. Texts 6 to 10 for A1, A2 and B1 (Prompt 94)

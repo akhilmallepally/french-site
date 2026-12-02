@@ -1,0 +1,18 @@
+{
+  "slug": "ecouter", "inf": "écouter", "en": "to listen (to)", "rank": 54, "free": false, "pronominal": false, "aux": "avoir", "pp": "écouté",
+  "tenses": {
+    "present": ["j'écoute","tu écoutes","il écoute","nous écoutons","vous écoutez","ils écoutent"],
+    "imperatif": ["écoute","écoutons","écoutez"],
+    "passe-compose": ["j'ai écouté","tu as écouté","il a écouté","nous avons écouté","vous avez écouté","ils ont écouté"],
+    "imparfait": ["j'écoutais","tu écoutais","il écoutait","nous écoutions","vous écoutiez","ils écoutaient"],
+    "futur-proche": ["je vais écouter","tu vas écouter","il va écouter","nous allons écouter","vous allez écouter","ils vont écouter"],
+    "passe-recent": ["je viens d'écouter","tu viens d'écouter","il vient d'écouter","nous venons d'écouter","vous venez d'écouter","ils viennent d'écouter"],
+    "futur-simple": ["j'écouterai","tu écouteras","il écoutera","nous écouterons","vous écouterez","ils écouteront"],
+    "conditionnel-present": ["j'écouterais","tu écouterais","il écouterait","nous écouterions","vous écouteriez","ils écouteraient"],
+    "plus-que-parfait": ["j'avais écouté","tu avais écouté","il avait écouté","nous avions écouté","vous aviez écouté","ils avaient écouté"],
+    "subjonctif-present": ["que j'écoute","que tu écoutes","qu'il écoute","que nous écoutions","que vous écoutiez","qu'ils écoutent"],
+    "futur-anterieur": ["j'aurai écouté","tu auras écouté","il aura écouté","nous aurons écouté","vous aurez écouté","ils auront écouté"],
+    "conditionnel-passe": ["j'aurais écouté","tu aurais écouté","il aurait écouté","nous aurions écouté","vous auriez écouté","ils auraient écouté"],
+    "subjonctif-passe": ["que j'aie écouté","que tu aies écouté","qu'il ait écouté","que nous ayons écouté","que vous ayez écouté","qu'ils aient écouté"]
+  }
+}

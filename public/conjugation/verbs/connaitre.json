@@ -1,0 +1,18 @@
+{
+  "slug": "connaitre", "inf": "connaître", "en": "to know (a person, a place)", "rank": 29, "free": false, "pronominal": false, "aux": "avoir", "pp": "connu",
+  "tenses": {
+    "present": ["je connais","tu connais",["il connaît","il connait"],"nous connaissons","vous connaissez","ils connaissent"],
+    "imperatif": ["connais","connaissons","connaissez"],
+    "passe-compose": ["j'ai connu","tu as connu","il a connu","nous avons connu","vous avez connu","ils ont connu"],
+    "imparfait": ["je connaissais","tu connaissais","il connaissait","nous connaissions","vous connaissiez","ils connaissaient"],
+    "futur-proche": [["je vais connaître","je vais connaitre"],["tu vas connaître","tu vas connaitre"],["il va connaître","il va connaitre"],["nous allons connaître","nous allons connaitre"],["vous allez connaître","vous allez connaitre"],["ils vont connaître","ils vont connaitre"]],
+    "passe-recent": [["je viens de connaître","je viens de connaitre"],["tu viens de connaître","tu viens de connaitre"],["il vient de connaître","il vient de connaitre"],["nous venons de connaître","nous venons de connaitre"],["vous venez de connaître","vous venez de connaitre"],["ils viennent de connaître","ils viennent de connaitre"]],
+    "futur-simple": [["je connaîtrai","je connaitrai"],["tu connaîtras","tu connaitras"],["il connaîtra","il connaitra"],["nous connaîtrons","nous connaitrons"],["vous connaîtrez","vous connaitrez"],["ils connaîtront","ils connaitront"]],
+    "conditionnel-present": [["je connaîtrais","je connaitrais"],["tu connaîtrais","tu connaitrais"],["il connaîtrait","il connaitrait"],["nous connaîtrions","nous connaitrions"],["vous connaîtriez","vous connaitriez"],["ils connaîtraient","ils connaitraient"]],
+    "plus-que-parfait": ["j'avais connu","tu avais connu","il avait connu","nous avions connu","vous aviez connu","ils avaient connu"],
+    "subjonctif-present": ["que je connaisse","que tu connaisses","qu'il connaisse","que nous connaissions","que vous connaissiez","qu'ils connaissent"],
+    "futur-anterieur": ["j'aurai connu","tu auras connu","il aura connu","nous aurons connu","vous aurez connu","ils auront connu"],
+    "conditionnel-passe": ["j'aurais connu","tu aurais connu","il aurait connu","nous aurions connu","vous auriez connu","ils auraient connu"],
+    "subjonctif-passe": ["que j'aie connu","que tu aies connu","qu'il ait connu","que nous ayons connu","que vous ayez connu","qu'ils aient connu"]
+  }
+}

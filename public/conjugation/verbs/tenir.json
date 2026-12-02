@@ -1,0 +1,18 @@
+{
+  "slug": "tenir", "inf": "tenir", "en": "to hold", "rank": 24, "free": false, "pronominal": false, "aux": "avoir", "pp": "tenu",
+  "tenses": {
+    "present": ["je tiens","tu tiens","il tient","nous tenons","vous tenez","ils tiennent"],
+    "imperatif": ["tiens","tenons","tenez"],
+    "passe-compose": ["j'ai tenu","tu as tenu","il a tenu","nous avons tenu","vous avez tenu","ils ont tenu"],
+    "imparfait": ["je tenais","tu tenais","il tenait","nous tenions","vous teniez","ils tenaient"],
+    "futur-proche": ["je vais tenir","tu vas tenir","il va tenir","nous allons tenir","vous allez tenir","ils vont tenir"],
+    "passe-recent": ["je viens de tenir","tu viens de tenir","il vient de tenir","nous venons de tenir","vous venez de tenir","ils viennent de tenir"],
+    "futur-simple": ["je tiendrai","tu tiendras","il tiendra","nous tiendrons","vous tiendrez","ils tiendront"],
+    "conditionnel-present": ["je tiendrais","tu tiendrais","il tiendrait","nous tiendrions","vous tiendriez","ils tiendraient"],
+    "plus-que-parfait": ["j'avais tenu","tu avais tenu","il avait tenu","nous avions tenu","vous aviez tenu","ils avaient tenu"],
+    "subjonctif-present": ["que je tienne","que tu tiennes","qu'il tienne","que nous tenions","que vous teniez","qu'ils tiennent"],
+    "futur-anterieur": ["j'aurai tenu","tu auras tenu","il aura tenu","nous aurons tenu","vous aurez tenu","ils auront tenu"],
+    "conditionnel-passe": ["j'aurais tenu","tu aurais tenu","il aurait tenu","nous aurions tenu","vous auriez tenu","ils auraient tenu"],
+    "subjonctif-passe": ["que j'aie tenu","que tu aies tenu","qu'il ait tenu","que nous ayons tenu","que vous ayez tenu","qu'ils aient tenu"]
+  }
+}

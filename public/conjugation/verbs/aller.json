@@ -1,0 +1,18 @@
+{
+  "slug": "aller", "inf": "aller", "en": "to go", "rank": 6, "free": true, "pronominal": false, "aux": "être", "pp": "allé",
+  "tenses": {
+    "present": ["je vais","tu vas","il va","nous allons","vous allez","ils vont"],
+    "imperatif": ["va","allons","allez"],
+    "passe-compose": ["je suis allé","tu es allé","il est allé","nous sommes allés","vous êtes allés","ils sont allés"],
+    "imparfait": ["j'allais","tu allais","il allait","nous allions","vous alliez","ils allaient"],
+    "futur-proche": ["je vais aller","tu vas aller","il va aller","nous allons aller","vous allez aller","ils vont aller"],
+    "passe-recent": ["je viens d'aller","tu viens d'aller","il vient d'aller","nous venons d'aller","vous venez d'aller","ils viennent d'aller"],
+    "futur-simple": ["j'irai","tu iras","il ira","nous irons","vous irez","ils iront"],
+    "conditionnel-present": ["j'irais","tu irais","il irait","nous irions","vous iriez","ils iraient"],
+    "plus-que-parfait": ["j'étais allé","tu étais allé","il était allé","nous étions allés","vous étiez allés","ils étaient allés"],
+    "subjonctif-present": ["que j'aille","que tu ailles","qu'il aille","que nous allions","que vous alliez","qu'ils aillent"],
+    "futur-anterieur": ["je serai allé","tu seras allé","il sera allé","nous serons allés","vous serez allés","ils seront allés"],
+    "conditionnel-passe": ["je serais allé","tu serais allé","il serait allé","nous serions allés","vous seriez allés","ils seraient allés"],
+    "subjonctif-passe": ["que je sois allé","que tu sois allé","qu'il soit allé","que nous soyons allés","que vous soyez allés","qu'ils soient allés"]
+  }
+}

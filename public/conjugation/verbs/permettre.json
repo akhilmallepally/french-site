@@ -1,0 +1,18 @@
+{
+  "slug": "permettre", "inf": "permettre", "en": "to allow", "rank": 74, "free": false, "pronominal": false, "aux": "avoir", "pp": "permis",
+  "tenses": {
+    "present": ["je permets","tu permets","il permet","nous permettons","vous permettez","ils permettent"],
+    "imperatif": ["permets","permettons","permettez"],
+    "passe-compose": ["j'ai permis","tu as permis","il a permis","nous avons permis","vous avez permis","ils ont permis"],
+    "imparfait": ["je permettais","tu permettais","il permettait","nous permettions","vous permettiez","ils permettaient"],
+    "futur-proche": ["je vais permettre","tu vas permettre","il va permettre","nous allons permettre","vous allez permettre","ils vont permettre"],
+    "passe-recent": ["je viens de permettre","tu viens de permettre","il vient de permettre","nous venons de permettre","vous venez de permettre","ils viennent de permettre"],
+    "futur-simple": ["je permettrai","tu permettras","il permettra","nous permettrons","vous permettrez","ils permettront"],
+    "conditionnel-present": ["je permettrais","tu permettrais","il permettrait","nous permettrions","vous permettriez","ils permettraient"],
+    "plus-que-parfait": ["j'avais permis","tu avais permis","il avait permis","nous avions permis","vous aviez permis","ils avaient permis"],
+    "subjonctif-present": ["que je permette","que tu permettes","qu'il permette","que nous permettions","que vous permettiez","qu'ils permettent"],
+    "futur-anterieur": ["j'aurai permis","tu auras permis","il aura permis","nous aurons permis","vous aurez permis","ils auront permis"],
+    "conditionnel-passe": ["j'aurais permis","tu aurais permis","il aurait permis","nous aurions permis","vous auriez permis","ils auraient permis"],
+    "subjonctif-passe": ["que j'aie permis","que tu aies permis","qu'il ait permis","que nous ayons permis","que vous ayez permis","qu'ils aient permis"]
+  }
+}

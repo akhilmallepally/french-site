@@ -1,0 +1,18 @@
+{
+  "slug": "essayer", "inf": "essayer", "en": "to try", "rank": 68, "free": false, "pronominal": false, "aux": "avoir", "pp": "essayé",
+  "tenses": {
+    "present": [["j'essaie","j'essaye"],["tu essaies","tu essayes"],["il essaie","il essaye"],"nous essayons","vous essayez",["ils essaient","ils essayent"]],
+    "imperatif": [["essaie","essaye"],"essayons","essayez"],
+    "passe-compose": ["j'ai essayé","tu as essayé","il a essayé","nous avons essayé","vous avez essayé","ils ont essayé"],
+    "imparfait": ["j'essayais","tu essayais","il essayait","nous essayions","vous essayiez","ils essayaient"],
+    "futur-proche": ["je vais essayer","tu vas essayer","il va essayer","nous allons essayer","vous allez essayer","ils vont essayer"],
+    "passe-recent": ["je viens d'essayer","tu viens d'essayer","il vient d'essayer","nous venons d'essayer","vous venez d'essayer","ils viennent d'essayer"],
+    "futur-simple": [["j'essaierai","j'essayerai"],["tu essaieras","tu essayeras"],["il essaiera","il essayera"],["nous essaierons","nous essayerons"],["vous essaierez","vous essayerez"],["ils essaieront","ils essayeront"]],
+    "conditionnel-present": [["j'essaierais","j'essayerais"],["tu essaierais","tu essayerais"],["il essaierait","il essayerait"],["nous essaierions","nous essayerions"],["vous essaieriez","vous essayeriez"],["ils essaieraient","ils essayeraient"]],
+    "plus-que-parfait": ["j'avais essayé","tu avais essayé","il avait essayé","nous avions essayé","vous aviez essayé","ils avaient essayé"],
+    "subjonctif-present": [["que j'essaie","que j'essaye"],["que tu essaies","que tu essayes"],["qu'il essaie","qu'il essaye"],"que nous essayions","que vous essayiez",["qu'ils essaient","qu'ils essayent"]],
+    "futur-anterieur": ["j'aurai essayé","tu auras essayé","il aura essayé","nous aurons essayé","vous aurez essayé","ils auront essayé"],
+    "conditionnel-passe": ["j'aurais essayé","tu aurais essayé","il aurait essayé","nous aurions essayé","vous auriez essayé","ils auraient essayé"],
+    "subjonctif-passe": ["que j'aie essayé","que tu aies essayé","qu'il ait essayé","que nous ayons essayé","que vous ayez essayé","qu'ils aient essayé"]
+  }
+}

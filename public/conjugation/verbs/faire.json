@@ -1,0 +1,18 @@
+{
+  "slug": "faire", "inf": "faire", "en": "to do, to make", "rank": 3, "free": true, "pronominal": false, "aux": "avoir", "pp": "fait",
+  "tenses": {
+    "present": ["je fais","tu fais","il fait","nous faisons","vous faites","ils font"],
+    "imperatif": ["fais","faisons","faites"],
+    "passe-compose": ["j'ai fait","tu as fait","il a fait","nous avons fait","vous avez fait","ils ont fait"],
+    "imparfait": ["je faisais","tu faisais","il faisait","nous faisions","vous faisiez","ils faisaient"],
+    "futur-proche": ["je vais faire","tu vas faire","il va faire","nous allons faire","vous allez faire","ils vont faire"],
+    "passe-recent": ["je viens de faire","tu viens de faire","il vient de faire","nous venons de faire","vous venez de faire","ils viennent de faire"],
+    "futur-simple": ["je ferai","tu feras","il fera","nous ferons","vous ferez","ils feront"],
+    "conditionnel-present": ["je ferais","tu ferais","il ferait","nous ferions","vous feriez","ils feraient"],
+    "plus-que-parfait": ["j'avais fait","tu avais fait","il avait fait","nous avions fait","vous aviez fait","ils avaient fait"],
+    "subjonctif-present": ["que je fasse","que tu fasses","qu'il fasse","que nous fassions","que vous fassiez","qu'ils fassent"],
+    "futur-anterieur": ["j'aurai fait","tu auras fait","il aura fait","nous aurons fait","vous aurez fait","ils auront fait"],
+    "conditionnel-passe": ["j'aurais fait","tu aurais fait","il aurait fait","nous aurions fait","vous auriez fait","ils auraient fait"],
+    "subjonctif-passe": ["que j'aie fait","que tu aies fait","qu'il ait fait","que nous ayons fait","que vous ayez fait","qu'ils aient fait"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "ecrire", "inf": "écrire", "en": "to write", "rank": 45, "free": false, "pronominal": false, "aux": "avoir", "pp": "écrit",
+  "tenses": {
+    "present": ["j'écris","tu écris","il écrit","nous écrivons","vous écrivez","ils écrivent"],
+    "imperatif": ["écris","écrivons","écrivez"],
+    "passe-compose": ["j'ai écrit","tu as écrit","il a écrit","nous avons écrit","vous avez écrit","ils ont écrit"],
+    "imparfait": ["j'écrivais","tu écrivais","il écrivait","nous écrivions","vous écriviez","ils écrivaient"],
+    "futur-proche": ["je vais écrire","tu vas écrire","il va écrire","nous allons écrire","vous allez écrire","ils vont écrire"],
+    "passe-recent": ["je viens d'écrire","tu viens d'écrire","il vient d'écrire","nous venons d'écrire","vous venez d'écrire","ils viennent d'écrire"],
+    "futur-simple": ["j'écrirai","tu écriras","il écrira","nous écrirons","vous écrirez","ils écriront"],
+    "conditionnel-present": ["j'écrirais","tu écrirais","il écrirait","nous écririons","vous écririez","ils écriraient"],
+    "plus-que-parfait": ["j'avais écrit","tu avais écrit","il avait écrit","nous avions écrit","vous aviez écrit","ils avaient écrit"],
+    "subjonctif-present": ["que j'écrive","que tu écrives","qu'il écrive","que nous écrivions","que vous écriviez","qu'ils écrivent"],
+    "futur-anterieur": ["j'aurai écrit","tu auras écrit","il aura écrit","nous aurons écrit","vous aurez écrit","ils auront écrit"],
+    "conditionnel-passe": ["j'aurais écrit","tu aurais écrit","il aurait écrit","nous aurions écrit","vous auriez écrit","ils auraient écrit"],
+    "subjonctif-passe": ["que j'aie écrit","que tu aies écrit","qu'il ait écrit","que nous ayons écrit","que vous ayez écrit","qu'ils aient écrit"]
+  }
+}

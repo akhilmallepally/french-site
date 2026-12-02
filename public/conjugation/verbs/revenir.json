@@ -1,0 +1,18 @@
+{
+  "slug": "revenir", "inf": "revenir", "en": "to come back", "rank": 39, "free": false, "pronominal": false, "aux": "être", "pp": "revenu",
+  "tenses": {
+    "present": ["je reviens","tu reviens","il revient","nous revenons","vous revenez","ils reviennent"],
+    "imperatif": ["reviens","revenons","revenez"],
+    "passe-compose": ["je suis revenu","tu es revenu","il est revenu","nous sommes revenus","vous êtes revenus","ils sont revenus"],
+    "imparfait": ["je revenais","tu revenais","il revenait","nous revenions","vous reveniez","ils revenaient"],
+    "futur-proche": ["je vais revenir","tu vas revenir","il va revenir","nous allons revenir","vous allez revenir","ils vont revenir"],
+    "passe-recent": ["je viens de revenir","tu viens de revenir","il vient de revenir","nous venons de revenir","vous venez de revenir","ils viennent de revenir"],
+    "futur-simple": ["je reviendrai","tu reviendras","il reviendra","nous reviendrons","vous reviendrez","ils reviendront"],
+    "conditionnel-present": ["je reviendrais","tu reviendrais","il reviendrait","nous reviendrions","vous reviendriez","ils reviendraient"],
+    "plus-que-parfait": ["j'étais revenu","tu étais revenu","il était revenu","nous étions revenus","vous étiez revenus","ils étaient revenus"],
+    "subjonctif-present": ["que je revienne","que tu reviennes","qu'il revienne","que nous revenions","que vous reveniez","qu'ils reviennent"],
+    "futur-anterieur": ["je serai revenu","tu seras revenu","il sera revenu","nous serons revenus","vous serez revenus","ils seront revenus"],
+    "conditionnel-passe": ["je serais revenu","tu serais revenu","il serait revenu","nous serions revenus","vous seriez revenus","ils seraient revenus"],
+    "subjonctif-passe": ["que je sois revenu","que tu sois revenu","qu'il soit revenu","que nous soyons revenus","que vous soyez revenus","qu'ils soient revenus"]
+  }
+}

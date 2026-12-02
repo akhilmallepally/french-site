@@ -1,0 +1,18 @@
+{
+  "slug": "conduire", "inf": "conduire", "en": "to drive", "rank": 80, "free": false, "pronominal": false, "aux": "avoir", "pp": "conduit",
+  "tenses": {
+    "present": ["je conduis","tu conduis","il conduit","nous conduisons","vous conduisez","ils conduisent"],
+    "imperatif": ["conduis","conduisons","conduisez"],
+    "passe-compose": ["j'ai conduit","tu as conduit","il a conduit","nous avons conduit","vous avez conduit","ils ont conduit"],
+    "imparfait": ["je conduisais","tu conduisais","il conduisait","nous conduisions","vous conduisiez","ils conduisaient"],
+    "futur-proche": ["je vais conduire","tu vas conduire","il va conduire","nous allons conduire","vous allez conduire","ils vont conduire"],
+    "passe-recent": ["je viens de conduire","tu viens de conduire","il vient de conduire","nous venons de conduire","vous venez de conduire","ils viennent de conduire"],
+    "futur-simple": ["je conduirai","tu conduiras","il conduira","nous conduirons","vous conduirez","ils conduiront"],
+    "conditionnel-present": ["je conduirais","tu conduirais","il conduirait","nous conduirions","vous conduiriez","ils conduiraient"],
+    "plus-que-parfait": ["j'avais conduit","tu avais conduit","il avait conduit","nous avions conduit","vous aviez conduit","ils avaient conduit"],
+    "subjonctif-present": ["que je conduise","que tu conduises","qu'il conduise","que nous conduisions","que vous conduisiez","qu'ils conduisent"],
+    "futur-anterieur": ["j'aurai conduit","tu auras conduit","il aura conduit","nous aurons conduit","vous aurez conduit","ils auront conduit"],
+    "conditionnel-passe": ["j'aurais conduit","tu aurais conduit","il aurait conduit","nous aurions conduit","vous auriez conduit","ils auraient conduit"],
+    "subjonctif-passe": ["que j'aie conduit","que tu aies conduit","qu'il ait conduit","que nous ayons conduit","que vous ayez conduit","qu'ils aient conduit"]
+  }
+}

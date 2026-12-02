@@ -1,0 +1,18 @@
+{
+  "slug": "venir", "inf": "venir", "en": "to come", "rank": 10, "free": true, "pronominal": false, "aux": "être", "pp": "venu",
+  "tenses": {
+    "present": ["je viens","tu viens","il vient","nous venons","vous venez","ils viennent"],
+    "imperatif": ["viens","venons","venez"],
+    "passe-compose": ["je suis venu","tu es venu","il est venu","nous sommes venus","vous êtes venus","ils sont venus"],
+    "imparfait": ["je venais","tu venais","il venait","nous venions","vous veniez","ils venaient"],
+    "futur-proche": ["je vais venir","tu vas venir","il va venir","nous allons venir","vous allez venir","ils vont venir"],
+    "passe-recent": ["je viens de venir","tu viens de venir","il vient de venir","nous venons de venir","vous venez de venir","ils viennent de venir"],
+    "futur-simple": ["je viendrai","tu viendras","il viendra","nous viendrons","vous viendrez","ils viendront"],
+    "conditionnel-present": ["je viendrais","tu viendrais","il viendrait","nous viendrions","vous viendriez","ils viendraient"],
+    "plus-que-parfait": ["j'étais venu","tu étais venu","il était venu","nous étions venus","vous étiez venus","ils étaient venus"],
+    "subjonctif-present": ["que je vienne","que tu viennes","qu'il vienne","que nous venions","que vous veniez","qu'ils viennent"],
+    "futur-anterieur": ["je serai venu","tu seras venu","il sera venu","nous serons venus","vous serez venus","ils seront venus"],
+    "conditionnel-passe": ["je serais venu","tu serais venu","il serait venu","nous serions venus","vous seriez venus","ils seraient venus"],
+    "subjonctif-passe": ["que je sois venu","que tu sois venu","qu'il soit venu","que nous soyons venus","que vous soyez venus","qu'ils soient venus"]
+  }
+}

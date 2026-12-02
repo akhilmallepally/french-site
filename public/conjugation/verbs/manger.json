@@ -1,0 +1,18 @@
+{
+  "slug": "manger", "inf": "manger", "en": "to eat", "rank": 55, "free": false, "pronominal": false, "aux": "avoir", "pp": "mangé",
+  "tenses": {
+    "present": ["je mange","tu manges","il mange","nous mangeons","vous mangez","ils mangent"],
+    "imperatif": ["mange","mangeons","mangez"],
+    "passe-compose": ["j'ai mangé","tu as mangé","il a mangé","nous avons mangé","vous avez mangé","ils ont mangé"],
+    "imparfait": ["je mangeais","tu mangeais","il mangeait","nous mangions","vous mangiez","ils mangeaient"],
+    "futur-proche": ["je vais manger","tu vas manger","il va manger","nous allons manger","vous allez manger","ils vont manger"],
+    "passe-recent": ["je viens de manger","tu viens de manger","il vient de manger","nous venons de manger","vous venez de manger","ils viennent de manger"],
+    "futur-simple": ["je mangerai","tu mangeras","il mangera","nous mangerons","vous mangerez","ils mangeront"],
+    "conditionnel-present": ["je mangerais","tu mangerais","il mangerait","nous mangerions","vous mangeriez","ils mangeraient"],
+    "plus-que-parfait": ["j'avais mangé","tu avais mangé","il avait mangé","nous avions mangé","vous aviez mangé","ils avaient mangé"],
+    "subjonctif-present": ["que je mange","que tu manges","qu'il mange","que nous mangions","que vous mangiez","qu'ils mangent"],
+    "futur-anterieur": ["j'aurai mangé","tu auras mangé","il aura mangé","nous aurons mangé","vous aurez mangé","ils auront mangé"],
+    "conditionnel-passe": ["j'aurais mangé","tu aurais mangé","il aurait mangé","nous aurions mangé","vous auriez mangé","ils auraient mangé"],
+    "subjonctif-passe": ["que j'aie mangé","que tu aies mangé","qu'il ait mangé","que nous ayons mangé","que vous ayez mangé","qu'ils aient mangé"]
+  }
+}

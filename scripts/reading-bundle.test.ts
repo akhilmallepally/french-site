@@ -6,14 +6,16 @@
 // (HTML, RSC payloads and their metadata) for each premium text's sentences, question prompts and
 // glossary words, using the same detector as paid review card text (scripts/leak-scan.ts).
 // The needles come from content/reading (every level since rollout step 3) and from the premium fixture,
-// which must never be built into the site either.
+// which must never be built into the site either. public/conjugation is skipped (public verb tables,
+// docs/plans/conjugation.md) and held to the verb-table format by scripts/conjugation-format.ts.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 import { INSTRUCTIONS, parseReading, READING_DIR, readReadingSources, type Reading } from "../lib/reading.ts";
-import { findLeaks, type Needle } from "./leak-scan.ts";
+import { conjugationFormatErrors } from "./conjugation-format.ts";
+import { findLeaks, SCAN_EXEMPT_DIRS, type Needle } from "./leak-scan.ts";
 
 const root = process.cwd();
 const FIXTURE = path.join(root, "scripts", "fixtures", "reading");
@@ -89,6 +91,11 @@ describe("premium reading text in the build", () => {
     fs.writeFileSync(path.join(dir, "free.html"), "<p>Salut Tom ! C'est Léa. Je suis dans le train pour Lyon.</p>");
     const leaks = findLeaks([dir], fixtureNeedles).map((l) => l.replace(/^.*[\\/]/, ""));
     assert.deepEqual(leaks.sort(), [`chunk.js: ${sentence.id} fr`, `page.html: ${prompt.id} fr`].sort());
+  });
+
+  test("the scan skips only public/conjugation, and that folder holds only conjugation tables", () => {
+    assert.deepEqual(SCAN_EXEMPT_DIRS, [path.join(root, "public", "conjugation")]);
+    assert.deepEqual(conjugationFormatErrors(), []);
   });
 
   test("no premium reading text in .next/static, public/ or any prerendered page", () => {

@@ -9,14 +9,16 @@
 // three or more words, or when both its French and its (different) English are. Shorter strings
 // alone aren't evidence: "online", "or", "if", "large" and "an account" are everyday code, CSS and
 // English. Text that is also a free card's text is skipped: it's public by
-// design (A1 and A2 vocab is on their pages).
+// design (A1 and A2 vocab is on their pages). public/conjugation is skipped (public verb tables, owner's
+// decision in docs/plans/conjugation.md) and held to the verb-table format instead.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 import type { ReviewCard } from "../lib/review-catalogue.ts";
-import { findLeaks, isPhrase, type Needle } from "./leak-scan.ts";
+import { conjugationFormatErrors } from "./conjugation-format.ts";
+import { findLeaks, isPhrase, isScanExempt, SCAN_EXEMPT_DIRS, type Needle } from "./leak-scan.ts";
 
 const root = process.cwd();
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(root, "lib", "generated", f), "utf8")) as { cards: ReviewCard[] };
@@ -52,6 +54,13 @@ describe("paid review card text in the client build", () => {
       [`chunk-1.js: ${a.id} fr`, `chunk-2.js: ${b.id} fr`, `chunk-4.js: ${w.id} fr+en`, `note.txt: ${b.id} fr`].sort(),
       "a phrase alone is a leak, a single word only with its other side, and free text never",
     );
+  });
+
+  test("the scan skips only public/conjugation, and that folder holds only conjugation tables", () => {
+    assert.deepEqual(SCAN_EXEMPT_DIRS, [path.join(root, "public", "conjugation")]);
+    assert.ok(isScanExempt(path.join(root, "public", "conjugation", "verbs", "aller.json")));
+    for (const p of ["public/conjugation-extra/a.json", "public/a.json", ".next/static/conjugation/a.js"]) assert.ok(!isScanExempt(path.join(root, p)), p);
+    assert.deepEqual(conjugationFormatErrors(), []);
   });
 
   test("no paid card's French or English is in .next/static or public/", () => {

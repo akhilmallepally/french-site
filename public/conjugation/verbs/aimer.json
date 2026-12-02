@@ -1,0 +1,18 @@
+{
+  "slug": "aimer", "inf": "aimer", "en": "to like, to love", "rank": 19, "free": true, "pronominal": false, "aux": "avoir", "pp": "aimé",
+  "tenses": {
+    "present": ["j'aime","tu aimes","il aime","nous aimons","vous aimez","ils aiment"],
+    "imperatif": ["aime","aimons","aimez"],
+    "passe-compose": ["j'ai aimé","tu as aimé","il a aimé","nous avons aimé","vous avez aimé","ils ont aimé"],
+    "imparfait": ["j'aimais","tu aimais","il aimait","nous aimions","vous aimiez","ils aimaient"],
+    "futur-proche": ["je vais aimer","tu vas aimer","il va aimer","nous allons aimer","vous allez aimer","ils vont aimer"],
+    "passe-recent": ["je viens d'aimer","tu viens d'aimer","il vient d'aimer","nous venons d'aimer","vous venez d'aimer","ils viennent d'aimer"],
+    "futur-simple": ["j'aimerai","tu aimeras","il aimera","nous aimerons","vous aimerez","ils aimeront"],
+    "conditionnel-present": ["j'aimerais","tu aimerais","il aimerait","nous aimerions","vous aimeriez","ils aimeraient"],
+    "plus-que-parfait": ["j'avais aimé","tu avais aimé","il avait aimé","nous avions aimé","vous aviez aimé","ils avaient aimé"],
+    "subjonctif-present": ["que j'aime","que tu aimes","qu'il aime","que nous aimions","que vous aimiez","qu'ils aiment"],
+    "futur-anterieur": ["j'aurai aimé","tu auras aimé","il aura aimé","nous aurons aimé","vous aurez aimé","ils auront aimé"],
+    "conditionnel-passe": ["j'aurais aimé","tu aurais aimé","il aurait aimé","nous aurions aimé","vous auriez aimé","ils auraient aimé"],
+    "subjonctif-passe": ["que j'aie aimé","que tu aies aimé","qu'il ait aimé","que nous ayons aimé","que vous ayez aimé","qu'ils aient aimé"]
+  }
+}

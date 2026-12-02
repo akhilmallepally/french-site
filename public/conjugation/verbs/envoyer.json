@@ -1,0 +1,18 @@
+{
+  "slug": "envoyer", "inf": "envoyer", "en": "to send", "rank": 77, "free": false, "pronominal": false, "aux": "avoir", "pp": "envoyé",
+  "tenses": {
+    "present": ["j'envoie","tu envoies","il envoie","nous envoyons","vous envoyez","ils envoient"],
+    "imperatif": ["envoie","envoyons","envoyez"],
+    "passe-compose": ["j'ai envoyé","tu as envoyé","il a envoyé","nous avons envoyé","vous avez envoyé","ils ont envoyé"],
+    "imparfait": ["j'envoyais","tu envoyais","il envoyait","nous envoyions","vous envoyiez","ils envoyaient"],
+    "futur-proche": ["je vais envoyer","tu vas envoyer","il va envoyer","nous allons envoyer","vous allez envoyer","ils vont envoyer"],
+    "passe-recent": ["je viens d'envoyer","tu viens d'envoyer","il vient d'envoyer","nous venons d'envoyer","vous venez d'envoyer","ils viennent d'envoyer"],
+    "futur-simple": ["j'enverrai","tu enverras","il enverra","nous enverrons","vous enverrez","ils enverront"],
+    "conditionnel-present": ["j'enverrais","tu enverrais","il enverrait","nous enverrions","vous enverriez","ils enverraient"],
+    "plus-que-parfait": ["j'avais envoyé","tu avais envoyé","il avait envoyé","nous avions envoyé","vous aviez envoyé","ils avaient envoyé"],
+    "subjonctif-present": ["que j'envoie","que tu envoies","qu'il envoie","que nous envoyions","que vous envoyiez","qu'ils envoient"],
+    "futur-anterieur": ["j'aurai envoyé","tu auras envoyé","il aura envoyé","nous aurons envoyé","vous aurez envoyé","ils auront envoyé"],
+    "conditionnel-passe": ["j'aurais envoyé","tu aurais envoyé","il aurait envoyé","nous aurions envoyé","vous auriez envoyé","ils auraient envoyé"],
+    "subjonctif-passe": ["que j'aie envoyé","que tu aies envoyé","qu'il ait envoyé","que nous ayons envoyé","que vous ayez envoyé","qu'ils aient envoyé"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "payer", "inf": "payer", "en": "to pay (for)", "rank": 60, "free": false, "pronominal": false, "aux": "avoir", "pp": "payé",
+  "tenses": {
+    "present": [["je paie","je paye"],["tu paies","tu payes"],["il paie","il paye"],"nous payons","vous payez",["ils paient","ils payent"]],
+    "imperatif": [["paie","paye"],"payons","payez"],
+    "passe-compose": ["j'ai payé","tu as payé","il a payé","nous avons payé","vous avez payé","ils ont payé"],
+    "imparfait": ["je payais","tu payais","il payait","nous payions","vous payiez","ils payaient"],
+    "futur-proche": ["je vais payer","tu vas payer","il va payer","nous allons payer","vous allez payer","ils vont payer"],
+    "passe-recent": ["je viens de payer","tu viens de payer","il vient de payer","nous venons de payer","vous venez de payer","ils viennent de payer"],
+    "futur-simple": [["je paierai","je payerai"],["tu paieras","tu payeras"],["il paiera","il payera"],["nous paierons","nous payerons"],["vous paierez","vous payerez"],["ils paieront","ils payeront"]],
+    "conditionnel-present": [["je paierais","je payerais"],["tu paierais","tu payerais"],["il paierait","il payerait"],["nous paierions","nous payerions"],["vous paieriez","vous payeriez"],["ils paieraient","ils payeraient"]],
+    "plus-que-parfait": ["j'avais payé","tu avais payé","il avait payé","nous avions payé","vous aviez payé","ils avaient payé"],
+    "subjonctif-present": [["que je paie","que je paye"],["que tu paies","que tu payes"],["qu'il paie","qu'il paye"],"que nous payions","que vous payiez",["qu'ils paient","qu'ils payent"]],
+    "futur-anterieur": ["j'aurai payé","tu auras payé","il aura payé","nous aurons payé","vous aurez payé","ils auront payé"],
+    "conditionnel-passe": ["j'aurais payé","tu aurais payé","il aurait payé","nous aurions payé","vous auriez payé","ils auraient payé"],
+    "subjonctif-passe": ["que j'aie payé","que tu aies payé","qu'il ait payé","que nous ayons payé","que vous ayez payé","qu'ils aient payé"]
+  }
+}

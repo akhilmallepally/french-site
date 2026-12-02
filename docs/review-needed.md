@@ -2487,3 +2487,118 @@ The 20 questions in lib/placement-questions.ts (ids permanent). Riskiest first: 
 - **placement-c1-q003** *Après des mois d'efforts, le projet a enfin ___ le jour.* Only *vu*. Confirm no distractor works.
 - **placement-c1-q001**, **placement-c1-q004**, **placement-a1-q001** to **q004**, **placement-a2-q001** to **q003**, **placement-b1-q001**, **q002**, **q004**, **placement-b2-q002**: confirm each distractor is wrong in its sentence and the level label (A1 to C1) fits.
 - **Scoring:** 3 of 4 passes a level; a level below needs 2 of 4 for higher levels to count; the test stops at 3 wrong at one level. Confirm the levels suggested feel right for real learners.
+
+## Conjugation trainer verbs (Prompt 98)
+
+Data: public/conjugation/ (built from lib/conjugation-verbs.ts). Every form of the 100 verbs below in 13 tenses (présent, impératif; passé composé, imparfait, futur proche, passé récent; futur simple, conditionnel présent, plus-que-parfait, subjonctif présent; futur antérieur, conditionnel passé, subjonctif passé) should be checked by a fluent speaker. Riskiest first:
+
+- **Two auxiliaries accepted** in compound tenses: passer (avoir, also être: "je suis passé"), and sortir, monter, descendre, rentrer (être, also avoir with a direct object: "j'ai sorti la poubelle"). Both are listed as correct answers.
+- **Answer rule for on:** with an être auxiliary, "on" accepts every agreement (on est allé, allée, allés, allées), because *on* often means *nous*. With *elle*/*elles* the feminine is expected and the masculine is accepted with a hint.
+- **No imperative for pouvoir** (left empty). **devoir**'s imperative (dois, devons, devez) is given, though rarely used; **sembler**, **naître** and **mourir** also have their dictionary imperatives.
+- **vouloir imperative:** *veuille, veuillons, veuillez* first, with *veux, voulons, voulez* also accepted.
+- **Variant spellings, both accepted:** payer and essayer (paie/paye, paierai/payerai); s'asseoir (je m'assieds / je m'assois, asseyais/assoyais, assiérai/assoirai, asseye/assoie, and the 1990 infinitive *s'assoir* in futur proche and passé récent); 1990 rectified spellings, recommended rather than compulsory: *il connait*, *je connaitrai*, *il nait*, *je naitrai*, *il plait*, *je préfèrerai*.
+- **Not included:** impersonal verbs (falloir, pleuvoir), because the trainer asks for every person. The ranks follow general frequency lists and are approximate; s'appeler and appeler are separate entries, as are the other pronominal verbs (se lever, s'asseoir, se souvenir, se coucher).
+- **Subjonctif forms include *que*** (que je parle, qu'il parle); compound tenses use the masculine plural for nous, vous and ils in the stored form.
+
+| Rank | Verb | English | Auxiliary | Participle | Free |
+| --- | --- | --- | --- | --- | --- |
+| 1 | être | to be | avoir | été | free |
+| 2 | avoir | to have | avoir | eu | free |
+| 3 | faire | to do, to make | avoir | fait | free |
+| 4 | dire | to say, to tell | avoir | dit | free |
+| 5 | pouvoir | to be able to, can | avoir | pu | free |
+| 6 | aller | to go | être | allé | free |
+| 7 | voir | to see | avoir | vu | free |
+| 8 | savoir | to know (a fact), to know how to | avoir | su | free |
+| 9 | vouloir | to want | avoir | voulu | free |
+| 10 | venir | to come | être | venu | free |
+| 11 | devoir | to have to, must; to owe | avoir | dû | free |
+| 12 | prendre | to take | avoir | pris | free |
+| 13 | trouver | to find | avoir | trouvé | free |
+| 14 | donner | to give | avoir | donné | free |
+| 15 | parler | to speak, to talk | avoir | parlé | free |
+| 16 | mettre | to put | avoir | mis | free |
+| 17 | croire | to believe, to think | avoir | cru | free |
+| 18 | passer | to pass, to spend (time); to go past, to drop in | avoir (also être) | passé | free |
+| 19 | aimer | to like, to love | avoir | aimé | free |
+| 20 | penser | to think | avoir | pensé | free |
+| 21 | demander | to ask (for) | avoir | demandé |  |
+| 22 | attendre | to wait (for) | avoir | attendu |  |
+| 23 | laisser | to leave, to let | avoir | laissé |  |
+| 24 | tenir | to hold | avoir | tenu |  |
+| 25 | rester | to stay | être | resté |  |
+| 26 | comprendre | to understand | avoir | compris |  |
+| 27 | entendre | to hear | avoir | entendu |  |
+| 28 | regarder | to look at, to watch | avoir | regardé |  |
+| 29 | connaître | to know (a person, a place) | avoir | connu |  |
+| 30 | sortir | to go out | être (also avoir) | sorti |  |
+| 31 | arriver | to arrive; to happen | être | arrivé |  |
+| 32 | partir | to leave | être | parti |  |
+| 33 | chercher | to look for | avoir | cherché |  |
+| 34 | sentir | to feel; to smell | avoir | senti |  |
+| 35 | vivre | to live | avoir | vécu |  |
+| 36 | rendre | to give back | avoir | rendu |  |
+| 37 | répondre | to answer | avoir | répondu |  |
+| 38 | appeler | to call | avoir | appelé |  |
+| 39 | revenir | to come back | être | revenu |  |
+| 40 | entrer | to go in, to come in | être | entré |  |
+| 41 | devenir | to become | être | devenu |  |
+| 42 | sembler | to seem | avoir | semblé |  |
+| 43 | jouer | to play | avoir | joué |  |
+| 44 | tomber | to fall | être | tombé |  |
+| 45 | écrire | to write | avoir | écrit |  |
+| 46 | commencer | to begin, to start | avoir | commencé |  |
+| 47 | suivre | to follow | avoir | suivi |  |
+| 48 | montrer | to show | avoir | montré |  |
+| 49 | perdre | to lose | avoir | perdu |  |
+| 50 | mourir | to die | être | mort |  |
+| 51 | lire | to read | avoir | lu |  |
+| 52 | ouvrir | to open | avoir | ouvert |  |
+| 53 | porter | to carry; to wear | avoir | porté |  |
+| 54 | écouter | to listen (to) | avoir | écouté |  |
+| 55 | manger | to eat | avoir | mangé |  |
+| 56 | travailler | to work | avoir | travaillé |  |
+| 57 | finir | to finish | avoir | fini |  |
+| 58 | apprendre | to learn | avoir | appris |  |
+| 59 | recevoir | to receive | avoir | reçu |  |
+| 60 | payer | to pay (for) | avoir | payé |  |
+| 61 | acheter | to buy | avoir | acheté |  |
+| 62 | changer | to change | avoir | changé |  |
+| 63 | garder | to keep | avoir | gardé |  |
+| 64 | monter | to go up, to get on | être (also avoir) | monté |  |
+| 65 | descendre | to go down, to get off | être (also avoir) | descendu |  |
+| 66 | retrouver | to find again; to meet (up with) | avoir | retrouvé |  |
+| 67 | oublier | to forget | avoir | oublié |  |
+| 68 | essayer | to try | avoir | essayé |  |
+| 69 | servir | to serve | avoir | servi |  |
+| 70 | boire | to drink | avoir | bu |  |
+| 71 | dormir | to sleep | avoir | dormi |  |
+| 72 | courir | to run | avoir | couru |  |
+| 73 | continuer | to continue | avoir | continué |  |
+| 74 | permettre | to allow | avoir | permis |  |
+| 75 | tourner | to turn | avoir | tourné |  |
+| 76 | habiter | to live (in a place) | avoir | habité |  |
+| 77 | envoyer | to send | avoir | envoyé |  |
+| 78 | marcher | to walk; to work (a machine) | avoir | marché |  |
+| 79 | rentrer | to go home, to come back | être (also avoir) | rentré |  |
+| 80 | conduire | to drive | avoir | conduit |  |
+| 81 | offrir | to offer, to give (a present) | avoir | offert |  |
+| 82 | choisir | to choose | avoir | choisi |  |
+| 83 | aider | to help | avoir | aidé |  |
+| 84 | expliquer | to explain | avoir | expliqué |  |
+| 85 | préférer | to prefer | avoir | préféré |  |
+| 86 | se lever | to get up | être | levé |  |
+| 87 | s'asseoir | to sit down | être | assis |  |
+| 88 | se souvenir | to remember | être | souvenu |  |
+| 89 | s'appeler | to be called | être | appelé |  |
+| 90 | se coucher | to go to bed | être | couché |  |
+| 91 | décider | to decide | avoir | décidé |  |
+| 92 | plaire | to please | avoir | plu |  |
+| 93 | arrêter | to stop | avoir | arrêté |  |
+| 94 | jeter | to throw (away) | avoir | jeté |  |
+| 95 | employer | to use, to employ | avoir | employé |  |
+| 96 | vendre | to sell | avoir | vendu |  |
+| 97 | craindre | to fear | avoir | craint |  |
+| 98 | rire | to laugh | avoir | ri |  |
+| 99 | naître | to be born | être | né |  |
+| 100 | rencontrer | to meet | avoir | rencontré |  |

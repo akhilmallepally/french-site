@@ -1,0 +1,18 @@
+{
+  "slug": "boire", "inf": "boire", "en": "to drink", "rank": 70, "free": false, "pronominal": false, "aux": "avoir", "pp": "bu",
+  "tenses": {
+    "present": ["je bois","tu bois","il boit","nous buvons","vous buvez","ils boivent"],
+    "imperatif": ["bois","buvons","buvez"],
+    "passe-compose": ["j'ai bu","tu as bu","il a bu","nous avons bu","vous avez bu","ils ont bu"],
+    "imparfait": ["je buvais","tu buvais","il buvait","nous buvions","vous buviez","ils buvaient"],
+    "futur-proche": ["je vais boire","tu vas boire","il va boire","nous allons boire","vous allez boire","ils vont boire"],
+    "passe-recent": ["je viens de boire","tu viens de boire","il vient de boire","nous venons de boire","vous venez de boire","ils viennent de boire"],
+    "futur-simple": ["je boirai","tu boiras","il boira","nous boirons","vous boirez","ils boiront"],
+    "conditionnel-present": ["je boirais","tu boirais","il boirait","nous boirions","vous boiriez","ils boiraient"],
+    "plus-que-parfait": ["j'avais bu","tu avais bu","il avait bu","nous avions bu","vous aviez bu","ils avaient bu"],
+    "subjonctif-present": ["que je boive","que tu boives","qu'il boive","que nous buvions","que vous buviez","qu'ils boivent"],
+    "futur-anterieur": ["j'aurai bu","tu auras bu","il aura bu","nous aurons bu","vous aurez bu","ils auront bu"],
+    "conditionnel-passe": ["j'aurais bu","tu aurais bu","il aurait bu","nous aurions bu","vous auriez bu","ils auraient bu"],
+    "subjonctif-passe": ["que j'aie bu","que tu aies bu","qu'il ait bu","que nous ayons bu","que vous ayez bu","qu'ils aient bu"]
+  }
+}

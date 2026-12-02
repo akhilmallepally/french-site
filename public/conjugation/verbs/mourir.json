@@ -1,0 +1,18 @@
+{
+  "slug": "mourir", "inf": "mourir", "en": "to die", "rank": 50, "free": false, "pronominal": false, "aux": "être", "pp": "mort",
+  "tenses": {
+    "present": ["je meurs","tu meurs","il meurt","nous mourons","vous mourez","ils meurent"],
+    "imperatif": ["meurs","mourons","mourez"],
+    "passe-compose": ["je suis mort","tu es mort","il est mort","nous sommes morts","vous êtes morts","ils sont morts"],
+    "imparfait": ["je mourais","tu mourais","il mourait","nous mourions","vous mouriez","ils mouraient"],
+    "futur-proche": ["je vais mourir","tu vas mourir","il va mourir","nous allons mourir","vous allez mourir","ils vont mourir"],
+    "passe-recent": ["je viens de mourir","tu viens de mourir","il vient de mourir","nous venons de mourir","vous venez de mourir","ils viennent de mourir"],
+    "futur-simple": ["je mourrai","tu mourras","il mourra","nous mourrons","vous mourrez","ils mourront"],
+    "conditionnel-present": ["je mourrais","tu mourrais","il mourrait","nous mourrions","vous mourriez","ils mourraient"],
+    "plus-que-parfait": ["j'étais mort","tu étais mort","il était mort","nous étions morts","vous étiez morts","ils étaient morts"],
+    "subjonctif-present": ["que je meure","que tu meures","qu'il meure","que nous mourions","que vous mouriez","qu'ils meurent"],
+    "futur-anterieur": ["je serai mort","tu seras mort","il sera mort","nous serons morts","vous serez morts","ils seront morts"],
+    "conditionnel-passe": ["je serais mort","tu serais mort","il serait mort","nous serions morts","vous seriez morts","ils seraient morts"],
+    "subjonctif-passe": ["que je sois mort","que tu sois mort","qu'il soit mort","que nous soyons morts","que vous soyez morts","qu'ils soient morts"]
+  }
+}

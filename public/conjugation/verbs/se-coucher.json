@@ -1,0 +1,18 @@
+{
+  "slug": "se-coucher", "inf": "se coucher", "en": "to go to bed", "rank": 90, "free": false, "pronominal": true, "aux": "être", "pp": "couché",
+  "tenses": {
+    "present": ["je me couche","tu te couches","il se couche","nous nous couchons","vous vous couchez","ils se couchent"],
+    "imperatif": ["couche-toi","couchons-nous","couchez-vous"],
+    "passe-compose": ["je me suis couché","tu t'es couché","il s'est couché","nous nous sommes couchés","vous vous êtes couchés","ils se sont couchés"],
+    "imparfait": ["je me couchais","tu te couchais","il se couchait","nous nous couchions","vous vous couchiez","ils se couchaient"],
+    "futur-proche": ["je vais me coucher","tu vas te coucher","il va se coucher","nous allons nous coucher","vous allez vous coucher","ils vont se coucher"],
+    "passe-recent": ["je viens de me coucher","tu viens de te coucher","il vient de se coucher","nous venons de nous coucher","vous venez de vous coucher","ils viennent de se coucher"],
+    "futur-simple": ["je me coucherai","tu te coucheras","il se couchera","nous nous coucherons","vous vous coucherez","ils se coucheront"],
+    "conditionnel-present": ["je me coucherais","tu te coucherais","il se coucherait","nous nous coucherions","vous vous coucheriez","ils se coucheraient"],
+    "plus-que-parfait": ["je m'étais couché","tu t'étais couché","il s'était couché","nous nous étions couchés","vous vous étiez couchés","ils s'étaient couchés"],
+    "subjonctif-present": ["que je me couche","que tu te couches","qu'il se couche","que nous nous couchions","que vous vous couchiez","qu'ils se couchent"],
+    "futur-anterieur": ["je me serai couché","tu te seras couché","il se sera couché","nous nous serons couchés","vous vous serez couchés","ils se seront couchés"],
+    "conditionnel-passe": ["je me serais couché","tu te serais couché","il se serait couché","nous nous serions couchés","vous vous seriez couchés","ils se seraient couchés"],
+    "subjonctif-passe": ["que je me sois couché","que tu te sois couché","qu'il se soit couché","que nous nous soyons couchés","que vous vous soyez couchés","qu'ils se soient couchés"]
+  }
+}

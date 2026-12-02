@@ -1,0 +1,18 @@
+{
+  "slug": "employer", "inf": "employer", "en": "to use, to employ", "rank": 95, "free": false, "pronominal": false, "aux": "avoir", "pp": "employé",
+  "tenses": {
+    "present": ["j'emploie","tu emploies","il emploie","nous employons","vous employez","ils emploient"],
+    "imperatif": ["emploie","employons","employez"],
+    "passe-compose": ["j'ai employé","tu as employé","il a employé","nous avons employé","vous avez employé","ils ont employé"],
+    "imparfait": ["j'employais","tu employais","il employait","nous employions","vous employiez","ils employaient"],
+    "futur-proche": ["je vais employer","tu vas employer","il va employer","nous allons employer","vous allez employer","ils vont employer"],
+    "passe-recent": ["je viens d'employer","tu viens d'employer","il vient d'employer","nous venons d'employer","vous venez d'employer","ils viennent d'employer"],
+    "futur-simple": ["j'emploierai","tu emploieras","il emploiera","nous emploierons","vous emploierez","ils emploieront"],
+    "conditionnel-present": ["j'emploierais","tu emploierais","il emploierait","nous emploierions","vous emploieriez","ils emploieraient"],
+    "plus-que-parfait": ["j'avais employé","tu avais employé","il avait employé","nous avions employé","vous aviez employé","ils avaient employé"],
+    "subjonctif-present": ["que j'emploie","que tu emploies","qu'il emploie","que nous employions","que vous employiez","qu'ils emploient"],
+    "futur-anterieur": ["j'aurai employé","tu auras employé","il aura employé","nous aurons employé","vous aurez employé","ils auront employé"],
+    "conditionnel-passe": ["j'aurais employé","tu aurais employé","il aurait employé","nous aurions employé","vous auriez employé","ils auraient employé"],
+    "subjonctif-passe": ["que j'aie employé","que tu aies employé","qu'il ait employé","que nous ayons employé","que vous ayez employé","qu'ils aient employé"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "devenir", "inf": "devenir", "en": "to become", "rank": 41, "free": false, "pronominal": false, "aux": "être", "pp": "devenu",
+  "tenses": {
+    "present": ["je deviens","tu deviens","il devient","nous devenons","vous devenez","ils deviennent"],
+    "imperatif": ["deviens","devenons","devenez"],
+    "passe-compose": ["je suis devenu","tu es devenu","il est devenu","nous sommes devenus","vous êtes devenus","ils sont devenus"],
+    "imparfait": ["je devenais","tu devenais","il devenait","nous devenions","vous deveniez","ils devenaient"],
+    "futur-proche": ["je vais devenir","tu vas devenir","il va devenir","nous allons devenir","vous allez devenir","ils vont devenir"],
+    "passe-recent": ["je viens de devenir","tu viens de devenir","il vient de devenir","nous venons de devenir","vous venez de devenir","ils viennent de devenir"],
+    "futur-simple": ["je deviendrai","tu deviendras","il deviendra","nous deviendrons","vous deviendrez","ils deviendront"],
+    "conditionnel-present": ["je deviendrais","tu deviendrais","il deviendrait","nous deviendrions","vous deviendriez","ils deviendraient"],
+    "plus-que-parfait": ["j'étais devenu","tu étais devenu","il était devenu","nous étions devenus","vous étiez devenus","ils étaient devenus"],
+    "subjonctif-present": ["que je devienne","que tu deviennes","qu'il devienne","que nous devenions","que vous deveniez","qu'ils deviennent"],
+    "futur-anterieur": ["je serai devenu","tu seras devenu","il sera devenu","nous serons devenus","vous serez devenus","ils seront devenus"],
+    "conditionnel-passe": ["je serais devenu","tu serais devenu","il serait devenu","nous serions devenus","vous seriez devenus","ils seraient devenus"],
+    "subjonctif-passe": ["que je sois devenu","que tu sois devenu","qu'il soit devenu","que nous soyons devenus","que vous soyez devenus","qu'ils soient devenus"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "pouvoir", "inf": "pouvoir", "en": "to be able to, can", "rank": 5, "free": true, "pronominal": false, "aux": "avoir", "pp": "pu",
+  "tenses": {
+    "present": ["je peux","tu peux","il peut","nous pouvons","vous pouvez","ils peuvent"],
+    "imperatif": null,
+    "passe-compose": ["j'ai pu","tu as pu","il a pu","nous avons pu","vous avez pu","ils ont pu"],
+    "imparfait": ["je pouvais","tu pouvais","il pouvait","nous pouvions","vous pouviez","ils pouvaient"],
+    "futur-proche": ["je vais pouvoir","tu vas pouvoir","il va pouvoir","nous allons pouvoir","vous allez pouvoir","ils vont pouvoir"],
+    "passe-recent": ["je viens de pouvoir","tu viens de pouvoir","il vient de pouvoir","nous venons de pouvoir","vous venez de pouvoir","ils viennent de pouvoir"],
+    "futur-simple": ["je pourrai","tu pourras","il pourra","nous pourrons","vous pourrez","ils pourront"],
+    "conditionnel-present": ["je pourrais","tu pourrais","il pourrait","nous pourrions","vous pourriez","ils pourraient"],
+    "plus-que-parfait": ["j'avais pu","tu avais pu","il avait pu","nous avions pu","vous aviez pu","ils avaient pu"],
+    "subjonctif-present": ["que je puisse","que tu puisses","qu'il puisse","que nous puissions","que vous puissiez","qu'ils puissent"],
+    "futur-anterieur": ["j'aurai pu","tu auras pu","il aura pu","nous aurons pu","vous aurez pu","ils auront pu"],
+    "conditionnel-passe": ["j'aurais pu","tu aurais pu","il aurait pu","nous aurions pu","vous auriez pu","ils auraient pu"],
+    "subjonctif-passe": ["que j'aie pu","que tu aies pu","qu'il ait pu","que nous ayons pu","que vous ayez pu","qu'ils aient pu"]
+  }
+}

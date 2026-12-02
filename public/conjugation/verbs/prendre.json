@@ -1,0 +1,18 @@
+{
+  "slug": "prendre", "inf": "prendre", "en": "to take", "rank": 12, "free": true, "pronominal": false, "aux": "avoir", "pp": "pris",
+  "tenses": {
+    "present": ["je prends","tu prends","il prend","nous prenons","vous prenez","ils prennent"],
+    "imperatif": ["prends","prenons","prenez"],
+    "passe-compose": ["j'ai pris","tu as pris","il a pris","nous avons pris","vous avez pris","ils ont pris"],
+    "imparfait": ["je prenais","tu prenais","il prenait","nous prenions","vous preniez","ils prenaient"],
+    "futur-proche": ["je vais prendre","tu vas prendre","il va prendre","nous allons prendre","vous allez prendre","ils vont prendre"],
+    "passe-recent": ["je viens de prendre","tu viens de prendre","il vient de prendre","nous venons de prendre","vous venez de prendre","ils viennent de prendre"],
+    "futur-simple": ["je prendrai","tu prendras","il prendra","nous prendrons","vous prendrez","ils prendront"],
+    "conditionnel-present": ["je prendrais","tu prendrais","il prendrait","nous prendrions","vous prendriez","ils prendraient"],
+    "plus-que-parfait": ["j'avais pris","tu avais pris","il avait pris","nous avions pris","vous aviez pris","ils avaient pris"],
+    "subjonctif-present": ["que je prenne","que tu prennes","qu'il prenne","que nous prenions","que vous preniez","qu'ils prennent"],
+    "futur-anterieur": ["j'aurai pris","tu auras pris","il aura pris","nous aurons pris","vous aurez pris","ils auront pris"],
+    "conditionnel-passe": ["j'aurais pris","tu aurais pris","il aurait pris","nous aurions pris","vous auriez pris","ils auraient pris"],
+    "subjonctif-passe": ["que j'aie pris","que tu aies pris","qu'il ait pris","que nous ayons pris","que vous ayez pris","qu'ils aient pris"]
+  }
+}

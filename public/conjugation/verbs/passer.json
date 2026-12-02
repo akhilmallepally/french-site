@@ -1,0 +1,18 @@
+{
+  "slug": "passer", "inf": "passer", "en": "to pass, to spend (time); to go past, to drop in", "rank": 18, "free": true, "pronominal": false, "aux": "avoir", "auxAlso": "être", "pp": "passé",
+  "tenses": {
+    "present": ["je passe","tu passes","il passe","nous passons","vous passez","ils passent"],
+    "imperatif": ["passe","passons","passez"],
+    "passe-compose": [["j'ai passé","je suis passé"],["tu as passé","tu es passé"],["il a passé","il est passé"],["nous avons passé","nous sommes passés"],["vous avez passé","vous êtes passés"],["ils ont passé","ils sont passés"]],
+    "imparfait": ["je passais","tu passais","il passait","nous passions","vous passiez","ils passaient"],
+    "futur-proche": ["je vais passer","tu vas passer","il va passer","nous allons passer","vous allez passer","ils vont passer"],
+    "passe-recent": ["je viens de passer","tu viens de passer","il vient de passer","nous venons de passer","vous venez de passer","ils viennent de passer"],
+    "futur-simple": ["je passerai","tu passeras","il passera","nous passerons","vous passerez","ils passeront"],
+    "conditionnel-present": ["je passerais","tu passerais","il passerait","nous passerions","vous passeriez","ils passeraient"],
+    "plus-que-parfait": [["j'avais passé","j'étais passé"],["tu avais passé","tu étais passé"],["il avait passé","il était passé"],["nous avions passé","nous étions passés"],["vous aviez passé","vous étiez passés"],["ils avaient passé","ils étaient passés"]],
+    "subjonctif-present": ["que je passe","que tu passes","qu'il passe","que nous passions","que vous passiez","qu'ils passent"],
+    "futur-anterieur": [["j'aurai passé","je serai passé"],["tu auras passé","tu seras passé"],["il aura passé","il sera passé"],["nous aurons passé","nous serons passés"],["vous aurez passé","vous serez passés"],["ils auront passé","ils seront passés"]],
+    "conditionnel-passe": [["j'aurais passé","je serais passé"],["tu aurais passé","tu serais passé"],["il aurait passé","il serait passé"],["nous aurions passé","nous serions passés"],["vous auriez passé","vous seriez passés"],["ils auraient passé","ils seraient passés"]],
+    "subjonctif-passe": [["que j'aie passé","que je sois passé"],["que tu aies passé","que tu sois passé"],["qu'il ait passé","qu'il soit passé"],["que nous ayons passé","que nous soyons passés"],["que vous ayez passé","que vous soyez passés"],["qu'ils aient passé","qu'ils soient passés"]]
+  }
+}

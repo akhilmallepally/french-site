@@ -1,0 +1,18 @@
+{
+  "slug": "ouvrir", "inf": "ouvrir", "en": "to open", "rank": 52, "free": false, "pronominal": false, "aux": "avoir", "pp": "ouvert",
+  "tenses": {
+    "present": ["j'ouvre","tu ouvres","il ouvre","nous ouvrons","vous ouvrez","ils ouvrent"],
+    "imperatif": ["ouvre","ouvrons","ouvrez"],
+    "passe-compose": ["j'ai ouvert","tu as ouvert","il a ouvert","nous avons ouvert","vous avez ouvert","ils ont ouvert"],
+    "imparfait": ["j'ouvrais","tu ouvrais","il ouvrait","nous ouvrions","vous ouvriez","ils ouvraient"],
+    "futur-proche": ["je vais ouvrir","tu vas ouvrir","il va ouvrir","nous allons ouvrir","vous allez ouvrir","ils vont ouvrir"],
+    "passe-recent": ["je viens d'ouvrir","tu viens d'ouvrir","il vient d'ouvrir","nous venons d'ouvrir","vous venez d'ouvrir","ils viennent d'ouvrir"],
+    "futur-simple": ["j'ouvrirai","tu ouvriras","il ouvrira","nous ouvrirons","vous ouvrirez","ils ouvriront"],
+    "conditionnel-present": ["j'ouvrirais","tu ouvrirais","il ouvrirait","nous ouvririons","vous ouvririez","ils ouvriraient"],
+    "plus-que-parfait": ["j'avais ouvert","tu avais ouvert","il avait ouvert","nous avions ouvert","vous aviez ouvert","ils avaient ouvert"],
+    "subjonctif-present": ["que j'ouvre","que tu ouvres","qu'il ouvre","que nous ouvrions","que vous ouvriez","qu'ils ouvrent"],
+    "futur-anterieur": ["j'aurai ouvert","tu auras ouvert","il aura ouvert","nous aurons ouvert","vous aurez ouvert","ils auront ouvert"],
+    "conditionnel-passe": ["j'aurais ouvert","tu aurais ouvert","il aurait ouvert","nous aurions ouvert","vous auriez ouvert","ils auraient ouvert"],
+    "subjonctif-passe": ["que j'aie ouvert","que tu aies ouvert","qu'il ait ouvert","que nous ayons ouvert","que vous ayez ouvert","qu'ils aient ouvert"]
+  }
+}

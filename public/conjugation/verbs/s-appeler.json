@@ -1,0 +1,18 @@
+{
+  "slug": "s-appeler", "inf": "s'appeler", "en": "to be called", "rank": 89, "free": false, "pronominal": true, "aux": "être", "pp": "appelé",
+  "tenses": {
+    "present": ["je m'appelle","tu t'appelles","il s'appelle","nous nous appelons","vous vous appelez","ils s'appellent"],
+    "imperatif": ["appelle-toi","appelons-nous","appelez-vous"],
+    "passe-compose": ["je me suis appelé","tu t'es appelé","il s'est appelé","nous nous sommes appelés","vous vous êtes appelés","ils se sont appelés"],
+    "imparfait": ["je m'appelais","tu t'appelais","il s'appelait","nous nous appelions","vous vous appeliez","ils s'appelaient"],
+    "futur-proche": ["je vais m'appeler","tu vas t'appeler","il va s'appeler","nous allons nous appeler","vous allez vous appeler","ils vont s'appeler"],
+    "passe-recent": ["je viens de m'appeler","tu viens de t'appeler","il vient de s'appeler","nous venons de nous appeler","vous venez de vous appeler","ils viennent de s'appeler"],
+    "futur-simple": ["je m'appellerai","tu t'appelleras","il s'appellera","nous nous appellerons","vous vous appellerez","ils s'appelleront"],
+    "conditionnel-present": ["je m'appellerais","tu t'appellerais","il s'appellerait","nous nous appellerions","vous vous appelleriez","ils s'appelleraient"],
+    "plus-que-parfait": ["je m'étais appelé","tu t'étais appelé","il s'était appelé","nous nous étions appelés","vous vous étiez appelés","ils s'étaient appelés"],
+    "subjonctif-present": ["que je m'appelle","que tu t'appelles","qu'il s'appelle","que nous nous appelions","que vous vous appeliez","qu'ils s'appellent"],
+    "futur-anterieur": ["je me serai appelé","tu te seras appelé","il se sera appelé","nous nous serons appelés","vous vous serez appelés","ils se seront appelés"],
+    "conditionnel-passe": ["je me serais appelé","tu te serais appelé","il se serait appelé","nous nous serions appelés","vous vous seriez appelés","ils se seraient appelés"],
+    "subjonctif-passe": ["que je me sois appelé","que tu te sois appelé","qu'il se soit appelé","que nous nous soyons appelés","que vous vous soyez appelés","qu'ils se soient appelés"]
+  }
+}

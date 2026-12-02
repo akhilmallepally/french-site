@@ -1,0 +1,18 @@
+{
+  "slug": "suivre", "inf": "suivre", "en": "to follow", "rank": 47, "free": false, "pronominal": false, "aux": "avoir", "pp": "suivi",
+  "tenses": {
+    "present": ["je suis","tu suis","il suit","nous suivons","vous suivez","ils suivent"],
+    "imperatif": ["suis","suivons","suivez"],
+    "passe-compose": ["j'ai suivi","tu as suivi","il a suivi","nous avons suivi","vous avez suivi","ils ont suivi"],
+    "imparfait": ["je suivais","tu suivais","il suivait","nous suivions","vous suiviez","ils suivaient"],
+    "futur-proche": ["je vais suivre","tu vas suivre","il va suivre","nous allons suivre","vous allez suivre","ils vont suivre"],
+    "passe-recent": ["je viens de suivre","tu viens de suivre","il vient de suivre","nous venons de suivre","vous venez de suivre","ils viennent de suivre"],
+    "futur-simple": ["je suivrai","tu suivras","il suivra","nous suivrons","vous suivrez","ils suivront"],
+    "conditionnel-present": ["je suivrais","tu suivrais","il suivrait","nous suivrions","vous suivriez","ils suivraient"],
+    "plus-que-parfait": ["j'avais suivi","tu avais suivi","il avait suivi","nous avions suivi","vous aviez suivi","ils avaient suivi"],
+    "subjonctif-present": ["que je suive","que tu suives","qu'il suive","que nous suivions","que vous suiviez","qu'ils suivent"],
+    "futur-anterieur": ["j'aurai suivi","tu auras suivi","il aura suivi","nous aurons suivi","vous aurez suivi","ils auront suivi"],
+    "conditionnel-passe": ["j'aurais suivi","tu aurais suivi","il aurait suivi","nous aurions suivi","vous auriez suivi","ils auraient suivi"],
+    "subjonctif-passe": ["que j'aie suivi","que tu aies suivi","qu'il ait suivi","que nous ayons suivi","que vous ayez suivi","qu'ils aient suivi"]
+  }
+}

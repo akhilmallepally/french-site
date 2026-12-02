@@ -1,0 +1,18 @@
+{
+  "slug": "montrer", "inf": "montrer", "en": "to show", "rank": 48, "free": false, "pronominal": false, "aux": "avoir", "pp": "montré",
+  "tenses": {
+    "present": ["je montre","tu montres","il montre","nous montrons","vous montrez","ils montrent"],
+    "imperatif": ["montre","montrons","montrez"],
+    "passe-compose": ["j'ai montré","tu as montré","il a montré","nous avons montré","vous avez montré","ils ont montré"],
+    "imparfait": ["je montrais","tu montrais","il montrait","nous montrions","vous montriez","ils montraient"],
+    "futur-proche": ["je vais montrer","tu vas montrer","il va montrer","nous allons montrer","vous allez montrer","ils vont montrer"],
+    "passe-recent": ["je viens de montrer","tu viens de montrer","il vient de montrer","nous venons de montrer","vous venez de montrer","ils viennent de montrer"],
+    "futur-simple": ["je montrerai","tu montreras","il montrera","nous montrerons","vous montrerez","ils montreront"],
+    "conditionnel-present": ["je montrerais","tu montrerais","il montrerait","nous montrerions","vous montreriez","ils montreraient"],
+    "plus-que-parfait": ["j'avais montré","tu avais montré","il avait montré","nous avions montré","vous aviez montré","ils avaient montré"],
+    "subjonctif-present": ["que je montre","que tu montres","qu'il montre","que nous montrions","que vous montriez","qu'ils montrent"],
+    "futur-anterieur": ["j'aurai montré","tu auras montré","il aura montré","nous aurons montré","vous aurez montré","ils auront montré"],
+    "conditionnel-passe": ["j'aurais montré","tu aurais montré","il aurait montré","nous aurions montré","vous auriez montré","ils auraient montré"],
+    "subjonctif-passe": ["que j'aie montré","que tu aies montré","qu'il ait montré","que nous ayons montré","que vous ayez montré","qu'ils aient montré"]
+  }
+}

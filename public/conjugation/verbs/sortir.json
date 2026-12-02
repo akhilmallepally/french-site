@@ -1,0 +1,18 @@
+{
+  "slug": "sortir", "inf": "sortir", "en": "to go out", "rank": 30, "free": false, "pronominal": false, "aux": "être", "auxAlso": "avoir", "pp": "sorti",
+  "tenses": {
+    "present": ["je sors","tu sors","il sort","nous sortons","vous sortez","ils sortent"],
+    "imperatif": ["sors","sortons","sortez"],
+    "passe-compose": [["je suis sorti","j'ai sorti"],["tu es sorti","tu as sorti"],["il est sorti","il a sorti"],["nous sommes sortis","nous avons sorti"],["vous êtes sortis","vous avez sorti"],["ils sont sortis","ils ont sorti"]],
+    "imparfait": ["je sortais","tu sortais","il sortait","nous sortions","vous sortiez","ils sortaient"],
+    "futur-proche": ["je vais sortir","tu vas sortir","il va sortir","nous allons sortir","vous allez sortir","ils vont sortir"],
+    "passe-recent": ["je viens de sortir","tu viens de sortir","il vient de sortir","nous venons de sortir","vous venez de sortir","ils viennent de sortir"],
+    "futur-simple": ["je sortirai","tu sortiras","il sortira","nous sortirons","vous sortirez","ils sortiront"],
+    "conditionnel-present": ["je sortirais","tu sortirais","il sortirait","nous sortirions","vous sortiriez","ils sortiraient"],
+    "plus-que-parfait": [["j'étais sorti","j'avais sorti"],["tu étais sorti","tu avais sorti"],["il était sorti","il avait sorti"],["nous étions sortis","nous avions sorti"],["vous étiez sortis","vous aviez sorti"],["ils étaient sortis","ils avaient sorti"]],
+    "subjonctif-present": ["que je sorte","que tu sortes","qu'il sorte","que nous sortions","que vous sortiez","qu'ils sortent"],
+    "futur-anterieur": [["je serai sorti","j'aurai sorti"],["tu seras sorti","tu auras sorti"],["il sera sorti","il aura sorti"],["nous serons sortis","nous aurons sorti"],["vous serez sortis","vous aurez sorti"],["ils seront sortis","ils auront sorti"]],
+    "conditionnel-passe": [["je serais sorti","j'aurais sorti"],["tu serais sorti","tu aurais sorti"],["il serait sorti","il aurait sorti"],["nous serions sortis","nous aurions sorti"],["vous seriez sortis","vous auriez sorti"],["ils seraient sortis","ils auraient sorti"]],
+    "subjonctif-passe": [["que je sois sorti","que j'aie sorti"],["que tu sois sorti","que tu aies sorti"],["qu'il soit sorti","qu'il ait sorti"],["que nous soyons sortis","que nous ayons sorti"],["que vous soyez sortis","que vous ayez sorti"],["qu'ils soient sortis","qu'ils aient sorti"]]
+  }
+}

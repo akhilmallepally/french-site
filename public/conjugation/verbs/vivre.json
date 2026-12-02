@@ -1,0 +1,18 @@
+{
+  "slug": "vivre", "inf": "vivre", "en": "to live", "rank": 35, "free": false, "pronominal": false, "aux": "avoir", "pp": "vécu",
+  "tenses": {
+    "present": ["je vis","tu vis","il vit","nous vivons","vous vivez","ils vivent"],
+    "imperatif": ["vis","vivons","vivez"],
+    "passe-compose": ["j'ai vécu","tu as vécu","il a vécu","nous avons vécu","vous avez vécu","ils ont vécu"],
+    "imparfait": ["je vivais","tu vivais","il vivait","nous vivions","vous viviez","ils vivaient"],
+    "futur-proche": ["je vais vivre","tu vas vivre","il va vivre","nous allons vivre","vous allez vivre","ils vont vivre"],
+    "passe-recent": ["je viens de vivre","tu viens de vivre","il vient de vivre","nous venons de vivre","vous venez de vivre","ils viennent de vivre"],
+    "futur-simple": ["je vivrai","tu vivras","il vivra","nous vivrons","vous vivrez","ils vivront"],
+    "conditionnel-present": ["je vivrais","tu vivrais","il vivrait","nous vivrions","vous vivriez","ils vivraient"],
+    "plus-que-parfait": ["j'avais vécu","tu avais vécu","il avait vécu","nous avions vécu","vous aviez vécu","ils avaient vécu"],
+    "subjonctif-present": ["que je vive","que tu vives","qu'il vive","que nous vivions","que vous viviez","qu'ils vivent"],
+    "futur-anterieur": ["j'aurai vécu","tu auras vécu","il aura vécu","nous aurons vécu","vous aurez vécu","ils auront vécu"],
+    "conditionnel-passe": ["j'aurais vécu","tu aurais vécu","il aurait vécu","nous aurions vécu","vous auriez vécu","ils auraient vécu"],
+    "subjonctif-passe": ["que j'aie vécu","que tu aies vécu","qu'il ait vécu","que nous ayons vécu","que vous ayez vécu","qu'ils aient vécu"]
+  }
+}

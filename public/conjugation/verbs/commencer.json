@@ -1,0 +1,18 @@
+{
+  "slug": "commencer", "inf": "commencer", "en": "to begin, to start", "rank": 46, "free": false, "pronominal": false, "aux": "avoir", "pp": "commencé",
+  "tenses": {
+    "present": ["je commence","tu commences","il commence","nous commençons","vous commencez","ils commencent"],
+    "imperatif": ["commence","commençons","commencez"],
+    "passe-compose": ["j'ai commencé","tu as commencé","il a commencé","nous avons commencé","vous avez commencé","ils ont commencé"],
+    "imparfait": ["je commençais","tu commençais","il commençait","nous commencions","vous commenciez","ils commençaient"],
+    "futur-proche": ["je vais commencer","tu vas commencer","il va commencer","nous allons commencer","vous allez commencer","ils vont commencer"],
+    "passe-recent": ["je viens de commencer","tu viens de commencer","il vient de commencer","nous venons de commencer","vous venez de commencer","ils viennent de commencer"],
+    "futur-simple": ["je commencerai","tu commenceras","il commencera","nous commencerons","vous commencerez","ils commenceront"],
+    "conditionnel-present": ["je commencerais","tu commencerais","il commencerait","nous commencerions","vous commenceriez","ils commenceraient"],
+    "plus-que-parfait": ["j'avais commencé","tu avais commencé","il avait commencé","nous avions commencé","vous aviez commencé","ils avaient commencé"],
+    "subjonctif-present": ["que je commence","que tu commences","qu'il commence","que nous commencions","que vous commenciez","qu'ils commencent"],
+    "futur-anterieur": ["j'aurai commencé","tu auras commencé","il aura commencé","nous aurons commencé","vous aurez commencé","ils auront commencé"],
+    "conditionnel-passe": ["j'aurais commencé","tu aurais commencé","il aurait commencé","nous aurions commencé","vous auriez commencé","ils auraient commencé"],
+    "subjonctif-passe": ["que j'aie commencé","que tu aies commencé","qu'il ait commencé","que nous ayons commencé","que vous ayez commencé","qu'ils aient commencé"]
+  }
+}

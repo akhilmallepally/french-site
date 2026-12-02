@@ -1,0 +1,18 @@
+{
+  "slug": "travailler", "inf": "travailler", "en": "to work", "rank": 56, "free": false, "pronominal": false, "aux": "avoir", "pp": "travaillé",
+  "tenses": {
+    "present": ["je travaille","tu travailles","il travaille","nous travaillons","vous travaillez","ils travaillent"],
+    "imperatif": ["travaille","travaillons","travaillez"],
+    "passe-compose": ["j'ai travaillé","tu as travaillé","il a travaillé","nous avons travaillé","vous avez travaillé","ils ont travaillé"],
+    "imparfait": ["je travaillais","tu travaillais","il travaillait","nous travaillions","vous travailliez","ils travaillaient"],
+    "futur-proche": ["je vais travailler","tu vas travailler","il va travailler","nous allons travailler","vous allez travailler","ils vont travailler"],
+    "passe-recent": ["je viens de travailler","tu viens de travailler","il vient de travailler","nous venons de travailler","vous venez de travailler","ils viennent de travailler"],
+    "futur-simple": ["je travaillerai","tu travailleras","il travaillera","nous travaillerons","vous travaillerez","ils travailleront"],
+    "conditionnel-present": ["je travaillerais","tu travaillerais","il travaillerait","nous travaillerions","vous travailleriez","ils travailleraient"],
+    "plus-que-parfait": ["j'avais travaillé","tu avais travaillé","il avait travaillé","nous avions travaillé","vous aviez travaillé","ils avaient travaillé"],
+    "subjonctif-present": ["que je travaille","que tu travailles","qu'il travaille","que nous travaillions","que vous travailliez","qu'ils travaillent"],
+    "futur-anterieur": ["j'aurai travaillé","tu auras travaillé","il aura travaillé","nous aurons travaillé","vous aurez travaillé","ils auront travaillé"],
+    "conditionnel-passe": ["j'aurais travaillé","tu aurais travaillé","il aurait travaillé","nous aurions travaillé","vous auriez travaillé","ils auraient travaillé"],
+    "subjonctif-passe": ["que j'aie travaillé","que tu aies travaillé","qu'il ait travaillé","que nous ayons travaillé","que vous ayez travaillé","qu'ils aient travaillé"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "demander", "inf": "demander", "en": "to ask (for)", "rank": 21, "free": false, "pronominal": false, "aux": "avoir", "pp": "demandé",
+  "tenses": {
+    "present": ["je demande","tu demandes","il demande","nous demandons","vous demandez","ils demandent"],
+    "imperatif": ["demande","demandons","demandez"],
+    "passe-compose": ["j'ai demandé","tu as demandé","il a demandé","nous avons demandé","vous avez demandé","ils ont demandé"],
+    "imparfait": ["je demandais","tu demandais","il demandait","nous demandions","vous demandiez","ils demandaient"],
+    "futur-proche": ["je vais demander","tu vas demander","il va demander","nous allons demander","vous allez demander","ils vont demander"],
+    "passe-recent": ["je viens de demander","tu viens de demander","il vient de demander","nous venons de demander","vous venez de demander","ils viennent de demander"],
+    "futur-simple": ["je demanderai","tu demanderas","il demandera","nous demanderons","vous demanderez","ils demanderont"],
+    "conditionnel-present": ["je demanderais","tu demanderais","il demanderait","nous demanderions","vous demanderiez","ils demanderaient"],
+    "plus-que-parfait": ["j'avais demandé","tu avais demandé","il avait demandé","nous avions demandé","vous aviez demandé","ils avaient demandé"],
+    "subjonctif-present": ["que je demande","que tu demandes","qu'il demande","que nous demandions","que vous demandiez","qu'ils demandent"],
+    "futur-anterieur": ["j'aurai demandé","tu auras demandé","il aura demandé","nous aurons demandé","vous aurez demandé","ils auront demandé"],
+    "conditionnel-passe": ["j'aurais demandé","tu aurais demandé","il aurait demandé","nous aurions demandé","vous auriez demandé","ils auraient demandé"],
+    "subjonctif-passe": ["que j'aie demandé","que tu aies demandé","qu'il ait demandé","que nous ayons demandé","que vous ayez demandé","qu'ils aient demandé"]
+  }
+}

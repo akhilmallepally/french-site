@@ -1,0 +1,18 @@
+{
+  "slug": "monter", "inf": "monter", "en": "to go up, to get on", "rank": 64, "free": false, "pronominal": false, "aux": "être", "auxAlso": "avoir", "pp": "monté",
+  "tenses": {
+    "present": ["je monte","tu montes","il monte","nous montons","vous montez","ils montent"],
+    "imperatif": ["monte","montons","montez"],
+    "passe-compose": [["je suis monté","j'ai monté"],["tu es monté","tu as monté"],["il est monté","il a monté"],["nous sommes montés","nous avons monté"],["vous êtes montés","vous avez monté"],["ils sont montés","ils ont monté"]],
+    "imparfait": ["je montais","tu montais","il montait","nous montions","vous montiez","ils montaient"],
+    "futur-proche": ["je vais monter","tu vas monter","il va monter","nous allons monter","vous allez monter","ils vont monter"],
+    "passe-recent": ["je viens de monter","tu viens de monter","il vient de monter","nous venons de monter","vous venez de monter","ils viennent de monter"],
+    "futur-simple": ["je monterai","tu monteras","il montera","nous monterons","vous monterez","ils monteront"],
+    "conditionnel-present": ["je monterais","tu monterais","il monterait","nous monterions","vous monteriez","ils monteraient"],
+    "plus-que-parfait": [["j'étais monté","j'avais monté"],["tu étais monté","tu avais monté"],["il était monté","il avait monté"],["nous étions montés","nous avions monté"],["vous étiez montés","vous aviez monté"],["ils étaient montés","ils avaient monté"]],
+    "subjonctif-present": ["que je monte","que tu montes","qu'il monte","que nous montions","que vous montiez","qu'ils montent"],
+    "futur-anterieur": [["je serai monté","j'aurai monté"],["tu seras monté","tu auras monté"],["il sera monté","il aura monté"],["nous serons montés","nous aurons monté"],["vous serez montés","vous aurez monté"],["ils seront montés","ils auront monté"]],
+    "conditionnel-passe": [["je serais monté","j'aurais monté"],["tu serais monté","tu aurais monté"],["il serait monté","il aurait monté"],["nous serions montés","nous aurions monté"],["vous seriez montés","vous auriez monté"],["ils seraient montés","ils auraient monté"]],
+    "subjonctif-passe": [["que je sois monté","que j'aie monté"],["que tu sois monté","que tu aies monté"],["qu'il soit monté","qu'il ait monté"],["que nous soyons montés","que nous ayons monté"],["que vous soyez montés","que vous ayez monté"],["qu'ils soient montés","qu'ils aient monté"]]
+  }
+}

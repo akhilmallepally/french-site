@@ -1,0 +1,18 @@
+{
+  "slug": "rester", "inf": "rester", "en": "to stay", "rank": 25, "free": false, "pronominal": false, "aux": "être", "pp": "resté",
+  "tenses": {
+    "present": ["je reste","tu restes","il reste","nous restons","vous restez","ils restent"],
+    "imperatif": ["reste","restons","restez"],
+    "passe-compose": ["je suis resté","tu es resté","il est resté","nous sommes restés","vous êtes restés","ils sont restés"],
+    "imparfait": ["je restais","tu restais","il restait","nous restions","vous restiez","ils restaient"],
+    "futur-proche": ["je vais rester","tu vas rester","il va rester","nous allons rester","vous allez rester","ils vont rester"],
+    "passe-recent": ["je viens de rester","tu viens de rester","il vient de rester","nous venons de rester","vous venez de rester","ils viennent de rester"],
+    "futur-simple": ["je resterai","tu resteras","il restera","nous resterons","vous resterez","ils resteront"],
+    "conditionnel-present": ["je resterais","tu resterais","il resterait","nous resterions","vous resteriez","ils resteraient"],
+    "plus-que-parfait": ["j'étais resté","tu étais resté","il était resté","nous étions restés","vous étiez restés","ils étaient restés"],
+    "subjonctif-present": ["que je reste","que tu restes","qu'il reste","que nous restions","que vous restiez","qu'ils restent"],
+    "futur-anterieur": ["je serai resté","tu seras resté","il sera resté","nous serons restés","vous serez restés","ils seront restés"],
+    "conditionnel-passe": ["je serais resté","tu serais resté","il serait resté","nous serions restés","vous seriez restés","ils seraient restés"],
+    "subjonctif-passe": ["que je sois resté","que tu sois resté","qu'il soit resté","que nous soyons restés","que vous soyez restés","qu'ils soient restés"]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "regarder", "inf": "regarder", "en": "to look at, to watch", "rank": 28, "free": false, "pronominal": false, "aux": "avoir", "pp": "regardé",
+  "tenses": {
+    "present": ["je regarde","tu regardes","il regarde","nous regardons","vous regardez","ils regardent"],
+    "imperatif": ["regarde","regardons","regardez"],
+    "passe-compose": ["j'ai regardé","tu as regardé","il a regardé","nous avons regardé","vous avez regardé","ils ont regardé"],
+    "imparfait": ["je regardais","tu regardais","il regardait","nous regardions","vous regardiez","ils regardaient"],
+    "futur-proche": ["je vais regarder","tu vas regarder","il va regarder","nous allons regarder","vous allez regarder","ils vont regarder"],
+    "passe-recent": ["je viens de regarder","tu viens de regarder","il vient de regarder","nous venons de regarder","vous venez de regarder","ils viennent de regarder"],
+    "futur-simple": ["je regarderai","tu regarderas","il regardera","nous regarderons","vous regarderez","ils regarderont"],
+    "conditionnel-present": ["je regarderais","tu regarderais","il regarderait","nous regarderions","vous regarderiez","ils regarderaient"],
+    "plus-que-parfait": ["j'avais regardé","tu avais regardé","il avait regardé","nous avions regardé","vous aviez regardé","ils avaient regardé"],
+    "subjonctif-present": ["que je regarde","que tu regardes","qu'il regarde","que nous regardions","que vous regardiez","qu'ils regardent"],
+    "futur-anterieur": ["j'aurai regardé","tu auras regardé","il aura regardé","nous aurons regardé","vous aurez regardé","ils auront regardé"],
+    "conditionnel-passe": ["j'aurais regardé","tu aurais regardé","il aurait regardé","nous aurions regardé","vous auriez regardé","ils auraient regardé"],
+    "subjonctif-passe": ["que j'aie regardé","que tu aies regardé","qu'il ait regardé","que nous ayons regardé","que vous ayez regardé","qu'ils aient regardé"]
+  }
+}

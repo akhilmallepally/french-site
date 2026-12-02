@@ -1,0 +1,18 @@
+{
+  "slug": "savoir", "inf": "savoir", "en": "to know (a fact), to know how to", "rank": 8, "free": true, "pronominal": false, "aux": "avoir", "pp": "su",
+  "tenses": {
+    "present": ["je sais","tu sais","il sait","nous savons","vous savez","ils savent"],
+    "imperatif": ["sache","sachons","sachez"],
+    "passe-compose": ["j'ai su","tu as su","il a su","nous avons su","vous avez su","ils ont su"],
+    "imparfait": ["je savais","tu savais","il savait","nous savions","vous saviez","ils savaient"],
+    "futur-proche": ["je vais savoir","tu vas savoir","il va savoir","nous allons savoir","vous allez savoir","ils vont savoir"],
+    "passe-recent": ["je viens de savoir","tu viens de savoir","il vient de savoir","nous venons de savoir","vous venez de savoir","ils viennent de savoir"],
+    "futur-simple": ["je saurai","tu sauras","il saura","nous saurons","vous saurez","ils sauront"],
+    "conditionnel-present": ["je saurais","tu saurais","il saurait","nous saurions","vous sauriez","ils sauraient"],
+    "plus-que-parfait": ["j'avais su","tu avais su","il avait su","nous avions su","vous aviez su","ils avaient su"],
+    "subjonctif-present": ["que je sache","que tu saches","qu'il sache","que nous sachions","que vous sachiez","qu'ils sachent"],
+    "futur-anterieur": ["j'aurai su","tu auras su","il aura su","nous aurons su","vous aurez su","ils auront su"],
+    "conditionnel-passe": ["j'aurais su","tu aurais su","il aurait su","nous aurions su","vous auriez su","ils auraient su"],
+    "subjonctif-passe": ["que j'aie su","que tu aies su","qu'il ait su","que nous ayons su","que vous ayez su","qu'ils aient su"]
+  }
+}

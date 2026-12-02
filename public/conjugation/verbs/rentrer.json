@@ -1,0 +1,18 @@
+{
+  "slug": "rentrer", "inf": "rentrer", "en": "to go home, to come back", "rank": 79, "free": false, "pronominal": false, "aux": "être", "auxAlso": "avoir", "pp": "rentré",
+  "tenses": {
+    "present": ["je rentre","tu rentres","il rentre","nous rentrons","vous rentrez","ils rentrent"],
+    "imperatif": ["rentre","rentrons","rentrez"],
+    "passe-compose": [["je suis rentré","j'ai rentré"],["tu es rentré","tu as rentré"],["il est rentré","il a rentré"],["nous sommes rentrés","nous avons rentré"],["vous êtes rentrés","vous avez rentré"],["ils sont rentrés","ils ont rentré"]],
+    "imparfait": ["je rentrais","tu rentrais","il rentrait","nous rentrions","vous rentriez","ils rentraient"],
+    "futur-proche": ["je vais rentrer","tu vas rentrer","il va rentrer","nous allons rentrer","vous allez rentrer","ils vont rentrer"],
+    "passe-recent": ["je viens de rentrer","tu viens de rentrer","il vient de rentrer","nous venons de rentrer","vous venez de rentrer","ils viennent de rentrer"],
+    "futur-simple": ["je rentrerai","tu rentreras","il rentrera","nous rentrerons","vous rentrerez","ils rentreront"],
+    "conditionnel-present": ["je rentrerais","tu rentrerais","il rentrerait","nous rentrerions","vous rentreriez","ils rentreraient"],
+    "plus-que-parfait": [["j'étais rentré","j'avais rentré"],["tu étais rentré","tu avais rentré"],["il était rentré","il avait rentré"],["nous étions rentrés","nous avions rentré"],["vous étiez rentrés","vous aviez rentré"],["ils étaient rentrés","ils avaient rentré"]],
+    "subjonctif-present": ["que je rentre","que tu rentres","qu'il rentre","que nous rentrions","que vous rentriez","qu'ils rentrent"],
+    "futur-anterieur": [["je serai rentré","j'aurai rentré"],["tu seras rentré","tu auras rentré"],["il sera rentré","il aura rentré"],["nous serons rentrés","nous aurons rentré"],["vous serez rentrés","vous aurez rentré"],["ils seront rentrés","ils auront rentré"]],
+    "conditionnel-passe": [["je serais rentré","j'aurais rentré"],["tu serais rentré","tu aurais rentré"],["il serait rentré","il aurait rentré"],["nous serions rentrés","nous aurions rentré"],["vous seriez rentrés","vous auriez rentré"],["ils seraient rentrés","ils auraient rentré"]],
+    "subjonctif-passe": [["que je sois rentré","que j'aie rentré"],["que tu sois rentré","que tu aies rentré"],["qu'il soit rentré","qu'il ait rentré"],["que nous soyons rentrés","que nous ayons rentré"],["que vous soyez rentrés","que vous ayez rentré"],["qu'ils soient rentrés","qu'ils aient rentré"]]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "rencontrer", "inf": "rencontrer", "en": "to meet", "rank": 100, "free": false, "pronominal": false, "aux": "avoir", "pp": "rencontré",
+  "tenses": {
+    "present": ["je rencontre","tu rencontres","il rencontre","nous rencontrons","vous rencontrez","ils rencontrent"],
+    "imperatif": ["rencontre","rencontrons","rencontrez"],
+    "passe-compose": ["j'ai rencontré","tu as rencontré","il a rencontré","nous avons rencontré","vous avez rencontré","ils ont rencontré"],
+    "imparfait": ["je rencontrais","tu rencontrais","il rencontrait","nous rencontrions","vous rencontriez","ils rencontraient"],
+    "futur-proche": ["je vais rencontrer","tu vas rencontrer","il va rencontrer","nous allons rencontrer","vous allez rencontrer","ils vont rencontrer"],
+    "passe-recent": ["je viens de rencontrer","tu viens de rencontrer","il vient de rencontrer","nous venons de rencontrer","vous venez de rencontrer","ils viennent de rencontrer"],
+    "futur-simple": ["je rencontrerai","tu rencontreras","il rencontrera","nous rencontrerons","vous rencontrerez","ils rencontreront"],
+    "conditionnel-present": ["je rencontrerais","tu rencontrerais","il rencontrerait","nous rencontrerions","vous rencontreriez","ils rencontreraient"],
+    "plus-que-parfait": ["j'avais rencontré","tu avais rencontré","il avait rencontré","nous avions rencontré","vous aviez rencontré","ils avaient rencontré"],
+    "subjonctif-present": ["que je rencontre","que tu rencontres","qu'il rencontre","que nous rencontrions","que vous rencontriez","qu'ils rencontrent"],
+    "futur-anterieur": ["j'aurai rencontré","tu auras rencontré","il aura rencontré","nous aurons rencontré","vous aurez rencontré","ils auront rencontré"],
+    "conditionnel-passe": ["j'aurais rencontré","tu aurais rencontré","il aurait rencontré","nous aurions rencontré","vous auriez rencontré","ils auraient rencontré"],
+    "subjonctif-passe": ["que j'aie rencontré","que tu aies rencontré","qu'il ait rencontré","que nous ayons rencontré","que vous ayez rencontré","qu'ils aient rencontré"]
+  }
+}

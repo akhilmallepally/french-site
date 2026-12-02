@@ -1,0 +1,18 @@
+{
+  "slug": "entendre", "inf": "entendre", "en": "to hear", "rank": 27, "free": false, "pronominal": false, "aux": "avoir", "pp": "entendu",
+  "tenses": {
+    "present": ["j'entends","tu entends","il entend","nous entendons","vous entendez","ils entendent"],
+    "imperatif": ["entends","entendons","entendez"],
+    "passe-compose": ["j'ai entendu","tu as entendu","il a entendu","nous avons entendu","vous avez entendu","ils ont entendu"],
+    "imparfait": ["j'entendais","tu entendais","il entendait","nous entendions","vous entendiez","ils entendaient"],
+    "futur-proche": ["je vais entendre","tu vas entendre","il va entendre","nous allons entendre","vous allez entendre","ils vont entendre"],
+    "passe-recent": ["je viens d'entendre","tu viens d'entendre","il vient d'entendre","nous venons d'entendre","vous venez d'entendre","ils viennent d'entendre"],
+    "futur-simple": ["j'entendrai","tu entendras","il entendra","nous entendrons","vous entendrez","ils entendront"],
+    "conditionnel-present": ["j'entendrais","tu entendrais","il entendrait","nous entendrions","vous entendriez","ils entendraient"],
+    "plus-que-parfait": ["j'avais entendu","tu avais entendu","il avait entendu","nous avions entendu","vous aviez entendu","ils avaient entendu"],
+    "subjonctif-present": ["que j'entende","que tu entendes","qu'il entende","que nous entendions","que vous entendiez","qu'ils entendent"],
+    "futur-anterieur": ["j'aurai entendu","tu auras entendu","il aura entendu","nous aurons entendu","vous aurez entendu","ils auront entendu"],
+    "conditionnel-passe": ["j'aurais entendu","tu aurais entendu","il aurait entendu","nous aurions entendu","vous auriez entendu","ils auraient entendu"],
+    "subjonctif-passe": ["que j'aie entendu","que tu aies entendu","qu'il ait entendu","que nous ayons entendu","que vous ayez entendu","qu'ils aient entendu"]
+  }
+}

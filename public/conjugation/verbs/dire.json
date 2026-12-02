@@ -1,0 +1,18 @@
+{
+  "slug": "dire", "inf": "dire", "en": "to say, to tell", "rank": 4, "free": true, "pronominal": false, "aux": "avoir", "pp": "dit",
+  "tenses": {
+    "present": ["je dis","tu dis","il dit","nous disons","vous dites","ils disent"],
+    "imperatif": ["dis","disons","dites"],
+    "passe-compose": ["j'ai dit","tu as dit","il a dit","nous avons dit","vous avez dit","ils ont dit"],
+    "imparfait": ["je disais","tu disais","il disait","nous disions","vous disiez","ils disaient"],
+    "futur-proche": ["je vais dire","tu vas dire","il va dire","nous allons dire","vous allez dire","ils vont dire"],
+    "passe-recent": ["je viens de dire","tu viens de dire","il vient de dire","nous venons de dire","vous venez de dire","ils viennent de dire"],
+    "futur-simple": ["je dirai","tu diras","il dira","nous dirons","vous direz","ils diront"],
+    "conditionnel-present": ["je dirais","tu dirais","il dirait","nous dirions","vous diriez","ils diraient"],
+    "plus-que-parfait": ["j'avais dit","tu avais dit","il avait dit","nous avions dit","vous aviez dit","ils avaient dit"],
+    "subjonctif-present": ["que je dise","que tu dises","qu'il dise","que nous disions","que vous disiez","qu'ils disent"],
+    "futur-anterieur": ["j'aurai dit","tu auras dit","il aura dit","nous aurons dit","vous aurez dit","ils auront dit"],
+    "conditionnel-passe": ["j'aurais dit","tu aurais dit","il aurait dit","nous aurions dit","vous auriez dit","ils auraient dit"],
+    "subjonctif-passe": ["que j'aie dit","que tu aies dit","qu'il ait dit","que nous ayons dit","que vous ayez dit","qu'ils aient dit"]
+  }
+}

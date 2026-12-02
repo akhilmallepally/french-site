@@ -36,6 +36,15 @@ export function stringLiterals(code: string, depth = 0): Set<string> {
   return out;
 }
 
+/**
+ * The only folder the scans skip: public/conjugation. Conjugation tables are public data, locked in the
+ * page only (owner's decision, docs/plans/conjugation.md), and common verb forms match paid vocab cards
+ * (*envoyer*, *j'irais*). scripts/conjugation-format.ts keeps the folder to verb tables, so no other
+ * content can hide there. Every other public file, client bundle and prerendered page is still scanned.
+ */
+export const SCAN_EXEMPT_DIRS = [path.join(root, "public", "conjugation")];
+export const isScanExempt = (file: string) => SCAN_EXEMPT_DIRS.some((d) => path.resolve(file).startsWith(d + path.sep));
+
 export function walk(d: string): string[] {
   if (!fs.existsSync(d)) return [];
   return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
@@ -52,7 +61,7 @@ export function findLeaks(dirs: string[], needles: Needle[]): string[] {
     return re;
   };
   for (const file of dirs.flatMap(walk)) {
-    if (/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|map)$/i.test(file)) continue;
+    if (/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|map)$/i.test(file) || isScanExempt(file)) continue;
     const text = fs.readFileSync(file, "utf8");
     const literals = /\.(js|mjs|cjs)$/.test(file) ? stringLiterals(text) : null;
     // A plain substring test first: most needles aren't in the file at all.

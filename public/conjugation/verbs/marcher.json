@@ -1,0 +1,18 @@
+{
+  "slug": "marcher", "inf": "marcher", "en": "to walk; to work (a machine)", "rank": 78, "free": false, "pronominal": false, "aux": "avoir", "pp": "marché",
+  "tenses": {
+    "present": ["je marche","tu marches","il marche","nous marchons","vous marchez","ils marchent"],
+    "imperatif": ["marche","marchons","marchez"],
+    "passe-compose": ["j'ai marché","tu as marché","il a marché","nous avons marché","vous avez marché","ils ont marché"],
+    "imparfait": ["je marchais","tu marchais","il marchait","nous marchions","vous marchiez","ils marchaient"],
+    "futur-proche": ["je vais marcher","tu vas marcher","il va marcher","nous allons marcher","vous allez marcher","ils vont marcher"],
+    "passe-recent": ["je viens de marcher","tu viens de marcher","il vient de marcher","nous venons de marcher","vous venez de marcher","ils viennent de marcher"],
+    "futur-simple": ["je marcherai","tu marcheras","il marchera","nous marcherons","vous marcherez","ils marcheront"],
+    "conditionnel-present": ["je marcherais","tu marcherais","il marcherait","nous marcherions","vous marcheriez","ils marcheraient"],
+    "plus-que-parfait": ["j'avais marché","tu avais marché","il avait marché","nous avions marché","vous aviez marché","ils avaient marché"],
+    "subjonctif-present": ["que je marche","que tu marches","qu'il marche","que nous marchions","que vous marchiez","qu'ils marchent"],
+    "futur-anterieur": ["j'aurai marché","tu auras marché","il aura marché","nous aurons marché","vous aurez marché","ils auront marché"],
+    "conditionnel-passe": ["j'aurais marché","tu aurais marché","il aurait marché","nous aurions marché","vous auriez marché","ils auraient marché"],
+    "subjonctif-passe": ["que j'aie marché","que tu aies marché","qu'il ait marché","que nous ayons marché","que vous ayez marché","qu'ils aient marché"]
+  }
+}

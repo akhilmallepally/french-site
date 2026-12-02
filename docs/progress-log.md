@@ -1234,3 +1234,29 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 
 **Checks:** validate:content, test:content (28, plus test:speech 6, test:reading 28, test:placement 14), test:checker (36), test:reading (28), test:review (95), test:progress (159), tsc, build, test:no-supabase-env, test:gating (fresh server; an orphaned `next start` on port 3000 was stopped first, and the test server afterwards), test:webhook (155), test:checkout (94), test:safe-next (7), check:sql and test:sql (17 migrations twice, rls.sql 446 PASS): all pass. test:progress-e2e: 25 of 26 pass, then npm run build; the signed-in placement test fails until 0017 is run on the live database ("Could not find the 'placement_level' column"). The first run also caught the pre-paint flag sharing the prompt's attribute on `<html>`; it's now `data-placement-check`.
 Checks for the privacy change: tsc, test:checkout (94, its privacy test now expects 2 December 2026), build: pass.
+
+## Conjugation trainer step 1: verb data (Prompt 98)
+
+**Data:** public/conjugation/index.json (11.3 KB, 2.2 KB gzipped: persons, the 13 tenses with their levels, free tenses, and the 100 verbs with rank, English, pronominal and free flags) and public/conjugation/verbs/<slug>.json (100 files, 1.5 to 3.0 KB each, about 0.6 KB gzipped; 184 KB in all, 57 KB gzipped). Static, served from the CDN; premium verbs and tenses will be locked in the page only (owner's decision). No page yet.
+
+**Verbs:** lib/conjugation-verbs.ts, the 100 most common verbs by approximate frequency rank. Impersonal verbs (falloir, pleuvoir) are left out because every person is asked. Free: ranks 1 to 20 (être … penser) in présent and passé composé. Slugs are permanent ids (scripts/conjugation-published-ids.json; the build refuses to drop one).
+
+**Tenses:** présent, impératif (A1); passé composé, imparfait, futur proche, passé récent (A2); futur simple, conditionnel présent, plus-que-parfait, subjonctif présent (B1); futur antérieur, conditionnel passé, subjonctif passé (B2). No passé simple.
+
+**Engine:** lib/conjugate.ts. Regular -er, -ir and -re verbs come from rules with the spelling classes (commençons, mangeons, achète, préfère, appelle, paie); irregular verbs give their présent, participle and irregular stems; imparfait, conditionnel and subjonctif follow the standard derivations; compound tenses are the auxiliary plus the participle (plural for nous, vous, ils with être). Forms include the subject pronoun with elision (j'ai, qu'il, je viens d'arriver), the reflexive pronoun for pronominal verbs (je me lève, lève-toi), and *que* in the subjonctif. A cell is one string or a list of accepted spellings (paie/paye, assieds/assois, 1990 spellings such as *connait*, and both auxiliaries for passer, sortir, monter, descendre, rentrer). pouvoir has no impératif (null).
+
+**Answer rules:** lib/conjugation.ts `answerKey` (for the page in step 2): il/elle/on share one cell; with an être auxiliary, je/tu/nous/vous accept either gender, elle/elles expect the feminine and accept the masculine with a hint, on accepts every agreement.
+
+**Build and checks:** npm run build:conjugation (scripts/build-conjugation.ts, byte-identical output). npm run test:conjugation (scripts/conjugation.test.ts, 14 tests, now part of test:content): files up to date; every verb has every tense and person (impératif 3); auxiliaries and participles against a list written in the test; 87 rows of irregular and spelling-change forms against a second hand-written table; no empty, untidy or repeated forms; elision applied and never before a consonant; compound tenses built from the auxiliary's own forms; futur proche and passé récent; reflexive pronouns; the free list exactly as decided; answer rules; file sizes. Injected errors (a wrong participle, auxiliary and future stem) were caught. docs/review-needed.md: the full verb list with the claims to confirm.
+
+**Checks:** validate:content, test:content (with test:conjugation 14), test:reading (28), tsc, build: all pass. Not a content check, but run because it scans public/: test:review fails (94 of 95): its leak scan finds 38 paid vocab cards (for example *envoyer*, "to send"; *j'irais*) in public/conjugation, because verb forms are now public static data. Excluding public/conjugation from that scan needs the owner's decision.
+
+## Conjugation data stays public; narrow scan exception (Prompt 99)
+
+**Decision (owner):** conjugation tables stay public in public/conjugation, locked in the page only (Option A). The decision and its reason are in docs/plans/conjugation.md, and docs/plans/reading.md points to it.
+
+**Scan exception:** scripts/leak-scan.ts `SCAN_EXEMPT_DIRS` lists public/conjugation and nothing else. The review and reading scans skip it. Every other public file, client bundle and prerendered page is still scanned, and both scan tests fail if the list changes.
+
+**Guard:** scripts/conjugation-format.ts allows only index.json and verbs/<slug>.json, with exactly the known fields, a short "to …" meaning, and verb forms (a subject or *que*, at most 6 words, letters, apostrophes, spaces and hyphens only).
+- It runs in test:conjugation (now 15 tests), test:review and test:reading.
+- test:conjugation plants seven kinds of extra content (a note, an example sentence, punctuation, a long meaning, an extra tense, an extra file, an extra index field) and checks that each one is caught.

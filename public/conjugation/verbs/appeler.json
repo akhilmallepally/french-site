@@ -1,0 +1,18 @@
+{
+  "slug": "appeler", "inf": "appeler", "en": "to call", "rank": 38, "free": false, "pronominal": false, "aux": "avoir", "pp": "appelé",
+  "tenses": {
+    "present": ["j'appelle","tu appelles","il appelle","nous appelons","vous appelez","ils appellent"],
+    "imperatif": ["appelle","appelons","appelez"],
+    "passe-compose": ["j'ai appelé","tu as appelé","il a appelé","nous avons appelé","vous avez appelé","ils ont appelé"],
+    "imparfait": ["j'appelais","tu appelais","il appelait","nous appelions","vous appeliez","ils appelaient"],
+    "futur-proche": ["je vais appeler","tu vas appeler","il va appeler","nous allons appeler","vous allez appeler","ils vont appeler"],
+    "passe-recent": ["je viens d'appeler","tu viens d'appeler","il vient d'appeler","nous venons d'appeler","vous venez d'appeler","ils viennent d'appeler"],
+    "futur-simple": ["j'appellerai","tu appelleras","il appellera","nous appellerons","vous appellerez","ils appelleront"],
+    "conditionnel-present": ["j'appellerais","tu appellerais","il appellerait","nous appellerions","vous appelleriez","ils appelleraient"],
+    "plus-que-parfait": ["j'avais appelé","tu avais appelé","il avait appelé","nous avions appelé","vous aviez appelé","ils avaient appelé"],
+    "subjonctif-present": ["que j'appelle","que tu appelles","qu'il appelle","que nous appelions","que vous appeliez","qu'ils appellent"],
+    "futur-anterieur": ["j'aurai appelé","tu auras appelé","il aura appelé","nous aurons appelé","vous aurez appelé","ils auront appelé"],
+    "conditionnel-passe": ["j'aurais appelé","tu aurais appelé","il aurait appelé","nous aurions appelé","vous auriez appelé","ils auraient appelé"],
+    "subjonctif-passe": ["que j'aie appelé","que tu aies appelé","qu'il ait appelé","que nous ayons appelé","que vous ayez appelé","qu'ils aient appelé"]
+  }
+}

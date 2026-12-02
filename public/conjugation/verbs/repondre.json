@@ -1,0 +1,18 @@
+{
+  "slug": "repondre", "inf": "répondre", "en": "to answer", "rank": 37, "free": false, "pronominal": false, "aux": "avoir", "pp": "répondu",
+  "tenses": {
+    "present": ["je réponds","tu réponds","il répond","nous répondons","vous répondez","ils répondent"],
+    "imperatif": ["réponds","répondons","répondez"],
+    "passe-compose": ["j'ai répondu","tu as répondu","il a répondu","nous avons répondu","vous avez répondu","ils ont répondu"],
+    "imparfait": ["je répondais","tu répondais","il répondait","nous répondions","vous répondiez","ils répondaient"],
+    "futur-proche": ["je vais répondre","tu vas répondre","il va répondre","nous allons répondre","vous allez répondre","ils vont répondre"],
+    "passe-recent": ["je viens de répondre","tu viens de répondre","il vient de répondre","nous venons de répondre","vous venez de répondre","ils viennent de répondre"],
+    "futur-simple": ["je répondrai","tu répondras","il répondra","nous répondrons","vous répondrez","ils répondront"],
+    "conditionnel-present": ["je répondrais","tu répondrais","il répondrait","nous répondrions","vous répondriez","ils répondraient"],
+    "plus-que-parfait": ["j'avais répondu","tu avais répondu","il avait répondu","nous avions répondu","vous aviez répondu","ils avaient répondu"],
+    "subjonctif-present": ["que je réponde","que tu répondes","qu'il réponde","que nous répondions","que vous répondiez","qu'ils répondent"],
+    "futur-anterieur": ["j'aurai répondu","tu auras répondu","il aura répondu","nous aurons répondu","vous aurez répondu","ils auront répondu"],
+    "conditionnel-passe": ["j'aurais répondu","tu aurais répondu","il aurait répondu","nous aurions répondu","vous auriez répondu","ils auraient répondu"],
+    "subjonctif-passe": ["que j'aie répondu","que tu aies répondu","qu'il ait répondu","que nous ayons répondu","que vous ayez répondu","qu'ils aient répondu"]
+  }
+}

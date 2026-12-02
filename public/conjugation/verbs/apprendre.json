@@ -1,0 +1,18 @@
+{
+  "slug": "apprendre", "inf": "apprendre", "en": "to learn", "rank": 58, "free": false, "pronominal": false, "aux": "avoir", "pp": "appris",
+  "tenses": {
+    "present": ["j'apprends","tu apprends","il apprend","nous apprenons","vous apprenez","ils apprennent"],
+    "imperatif": ["apprends","apprenons","apprenez"],
+    "passe-compose": ["j'ai appris","tu as appris","il a appris","nous avons appris","vous avez appris","ils ont appris"],
+    "imparfait": ["j'apprenais","tu apprenais","il apprenait","nous apprenions","vous appreniez","ils apprenaient"],
+    "futur-proche": ["je vais apprendre","tu vas apprendre","il va apprendre","nous allons apprendre","vous allez apprendre","ils vont apprendre"],
+    "passe-recent": ["je viens d'apprendre","tu viens d'apprendre","il vient d'apprendre","nous venons d'apprendre","vous venez d'apprendre","ils viennent d'apprendre"],
+    "futur-simple": ["j'apprendrai","tu apprendras","il apprendra","nous apprendrons","vous apprendrez","ils apprendront"],
+    "conditionnel-present": ["j'apprendrais","tu apprendrais","il apprendrait","nous apprendrions","vous apprendriez","ils apprendraient"],
+    "plus-que-parfait": ["j'avais appris","tu avais appris","il avait appris","nous avions appris","vous aviez appris","ils avaient appris"],
+    "subjonctif-present": ["que j'apprenne","que tu apprennes","qu'il apprenne","que nous apprenions","que vous appreniez","qu'ils apprennent"],
+    "futur-anterieur": ["j'aurai appris","tu auras appris","il aura appris","nous aurons appris","vous aurez appris","ils auront appris"],
+    "conditionnel-passe": ["j'aurais appris","tu aurais appris","il aurait appris","nous aurions appris","vous auriez appris","ils auraient appris"],
+    "subjonctif-passe": ["que j'aie appris","que tu aies appris","qu'il ait appris","que nous ayons appris","que vous ayez appris","qu'ils aient appris"]
+  }
+}

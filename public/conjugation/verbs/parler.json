@@ -1,0 +1,18 @@
+{
+  "slug": "parler", "inf": "parler", "en": "to speak, to talk", "rank": 15, "free": true, "pronominal": false, "aux": "avoir", "pp": "parlé",
+  "tenses": {
+    "present": ["je parle","tu parles","il parle","nous parlons","vous parlez","ils parlent"],
+    "imperatif": ["parle","parlons","parlez"],
+    "passe-compose": ["j'ai parlé","tu as parlé","il a parlé","nous avons parlé","vous avez parlé","ils ont parlé"],
+    "imparfait": ["je parlais","tu parlais","il parlait","nous parlions","vous parliez","ils parlaient"],
+    "futur-proche": ["je vais parler","tu vas parler","il va parler","nous allons parler","vous allez parler","ils vont parler"],
+    "passe-recent": ["je viens de parler","tu viens de parler","il vient de parler","nous venons de parler","vous venez de parler","ils viennent de parler"],
+    "futur-simple": ["je parlerai","tu parleras","il parlera","nous parlerons","vous parlerez","ils parleront"],
+    "conditionnel-present": ["je parlerais","tu parlerais","il parlerait","nous parlerions","vous parleriez","ils parleraient"],
+    "plus-que-parfait": ["j'avais parlé","tu avais parlé","il avait parlé","nous avions parlé","vous aviez parlé","ils avaient parlé"],
+    "subjonctif-present": ["que je parle","que tu parles","qu'il parle","que nous parlions","que vous parliez","qu'ils parlent"],
+    "futur-anterieur": ["j'aurai parlé","tu auras parlé","il aura parlé","nous aurons parlé","vous aurez parlé","ils auront parlé"],
+    "conditionnel-passe": ["j'aurais parlé","tu aurais parlé","il aurait parlé","nous aurions parlé","vous auriez parlé","ils auraient parlé"],
+    "subjonctif-passe": ["que j'aie parlé","que tu aies parlé","qu'il ait parlé","que nous ayons parlé","que vous ayez parlé","qu'ils aient parlé"]
+  }
+}

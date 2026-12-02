@@ -1,0 +1,18 @@
+{
+  "slug": "preferer", "inf": "préférer", "en": "to prefer", "rank": 85, "free": false, "pronominal": false, "aux": "avoir", "pp": "préféré",
+  "tenses": {
+    "present": ["je préfère","tu préfères","il préfère","nous préférons","vous préférez","ils préfèrent"],
+    "imperatif": ["préfère","préférons","préférez"],
+    "passe-compose": ["j'ai préféré","tu as préféré","il a préféré","nous avons préféré","vous avez préféré","ils ont préféré"],
+    "imparfait": ["je préférais","tu préférais","il préférait","nous préférions","vous préfériez","ils préféraient"],
+    "futur-proche": ["je vais préférer","tu vas préférer","il va préférer","nous allons préférer","vous allez préférer","ils vont préférer"],
+    "passe-recent": ["je viens de préférer","tu viens de préférer","il vient de préférer","nous venons de préférer","vous venez de préférer","ils viennent de préférer"],
+    "futur-simple": [["je préférerai","je préfèrerai"],["tu préféreras","tu préfèreras"],["il préférera","il préfèrera"],["nous préférerons","nous préfèrerons"],["vous préférerez","vous préfèrerez"],["ils préféreront","ils préfèreront"]],
+    "conditionnel-present": [["je préférerais","je préfèrerais"],["tu préférerais","tu préfèrerais"],["il préférerait","il préfèrerait"],["nous préférerions","nous préfèrerions"],["vous préféreriez","vous préfèreriez"],["ils préféreraient","ils préfèreraient"]],
+    "plus-que-parfait": ["j'avais préféré","tu avais préféré","il avait préféré","nous avions préféré","vous aviez préféré","ils avaient préféré"],
+    "subjonctif-present": ["que je préfère","que tu préfères","qu'il préfère","que nous préférions","que vous préfériez","qu'ils préfèrent"],
+    "futur-anterieur": ["j'aurai préféré","tu auras préféré","il aura préféré","nous aurons préféré","vous aurez préféré","ils auront préféré"],
+    "conditionnel-passe": ["j'aurais préféré","tu aurais préféré","il aurait préféré","nous aurions préféré","vous auriez préféré","ils auraient préféré"],
+    "subjonctif-passe": ["que j'aie préféré","que tu aies préféré","qu'il ait préféré","que nous ayons préféré","que vous ayez préféré","qu'ils aient préféré"]
+  }
+}

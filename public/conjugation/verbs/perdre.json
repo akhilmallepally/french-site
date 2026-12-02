@@ -1,0 +1,18 @@
+{
+  "slug": "perdre", "inf": "perdre", "en": "to lose", "rank": 49, "free": false, "pronominal": false, "aux": "avoir", "pp": "perdu",
+  "tenses": {
+    "present": ["je perds","tu perds","il perd","nous perdons","vous perdez","ils perdent"],
+    "imperatif": ["perds","perdons","perdez"],
+    "passe-compose": ["j'ai perdu","tu as perdu","il a perdu","nous avons perdu","vous avez perdu","ils ont perdu"],
+    "imparfait": ["je perdais","tu perdais","il perdait","nous perdions","vous perdiez","ils perdaient"],
+    "futur-proche": ["je vais perdre","tu vas perdre","il va perdre","nous allons perdre","vous allez perdre","ils vont perdre"],
+    "passe-recent": ["je viens de perdre","tu viens de perdre","il vient de perdre","nous venons de perdre","vous venez de perdre","ils viennent de perdre"],
+    "futur-simple": ["je perdrai","tu perdras","il perdra","nous perdrons","vous perdrez","ils perdront"],
+    "conditionnel-present": ["je perdrais","tu perdrais","il perdrait","nous perdrions","vous perdriez","ils perdraient"],
+    "plus-que-parfait": ["j'avais perdu","tu avais perdu","il avait perdu","nous avions perdu","vous aviez perdu","ils avaient perdu"],
+    "subjonctif-present": ["que je perde","que tu perdes","qu'il perde","que nous perdions","que vous perdiez","qu'ils perdent"],
+    "futur-anterieur": ["j'aurai perdu","tu auras perdu","il aura perdu","nous aurons perdu","vous aurez perdu","ils auront perdu"],
+    "conditionnel-passe": ["j'aurais perdu","tu aurais perdu","il aurait perdu","nous aurions perdu","vous auriez perdu","ils auraient perdu"],
+    "subjonctif-passe": ["que j'aie perdu","que tu aies perdu","qu'il ait perdu","que nous ayons perdu","que vous ayez perdu","qu'ils aient perdu"]
+  }
+}

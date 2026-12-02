@@ -1,0 +1,18 @@
+{
+  "slug": "entrer", "inf": "entrer", "en": "to go in, to come in", "rank": 40, "free": false, "pronominal": false, "aux": "être", "pp": "entré",
+  "tenses": {
+    "present": ["j'entre","tu entres","il entre","nous entrons","vous entrez","ils entrent"],
+    "imperatif": ["entre","entrons","entrez"],
+    "passe-compose": ["je suis entré","tu es entré","il est entré","nous sommes entrés","vous êtes entrés","ils sont entrés"],
+    "imparfait": ["j'entrais","tu entrais","il entrait","nous entrions","vous entriez","ils entraient"],
+    "futur-proche": ["je vais entrer","tu vas entrer","il va entrer","nous allons entrer","vous allez entrer","ils vont entrer"],
+    "passe-recent": ["je viens d'entrer","tu viens d'entrer","il vient d'entrer","nous venons d'entrer","vous venez d'entrer","ils viennent d'entrer"],
+    "futur-simple": ["j'entrerai","tu entreras","il entrera","nous entrerons","vous entrerez","ils entreront"],
+    "conditionnel-present": ["j'entrerais","tu entrerais","il entrerait","nous entrerions","vous entreriez","ils entreraient"],
+    "plus-que-parfait": ["j'étais entré","tu étais entré","il était entré","nous étions entrés","vous étiez entrés","ils étaient entrés"],
+    "subjonctif-present": ["que j'entre","que tu entres","qu'il entre","que nous entrions","que vous entriez","qu'ils entrent"],
+    "futur-anterieur": ["je serai entré","tu seras entré","il sera entré","nous serons entrés","vous serez entrés","ils seront entrés"],
+    "conditionnel-passe": ["je serais entré","tu serais entré","il serait entré","nous serions entrés","vous seriez entrés","ils seraient entrés"],
+    "subjonctif-passe": ["que je sois entré","que tu sois entré","qu'il soit entré","que nous soyons entrés","que vous soyez entrés","qu'ils soient entrés"]
+  }
+}

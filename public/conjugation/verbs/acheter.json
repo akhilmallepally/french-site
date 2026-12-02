@@ -1,0 +1,18 @@
+{
+  "slug": "acheter", "inf": "acheter", "en": "to buy", "rank": 61, "free": false, "pronominal": false, "aux": "avoir", "pp": "acheté",
+  "tenses": {
+    "present": ["j'achète","tu achètes","il achète","nous achetons","vous achetez","ils achètent"],
+    "imperatif": ["achète","achetons","achetez"],
+    "passe-compose": ["j'ai acheté","tu as acheté","il a acheté","nous avons acheté","vous avez acheté","ils ont acheté"],
+    "imparfait": ["j'achetais","tu achetais","il achetait","nous achetions","vous achetiez","ils achetaient"],
+    "futur-proche": ["je vais acheter","tu vas acheter","il va acheter","nous allons acheter","vous allez acheter","ils vont acheter"],
+    "passe-recent": ["je viens d'acheter","tu viens d'acheter","il vient d'acheter","nous venons d'acheter","vous venez d'acheter","ils viennent d'acheter"],
+    "futur-simple": ["j'achèterai","tu achèteras","il achètera","nous achèterons","vous achèterez","ils achèteront"],
+    "conditionnel-present": ["j'achèterais","tu achèterais","il achèterait","nous achèterions","vous achèteriez","ils achèteraient"],
+    "plus-que-parfait": ["j'avais acheté","tu avais acheté","il avait acheté","nous avions acheté","vous aviez acheté","ils avaient acheté"],
+    "subjonctif-present": ["que j'achète","que tu achètes","qu'il achète","que nous achetions","que vous achetiez","qu'ils achètent"],
+    "futur-anterieur": ["j'aurai acheté","tu auras acheté","il aura acheté","nous aurons acheté","vous aurez acheté","ils auront acheté"],
+    "conditionnel-passe": ["j'aurais acheté","tu aurais acheté","il aurait acheté","nous aurions acheté","vous auriez acheté","ils auraient acheté"],
+    "subjonctif-passe": ["que j'aie acheté","que tu aies acheté","qu'il ait acheté","que nous ayons acheté","que vous ayez acheté","qu'ils aient acheté"]
+  }
+}

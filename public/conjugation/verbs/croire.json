@@ -1,0 +1,18 @@
+{
+  "slug": "croire", "inf": "croire", "en": "to believe, to think", "rank": 17, "free": true, "pronominal": false, "aux": "avoir", "pp": "cru",
+  "tenses": {
+    "present": ["je crois","tu crois","il croit","nous croyons","vous croyez","ils croient"],
+    "imperatif": ["crois","croyons","croyez"],
+    "passe-compose": ["j'ai cru","tu as cru","il a cru","nous avons cru","vous avez cru","ils ont cru"],
+    "imparfait": ["je croyais","tu croyais","il croyait","nous croyions","vous croyiez","ils croyaient"],
+    "futur-proche": ["je vais croire","tu vas croire","il va croire","nous allons croire","vous allez croire","ils vont croire"],
+    "passe-recent": ["je viens de croire","tu viens de croire","il vient de croire","nous venons de croire","vous venez de croire","ils viennent de croire"],
+    "futur-simple": ["je croirai","tu croiras","il croira","nous croirons","vous croirez","ils croiront"],
+    "conditionnel-present": ["je croirais","tu croirais","il croirait","nous croirions","vous croiriez","ils croiraient"],
+    "plus-que-parfait": ["j'avais cru","tu avais cru","il avait cru","nous avions cru","vous aviez cru","ils avaient cru"],
+    "subjonctif-present": ["que je croie","que tu croies","qu'il croie","que nous croyions","que vous croyiez","qu'ils croient"],
+    "futur-anterieur": ["j'aurai cru","tu auras cru","il aura cru","nous aurons cru","vous aurez cru","ils auront cru"],
+    "conditionnel-passe": ["j'aurais cru","tu aurais cru","il aurait cru","nous aurions cru","vous auriez cru","ils auraient cru"],
+    "subjonctif-passe": ["que j'aie cru","que tu aies cru","qu'il ait cru","que nous ayons cru","que vous ayez cru","qu'ils aient cru"]
+  }
+}

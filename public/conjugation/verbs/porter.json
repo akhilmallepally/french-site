@@ -1,0 +1,18 @@
+{
+  "slug": "porter", "inf": "porter", "en": "to carry; to wear", "rank": 53, "free": false, "pronominal": false, "aux": "avoir", "pp": "porté",
+  "tenses": {
+    "present": ["je porte","tu portes","il porte","nous portons","vous portez","ils portent"],
+    "imperatif": ["porte","portons","portez"],
+    "passe-compose": ["j'ai porté","tu as porté","il a porté","nous avons porté","vous avez porté","ils ont porté"],
+    "imparfait": ["je portais","tu portais","il portait","nous portions","vous portiez","ils portaient"],
+    "futur-proche": ["je vais porter","tu vas porter","il va porter","nous allons porter","vous allez porter","ils vont porter"],
+    "passe-recent": ["je viens de porter","tu viens de porter","il vient de porter","nous venons de porter","vous venez de porter","ils viennent de porter"],
+    "futur-simple": ["je porterai","tu porteras","il portera","nous porterons","vous porterez","ils porteront"],
+    "conditionnel-present": ["je porterais","tu porterais","il porterait","nous porterions","vous porteriez","ils porteraient"],
+    "plus-que-parfait": ["j'avais porté","tu avais porté","il avait porté","nous avions porté","vous aviez porté","ils avaient porté"],
+    "subjonctif-present": ["que je porte","que tu portes","qu'il porte","que nous portions","que vous portiez","qu'ils portent"],
+    "futur-anterieur": ["j'aurai porté","tu auras porté","il aura porté","nous aurons porté","vous aurez porté","ils auront porté"],
+    "conditionnel-passe": ["j'aurais porté","tu aurais porté","il aurait porté","nous aurions porté","vous auriez porté","ils auraient porté"],
+    "subjonctif-passe": ["que j'aie porté","que tu aies porté","qu'il ait porté","que nous ayons porté","que vous ayez porté","qu'ils aient porté"]
+  }
+}

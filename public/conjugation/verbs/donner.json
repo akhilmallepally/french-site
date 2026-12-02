@@ -1,0 +1,18 @@
+{
+  "slug": "donner", "inf": "donner", "en": "to give", "rank": 14, "free": true, "pronominal": false, "aux": "avoir", "pp": "donné",
+  "tenses": {
+    "present": ["je donne","tu donnes","il donne","nous donnons","vous donnez","ils donnent"],
+    "imperatif": ["donne","donnons","donnez"],
+    "passe-compose": ["j'ai donné","tu as donné","il a donné","nous avons donné","vous avez donné","ils ont donné"],
+    "imparfait": ["je donnais","tu donnais","il donnait","nous donnions","vous donniez","ils donnaient"],
+    "futur-proche": ["je vais donner","tu vas donner","il va donner","nous allons donner","vous allez donner","ils vont donner"],
+    "passe-recent": ["je viens de donner","tu viens de donner","il vient de donner","nous venons de donner","vous venez de donner","ils viennent de donner"],
+    "futur-simple": ["je donnerai","tu donneras","il donnera","nous donnerons","vous donnerez","ils donneront"],
+    "conditionnel-present": ["je donnerais","tu donnerais","il donnerait","nous donnerions","vous donneriez","ils donneraient"],
+    "plus-que-parfait": ["j'avais donné","tu avais donné","il avait donné","nous avions donné","vous aviez donné","ils avaient donné"],
+    "subjonctif-present": ["que je donne","que tu donnes","qu'il donne","que nous donnions","que vous donniez","qu'ils donnent"],
+    "futur-anterieur": ["j'aurai donné","tu auras donné","il aura donné","nous aurons donné","vous aurez donné","ils auront donné"],
+    "conditionnel-passe": ["j'aurais donné","tu aurais donné","il aurait donné","nous aurions donné","vous auriez donné","ils auraient donné"],
+    "subjonctif-passe": ["que j'aie donné","que tu aies donné","qu'il ait donné","que nous ayons donné","que vous ayez donné","qu'ils aient donné"]
+  }
+}

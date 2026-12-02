@@ -1,0 +1,18 @@
+{
+  "slug": "arriver", "inf": "arriver", "en": "to arrive; to happen", "rank": 31, "free": false, "pronominal": false, "aux": "être", "pp": "arrivé",
+  "tenses": {
+    "present": ["j'arrive","tu arrives","il arrive","nous arrivons","vous arrivez","ils arrivent"],
+    "imperatif": ["arrive","arrivons","arrivez"],
+    "passe-compose": ["je suis arrivé","tu es arrivé","il est arrivé","nous sommes arrivés","vous êtes arrivés","ils sont arrivés"],
+    "imparfait": ["j'arrivais","tu arrivais","il arrivait","nous arrivions","vous arriviez","ils arrivaient"],
+    "futur-proche": ["je vais arriver","tu vas arriver","il va arriver","nous allons arriver","vous allez arriver","ils vont arriver"],
+    "passe-recent": ["je viens d'arriver","tu viens d'arriver","il vient d'arriver","nous venons d'arriver","vous venez d'arriver","ils viennent d'arriver"],
+    "futur-simple": ["j'arriverai","tu arriveras","il arrivera","nous arriverons","vous arriverez","ils arriveront"],
+    "conditionnel-present": ["j'arriverais","tu arriverais","il arriverait","nous arriverions","vous arriveriez","ils arriveraient"],
+    "plus-que-parfait": ["j'étais arrivé","tu étais arrivé","il était arrivé","nous étions arrivés","vous étiez arrivés","ils étaient arrivés"],
+    "subjonctif-present": ["que j'arrive","que tu arrives","qu'il arrive","que nous arrivions","que vous arriviez","qu'ils arrivent"],
+    "futur-anterieur": ["je serai arrivé","tu seras arrivé","il sera arrivé","nous serons arrivés","vous serez arrivés","ils seront arrivés"],
+    "conditionnel-passe": ["je serais arrivé","tu serais arrivé","il serait arrivé","nous serions arrivés","vous seriez arrivés","ils seraient arrivés"],
+    "subjonctif-passe": ["que je sois arrivé","que tu sois arrivé","qu'il soit arrivé","que nous soyons arrivés","que vous soyez arrivés","qu'ils soient arrivés"]
+  }
+}

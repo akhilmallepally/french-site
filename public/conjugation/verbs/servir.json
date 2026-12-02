@@ -1,0 +1,18 @@
+{
+  "slug": "servir", "inf": "servir", "en": "to serve", "rank": 69, "free": false, "pronominal": false, "aux": "avoir", "pp": "servi",
+  "tenses": {
+    "present": ["je sers","tu sers","il sert","nous servons","vous servez","ils servent"],
+    "imperatif": ["sers","servons","servez"],
+    "passe-compose": ["j'ai servi","tu as servi","il a servi","nous avons servi","vous avez servi","ils ont servi"],
+    "imparfait": ["je servais","tu servais","il servait","nous servions","vous serviez","ils servaient"],
+    "futur-proche": ["je vais servir","tu vas servir","il va servir","nous allons servir","vous allez servir","ils vont servir"],
+    "passe-recent": ["je viens de servir","tu viens de servir","il vient de servir","nous venons de servir","vous venez de servir","ils viennent de servir"],
+    "futur-simple": ["je servirai","tu serviras","il servira","nous servirons","vous servirez","ils serviront"],
+    "conditionnel-present": ["je servirais","tu servirais","il servirait","nous servirions","vous serviriez","ils serviraient"],
+    "plus-que-parfait": ["j'avais servi","tu avais servi","il avait servi","nous avions servi","vous aviez servi","ils avaient servi"],
+    "subjonctif-present": ["que je serve","que tu serves","qu'il serve","que nous servions","que vous serviez","qu'ils servent"],
+    "futur-anterieur": ["j'aurai servi","tu auras servi","il aura servi","nous aurons servi","vous aurez servi","ils auront servi"],
+    "conditionnel-passe": ["j'aurais servi","tu aurais servi","il aurait servi","nous aurions servi","vous auriez servi","ils auraient servi"],
+    "subjonctif-passe": ["que j'aie servi","que tu aies servi","qu'il ait servi","que nous ayons servi","que vous ayez servi","qu'ils aient servi"]
+  }
+}

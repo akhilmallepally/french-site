@@ -1,0 +1,18 @@
+{
+  "slug": "avoir", "inf": "avoir", "en": "to have", "rank": 2, "free": true, "pronominal": false, "aux": "avoir", "pp": "eu",
+  "tenses": {
+    "present": ["j'ai","tu as","il a","nous avons","vous avez","ils ont"],
+    "imperatif": ["aie","ayons","ayez"],
+    "passe-compose": ["j'ai eu","tu as eu","il a eu","nous avons eu","vous avez eu","ils ont eu"],
+    "imparfait": ["j'avais","tu avais","il avait","nous avions","vous aviez","ils avaient"],
+    "futur-proche": ["je vais avoir","tu vas avoir","il va avoir","nous allons avoir","vous allez avoir","ils vont avoir"],
+    "passe-recent": ["je viens d'avoir","tu viens d'avoir","il vient d'avoir","nous venons d'avoir","vous venez d'avoir","ils viennent d'avoir"],
+    "futur-simple": ["j'aurai","tu auras","il aura","nous aurons","vous aurez","ils auront"],
+    "conditionnel-present": ["j'aurais","tu aurais","il aurait","nous aurions","vous auriez","ils auraient"],
+    "plus-que-parfait": ["j'avais eu","tu avais eu","il avait eu","nous avions eu","vous aviez eu","ils avaient eu"],
+    "subjonctif-present": ["que j'aie","que tu aies","qu'il ait","que nous ayons","que vous ayez","qu'ils aient"],
+    "futur-anterieur": ["j'aurai eu","tu auras eu","il aura eu","nous aurons eu","vous aurez eu","ils auront eu"],
+    "conditionnel-passe": ["j'aurais eu","tu aurais eu","il aurait eu","nous aurions eu","vous auriez eu","ils auraient eu"],
+    "subjonctif-passe": ["que j'aie eu","que tu aies eu","qu'il ait eu","que nous ayons eu","que vous ayez eu","qu'ils aient eu"]
+  }
+}

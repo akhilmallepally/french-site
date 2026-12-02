@@ -1,0 +1,18 @@
+{
+  "slug": "tourner", "inf": "tourner", "en": "to turn", "rank": 75, "free": false, "pronominal": false, "aux": "avoir", "pp": "tourné",
+  "tenses": {
+    "present": ["je tourne","tu tournes","il tourne","nous tournons","vous tournez","ils tournent"],
+    "imperatif": ["tourne","tournons","tournez"],
+    "passe-compose": ["j'ai tourné","tu as tourné","il a tourné","nous avons tourné","vous avez tourné","ils ont tourné"],
+    "imparfait": ["je tournais","tu tournais","il tournait","nous tournions","vous tourniez","ils tournaient"],
+    "futur-proche": ["je vais tourner","tu vas tourner","il va tourner","nous allons tourner","vous allez tourner","ils vont tourner"],
+    "passe-recent": ["je viens de tourner","tu viens de tourner","il vient de tourner","nous venons de tourner","vous venez de tourner","ils viennent de tourner"],
+    "futur-simple": ["je tournerai","tu tourneras","il tournera","nous tournerons","vous tournerez","ils tourneront"],
+    "conditionnel-present": ["je tournerais","tu tournerais","il tournerait","nous tournerions","vous tourneriez","ils tourneraient"],
+    "plus-que-parfait": ["j'avais tourné","tu avais tourné","il avait tourné","nous avions tourné","vous aviez tourné","ils avaient tourné"],
+    "subjonctif-present": ["que je tourne","que tu tournes","qu'il tourne","que nous tournions","que vous tourniez","qu'ils tournent"],
+    "futur-anterieur": ["j'aurai tourné","tu auras tourné","il aura tourné","nous aurons tourné","vous aurez tourné","ils auront tourné"],
+    "conditionnel-passe": ["j'aurais tourné","tu aurais tourné","il aurait tourné","nous aurions tourné","vous auriez tourné","ils auraient tourné"],
+    "subjonctif-passe": ["que j'aie tourné","que tu aies tourné","qu'il ait tourné","que nous ayons tourné","que vous ayez tourné","qu'ils aient tourné"]
+  }
+}

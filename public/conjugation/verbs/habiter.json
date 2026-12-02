@@ -1,0 +1,18 @@
+{
+  "slug": "habiter", "inf": "habiter", "en": "to live (in a place)", "rank": 76, "free": false, "pronominal": false, "aux": "avoir", "pp": "habité",
+  "tenses": {
+    "present": ["j'habite","tu habites","il habite","nous habitons","vous habitez","ils habitent"],
+    "imperatif": ["habite","habitons","habitez"],
+    "passe-compose": ["j'ai habité","tu as habité","il a habité","nous avons habité","vous avez habité","ils ont habité"],
+    "imparfait": ["j'habitais","tu habitais","il habitait","nous habitions","vous habitiez","ils habitaient"],
+    "futur-proche": ["je vais habiter","tu vas habiter","il va habiter","nous allons habiter","vous allez habiter","ils vont habiter"],
+    "passe-recent": ["je viens d'habiter","tu viens d'habiter","il vient d'habiter","nous venons d'habiter","vous venez d'habiter","ils viennent d'habiter"],
+    "futur-simple": ["j'habiterai","tu habiteras","il habitera","nous habiterons","vous habiterez","ils habiteront"],
+    "conditionnel-present": ["j'habiterais","tu habiterais","il habiterait","nous habiterions","vous habiteriez","ils habiteraient"],
+    "plus-que-parfait": ["j'avais habité","tu avais habité","il avait habité","nous avions habité","vous aviez habité","ils avaient habité"],
+    "subjonctif-present": ["que j'habite","que tu habites","qu'il habite","que nous habitions","que vous habitiez","qu'ils habitent"],
+    "futur-anterieur": ["j'aurai habité","tu auras habité","il aura habité","nous aurons habité","vous aurez habité","ils auront habité"],
+    "conditionnel-passe": ["j'aurais habité","tu aurais habité","il aurait habité","nous aurions habité","vous auriez habité","ils auraient habité"],
+    "subjonctif-passe": ["que j'aie habité","que tu aies habité","qu'il ait habité","que nous ayons habité","que vous ayez habité","qu'ils aient habité"]
+  }
+}

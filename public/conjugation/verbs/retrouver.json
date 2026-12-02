@@ -1,0 +1,18 @@
+{
+  "slug": "retrouver", "inf": "retrouver", "en": "to find again; to meet (up with)", "rank": 66, "free": false, "pronominal": false, "aux": "avoir", "pp": "retrouvé",
+  "tenses": {
+    "present": ["je retrouve","tu retrouves","il retrouve","nous retrouvons","vous retrouvez","ils retrouvent"],
+    "imperatif": ["retrouve","retrouvons","retrouvez"],
+    "passe-compose": ["j'ai retrouvé","tu as retrouvé","il a retrouvé","nous avons retrouvé","vous avez retrouvé","ils ont retrouvé"],
+    "imparfait": ["je retrouvais","tu retrouvais","il retrouvait","nous retrouvions","vous retrouviez","ils retrouvaient"],
+    "futur-proche": ["je vais retrouver","tu vas retrouver","il va retrouver","nous allons retrouver","vous allez retrouver","ils vont retrouver"],
+    "passe-recent": ["je viens de retrouver","tu viens de retrouver","il vient de retrouver","nous venons de retrouver","vous venez de retrouver","ils viennent de retrouver"],
+    "futur-simple": ["je retrouverai","tu retrouveras","il retrouvera","nous retrouverons","vous retrouverez","ils retrouveront"],
+    "conditionnel-present": ["je retrouverais","tu retrouverais","il retrouverait","nous retrouverions","vous retrouveriez","ils retrouveraient"],
+    "plus-que-parfait": ["j'avais retrouvé","tu avais retrouvé","il avait retrouvé","nous avions retrouvé","vous aviez retrouvé","ils avaient retrouvé"],
+    "subjonctif-present": ["que je retrouve","que tu retrouves","qu'il retrouve","que nous retrouvions","que vous retrouviez","qu'ils retrouvent"],
+    "futur-anterieur": ["j'aurai retrouvé","tu auras retrouvé","il aura retrouvé","nous aurons retrouvé","vous aurez retrouvé","ils auront retrouvé"],
+    "conditionnel-passe": ["j'aurais retrouvé","tu aurais retrouvé","il aurait retrouvé","nous aurions retrouvé","vous auriez retrouvé","ils auraient retrouvé"],
+    "subjonctif-passe": ["que j'aie retrouvé","que tu aies retrouvé","qu'il ait retrouvé","que nous ayons retrouvé","que vous ayez retrouvé","qu'ils aient retrouvé"]
+  }
+}

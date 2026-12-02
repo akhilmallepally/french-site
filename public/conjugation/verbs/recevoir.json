@@ -1,0 +1,18 @@
+{
+  "slug": "recevoir", "inf": "recevoir", "en": "to receive", "rank": 59, "free": false, "pronominal": false, "aux": "avoir", "pp": "reçu",
+  "tenses": {
+    "present": ["je reçois","tu reçois","il reçoit","nous recevons","vous recevez","ils reçoivent"],
+    "imperatif": ["reçois","recevons","recevez"],
+    "passe-compose": ["j'ai reçu","tu as reçu","il a reçu","nous avons reçu","vous avez reçu","ils ont reçu"],
+    "imparfait": ["je recevais","tu recevais","il recevait","nous recevions","vous receviez","ils recevaient"],
+    "futur-proche": ["je vais recevoir","tu vas recevoir","il va recevoir","nous allons recevoir","vous allez recevoir","ils vont recevoir"],
+    "passe-recent": ["je viens de recevoir","tu viens de recevoir","il vient de recevoir","nous venons de recevoir","vous venez de recevoir","ils viennent de recevoir"],
+    "futur-simple": ["je recevrai","tu recevras","il recevra","nous recevrons","vous recevrez","ils recevront"],
+    "conditionnel-present": ["je recevrais","tu recevrais","il recevrait","nous recevrions","vous recevriez","ils recevraient"],
+    "plus-que-parfait": ["j'avais reçu","tu avais reçu","il avait reçu","nous avions reçu","vous aviez reçu","ils avaient reçu"],
+    "subjonctif-present": ["que je reçoive","que tu reçoives","qu'il reçoive","que nous recevions","que vous receviez","qu'ils reçoivent"],
+    "futur-anterieur": ["j'aurai reçu","tu auras reçu","il aura reçu","nous aurons reçu","vous aurez reçu","ils auront reçu"],
+    "conditionnel-passe": ["j'aurais reçu","tu aurais reçu","il aurait reçu","nous aurions reçu","vous auriez reçu","ils auraient reçu"],
+    "subjonctif-passe": ["que j'aie reçu","que tu aies reçu","qu'il ait reçu","que nous ayons reçu","que vous ayez reçu","qu'ils aient reçu"]
+  }
+}

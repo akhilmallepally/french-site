@@ -1,0 +1,18 @@
+{
+  "slug": "s-asseoir", "inf": "s'asseoir", "en": "to sit down", "rank": 87, "free": false, "pronominal": true, "aux": "être", "pp": "assis",
+  "tenses": {
+    "present": [["je m'assieds","je m'assois"],["tu t'assieds","tu t'assois"],["il s'assied","il s'assoit"],["nous nous asseyons","nous nous assoyons"],["vous vous asseyez","vous vous assoyez"],["ils s'asseyent","ils s'assoient"]],
+    "imperatif": [["assieds-toi","assois-toi"],["asseyons-nous","assoyons-nous"],["asseyez-vous","assoyez-vous"]],
+    "passe-compose": ["je me suis assis","tu t'es assis","il s'est assis","nous nous sommes assis","vous vous êtes assis","ils se sont assis"],
+    "imparfait": [["je m'asseyais","je m'assoyais"],["tu t'asseyais","tu t'assoyais"],["il s'asseyait","il s'assoyait"],["nous nous asseyions","nous nous assoyions"],["vous vous asseyiez","vous vous assoyiez"],["ils s'asseyaient","ils s'assoyaient"]],
+    "futur-proche": [["je vais m'asseoir","je vais m'assoir"],["tu vas t'asseoir","tu vas t'assoir"],["il va s'asseoir","il va s'assoir"],["nous allons nous asseoir","nous allons nous assoir"],["vous allez vous asseoir","vous allez vous assoir"],["ils vont s'asseoir","ils vont s'assoir"]],
+    "passe-recent": [["je viens de m'asseoir","je viens de m'assoir"],["tu viens de t'asseoir","tu viens de t'assoir"],["il vient de s'asseoir","il vient de s'assoir"],["nous venons de nous asseoir","nous venons de nous assoir"],["vous venez de vous asseoir","vous venez de vous assoir"],["ils viennent de s'asseoir","ils viennent de s'assoir"]],
+    "futur-simple": [["je m'assiérai","je m'assoirai"],["tu t'assiéras","tu t'assoiras"],["il s'assiéra","il s'assoira"],["nous nous assiérons","nous nous assoirons"],["vous vous assiérez","vous vous assoirez"],["ils s'assiéront","ils s'assoiront"]],
+    "conditionnel-present": [["je m'assiérais","je m'assoirais"],["tu t'assiérais","tu t'assoirais"],["il s'assiérait","il s'assoirait"],["nous nous assiérions","nous nous assoirions"],["vous vous assiériez","vous vous assoiriez"],["ils s'assiéraient","ils s'assoiraient"]],
+    "plus-que-parfait": ["je m'étais assis","tu t'étais assis","il s'était assis","nous nous étions assis","vous vous étiez assis","ils s'étaient assis"],
+    "subjonctif-present": [["que je m'asseye","que je m'assoie"],["que tu t'asseyes","que tu t'assoies"],["qu'il s'asseye","qu'il s'assoie"],["que nous nous asseyions","que nous nous assoyions"],["que vous vous asseyiez","que vous vous assoyiez"],["qu'ils s'asseyent","qu'ils s'assoient"]],
+    "futur-anterieur": ["je me serai assis","tu te seras assis","il se sera assis","nous nous serons assis","vous vous serez assis","ils se seront assis"],
+    "conditionnel-passe": ["je me serais assis","tu te serais assis","il se serait assis","nous nous serions assis","vous vous seriez assis","ils se seraient assis"],
+    "subjonctif-passe": ["que je me sois assis","que tu te sois assis","qu'il se soit assis","que nous nous soyons assis","que vous vous soyez assis","qu'ils se soient assis"]
+  }
+}

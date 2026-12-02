@@ -1,0 +1,18 @@
+{
+  "slug": "comprendre", "inf": "comprendre", "en": "to understand", "rank": 26, "free": false, "pronominal": false, "aux": "avoir", "pp": "compris",
+  "tenses": {
+    "present": ["je comprends","tu comprends","il comprend","nous comprenons","vous comprenez","ils comprennent"],
+    "imperatif": ["comprends","comprenons","comprenez"],
+    "passe-compose": ["j'ai compris","tu as compris","il a compris","nous avons compris","vous avez compris","ils ont compris"],
+    "imparfait": ["je comprenais","tu comprenais","il comprenait","nous comprenions","vous compreniez","ils comprenaient"],
+    "futur-proche": ["je vais comprendre","tu vas comprendre","il va comprendre","nous allons comprendre","vous allez comprendre","ils vont comprendre"],
+    "passe-recent": ["je viens de comprendre","tu viens de comprendre","il vient de comprendre","nous venons de comprendre","vous venez de comprendre","ils viennent de comprendre"],
+    "futur-simple": ["je comprendrai","tu comprendras","il comprendra","nous comprendrons","vous comprendrez","ils comprendront"],
+    "conditionnel-present": ["je comprendrais","tu comprendrais","il comprendrait","nous comprendrions","vous comprendriez","ils comprendraient"],
+    "plus-que-parfait": ["j'avais compris","tu avais compris","il avait compris","nous avions compris","vous aviez compris","ils avaient compris"],
+    "subjonctif-present": ["que je comprenne","que tu comprennes","qu'il comprenne","que nous comprenions","que vous compreniez","qu'ils comprennent"],
+    "futur-anterieur": ["j'aurai compris","tu auras compris","il aura compris","nous aurons compris","vous aurez compris","ils auront compris"],
+    "conditionnel-passe": ["j'aurais compris","tu aurais compris","il aurait compris","nous aurions compris","vous auriez compris","ils auraient compris"],
+    "subjonctif-passe": ["que j'aie compris","que tu aies compris","qu'il ait compris","que nous ayons compris","que vous ayez compris","qu'ils aient compris"]
+  }
+}

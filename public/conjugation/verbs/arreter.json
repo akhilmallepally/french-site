@@ -1,0 +1,18 @@
+{
+  "slug": "arreter", "inf": "arrêter", "en": "to stop", "rank": 93, "free": false, "pronominal": false, "aux": "avoir", "pp": "arrêté",
+  "tenses": {
+    "present": ["j'arrête","tu arrêtes","il arrête","nous arrêtons","vous arrêtez","ils arrêtent"],
+    "imperatif": ["arrête","arrêtons","arrêtez"],
+    "passe-compose": ["j'ai arrêté","tu as arrêté","il a arrêté","nous avons arrêté","vous avez arrêté","ils ont arrêté"],
+    "imparfait": ["j'arrêtais","tu arrêtais","il arrêtait","nous arrêtions","vous arrêtiez","ils arrêtaient"],
+    "futur-proche": ["je vais arrêter","tu vas arrêter","il va arrêter","nous allons arrêter","vous allez arrêter","ils vont arrêter"],
+    "passe-recent": ["je viens d'arrêter","tu viens d'arrêter","il vient d'arrêter","nous venons d'arrêter","vous venez d'arrêter","ils viennent d'arrêter"],
+    "futur-simple": ["j'arrêterai","tu arrêteras","il arrêtera","nous arrêterons","vous arrêterez","ils arrêteront"],
+    "conditionnel-present": ["j'arrêterais","tu arrêterais","il arrêterait","nous arrêterions","vous arrêteriez","ils arrêteraient"],
+    "plus-que-parfait": ["j'avais arrêté","tu avais arrêté","il avait arrêté","nous avions arrêté","vous aviez arrêté","ils avaient arrêté"],
+    "subjonctif-present": ["que j'arrête","que tu arrêtes","qu'il arrête","que nous arrêtions","que vous arrêtiez","qu'ils arrêtent"],
+    "futur-anterieur": ["j'aurai arrêté","tu auras arrêté","il aura arrêté","nous aurons arrêté","vous aurez arrêté","ils auront arrêté"],
+    "conditionnel-passe": ["j'aurais arrêté","tu aurais arrêté","il aurait arrêté","nous aurions arrêté","vous auriez arrêté","ils auraient arrêté"],
+    "subjonctif-passe": ["que j'aie arrêté","que tu aies arrêté","qu'il ait arrêté","que nous ayons arrêté","que vous ayez arrêté","qu'ils aient arrêté"]
+  }
+}

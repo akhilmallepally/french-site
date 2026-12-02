@@ -1,0 +1,18 @@
+{
+  "slug": "trouver", "inf": "trouver", "en": "to find", "rank": 13, "free": true, "pronominal": false, "aux": "avoir", "pp": "trouvé",
+  "tenses": {
+    "present": ["je trouve","tu trouves","il trouve","nous trouvons","vous trouvez","ils trouvent"],
+    "imperatif": ["trouve","trouvons","trouvez"],
+    "passe-compose": ["j'ai trouvé","tu as trouvé","il a trouvé","nous avons trouvé","vous avez trouvé","ils ont trouvé"],
+    "imparfait": ["je trouvais","tu trouvais","il trouvait","nous trouvions","vous trouviez","ils trouvaient"],
+    "futur-proche": ["je vais trouver","tu vas trouver","il va trouver","nous allons trouver","vous allez trouver","ils vont trouver"],
+    "passe-recent": ["je viens de trouver","tu viens de trouver","il vient de trouver","nous venons de trouver","vous venez de trouver","ils viennent de trouver"],
+    "futur-simple": ["je trouverai","tu trouveras","il trouvera","nous trouverons","vous trouverez","ils trouveront"],
+    "conditionnel-present": ["je trouverais","tu trouverais","il trouverait","nous trouverions","vous trouveriez","ils trouveraient"],
+    "plus-que-parfait": ["j'avais trouvé","tu avais trouvé","il avait trouvé","nous avions trouvé","vous aviez trouvé","ils avaient trouvé"],
+    "subjonctif-present": ["que je trouve","que tu trouves","qu'il trouve","que nous trouvions","que vous trouviez","qu'ils trouvent"],
+    "futur-anterieur": ["j'aurai trouvé","tu auras trouvé","il aura trouvé","nous aurons trouvé","vous aurez trouvé","ils auront trouvé"],
+    "conditionnel-passe": ["j'aurais trouvé","tu aurais trouvé","il aurait trouvé","nous aurions trouvé","vous auriez trouvé","ils auraient trouvé"],
+    "subjonctif-passe": ["que j'aie trouvé","que tu aies trouvé","qu'il ait trouvé","que nous ayons trouvé","que vous ayez trouvé","qu'ils aient trouvé"]
+  }
+}

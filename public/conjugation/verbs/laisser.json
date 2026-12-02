@@ -1,0 +1,18 @@
+{
+  "slug": "laisser", "inf": "laisser", "en": "to leave, to let", "rank": 23, "free": false, "pronominal": false, "aux": "avoir", "pp": "laissé",
+  "tenses": {
+    "present": ["je laisse","tu laisses","il laisse","nous laissons","vous laissez","ils laissent"],
+    "imperatif": ["laisse","laissons","laissez"],
+    "passe-compose": ["j'ai laissé","tu as laissé","il a laissé","nous avons laissé","vous avez laissé","ils ont laissé"],
+    "imparfait": ["je laissais","tu laissais","il laissait","nous laissions","vous laissiez","ils laissaient"],
+    "futur-proche": ["je vais laisser","tu vas laisser","il va laisser","nous allons laisser","vous allez laisser","ils vont laisser"],
+    "passe-recent": ["je viens de laisser","tu viens de laisser","il vient de laisser","nous venons de laisser","vous venez de laisser","ils viennent de laisser"],
+    "futur-simple": ["je laisserai","tu laisseras","il laissera","nous laisserons","vous laisserez","ils laisseront"],
+    "conditionnel-present": ["je laisserais","tu laisserais","il laisserait","nous laisserions","vous laisseriez","ils laisseraient"],
+    "plus-que-parfait": ["j'avais laissé","tu avais laissé","il avait laissé","nous avions laissé","vous aviez laissé","ils avaient laissé"],
+    "subjonctif-present": ["que je laisse","que tu laisses","qu'il laisse","que nous laissions","que vous laissiez","qu'ils laissent"],
+    "futur-anterieur": ["j'aurai laissé","tu auras laissé","il aura laissé","nous aurons laissé","vous aurez laissé","ils auront laissé"],
+    "conditionnel-passe": ["j'aurais laissé","tu aurais laissé","il aurait laissé","nous aurions laissé","vous auriez laissé","ils auraient laissé"],
+    "subjonctif-passe": ["que j'aie laissé","que tu aies laissé","qu'il ait laissé","que nous ayons laissé","que vous ayez laissé","qu'ils aient laissé"]
+  }
+}

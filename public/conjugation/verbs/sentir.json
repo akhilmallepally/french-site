@@ -1,0 +1,18 @@
+{
+  "slug": "sentir", "inf": "sentir", "en": "to feel; to smell", "rank": 34, "free": false, "pronominal": false, "aux": "avoir", "pp": "senti",
+  "tenses": {
+    "present": ["je sens","tu sens","il sent","nous sentons","vous sentez","ils sentent"],
+    "imperatif": ["sens","sentons","sentez"],
+    "passe-compose": ["j'ai senti","tu as senti","il a senti","nous avons senti","vous avez senti","ils ont senti"],
+    "imparfait": ["je sentais","tu sentais","il sentait","nous sentions","vous sentiez","ils sentaient"],
+    "futur-proche": ["je vais sentir","tu vas sentir","il va sentir","nous allons sentir","vous allez sentir","ils vont sentir"],
+    "passe-recent": ["je viens de sentir","tu viens de sentir","il vient de sentir","nous venons de sentir","vous venez de sentir","ils viennent de sentir"],
+    "futur-simple": ["je sentirai","tu sentiras","il sentira","nous sentirons","vous sentirez","ils sentiront"],
+    "conditionnel-present": ["je sentirais","tu sentirais","il sentirait","nous sentirions","vous sentiriez","ils sentiraient"],
+    "plus-que-parfait": ["j'avais senti","tu avais senti","il avait senti","nous avions senti","vous aviez senti","ils avaient senti"],
+    "subjonctif-present": ["que je sente","que tu sentes","qu'il sente","que nous sentions","que vous sentiez","qu'ils sentent"],
+    "futur-anterieur": ["j'aurai senti","tu auras senti","il aura senti","nous aurons senti","vous aurez senti","ils auront senti"],
+    "conditionnel-passe": ["j'aurais senti","tu aurais senti","il aurait senti","nous aurions senti","vous auriez senti","ils auraient senti"],
+    "subjonctif-passe": ["que j'aie senti","que tu aies senti","qu'il ait senti","que nous ayons senti","que vous ayez senti","qu'ils aient senti"]
+  }
+}
