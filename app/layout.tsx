@@ -3,9 +3,11 @@ import Link from "next/link";
 import { Fraunces, Inter } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { FounderBanner } from "@/components/founder-banner";
+import { PlacementSync } from "@/components/placement-sync";
 import { SiteNav } from "@/components/site-nav";
 import { prePaintScript } from "@/lib/founder-banner";
 import { FOUNDER_ENDS_AT } from "@/lib/founder-constants";
+import { PLACEMENT_PRE_PAINT } from "@/lib/placement-store";
 import { ACCESS_KEY } from "@/lib/review-access";
 import "./globals.css";
 
@@ -39,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* The founding-offer reminder. No data on the server, so pages stay static: fixed facts, a
             pre-paint script that hides it at once when it shouldn't show, and checks in the browser. */}
         <script dangerouslySetInnerHTML={{ __html: prePaintScript(FOUNDER_ENDS_AT, ACCESS_KEY) }} />
+        {/* The placement-test prompts start hidden for a signed-in browser until it's known whether to show them. */}
+        <script dangerouslySetInnerHTML={{ __html: PLACEMENT_PRE_PAINT }} />
         <FounderBanner />
         <header className="border-b border-border">
           <nav className="mx-auto flex max-w-5xl items-center justify-between px-4 sm:px-6 py-4">
@@ -73,6 +77,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </footer>
         {/* Vercel Web Analytics: page views only, no custom events. See the privacy page. */}
         <Analytics />
+        {/* A placement result taken here while signed out is saved to the account that signs in. */}
+        <PlacementSync />
       </body>
     </html>
   );

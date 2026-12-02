@@ -30,3 +30,9 @@ body {
 html[data-founder-banner="hidden"] [data-founder-banner-slot] {
   display: none;
 }
+
+/* "Take the placement test" prompts: hidden before first paint for a signed-in browser until it's
+   known whether to show them (lib/placement.ts); the component then sets its own visibility. */
+html[data-placement-check="pending"] [data-placement-prompt] {
+  visibility: hidden;
+}

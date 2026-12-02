@@ -2,9 +2,9 @@
 -- Proves the RLS rules (0003, 0005), the progress write path (0006), the service-role grants
 -- (0007), the daily-review write path (0008), the founder deadline (0009) and the subscriptions with
 -- their entitlement (0010), the subscription webhooks' additions (0011), the yearly price (0012), no
--- grace after a cancellation (0013), the provider cancellations (0014), the run counts (0015) and
--- no per-question writes (0016) on every table and every operation. Run it in the Supabase SQL
--- editor (or psql) AFTER migrations 0001 to 0016. It runs in
+-- grace after a cancellation (0013), the provider cancellations (0014), the run counts (0015),
+-- no per-question writes (0016) and the placement result (0017) on every table and every operation.
+-- Run it in the Supabase SQL editor (or psql) AFTER migrations 0001 to 0017. It runs in
 -- one transaction that ends in ROLLBACK, so it leaves nothing behind: no users, no rows, no test
 -- schema.
 --
@@ -202,6 +202,14 @@ begin
   perform public.touch_last_active();
   perform rls_test.expect_rows(who || ' touch_last_active() stamps own profile', format('select 1 from public.profiles where id = %L and last_active_at is not null', me), 1);
 
+  -- 0017: the placement result, on the learner's own profile only, a known level with its date.
+  perform rls_test.expect_affected(who || ' saves own placement result', format('update public.profiles set placement_level = %L, placement_taken_at = now() where id = %L', 'B1', me), 1);
+  perform rls_test.expect_rows(who || ' reads own placement result', format('select 1 from public.profiles where id = %L and placement_level = %L and placement_taken_at is not null', me, 'B1'), 1);
+  perform rls_test.expect_affected(who || ' saves C1+ (C1 or above)', format('update public.profiles set placement_level = %L, placement_taken_at = now() where id = %L', 'C1+', me), 1);
+  perform rls_test.expect_error(who || ' saves an unknown placement level', format('update public.profiles set placement_level = %L where id = %L', 'C2', me), '23514');
+  perform rls_test.expect_error(who || ' saves a level without its date', format('update public.profiles set placement_taken_at = null where id = %L', me), '23514');
+  perform rls_test.expect_affected(who || ' clears own placement result', format('update public.profiles set placement_level = null, placement_taken_at = null where id = %L', me), 1);
+
   -- Direct writes to the progress tables are refused: writes go only through apply_progress().
   perform rls_test.expect_error(who || ' inserts lesson_progress directly', format('insert into public.lesson_progress (user_id, lesson_id, best_score, best_total) values (%L, %L, 3, 5)', me, l));
   perform rls_test.expect_error(who || ' inserts exercise_results directly', format('insert into public.exercise_results (user_id, lesson_id, exercise_id, correct, attempts, correct_count, last_result) values (%L, %L, %L, false, 1, 0, %L)', me, l, l || '-ex001', 'incorrect'));
@@ -302,6 +310,7 @@ begin
   -- profiles
   perform rls_test.expect_rows(who || ' reads other profile', format('select 1 from public.profiles where id = %L', other), 0);
   perform rls_test.expect_affected(who || ' updates other profile', format('update public.profiles set display_name = %L where id = %L', 'hacked', other), 0);
+  perform rls_test.expect_affected(who || ' saves a placement result on the other profile', format('update public.profiles set placement_level = %L, placement_taken_at = now() where id = %L', 'A1', other), 0);
   perform rls_test.expect_error(who || ' deletes other profile', format('delete from public.profiles where id = %L', other));
   perform rls_test.expect_error(who || ' inserts a profile for the other id', format('insert into public.profiles (id) values (%L)', other));
 
@@ -429,6 +438,7 @@ begin
     perform rls_test.expect_error('anon delete ' || t, format('delete from public.%I', t));
   end loop;
   perform rls_test.expect_error('anon update profiles', 'update public.profiles set display_name = null');
+  perform rls_test.expect_error('anon update placement_level', 'update public.profiles set placement_level = null, placement_taken_at = null');
   perform rls_test.expect_error('anon update lesson_progress', 'update public.lesson_progress set best_score = 0');
   perform rls_test.expect_error('anon update exercise_results', 'update public.exercise_results set attempts = 0');
   perform rls_test.expect_error('anon update writing_task_progress', 'update public.writing_task_progress set checked = ''{}''');
@@ -876,6 +886,9 @@ begin
     end loop;
   end;
   if not has_column_privilege('authenticated', 'public.profiles', 'display_name', 'UPDATE')
+     or not has_column_privilege('authenticated', 'public.profiles', 'placement_level', 'UPDATE')
+     or not has_column_privilege('authenticated', 'public.profiles', 'placement_taken_at', 'UPDATE')
+     or has_column_privilege('anon', 'public.profiles', 'placement_level', 'UPDATE')
      or has_column_privilege('authenticated', 'public.profiles', 'id', 'UPDATE') then
     raise exception 'FAIL: authenticated column privileges on profiles changed';
   end if;

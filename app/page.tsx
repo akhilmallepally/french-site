@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PlacementPrompt } from "@/components/placement-prompt";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
 // Every card links somewhere; the unlinked style below stays for a card without a page.
@@ -36,6 +37,7 @@ export default function Home() {
             Try a free lesson
           </Link>
         </div>
+        <PlacementPrompt className="mt-6" />
       </section>
 
       <section className="grid gap-5 pb-24 sm:grid-cols-2 lg:grid-cols-4">

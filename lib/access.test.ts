@@ -53,6 +53,7 @@ const using = (re: RegExp) => sources.filter(([, s]) => re.test(s)).map(([f]) =>
 const CALL_SITES = [
   "app/actions/access.ts", // the founder banner's check
   "app/actions/checkout.ts", // checkout's "already has access", and the success page's poll
+  "app/actions/placement.ts", // hides the placement-test prompts for learners with access (unknown hides them too)
   "app/actions/review-text.ts", // the card-text action
   "app/actions/review.ts", // the review read and sync
   "components/access-lock.tsx", // the locks on /practice levels and /reading texts (moved from app/practice, Prompt 89)

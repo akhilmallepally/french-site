@@ -17,7 +17,7 @@ const sessionCookiePresent = () => hasSessionCookie(document.cookie, process.env
 const linkStyle = 'text-sm font-medium text-muted transition-colors hover:text-accent'
 
 /** Starts Google sign-in and comes back to `next` (checked again on the server by the callback). */
-async function startGoogleSignIn(next: string) {
+export async function startGoogleSignIn(next: string) {
   const origin = window.location.origin
   const target = safeNext(next, origin)
   const supabase = await loadClient()

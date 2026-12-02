@@ -29,6 +29,7 @@ French Properly provides clear, grammar-first explanations, vocabulary tables, c
 - [Lessons Directory](https://frenchproperly.com/lessons): Complete curriculum catalog and lesson index.
 - [Practice](https://frenchproperly.com/practice): Every unit review and level review in one place, grouped by level and unit, with links to each review's exercises.
 - [Reading](https://frenchproperly.com/reading): 60 short original texts in French, ten per level from A1 to C2, each with a glossary and six comprehension questions in French; some texts at each level from A1 to B2 are free.
+- [Placement test](https://frenchproperly.com/placement): A free 10-minute placement test (up to 20 questions, A1 to C1) that suggests a starting level: A1, A2, B1, B2, or C1 or above.
 - [Pricing](https://frenchproperly.com/pricing): The founding offer (lifetime access), the yearly plan, and details.
 - [Level A1 Beginner](https://frenchproperly.com/lessons/a1): Free A1 lessons directory.
 - [Level A2 Elementary](https://frenchproperly.com/lessons/a2): Free A2 lessons directory.

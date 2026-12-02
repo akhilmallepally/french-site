@@ -15,9 +15,10 @@ export function testClient() {
   return { client, jar };
 }
 
-export async function signIn(context: BrowserContext) {
+/** Signs in as the TEST account (paid), or as the account given (e.g. the subscription test account). */
+export async function signIn(context: BrowserContext, account = { email: process.env.PROGRESS_TEST_EMAIL!, password: process.env.PROGRESS_TEST_PASSWORD! }) {
   const { client, jar } = testClient();
-  const { data, error } = await client.auth.signInWithPassword({ email: process.env.PROGRESS_TEST_EMAIL!, password: process.env.PROGRESS_TEST_PASSWORD! });
+  const { data, error } = await client.auth.signInWithPassword(account);
   if (error || !data.user) throw new Error(`test account sign-in failed: ${error?.code ?? "no user"}`);
   await new Promise((r) => setTimeout(r, 200)); // the session cookies are written on the SIGNED_IN event
   await context.addCookies([...jar].map(([name, value]) => ({ name, value, domain: "localhost", path: "/", sameSite: "Lax" as const })));

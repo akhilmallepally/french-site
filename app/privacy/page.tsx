@@ -11,7 +11,7 @@ export default function PrivacyPage() {
     <main className="mx-auto max-w-3xl px-6 py-16">
       <header className="border-b border-border pb-8">
         <h1 className="font-serif text-3xl font-semibold tracking-tight sm:text-4xl">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-muted">Last updated: 27 November 2026</p>
+        <p className="mt-2 text-sm text-muted">Last updated: 2 December 2026</p>
       </header>
 
       <div className="prose prose-lg mt-8 text-foreground prose-headings:font-serif prose-headings:font-semibold prose-headings:text-foreground prose-p:text-muted prose-li:text-muted prose-a:text-accent">
@@ -80,7 +80,8 @@ export default function PrivacyPage() {
               <strong>Supabase:</strong> Handles sign-in, your account and your purchase and subscription records (database and
               authentication). For signed-in learners it also stores learning progress: scores, completion and
               attempt times, whether a writing task is done (never the writing text), and the daily review&apos;s
-              card states (which word, how well you know it, when it&apos;s next due, and review counts).{" "}
+              card states (which word, how well you know it, when it&apos;s next due, and review counts), and your
+              placement test result (level and date).{" "}
               <a href="https://supabase.com/privacy">Supabase&apos;s privacy policy</a>.
             </li>
             <li>

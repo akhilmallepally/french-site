@@ -30,6 +30,8 @@ import { READING_DIR } from "../lib/reading.ts";
 import type { Level } from "../lib/lessons.ts";
 import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
 import { checkPlanClaims } from "../lib/plan-features.ts";
+import { PLACEMENT_QUESTIONS } from "../lib/placement-questions.ts";
+import { PLACEMENT_PUBLISHED_FILE, readPublishedPlacementIds, validatePlacement } from "./validate-placement.ts";
 
 export const SYLLABUS_FILE = path.join(process.cwd(), "docs", "syllabus.md");
 
@@ -61,6 +63,8 @@ export type ValidationOptions = {
   completeReadingLevels?: readonly Level[];
   /** Check the pricing card's numbers ("220+ lessons", "All 60 reading texts") against the content (the real site). */
   checkPlanClaims?: boolean;
+  /** Check the placement test's questions (lib/placement-questions.ts) against this published-ids file. */
+  placementPublishedFile?: string;
 };
 
 /** The site's content today (docs/plans/progress.md, section 2). Change it here when lessons are added. */
@@ -312,6 +316,11 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     errors.push(...checkPlanClaims({ paidLessons, readingTexts: reading.totals.readings }));
   }
 
+  // 11d. The placement test (/placement, Prompt 97): ids unique and stable, answers valid, levels even.
+  if (options.placementPublishedFile) {
+    errors.push(...validatePlacement(PLACEMENT_QUESTIONS, readPublishedPlacementIds(options.placementPublishedFile)));
+  }
+
   // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.
   //     One record per lesson or reading text (600 per learner), one per writing task (200), and a
   //     run's total of 1 to 1,000 graded exercises. At most one writing task per lesson is checked
@@ -437,6 +446,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           expectedReadingTotals: EXPECTED_READING_TOTALS,
           completeReadingLevels: COMPLETE_READING_LEVELS,
           checkPlanClaims: true,
+          placementPublishedFile: PLACEMENT_PUBLISHED_FILE,
         }
       : {},
   );
@@ -446,6 +456,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`Totals: ${totals.lessons} lessons, ${totals.exercises} graded exercises, ${totals.writingTasks} writing tasks.`);
   console.log(`Review: ${reviewTotals.vocab} vocab items, ${reviewTotals.eligible} eligible, ${reviewTotals.cards} cards.`);
   console.log(`Reading: ${readingTotals.readings} texts, ${readingTotals.questions} questions.`);
+  if (isSiteContent) console.log(`Placement: ${PLACEMENT_QUESTIONS.length} questions.`);
   if (errors.length) {
     for (const e of errors) console.error(`  error    ${e}`);
     console.error(`\nContent check failed: ${errors.length} error(s) in ${rel}`);

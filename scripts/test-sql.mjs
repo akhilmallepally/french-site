@@ -324,6 +324,48 @@ if (leftAfterTime.rows[0].n !== 0) {
   await up.close();
 }
 
+// 0017 (placement result) on a database that already has a profile, then its rollback and a re-run.
+{
+  const up = new PGlite();
+  const problems = [];
+  const exec = async (label, sql) => {
+    try {
+      await up.exec(sql);
+    } catch (e) {
+      problems.push(`${label}: ${e.message}`);
+    }
+  };
+  const columns = async () =>
+    (await up.query("select attname from pg_catalog.pg_attribute where attrelid = 'public.profiles'::regclass and attname like 'placement%' and not attisdropped order by attname")).rows
+      .map((r) => r.attname)
+      .join(" ");
+  const U = "e0000000-0000-4000-8000-000000000017";
+  await exec("stand-ins", SUPABASE_STANDINS);
+  for (const m of migrations.filter((m) => m < "0017")) await exec(m, readMigration(m));
+  await exec("an existing learner", `insert into auth.users (id) values ('${U}');`);
+  await exec("0017", readMigration("0017_placement.sql"));
+  await exec("0017 again", readMigration("0017_placement.sql"));
+  const before = (await up.query(`select placement_level, placement_taken_at from public.profiles where id = '${U}'`)).rows[0];
+  if (!before || before.placement_level !== null || before.placement_taken_at !== null) problems.push(`the existing profile has no result after 0017 (got ${JSON.stringify(before)})`);
+  await exec(
+    "the learner saves a result",
+    `select set_config('request.jwt.claims', '{"sub":"${U}","role":"authenticated"}', false); set role authenticated;
+     update public.profiles set placement_level = 'B1', placement_taken_at = now() where id = '${U}'; reset role;`,
+  );
+  const saved = (await up.query(`select placement_level from public.profiles where id = '${U}'`)).rows[0]?.placement_level;
+  if (saved !== "B1") problems.push(`the learner's own update didn't save B1 (got ${saved})`);
+  await exec("rollback/0017_placement.sql", readFile(path.join("supabase", "rollback", "0017_placement.sql")));
+  await exec("rollback 0017 again", readFile(path.join("supabase", "rollback", "0017_placement.sql")));
+  if ((await columns()) !== "") problems.push(`the rollback left columns: ${await columns()}`);
+  await exec("0017 after its rollback", readMigration("0017_placement.sql"));
+  if ((await columns()) !== "placement_level placement_taken_at") problems.push(`0017 after its rollback: columns ${await columns()}`);
+  await up.close();
+  if (problems.length) {
+    failed++;
+    console.log(`FAIL  0017 upgrade and rollback: ${problems.join("; ")}`);
+  } else console.log("OK    0017: an existing profile starts empty, the learner saves a result, the rollback drops both columns, and a re-run adds them back");
+}
+
 // The full undo, then a clean re-apply: rollback_all.sql really removes everything the migrations made.
 await run("supabase/rollback/rollback_all.sql", fs.readFileSync(path.join(root, "supabase", "rollback", "rollback_all.sql"), "utf8"));
 const leftover = await db.query(

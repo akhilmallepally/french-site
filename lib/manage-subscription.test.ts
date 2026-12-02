@@ -153,7 +153,7 @@ describe("the pages", () => {
 
   test("privacy: what's stored for a subscription, no card data, and Dodo's emails", () => {
     const p = page("app", "privacy", "page.tsx");
-    for (const s of ["For a yearly subscription we also store its status", "when the current paid period ends", "Dodo Payments' customer and subscription identifiers", "We never see or store your payment card details", "Dodo Payments sends the receipts and, for a yearly subscription, the renewal reminders", "Last updated: 27 November 2026"]) assert.ok(p.includes(s), s);
+    for (const s of ["For a yearly subscription we also store its status", "when the current paid period ends", "Dodo Payments' customer and subscription identifiers", "We never see or store your payment card details", "Dodo Payments sends the receipts and, for a yearly subscription, the renewal reminders", "Last updated: 2 December 2026"]) assert.ok(p.includes(s), s);
   });
 
   test("pricing: the description and FAQ cover both phases; the refund FAQ matches the policy", () => {

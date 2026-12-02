@@ -2473,3 +2473,17 @@ Claims a fluent speaker or a specialist should confirm (all hedged in the text, 
 - *Dans l'atelier d'une luthière* (C1): a violin takes "entre deux et trois mois de travail"; the wood has dried "pendant dix ou quinze ans, parfois davantage".
 - *Entretien avec une compositrice de parfums* (C2): a formula "peut compter une dizaine d'ingrédients ou plusieurs centaines"; training means learning to recognize "plusieurs centaines" of raw materials.
 - *La sieste au bureau…* (C1): "On associe volontiers la sieste aux pays du Sud". A common association, worded as such.
+
+## Placement test (Prompt 97)
+
+The 20 questions in lib/placement-questions.ts (ids permanent). Riskiest first: answer keys where another answer might be valid.
+
+- **placement-b1-q003** *C'est le film ___ je t'ai parlé.* Accepted: *dont*, *duquel*. Confirm *duquel* should be accepted (grammatical but heavy).
+- **placement-b2-q003** *Après ___ (finir) son travail, il est sorti.* Accepted: *avoir fini*, *qu'il a fini*, *qu'il eut fini*. *qu'il ait fini* (common but nonstandard) is refused. Confirm.
+- **placement-c1-q002** *Quoi qu'il ___ (dire), personne ne le croira.* Accepted: *dise*, *ait dit*. Confirm nothing else should be.
+- **placement-b2-q001** *Bien qu'il ___ tard…* Only *soit*; *est* (heard in speech) is refused. Confirm.
+- **placement-b2-q004** *Le projet ___ je pense depuis des mois est enfin prêt.* Only *auquel*; *dont* refused. Confirm.
+- **placement-a2-q004** *Ce livre est ___ que l'autre.* Only *meilleur*; *mieux* refused. Confirm.
+- **placement-c1-q003** *Après des mois d'efforts, le projet a enfin ___ le jour.* Only *vu*. Confirm no distractor works.
+- **placement-c1-q001**, **placement-c1-q004**, **placement-a1-q001** to **q004**, **placement-a2-q001** to **q003**, **placement-b1-q001**, **q002**, **q004**, **placement-b2-q002**: confirm each distractor is wrong in its sentence and the level label (A1 to C1) fits.
+- **Scoring:** 3 of 4 passes a level; a level below needs 2 of 4 for higher levels to count; the test stops at 3 wrong at one level. Confirm the levels suggested feel right for real learners.

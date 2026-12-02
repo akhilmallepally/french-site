@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlacementPrompt } from "@/components/placement-prompt";
 import { LevelCompletion } from "@/components/progress-status";
 import { getLevelSummaries, isFreeLevel } from "@/lib/lessons";
 
@@ -15,6 +16,7 @@ export default function LessonsPage() {
         The course follows the six CEFR levels, from your first <em>bonjour</em> to fluent, nuanced French. Start at A1
         if you&apos;re new.
       </p>
+      <PlacementPrompt className="mt-3" />
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {levels.map((l) => (
