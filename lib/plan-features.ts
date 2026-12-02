@@ -12,6 +12,7 @@ export const PAID_LEAD_IN = "Everything in Introductory, plus:";
 export const PAID_FEATURES = [
   "220+ lessons from B1 to C2, from everyday conversation to literary mastery",
   "All 60 reading texts with comprehension questions, A1 to C2",
+  "Listen to the vocabulary, example sentences and every reading text",
   "Daily review to lock in the words you've learned",
   "Every future lesson and update included",
 ] as const;

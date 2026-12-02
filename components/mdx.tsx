@@ -1,24 +1,40 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import Link from "next/link";
 import { ComingSoon } from "@/components/lesson-ui";
+import { ListenButton, SlowSwitch, VoiceNote } from "@/components/listen";
 import { getLessonById, getPlannedLesson, type VocabItem } from "@/lib/lessons";
 
 /**
  * Shows a lesson's vocab (from its frontmatter). In MDX it's written as <VocabTable /> or
  * <VocabTable group="…" />; the lesson page supplies `items`, so MDX never passes data.
+ * Listen buttons (Prompt 96): a narrow last column, and the 🐢 Slow switch in the header. Both
+ * appear only with a French voice; the column and the header's height are kept either way.
+ * `note`: the "Computer voice" line, for the first button of a pronunciation lesson.
  */
-export function VocabTable({ items, group }: { items: VocabItem[]; group?: string }) {
+export function VocabTable({ items, group, note }: { items: VocabItem[]; group?: string; note?: boolean }) {
   const rows = group ? items.filter((v) => v.group === group) : items;
   return (
+    <>
+    {note && (
+      <p className="not-prose -mb-4 mt-6 text-right leading-4">
+        <VoiceNote />
+      </p>
+    )}
     <div className="not-prose my-6 overflow-x-auto rounded-xl border border-border bg-card">
       <table className="w-full min-w-[28rem] border-collapse text-left text-[0.95rem]">
         <thead className="bg-background">
           <tr>
-            {["French", "Pronunciation", "English"].map((h) => (
+            {["French", "Pronunciation"].map((h) => (
               <th key={h} className="border-b border-border px-4 py-3 text-xs font-semibold uppercase tracking-wide text-muted">
                 {h}
               </th>
             ))}
+            <th colSpan={2} className="border-b border-border py-1 pl-4 pr-1 text-xs font-semibold uppercase tracking-wide text-muted">
+              <div className="flex min-h-10 items-center justify-between gap-2">
+                English
+                <SlowSwitch />
+              </div>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -32,11 +48,15 @@ export function VocabTable({ items, group }: { items: VocabItem[]; group?: strin
                 {v.en}
                 {v.note && <span className="mt-0.5 block text-sm text-muted">{v.note}</span>}
               </td>
+              <td className="w-12 py-1.5 pr-1 text-right align-top">
+                <ListenButton text={v.fr} />
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+    </>
   );
 }
 
@@ -92,13 +112,24 @@ export function Callout({
   );
 }
 
-export function Example({ fr, en }: { fr: string; en: string }) {
+/** A model sentence. Its Listen icon sits at the right end of the French line, in a slot kept either way. */
+export function Example({ fr, en, note }: { fr: string; en: string; note?: boolean }) {
   return (
-    <div className="not-prose my-3 rounded-xl border border-border bg-card px-5 py-4">
-      <p lang="fr" className="font-serif text-xl text-foreground">
-        {fr}
-      </p>
-      <p className="mt-1 text-sm text-muted">{en}</p>
+    <div className="not-prose my-3 rounded-xl border border-border bg-card py-4 pl-5 pr-2">
+      <div className="flex items-start gap-2">
+        <p lang="fr" className="min-w-0 flex-1 pt-0.5 font-serif text-xl text-foreground">
+          {fr}
+        </p>
+        <div className="-my-1.5 w-10 shrink-0">
+          <ListenButton text={fr} />
+        </div>
+      </div>
+      <p className="mt-1 pr-3 text-sm text-muted">{en}</p>
+      {note && (
+        <p className="mt-1 pr-3 text-right leading-4">
+          <VoiceNote />
+        </p>
+      )}
     </div>
   );
 }

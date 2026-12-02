@@ -3,6 +3,7 @@
 // reading the request (so its page is prerendered whole), a premium one only after the server-side
 // sign-in and access check, inside <Suspense>.
 import { ExercisePlayer } from "@/components/exercise-player";
+import { ListenAllButton, ListenButton, SlowSwitch } from "@/components/listen";
 import { AccessUnknown } from "@/components/access-unknown";
 import { PaywallPanel } from "@/components/paywall-panel";
 import { SignInPanel } from "@/components/sign-in-panel";
@@ -44,18 +45,26 @@ export function ReadingBodySkeleton({ words }: { words: number }) {
 
 function ReadingContent({ reading }: { reading: ReadingFull }) {
   const { meta, paragraphs, questions, glossary } = reading;
+  // Listen buttons (Prompt 96) only where the text is already shown: they read these same strings and
+  // fetch nothing. Their places (this row, each paragraph's right padding or margin, each glossary
+  // row's end) are kept even before a voice is known, so nothing moves.
   return (
     <>
-      <article lang="fr" aria-label="Texte" className="mt-8 space-y-5" data-testid="reading-text">
+      <div lang="fr" className="mt-8 flex min-h-10 items-center justify-between gap-2" data-testid="reading-listen">
+        <ListenAllButton paragraphs={paragraphs} />
+        <SlowSwitch label="Lent" />
+      </div>
+      <article lang="fr" aria-label="Texte" className="mt-4 space-y-5" data-testid="reading-text">
         {paragraphs.map((p, i) => (
           <p
             key={i}
             id={paragraphAnchor(i + 1)}
             tabIndex={-1}
-            className="scroll-mt-24 rounded-lg font-serif text-lg leading-relaxed text-foreground focus:outline-2 focus:outline-offset-4 focus:outline-accent/60"
+            className="relative scroll-mt-24 rounded-lg pr-10 font-serif text-lg leading-relaxed text-foreground focus:outline-2 focus:outline-offset-4 focus:outline-accent/60 lg:pr-0"
           >
             <span className="mr-2 font-sans text-xs font-semibold text-muted">§{i + 1}</span>
             {p}
+            <ListenButton paragraphs={[p]} label={`Écouter le paragraphe ${i + 1}`} stopLabel="Arrêter" className="absolute -top-1.5 right-0 lg:-right-14" />
           </p>
         ))}
       </article>
@@ -71,13 +80,17 @@ function ReadingContent({ reading }: { reading: ReadingFull }) {
           <h2 id="glossary-heading" lang="fr" className="text-sm font-semibold">
             Vocabulaire
           </h2>
-          <dl className="mt-3 grid gap-x-6 gap-y-2 sm:grid-cols-2">
+          <dl className="mt-2 grid gap-x-6 sm:grid-cols-2">
             {glossary.map((g) => (
-              <div key={g.id} className="text-sm">
+              <div key={g.id} className="relative min-h-10 py-2.5 pr-10 text-sm">
                 <dt lang="fr" className="inline font-semibold">
                   {g.fr}
                 </dt>
-                <dd className="inline text-muted"> · {g.en}</dd>
+                <dd className="inline text-muted">
+                  {" "}
+                  · {g.en}
+                  <ListenButton text={g.fr} label="Écouter" stopLabel="Arrêter" lang="fr" className="absolute right-0 top-0" />
+                </dd>
               </div>
             ))}
           </dl>

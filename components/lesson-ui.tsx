@@ -28,7 +28,7 @@ const typeStyles: Record<LessonType, string> = {
 
 export function TypeBadge({ type }: { type: LessonType }) {
   return (
-    <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${typeStyles[type]}`}>{typeLabels[type]}</span>
+    <span className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${typeStyles[type]}`}>{typeLabels[type]}</span>
   );
 }
 
@@ -37,7 +37,7 @@ export function LessonChip({ lesson, showLevel }: { lesson: LessonMeta; showLeve
   return (
     <Link
       href={lesson.href}
-      className="group flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 transition hover:border-accent/40 hover:shadow-sm"
+      className="group flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 transition hover:border-accent/40 hover:shadow-sm"
     >
       <span className="min-w-0">
         <span className="block truncate font-serif text-[1.05rem] font-semibold group-hover:text-accent">
@@ -56,7 +56,7 @@ export function LessonChip({ lesson, showLevel }: { lesson: LessonMeta; showLeve
 /** Same shape as LessonChip, but not a link: the lesson is in the syllabus and not written yet. */
 export function PlannedChip({ lesson, showLevel }: { lesson: PlannedLesson; showLevel?: boolean }) {
   return (
-    <div className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-card/50 px-4 py-3">
+    <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-dashed border-border bg-card/50 px-4 py-3">
       <span className="min-w-0">
         <span className="block truncate font-serif text-[1.05rem] font-semibold text-muted">{lesson.title}</span>
         <span className="block truncate text-xs text-muted">

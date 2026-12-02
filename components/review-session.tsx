@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getCardTextAction } from "@/app/actions/review-text";
+import { ListenButton, SlowSwitch } from "@/components/listen";
 import cardIndex from "@/lib/generated/review-card-ids.json";
 import { progressStore } from "@/lib/progress";
 import { reviewStore } from "@/lib/review";
@@ -183,9 +184,12 @@ export function ReviewSession() {
 
   return (
     <div className="mt-6">
-      <p className="min-h-6 text-sm text-muted" data-testid="review-counts">
-        {counts ? `${counts.due} due today · ${counts.newLeft} new ${counts.newLeft === 1 ? "card" : "cards"} left today` : " "}
-      </p>
+      <div className="flex min-h-10 items-center justify-between gap-2">
+        <p className="min-h-6 text-sm text-muted" data-testid="review-counts">
+          {counts ? `${counts.due} due today · ${counts.newLeft} new ${counts.newLeft === 1 ? "card" : "cards"} left today` : " "}
+        </p>
+        <SlowSwitch />
+      </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">
         {label?.spoken ?? ""}
       </p>
@@ -265,6 +269,10 @@ function CardView({
           {text?.fr}
         </p>
         {text?.pron && <p className="mt-2 text-muted">{text.pron}</p>}
+        {/* Listen (Prompt 96): its slot is kept before a voice is known, so the card doesn't move. */}
+        <div className="mt-2 h-10" data-testid="review-listen">
+          {text?.fr && <ListenButton key={currentCard(view.session)} text={text.fr} />}
+        </div>
         {/* The answer always takes its space, so the card doesn't change size when it's shown. */}
         <div className={back ? "" : "invisible"} aria-hidden={!back}>
           <p className="mt-6 text-xl" data-testid="review-en">

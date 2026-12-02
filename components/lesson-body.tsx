@@ -3,16 +3,24 @@
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import { ExercisePlayer } from "@/components/exercise-player";
-import { mdxComponents, VocabTable } from "@/components/mdx";
+import { Example, mdxComponents, VocabTable } from "@/components/mdx";
 import { SignInPanel } from "@/components/sign-in-panel";
 import { PaywallPanel } from "@/components/paywall-panel";
 import { checkLessonAccess } from "@/lib/auth";
 import { AccessUnknown } from "@/components/access-unknown";
-import { loadLessonFull, type LessonAccess, type LessonMeta } from "@/lib/lessons";
+import { getLessonById, loadLessonFull, type LessonAccess, type LessonMeta } from "@/lib/lessons";
 
 /** Renders the full lesson. Requires proof of access (lib/auth.ts). */
 export function LessonBody({ access }: { access: LessonAccess }) {
   const lesson = loadLessonFull(access);
+  // A pronunciation lesson says "Computer voice, may not be perfect." by its first Listen button
+  // (the components render in document order).
+  let noteLeft = getLessonById(lesson.id)?.tags.includes("pronunciation") ?? false;
+  const takeNote = () => {
+    const note = noteLeft;
+    noteLeft = false;
+    return note;
+  };
   return (
     <>
       <article className="prose prose-lg mt-8 max-w-none prose-headings:font-serif prose-headings:font-semibold prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-strong:text-foreground prose-a:text-accent prose-a:underline-offset-2">
@@ -20,7 +28,8 @@ export function LessonBody({ access }: { access: LessonAccess }) {
           source={lesson.body}
           components={{
             ...mdxComponents,
-            VocabTable: ({ group }: { group?: string }) => <VocabTable items={lesson.vocab} group={group} />,
+            VocabTable: ({ group }: { group?: string }) => <VocabTable items={lesson.vocab} group={group} note={takeNote()} />,
+            Example: (props: { fr: string; en: string }) => <Example {...props} note={takeNote()} />,
           }}
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />

@@ -329,12 +329,12 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   const priceAt = r.text.search(/one-time · lifetime access<\/span><\/div><p class="mt-2 text-sm text-muted">Founder price|<span class="font-serif text-4xl font-semibold">\$/);
   record("/pricing: the lifetime price is in the first pass, with the free card", r.status === 200 && priceAt >= 0 && priceAt < firstStreamed(r.text), `status ${r.status}, price at ${priceAt}, first streamed part at ${firstStreamed(r.text)}`);
   record("/pricing: the signed-out visitor's slot is the sign-in link", r.text.includes("Sign in with Google to unlock"), `status ${r.status}`);
-  // The card bullets (Prompt 95): lib/plan-features.ts; validate:content checks their numbers against the content.
+  // The card bullets (Prompt 95; the Listen line, Prompt 96): lib/plan-features.ts; validate:content checks their numbers against the content.
   const cardText = r.text.replace(/<!-- -->/g, "").replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
   const bullets = [
     "Beginner lessons (A1 & A2)", "A few free reading texts to try", "Exercises with instant feedback", "Everything in Introductory, plus:",
     "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 60 reading texts with comprehension questions, A1 to C2",
-    "Daily review to lock in the words you've learned", "Every future lesson and update included", "Pay once, keep it forever (founding offer)",
+    "Listen to the vocabulary, example sentences and every reading text", "Daily review to lock in the words you've learned", "Every future lesson and update included", "Pay once, keep it forever (founding offer)",
   ];
   const at = bullets.map((b) => cardText.indexOf(b));
   record("/pricing: the card bullets, in order", at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), bullets.filter((_, n) => at[n] < 0).join(" | "));
