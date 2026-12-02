@@ -1304,3 +1304,19 @@ Checks for the privacy change: tsc, test:checkout (94, its privacy test now expe
 **Proof:** test:gating 5 runs in a row, each on its own fresh server: 5 passed, no network errors, no server left running. test:progress-e2e 3 runs in a row: 3 passed (32/32 each). Full checks all pass: validate:content, test:content, test:checker (36), test:reading (29), test:review (96), test:progress (159), tsc, build, test:no-supabase-env, test:webhook, test:checkout (94), test:safe-next (7), check:sql, test:sql.
 
 docs/auth-setup.md: test:gating no longer needs a server started by hand.
+
+## Unknown paths are a real 404 (Prompt 101)
+
+**dynamicParams can't be used:** every valid lesson, level, reading and verb path is generated ahead of time, but `export const dynamicParams = false` fails the build with cacheComponents on ("Route segment config "dynamicParams" is not compatible with `nextConfig.cacheComponents`", tried on /conjugation/[slug] and reverted; Next 16's migrating-to-cache-components guide says the same). That holds for all three routes, so all three use the fallback.
+
+**The proxy check:** proxy.ts first asks lib/known-paths.ts `isUnknownPath()`, which answers true only for /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug> and /conjugation/<slug> paths that don't exist. Those are rewritten to a path no route matches, so Next answers with its not-found page and status 404 before any page renders, with no Supabase call. Everything else (other routes, the routes' index pages, public/conjugation files, deeper paths) passes as before; next.config redirects (old lesson URLs, trailing slashes) still run first. Own keys only, so /lessons/constructor/x can't read Object.prototype.
+
+**The list:** lib/generated/known-paths.json (9.7 KB: 6 levels, 326 lessons, 60 texts, 100 verbs), written by `npm run build:known-paths` from the same parsing the pages use and public/conjugation/index.json. validate:content fails when it's out of date (adding a lesson, text or verb means running the command). New test:known-paths (5 tests, in test:content).
+
+**Gating test:** the 200 + noindex allowance is gone. New checks, on the run's fresh server: 13 unknown paths (unknown levels, A1 in capitals, prototype names, unknown lessons, texts and verbs, a gated lesson's slug under the wrong level) are 404 on the first visit as HTML and as RSC requests, show the not-found page, and hold no gated content; every one of the 492 existing pages answers 200; the proxy's list matches the build's prerendered routes exactly; and no locked page (gated lessons, premium texts and premium verbs, signed out: 349) holds any gated lesson's marker or answer, any premium text's markers, or a premium verb's forms.
+
+**Valid pages unchanged:** every one of the 492 lesson, level, reading and verb pages answers 200 in test:gating; sign-in gating is unchanged (every gated lesson's HTML, RSC and prefetch forms hold none of its content, premium texts likewise, free lessons and free texts complete); test:progress-e2e passes 32/32 (free and paid pages, signed in and out).
+
+**Checks:** test:gating 3 runs in a row, each on its own fresh server: 3 passed (26/26 unknown-path 404s, 492/492 pages 200, 349/349 locked pages clean, no network errors). Full checks all pass: validate:content, test:content (with test:known-paths 5), test:checker (36), test:reading (29), test:review (96), test:progress (159), test:progress-e2e (32/32), tsc, build, test:no-supabase-env, test:webhook, test:checkout (94), test:safe-next (7), check:sql, test:sql.
+
+**Housekeeping:** a `next start -p 3000` started by hand in Prompt 99 had been left running; it was missed because my process check matched "next start" and its command line reads `next" start`. Stopped; checks now go by the listening port.

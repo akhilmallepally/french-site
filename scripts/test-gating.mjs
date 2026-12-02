@@ -400,13 +400,70 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   record("a premium verb page is noindex with no table", paid.status === 200 && /<meta name="robots" content="noindex/.test(paid.text) && !paid.text.includes("nous envoyons"), `status ${paid.status}`);
   const data = await get(BASE_URL + "/conjugation/index.json");
   record("/conjugation/index.json is the static file", data.status === 200 && data.text.trimStart().startsWith("{") && data.text.includes('"freeTenses"'), `status ${data.status}`);
-  // A path generateStaticParams didn't list streams its shell (200) before notFound() runs, the first
-  // time a server sees it; Next adds noindex, and once rendered it's a cached 404 (Next 16 docs,
-  // not-found.md and loading.md, "Status codes"). So a fresh server gives 200 + noindex, a warm one 404.
-  const unknown = await get(BASE_URL + "/conjugation/not-a-verb");
-  const notFoundPage = /This page could not be found/.test(unknown.text) && !/data-testid="verb-table"/.test(unknown.text);
-  const softOk = unknown.status === 200 && /<meta name="robots" content="noindex"/.test(unknown.text);
-  record("an unknown verb is the not-found page (404, or 200 with noindex on a server's first visit)", notFoundPage && (unknown.status === 404 || softOk), `status ${unknown.status}`, unknown);
+}
+
+// Unknown paths and locked pages (Prompt 101). proxy.ts answers any path under /lessons, /reading and
+// /conjugation that doesn't exist with a real 404, the first time a server sees it (checked here on
+// this run's fresh server). Every existing page still answers 200, the proxy's list matches the
+// build's own routes, and no 404 or locked response holds gated content: any gated lesson's marker or
+// answer, any premium text's markers, or a premium verb's forms.
+{
+  const gatedNeedles = [
+    ...gated.flatMap((l) => [l.marker, l.answer].filter(Boolean).map((t) => ({ t, from: l.path }))),
+    ...premiumReadings.flatMap((r) => r.markers.map((t) => ({ t, from: r.path }))),
+  ];
+  const leaksIn = (text) => gatedNeedles.filter((n) => text.includes(n.t)).map((n) => n.from);
+  const known = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "generated", "known-paths.json"), "utf8"));
+
+  // The proxy's list against the build: every prerendered page under these routes is in it, and
+  // everything in it is a page the build made (so the proxy can't 404 a real page).
+  const manifest = JSON.parse(fs.readFileSync(path.join(NEXT_DIR, "prerender-manifest.json"), "utf8"));
+  const built = new Set(Object.keys(manifest.routes).filter((r) => /^\/(lessons\/[^/]+(\/[^/]+)?|reading\/[^/]+\/[^/]+|conjugation\/[^/]+)$/.test(r)));
+  const listed = new Set([
+    ...known.levels.map((lv) => `/lessons/${lv}`),
+    ...Object.entries(known.lessons).flatMap(([lv, slugs]) => slugs.map((s) => `/lessons/${lv}/${s}`)),
+    ...Object.entries(known.readings).flatMap(([lv, slugs]) => slugs.map((s) => `/reading/${lv}/${s}`)),
+    ...known.verbs.map((v) => `/conjugation/${v}`),
+  ]);
+  const notListed = [...built].filter((r) => !listed.has(r));
+  const notBuilt = [...listed].filter((r) => !built.has(r));
+  record("the proxy's list of pages matches the build's routes", notListed.length === 0 && notBuilt.length === 0 && listed.size > 400, `built but not listed: ${notListed.slice(0, 5).join(", ")}; listed but not built: ${notBuilt.slice(0, 5).join(", ")}`, null);
+
+  // Unknown paths: 404 as HTML and as an RSC request, the not-found page, nothing gated.
+  const otherLevel = (lv) => (lv === "b1" ? "c1" : "b1");
+  const misplaced = gated.find((l) => !(known.lessons[otherLevel(l.folder)] ?? []).includes(l.slug));
+  const unknownPaths = [
+    "/lessons/zz", "/lessons/A1", "/lessons/constructor", "/lessons/a1/not-a-lesson", "/lessons/b2/not-a-lesson", "/lessons/constructor/x",
+    "/reading/a1/not-a-text", "/reading/c1/not-a-text", "/reading/zz/x", "/conjugation/not-a-verb", "/conjugation/Etre", "/conjugation/index",
+    ...(misplaced ? [`/lessons/${otherLevel(misplaced.folder)}/${misplaced.slug}`] : []),
+  ];
+  for (const p of unknownPaths) {
+    for (const [name, headers] of [["html", {}], ["rsc", { RSC: "1" }]]) {
+      const r = await get(BASE_URL + p, headers);
+      record("an unknown path is a 404 (first visit)", r.status === 404, `${p} [${name}] status ${r.status}`, r);
+      if (name === "html") record("an unknown path shows the not-found page", /This page could not be found/.test(r.text), p, r);
+      const leaked = leaksIn(r.text);
+      record("no gated content in a 404", leaked.length === 0, `${p} [${name}] holds content of ${leaked.join(", ")}`, r);
+    }
+  }
+
+  // Every existing page answers 200; the locked ones (gated lessons, premium texts and verbs, signed
+  // out) hold no gated content at all, their own or any other.
+  const premiumVerbs = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "conjugation", "index.json"), "utf8")).verbs.filter((v) => !v.free).map((v) => v.slug);
+  const lockedPaths = new Set([...gated.map((l) => l.path), ...premiumReadings.map((r) => r.path), ...premiumVerbs.map((v) => `/conjugation/${v}`)]);
+  for (const p of listed) {
+    const r = await get(BASE_URL + p);
+    record("every existing page answers 200", r.status === 200, `${p} status ${r.status}`, r);
+    if (!lockedPaths.has(p)) continue;
+    let leaked = leaksIn(r.text);
+    if (p.startsWith("/conjugation/")) {
+      const forms = Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, "public", "conjugation", "verbs", `${p.split("/").pop()}.json`), "utf8")).tenses)
+        .flat(2)
+        .filter((f) => typeof f === "string" && f.includes(" "));
+      leaked = leaked.concat(forms.filter((f) => r.text.includes(f)).map((f) => `the form "${f}"`));
+    }
+    record("no gated content in a locked page", leaked.length === 0, `${p} holds content of ${[...new Set(leaked)].slice(0, 5).join(", ")}`, r);
+  }
 }
 
 // The shared (cached) price is part of the prerendered shell; only per-visitor slots stream.

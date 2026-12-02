@@ -24,6 +24,7 @@ import {
   type LessonMeta,
 } from "../lib/lessons.ts";
 import { progressIndexProblem } from "./build-progress-index.ts";
+import { knownPathsProblem } from "./build-known-paths.ts";
 import { buildReviewFiles, REVIEW_FILES, REVIEW_REGENERATE_COMMAND, staleReviewFiles, type ReviewFiles } from "./build-review-cards.ts";
 import { checkCards, type ReviewTotals } from "../lib/review-catalogue.ts";
 import { READING_DIR } from "../lib/reading.ts";
@@ -450,6 +451,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         }
       : {},
   );
+
+  // The proxy's list of existing paths (proxy.ts, lib/known-paths.ts) must match the content.
+  if (isSiteContent) {
+    const problem = knownPathsProblem();
+    if (problem) errors.push(problem);
+  }
 
   const rel = path.relative(process.cwd(), lessonsDir) || ".";
   for (const w of warnings) console.warn(`  warning  ${w}`);
