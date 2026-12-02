@@ -1,0 +1,1359 @@
+===== content/reading/a1/le-marche-du-dimanche.mdx =====
+---
+id: "reading-a1-le-marche-du-dimanche"
+title: "Le marché du dimanche"
+description: "A short blog post about a small town's Sunday market and the people who sell there."
+level: "A1"
+order: 6
+textType: "blog"
+topic: "shopping"
+access: "premium"
+words: 171
+exercises:
+  - id: "reading-a1-le-marche-du-dimanche-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quand est-ce qu'il y a le marché ?"
+    options: ["le dimanche matin", "le samedi matin", "le dimanche après-midi"]
+    answers: ["le dimanche matin"]
+    paragraph: 1
+    evidence: "le marché du dimanche matin"
+    explanation: "§1 : « Aujourd'hui, je vous présente le marché du dimanche matin, sur la place de la mairie. »"
+  - id: "reading-a1-le-marche-du-dimanche-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le dimanche, il y a de la musique sur la place."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "il y a aussi de la musique : un homme joue de la guitare sur la place"
+    explanation: "§2 : « Le dimanche, il y a aussi de la musique : un homme joue de la guitare sur la place. »"
+  - id: "reading-a1-le-marche-du-dimanche-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Bruno va au marché en voiture."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "Je vais au marché à pied"
+    explanation: "§3 : « Je vais au marché à pied, avec mon grand sac jaune. »"
+  - id: "reading-a1-le-marche-du-dimanche-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Madame Roux vend ?"
+    options: ["du fromage et des œufs", "des tomates et des fraises", "des pulls et des chaussures"]
+    answers: ["du fromage et des œufs"]
+    paragraph: 3
+    evidence: "Madame Roux vend du fromage et des œufs"
+    explanation: "§3 : « Madame Roux vend du fromage et des œufs. »"
+  - id: "reading-a1-le-marche-du-dimanche-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Bruno aime le poisson."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Bruno aime le poisson."
+  - id: "reading-a1-le-marche-du-dimanche-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Après dix heures, Monsieur Diallo n'a pas de ___."
+    answers: ["fraises"]
+    paragraph: 5
+    evidence: "après dix heures, Monsieur Diallo n'a pas de fraises"
+    explanation: "§5 : « Attention : après dix heures, Monsieur Diallo n'a pas de fraises. »"
+glossary:
+  - id: "reading-a1-le-marche-du-dimanche-g001"
+    fr: "les légumes"
+    en: "vegetables"
+---
+
+Bonjour à tous ! Je m'appelle Bruno et j'habite à Belcourt, une petite ville. Aujourd'hui, je vous présente le marché du dimanche matin, sur la place de la mairie. J'adore ce marché !
+
+Le marché est de huit heures à treize heures. Il y a des légumes, du fromage, du poisson, du pain, des fleurs, et aussi des pulls et des chaussures. Le dimanche, il y a aussi de la musique : un homme joue de la guitare sur la place.
+
+Je vais au marché à pied, avec mon grand sac jaune. Monsieur Diallo vend des tomates, des carottes et des fraises. Ses fraises sont petites, mais elles sont très bonnes ! Madame Roux vend du fromage et des œufs. Elle est drôle et très sympa.
+
+À onze heures, je prends un café avec mes amis au café de la place. Nous parlons du quartier, de la musique et du sport.
+
+Attention : après dix heures, Monsieur Diallo n'a pas de fraises. Venez tôt !
+
+Et vous, vous aimez les marchés ? Répondez-moi !
+
+===== content/reading/a1/une-semaine-a-la-montagne.mdx =====
+---
+id: "reading-a1-une-semaine-a-la-montagne"
+title: "Une semaine à la montagne"
+description: "A girl's email to a friend from a family holiday in a mountain hotel by a lake."
+level: "A1"
+order: 7
+textType: "email"
+topic: "travel-and-holidays"
+access: "premium"
+words: 165
+exercises:
+  - id: "reading-a1-une-semaine-a-la-montagne-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où est l'hôtel ?"
+    options: ["à côté d'un lac", "à côté de la mer", "dans une grande ville"]
+    answers: ["à côté d'un lac"]
+    paragraph: 2
+    evidence: "dans un petit hôtel à côté d'un lac"
+    explanation: "§2 : « Nous sommes dans un petit hôtel à côté d'un lac. »"
+  - id: "reading-a1-une-semaine-a-la-montagne-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? L'après-midi, il fait froid."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "l'après-midi, il fait beau et chaud"
+    explanation: "§3 : « Le matin, il fait froid, mais l'après-midi, il fait beau et chaud. »"
+  - id: "reading-a1-une-semaine-a-la-montagne-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le frère de Clémence fait de la randonnée."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "Mon père et mon frère font de la randonnée tous les jours"
+    explanation: "§3 : « Mon père et mon frère font de la randonnée tous les jours. »"
+  - id: "reading-a1-une-semaine-a-la-montagne-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Clémence a une sœur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Clémence a une sœur."
+  - id: "reading-a1-une-semaine-a-la-montagne-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Clémence fait au lac ?"
+    options: ["Elle lit et elle nage.", "Elle fait du vélo.", "Elle fait du yoga."]
+    answers: ["Elle lit et elle nage."]
+    paragraph: 3
+    evidence: "je lis un livre et je nage un peu"
+    explanation: "§3 : « J'aime bien le lac : je lis un livre et je nage un peu. »"
+  - id: "reading-a1-une-semaine-a-la-montagne-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Jeudi, Clémence va faire du ___ avec son père."
+    answers: ["vélo"]
+    paragraph: 5
+    evidence: "Jeudi, je vais faire du vélo avec mon père"
+    explanation: "§5 : « Jeudi, je vais faire du vélo avec mon père. »"
+glossary:
+  - id: "reading-a1-une-semaine-a-la-montagne-g001"
+    fr: "la montagne"
+    en: "the mountains"
+  - id: "reading-a1-une-semaine-a-la-montagne-g002"
+    fr: "le lac"
+    en: "the lake"
+  - id: "reading-a1-une-semaine-a-la-montagne-g003"
+    fr: "la chambre"
+    en: "the bedroom"
+  - id: "reading-a1-une-semaine-a-la-montagne-g004"
+    fr: "la fenêtre"
+    en: "the window"
+  - id: "reading-a1-une-semaine-a-la-montagne-g005"
+    fr: "nage"
+    en: "swim (nager)"
+---
+
+Chère Inès,
+
+Je suis à la montagne avec ma famille, à Valclair, pour une semaine. Nous sommes dans un petit hôtel à côté d'un lac. Ma chambre a une grande fenêtre et je regarde les montagnes. C'est très beau !
+
+Le matin, il fait froid, mais l'après-midi, il fait beau et chaud. Mon père et mon frère font de la randonnée tous les jours. Ma mère, elle, fait du yoga devant l'hôtel. Moi, je n'aime pas marcher. J'aime bien le lac : je lis un livre et je nage un peu.
+
+Le soir, nous dînons au restaurant de l'hôtel. La cuisine est très bonne : il y a de la soupe, du poisson du lac et des gâteaux aux fraises.
+
+Demain, nous allons visiter un petit musée du fromage. Jeudi, je vais faire du vélo avec mon père. Samedi, nous rentrons à la maison.
+
+Et toi, ça va ? Tu vas à la piscine avec Léo ? Réponds-moi !
+
+Grosses bises,
+
+Clémence
+
+===== content/reading/a1/des-choses-a-donner.mdx =====
+---
+id: "reading-a1-des-choses-a-donner"
+title: "Des choses à donner"
+description: "A family's notice giving away a child's bike, books, games and clothes to the neighbours."
+level: "A1"
+order: 8
+textType: "advert"
+topic: "daily-life"
+access: "premium"
+words: 167
+exercises:
+  - id: "reading-a1-des-choses-a-donner-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Les choses de la famille Morel coûtent combien ?"
+    options: ["Elles sont gratuites.", "Elles coûtent un euro.", "Elles coûtent dix euros."]
+    answers: ["Elles sont gratuites."]
+    paragraph: 1
+    evidence: "Tout est gratuit !"
+    explanation: "§1 : « Tout est gratuit ! »"
+  - id: "reading-a1-des-choses-a-donner-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le vélo est vieux."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "Il est vieux, mais il est en bon état."
+    explanation: "§2 : « Il est vieux, mais il est en bon état. »"
+  - id: "reading-a1-des-choses-a-donner-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui manque. Il y a aussi un casque ___."
+    answers: ["bleu"]
+    paragraph: 2
+    evidence: "un casque bleu"
+    explanation: "§2 : « Il y a aussi un casque bleu. »"
+  - id: "reading-a1-des-choses-a-donner-ex004"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Il y a ___ livres dans le sac."
+    answers: ["vingt", "20"]
+    paragraph: 3
+    evidence: "il y a vingt livres dans un grand sac"
+    explanation: "§3 : « Des livres pour enfants, en français et en anglais : il y a vingt livres dans un grand sac. »"
+  - id: "reading-a1-des-choses-a-donner-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? La famille Morel a un chien."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si la famille Morel a un chien."
+  - id: "reading-a1-des-choses-a-donner-ex006"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quand est-ce qu'on peut venir ?"
+    options: ["samedi ou dimanche, de dix heures à midi", "du lundi au vendredi, le soir", "samedi, de quatorze heures à dix-huit heures"]
+    answers: ["samedi ou dimanche, de dix heures à midi"]
+    paragraph: 6
+    evidence: "Venez samedi ou dimanche, de dix heures à midi."
+    explanation: "§6 : « Venez samedi ou dimanche, de dix heures à midi. »"
+glossary:
+  - id: "reading-a1-des-choses-a-donner-g001"
+    fr: "gratuit"
+    en: "free (no charge)"
+  - id: "reading-a1-des-choses-a-donner-g002"
+    fr: "en bon état"
+    en: "in good condition"
+  - id: "reading-a1-des-choses-a-donner-g003"
+    fr: "un casque"
+    en: "a helmet"
+---
+
+Bonjour ! Nous sommes la famille Morel, au 3 rue du Moulin. Nos enfants sont grands, et nous avons des choses pour les petits. Tout est gratuit !
+
+Un vélo rouge pour un enfant de cinq à huit ans. Il est vieux, mais il est en bon état. Il y a aussi un casque bleu.
+
+Des livres pour enfants, en français et en anglais : il y a vingt livres dans un grand sac.
+
+Des jeux : un jeu de cartes, un jeu d'échecs et des jeux vidéo.
+
+Pour les filles et les garçons de deux à six ans : des pulls, des pantalons, des tee-shirts et des manteaux d'hiver.
+
+Vous voulez un livre, un jeu ou un pull ? Venez samedi ou dimanche, de dix heures à midi. Vous ne pouvez pas venir ce week-end ? Téléphonez à Sylvie au 06 39 98 41 27. Pour le vélo, téléphonez à Sylvie : nous avons un vélo, mais il y a des enfants dans toute la rue !
+
+Merci et bonne journée !
+
+===== content/reading/a1/ce-soir-au-cinema.mdx =====
+---
+id: "reading-a1-ce-soir-au-cinema"
+title: "Ce soir, au cinéma ?"
+description: "Text messages between two friends planning a pizza and a film, on a rainy evening."
+level: "A1"
+order: 9
+textType: "message"
+topic: "culture-and-leisure"
+access: "premium"
+words: 167
+exercises:
+  - id: "reading-a1-ce-soir-au-cinema-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quel film est au cinéma ?"
+    options: ["une comédie française", "un film italien", "un film pour enfants"]
+    answers: ["une comédie française"]
+    paragraph: 1
+    evidence: "un film français. C'est une comédie"
+    explanation: "§1 : « Il y a La Maison sur la plage au cinéma, un film français. C'est une comédie et c'est très drôle ! »"
+  - id: "reading-a1-ce-soir-au-cinema-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Ce soir, Hugo prend sa voiture."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "ma sœur a ma voiture. Je prends le bus."
+    explanation: "§4 : « Mais ce soir, je n'ai pas de voiture : ma sœur a ma voiture. Je prends le bus. »"
+  - id: "reading-a1-ce-soir-au-cinema-ex003"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Le restaurant italien est en face du ___."
+    answers: ["cinéma"]
+    paragraph: 3
+    evidence: "Il y a un petit restaurant italien en face du cinéma."
+    explanation: "§3 : « Il y a un petit restaurant italien en face du cinéma. »"
+  - id: "reading-a1-ce-soir-au-cinema-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pourquoi est-ce que Karim ne peut pas ?"
+    options: ["Il travaille ce soir.", "Il n'aime pas le cinéma.", "Il est fatigué."]
+    answers: ["Il travaille ce soir."]
+    paragraph: 6
+    evidence: "Karim ne peut pas, il travaille ce soir."
+    explanation: "§6 : « Karim ne peut pas, il travaille ce soir. »"
+  - id: "reading-a1-ce-soir-au-cinema-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Karim a une voiture."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Karim a une voiture."
+  - id: "reading-a1-ce-soir-au-cinema-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte la pizza de Hugo : une pizza aux ___."
+    answers: ["champignons"]
+    paragraph: 8
+    evidence: "Une pizza aux champignons"
+    explanation: "§8 : « Tu peux choisir une pizza pour moi ? Une pizza aux champignons, s'il te plaît ! »"
+glossary:
+  - id: "reading-a1-ce-soir-au-cinema-g001"
+    fr: "une comédie"
+    en: "a comedy"
+  - id: "reading-a1-ce-soir-au-cinema-g002"
+    fr: "réserve"
+    en: "book, reserve (réserver)"
+  - id: "reading-a1-ce-soir-au-cinema-g003"
+    fr: "un parapluie"
+    en: "an umbrella"
+  - id: "reading-a1-ce-soir-au-cinema-g004"
+    fr: "les champignons"
+    en: "mushrooms"
+---
+
+Léna : Salut Hugo ! Tu es libre ce soir ? Il y a *La Maison sur la plage* au cinéma, un film français. C'est une comédie et c'est très drôle !
+
+Hugo : Salut Léna ! Oui, je suis libre après dix-neuf heures. Le film est à quelle heure ?
+
+Léna : À vingt heures, au cinéma de la place du Marché. On mange une pizza à dix-neuf heures ? Il y a un petit restaurant italien en face du cinéma.
+
+Hugo : D'accord ! Mais ce soir, je n'ai pas de voiture : ma sœur a ma voiture. Je prends le bus.
+
+Léna : Je réserve une table. Tu peux téléphoner à Karim ?
+
+Hugo : Karim ne peut pas, il travaille ce soir. Il veut aller au cinéma dimanche.
+
+Léna : Je suis au restaurant ! Il pleut. Tu as un parapluie ?
+
+Hugo : Non, mais j'ai un manteau ! Je suis en retard, désolé. Je suis là dans dix minutes. Tu peux choisir une pizza pour moi ? Une pizza aux champignons, s'il te plaît !
+
+===== content/reading/a1/le-pique-nique-de-la-famille-martin.mdx =====
+---
+id: "reading-a1-le-pique-nique-de-la-famille-martin"
+title: "Le pique-nique de la famille Martin"
+description: "A short story about a family picnic by a lake, the rain, and a new plan at home."
+level: "A1"
+order: 10
+textType: "story"
+topic: "nature-and-weather"
+access: "premium"
+words: 171
+exercises:
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où est-ce que la famille va pour le pique-nique ?"
+    options: ["au lac", "à la plage", "au parc"]
+    answers: ["au lac"]
+    paragraph: 1
+    evidence: "nous allons faire un pique-nique au lac"
+    explanation: "§1 : « Aujourd'hui, nous allons faire un pique-nique au lac ! »"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Alice fait une salade de tomates."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "Alice fait une salade de tomates."
+    explanation: "§2 : « Alice fait une salade de tomates. »"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Noé a dix ans."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas l'âge de Noé."
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Monsieur Martin fait au lac ?"
+    options: ["Il lit le journal.", "Il joue au foot.", "Il fait une salade."]
+    answers: ["Il lit le journal."]
+    paragraph: 3
+    evidence: "Monsieur Martin lit le journal"
+    explanation: "§3 : « Les enfants jouent au foot et Monsieur Martin lit le journal. »"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? À midi et demi, il fait beau."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 4
+    evidence: "il y a du vent et des nuages, et il pleut !"
+    explanation: "§4 : « Mais à midi et demi, il y a du vent et des nuages, et il pleut ! »"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. À la maison, la famille fait le pique-nique dans le ___."
+    answers: ["salon"]
+    paragraph: 6
+    evidence: "la famille fait le pique-nique dans le salon"
+    explanation: "§6 : « À la maison, la famille fait le pique-nique dans le salon, sur la couverture. »"
+glossary:
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g001"
+    fr: "une idée"
+    en: "an idea"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g002"
+    fr: "un pique-nique"
+    en: "a picnic"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g003"
+    fr: "le lac"
+    en: "the lake"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g004"
+    fr: "une couverture"
+    en: "a blanket"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g005"
+    fr: "tristes"
+    en: "sad (triste)"
+  - id: "reading-a1-le-pique-nique-de-la-famille-martin-g006"
+    fr: "le salon"
+    en: "the living room"
+---
+
+Ce samedi, la famille Martin se réveille tôt. Il fait beau. Au petit déjeuner, Madame Martin a une idée : « Aujourd'hui, nous allons faire un pique-nique au lac ! » Les enfants, Noé et Alice, sont contents.
+
+Monsieur Martin fait des sandwichs au poulet et au fromage. Alice fait une salade de tomates. Noé prend des fraises et de l'eau. Madame Martin prend une couverture.
+
+À onze heures, la famille arrive au lac. Les enfants jouent au foot et Monsieur Martin lit le journal.
+
+Mais à midi et demi, il y a du vent et des nuages, et il pleut ! La famille court à la voiture.
+
+Dans la voiture, les enfants ne sont pas contents. Mais Madame Martin a une autre idée : « Ne soyez pas tristes ! Nous allons faire le pique-nique à la maison. »
+
+À la maison, la famille fait le pique-nique dans le salon, sur la couverture. Il pleut, mais dans le salon, il fait chaud. Noé est content : « Un pique-nique dans le salon, c'est très bien ! »
+
+===== content/reading/a2/des-vacances-a-port-ravel.mdx =====
+---
+id: "reading-a2-des-vacances-a-port-ravel"
+title: "Des vacances à Port-Ravel"
+description: "An email to a friend about a seaside holiday that began with a lost suitcase."
+level: "A2"
+order: 6
+textType: "email"
+topic: "travel-and-holidays"
+access: "premium"
+words: 279
+exercises:
+  - id: "reading-a2-des-vacances-a-port-ravel-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quel problème Clara et Tom ont-ils eu le premier soir ?"
+    options: ["Leur valise n'était pas dans le train.", "Leur train était en retard.", "Leur appartement était fermé."]
+    answers: ["Leur valise n'était pas dans le train."]
+    paragraph: 3
+    evidence: "notre valise n'était pas dans le train"
+    explanation: "§3 : « Le premier soir, nous sommes arrivés à la gare à dix heures, mais notre valise n'était pas dans le train ! »"
+  - id: "reading-a2-des-vacances-a-port-ravel-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Madame Bernard a aidé Clara et Tom."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "Elle nous a prêté deux pulls et elle nous a donné du pain et du fromage pour le dîner."
+    explanation: "§3 : « Elle nous a prêté deux pulls et elle nous a donné du pain et du fromage pour le dîner. »"
+  - id: "reading-a2-des-vacances-a-port-ravel-ex003"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Tom a choisi un pull ___ horrible."
+    answers: ["jaune"]
+    paragraph: 4
+    evidence: "Tom a choisi un pull jaune horrible"
+    explanation: "§4 : « Tom a choisi un pull jaune horrible, mais il l'adore et il le porte tous les jours ! »"
+  - id: "reading-a2-des-vacances-a-port-ravel-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Tom est le frère de Clara."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Tom est le frère de Clara."
+  - id: "reading-a2-des-vacances-a-port-ravel-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce qu'il y avait sur la petite île ?"
+    options: ["des vélos et des chèvres", "des voitures et des vélos", "un grand restaurant"]
+    answers: ["des vélos et des chèvres"]
+    paragraph: 5
+    evidence: "il y avait des vélos et des chèvres"
+    explanation: "§5 : « Il n'y avait pas de voitures, mais il y avait des vélos et des chèvres ! »"
+  - id: "reading-a2-des-vacances-a-port-ravel-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Pour l'anniversaire de Tom, ils ont mangé un grand gâteau au ___."
+    answers: ["chocolat"]
+    paragraph: 5
+    evidence: "avec un grand gâteau au chocolat"
+    explanation: "§5 : « Le dernier soir, nous avons fêté l'anniversaire de Tom au restaurant, avec un grand gâteau au chocolat. »"
+glossary:
+  - id: "reading-a2-des-vacances-a-port-ravel-g001"
+    fr: "par erreur"
+    en: "by mistake"
+  - id: "reading-a2-des-vacances-a-port-ravel-g002"
+    fr: "les vêtements"
+    en: "clothes"
+  - id: "reading-a2-des-vacances-a-port-ravel-g003"
+    fr: "la propriétaire"
+    en: "the owner (woman)"
+  - id: "reading-a2-des-vacances-a-port-ravel-g004"
+    fr: "le bateau"
+    en: "the boat"
+  - id: "reading-a2-des-vacances-a-port-ravel-g005"
+    fr: "une île"
+    en: "an island"
+---
+
+Salut Mathilde,
+
+Je suis rentrée hier de Port-Ravel, et je dois te parler de nos vacances ! Elles n'ont pas du tout commencé comme nous voulions, mais elles ont été super.
+
+Le premier soir, nous sommes arrivés à la gare à dix heures, mais notre valise n'était pas dans le train ! Un autre voyageur l'a prise par erreur. Nous n'avions plus rien : pas de vêtements, pas de brosses à dents. Heureusement, la propriétaire de notre appartement, Madame Bernard, a été très gentille. Elle nous a prêté deux pulls et elle nous a donné du pain et du fromage pour le dîner.
+
+Le deuxième jour, il pleuvait, alors nous avons acheté des vêtements dans un petit magasin du port. Tom a choisi un pull jaune horrible, mais il l'adore et il le porte tous les jours ! L'après-midi, la gare nous a téléphoné : notre valise était là.
+
+Après, tout a été parfait. Il a fait beau tous les jours. Le matin, nous nagions dans la mer, l'après-midi, nous faisions du vélo près de la plage, et le soir, nous mangions du poisson sur le port. Un jour, nous avons pris le bateau pour aller sur une petite île. Il n'y avait pas de voitures, mais il y avait des vélos et des chèvres ! Le dernier soir, nous avons fêté l'anniversaire de Tom au restaurant, avec un grand gâteau au chocolat.
+
+L'année prochaine, nous y retournerons, c'est sûr. Mais cette fois, je mettrai toujours une brosse à dents dans mon sac à main !
+
+Et toi, tes vacances chez ta grand-mère, c'était bien ? Écris-moi vite !
+
+Bisous,
+
+Clara
+
+===== content/reading/a2/ateliers-telephone-a-la-bibliotheque.mdx =====
+---
+id: "reading-a2-ateliers-telephone-a-la-bibliotheque"
+title: "Ateliers téléphone à la bibliothèque"
+description: "A library notice about free workshops for people learning to use a smartphone."
+level: "A2"
+order: 7
+textType: "notice"
+topic: "technology-in-daily-life"
+access: "premium"
+words: 281
+exercises:
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pour qui sont les ateliers ?"
+    options: ["pour les personnes qui commencent", "pour les élèves du lycée", "pour les personnes qui travaillent à la bibliothèque"]
+    answers: ["pour les personnes qui commencent"]
+    paragraph: 1
+    evidence: "pour les personnes qui commencent"
+    explanation: "§1 : « À partir du mois d'octobre, il y a des ateliers gratuits à la bibliothèque des Tilleuls, pour les personnes qui commencent. »"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Les ateliers coûtent dix euros."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 1
+    evidence: "il y a des ateliers gratuits"
+    explanation: "§1 : « Il y a des ateliers gratuits à la bibliothèque des Tilleuls. »"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex003"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Dans un groupe, il y a ___ personnes, pas plus."
+    answers: ["six", "6"]
+    paragraph: 2
+    evidence: "Il y aura six personnes par groupe, pas plus"
+    explanation: "§2 : « Il y aura six personnes par groupe, pas plus, alors il faut réserver votre place. »"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. De quoi parle le dernier atelier du mois ?"
+    options: ["des messages dangereux", "des photos de famille", "des livres de la bibliothèque"]
+    answers: ["des messages dangereux"]
+    paragraph: 3
+    evidence: "Le dernier atelier du mois parlera des messages dangereux"
+    explanation: "§3 : « Le dernier atelier du mois parlera des messages dangereux, comme les messages qui vous demandent le code de votre carte. »"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Arthur et Chloé ont dix-sept ans."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas l'âge d'Arthur et de Chloé."
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Si vous ne voyez pas bien, apportez aussi vos ___."
+    answers: ["lunettes"]
+    paragraph: 5
+    evidence: "Si vous ne voyez pas bien, apportez aussi vos lunettes."
+    explanation: "§5 : « Si vous ne voyez pas bien, apportez aussi vos lunettes. »"
+glossary:
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-g001"
+    fr: "un atelier"
+    en: "a workshop"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-g002"
+    fr: "gratuits"
+    en: "free, no charge (gratuit)"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-g003"
+    fr: "envoyer"
+    en: "to send"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-g004"
+    fr: "dangereux"
+    en: "dangerous"
+  - id: "reading-a2-ateliers-telephone-a-la-bibliotheque-g005"
+    fr: "les lunettes"
+    en: "glasses"
+---
+
+Vous avez un nouveau téléphone, mais vous ne savez pas bien comment il marche ? Vos petits-enfants vous envoient des photos et vous ne savez pas les regarder ? Ne vous inquiétez pas ! À partir du mois d'octobre, il y a des ateliers gratuits à la bibliothèque des Tilleuls, pour les personnes qui commencent.
+
+Les ateliers seront le mardi et le jeudi, de quatorze heures à seize heures, dans la petite salle au premier étage. Il y aura six personnes par groupe, pas plus, alors il faut réserver votre place.
+
+Pendant les ateliers, vous apprendrez à téléphoner, à envoyer un message et une photo, à chercher une adresse sur Internet et à parler en vidéo avec votre famille. Le dernier atelier du mois parlera des messages dangereux, comme les messages qui vous demandent le code de votre carte.
+
+Yasmine travaille à la bibliothèque depuis dix ans. Elle prépare les ateliers avec deux élèves du lycée, Arthur et Chloé. Ils sont jeunes, mais très patients. « L'année dernière, une femme de quatre-vingt-sept ans a appris à envoyer des photos à son petit-fils, qui habite très loin. Elle était très contente, et elle nous a apporté un gâteau ! » dit Yasmine.
+
+N'oubliez pas votre téléphone ! Vous n'avez pas de téléphone ? Ce n'est pas un problème : la bibliothèque vous en prêtera un pendant l'atelier. Si vous ne voyez pas bien, apportez aussi vos lunettes.
+
+Pour réserver, venez à la bibliothèque, du mardi au samedi, de dix heures à dix-huit heures, ou téléphonez au 03 53 01 27 64. La bibliothèque sera fermée une semaine à la fin du mois d'octobre, mais les ateliers continueront en novembre.
+
+===== content/reading/a2/le-camping-des-trois-pins-recrute.mdx =====
+---
+id: "reading-a2-le-camping-des-trois-pins-recrute"
+title: "Le camping des Trois Pins recrute"
+description: "A job advert for summer work at a campsite: reception, children's games and the café."
+level: "A2"
+order: 8
+textType: "advert"
+topic: "work-habits"
+access: "premium"
+words: 277
+exercises:
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Combien de personnes le camping cherche-t-il ?"
+    options: ["cinq", "deux", "trois"]
+    answers: ["cinq"]
+    paragraph: 1
+    evidence: "Le camping des Trois Pins cherche cinq personnes pour l'été"
+    explanation: "§1 : « Le camping des Trois Pins cherche cinq personnes pour l'été ! »"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Pour travailler à l'accueil, il faut parler anglais."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "Il faut parler anglais"
+    explanation: "§2 : « Il faut parler anglais et, si vous pouvez, une autre langue. »"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex003"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Le travail au café commence le 15 ___."
+    answers: ["juin"]
+    paragraph: 4
+    evidence: "Ce travail commence plus tôt, le 15 juin."
+    explanation: "§4 : « Ce travail commence plus tôt, le 15 juin. »"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le camping a une piscine."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si le camping a une piscine."
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où est-ce que l'équipe va dormir ?"
+    options: ["dans une caravane", "dans un hôtel", "chez la directrice"]
+    answers: ["dans une caravane"]
+    paragraph: 5
+    evidence: "Vous dormirez dans une caravane"
+    explanation: "§5 : « Vous dormirez dans une caravane, et le déjeuner sera offert. »"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le nom de la directrice du camping : Patricia ___."
+    answers: ["Lenoir"]
+    paragraph: 7
+    evidence: "Patricia Lenoir, la directrice"
+    explanation: "§7 : « Pour travailler avec nous, envoyez votre CV et un petit message à Patricia Lenoir, la directrice, avant le 15 mai. »"
+glossary:
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g001"
+    fr: "l'accueil"
+    en: "reception"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g002"
+    fr: "un animateur"
+    en: "an activity leader"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g003"
+    fr: "une glace"
+    en: "an ice cream"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g004"
+    fr: "une équipe"
+    en: "a team"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g005"
+    fr: "une formation"
+    en: "a training course"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g006"
+    fr: "envoyez"
+    en: "send (envoyer)"
+  - id: "reading-a2-le-camping-des-trois-pins-recrute-g007"
+    fr: "un CV"
+    en: "a CV, a résumé"
+---
+
+Le camping des Trois Pins cherche cinq personnes pour l'été ! Vous avez plus de dix-huit ans, vous aimez rencontrer des gens et vous voulez travailler près de la mer ? Venez travailler avec nous, du 1er juillet au 31 août. Le camping est à cinq minutes à pied de la plage.
+
+À l'accueil, nous cherchons deux personnes. Vous répondrez au téléphone, vous donnerez les clés des chalets aux familles et vous les aiderez à trouver leur place. Il faut parler anglais et, si vous pouvez, une autre langue.
+
+Pour les enfants, nous cherchons deux animateurs. Vous ferez des jeux, des chansons et du sport pour les enfants de quatre à dix ans. Vous devrez être patient et avoir beaucoup d'énergie !
+
+Enfin, au café, nous cherchons une personne pour préparer des sandwichs, des glaces et des boissons. Ce travail commence plus tôt, le 15 juin.
+
+Vous travaillerez cinq jours par semaine et vous aurez deux jours de repos. Vous travaillerez souvent le soir et le week-end, parce que les familles sont là à ces moments-là. Vous dormirez dans une caravane, et le déjeuner sera offert.
+
+Vous n'avez jamais travaillé dans un camping ? Ce n'est pas grave : nous allons tout vous apprendre. Fin juin, toute l'équipe aura une formation de trois jours. Mais il faut être gentil, sympa et toujours à l'heure.
+
+Pour travailler avec nous, envoyez votre CV et un petit message à Patricia Lenoir, la directrice, avant le 15 mai. Vous pouvez aussi venir la voir : le camping est ouvert tous les jours à partir du 1er avril. Pour toute question, appelez le 04 65 71 83 05.
+
+===== content/reading/a2/un-mois-pour-mieux-dormir.mdx =====
+---
+id: "reading-a2-un-mois-pour-mieux-dormir"
+title: "Un mois pour mieux dormir"
+description: "A blog post about one person's month of going to bed early, and what changed (an experience, not advice)."
+level: "A2"
+order: 9
+textType: "blog"
+topic: "health-habits"
+access: "premium"
+words: 282
+exercises:
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Avant son mois de novembre, à quelle heure est-ce qu'il se couchait ?"
+    options: ["vers une heure du matin", "à vingt-deux heures trente", "à sept heures"]
+    answers: ["vers une heure du matin"]
+    paragraph: 2
+    evidence: "je me couchais vers une heure du matin"
+    explanation: "§2 : « Avant, je me couchais vers une heure du matin. »"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex002"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Avant, au bureau, il buvait quatre ou ___ cafés par jour."
+    answers: ["cinq", "5"]
+    paragraph: 2
+    evidence: "je buvais quatre ou cinq cafés par jour"
+    explanation: "§2 : « Au bureau, je buvais quatre ou cinq cafés par jour. »"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex003"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Pendant son mois, il avait son téléphone dans la chambre."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "pas de téléphone dans la chambre"
+    explanation: "§3 : « Un : pas de téléphone dans la chambre. »"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Lire des livres au lit l'a aidé."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 4
+    evidence: "j'ai commencé à lire des livres au lit, et ça m'a aidé"
+    explanation: "§4 : « Puis j'ai commencé à lire des livres au lit, et ça m'a aidé. »"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Il travaille dans une banque."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas où il travaille."
+  - id: "reading-a2-un-mois-pour-mieux-dormir-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Maintenant, le téléphone reste dans le ___."
+    answers: ["salon"]
+    paragraph: 7
+    evidence: "le téléphone reste dans le salon"
+    explanation: "§7 : « Je continue avec deux règles sur trois : le téléphone reste dans le salon, et je me couche avant vingt-trois heures. »"
+glossary:
+  - id: "reading-a2-un-mois-pour-mieux-dormir-g001"
+    fr: "le réveil"
+    en: "the alarm clock"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-g002"
+    fr: "une règle"
+    en: "a rule"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-g003"
+    fr: "un écran"
+    en: "a screen"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-g004"
+    fr: "même"
+    en: "same"
+  - id: "reading-a2-un-mois-pour-mieux-dormir-g005"
+    fr: "un conseil"
+    en: "a piece of advice"
+---
+
+Bonjour à tous ! Aujourd'hui, je vais vous parler de mon mois de novembre : pendant trente jours, je me suis couché à vingt-deux heures trente tous les soirs.
+
+Avant, je me couchais vers une heure du matin. Le soir, je regardais des séries sur mon ordinateur ou je lisais des messages sur mon téléphone, au lit. Le matin, mon réveil sonnait à sept heures et j'étais toujours fatigué. Au bureau, je buvais quatre ou cinq cafés par jour.
+
+Pour mon mois, j'ai choisi trois règles. Un : pas de téléphone dans la chambre. Deux : pas d'écran après vingt et une heures trente. Trois : je me couche et je me lève à la même heure, le week-end aussi.
+
+La première semaine a été difficile. Je n'étais pas fatigué, alors je restais dans le noir et je pensais à mon travail. Puis j'ai commencé à lire des livres au lit, et ça m'a aidé. La deuxième semaine, c'était déjà plus facile.
+
+Après trois semaines, j'ai vu une grande différence. Je me réveillais avant mon réveil ! J'avais plus d'énergie au travail, et maintenant, je bois un café le matin, c'est tout.
+
+Bien sûr, tout n'a pas été facile. Mes amis sortent souvent le vendredi soir, et je suis rentré tôt trois fois. Ils m'ont dit : « Tu es devenu un vieux monsieur ! »
+
+Aujourd'hui, le mois est fini, mais je continue avec deux règles sur trois : le téléphone reste dans le salon, et je me couche avant vingt-trois heures. Je ne suis pas médecin, et ce n'est pas un conseil : c'est mon expérience, c'est tout. Et vous, vous dormez bien ?
+
+===== content/reading/a2/la-tortue-de-monsieur-blanc.mdx =====
+---
+id: "reading-a2-la-tortue-de-monsieur-blanc"
+title: "La tortue de Monsieur Blanc"
+description: "A short story about a missing tortoise, a hole under a fence and two neighbours who finally talk."
+level: "A2"
+order: 10
+textType: "story"
+topic: "animals"
+access: "premium"
+words: 282
+exercises:
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qui est Caramel ?"
+    options: ["une tortue de quarante ans", "le chat de Madame Petitjean", "le chien de Lou"]
+    answers: ["une tortue de quarante ans"]
+    paragraph: 1
+    evidence: "Caramel, une tortue de quarante ans"
+    explanation: "§1 : « Dans ce jardin, il y avait Caramel, une tortue de quarante ans. »"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Quand Caramel a disparu, Monsieur Blanc a eu très peur."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "Son grand-père est resté calme."
+    explanation: "§3 : « Son grand-père est resté calme. »"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui manque. Lou et son grand-père ont trouvé un trou sous la ___."
+    answers: ["barrière"]
+    paragraph: 3
+    evidence: "ils ont trouvé un trou sous la barrière"
+    explanation: "§3 : « Près de la porte du jardin, ils ont trouvé un trou sous la barrière. »"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex004"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Madame Petitjean a un chien."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Madame Petitjean a un chien."
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où était Caramel ?"
+    options: ["dans les salades de la voisine", "dans la cuisine de Monsieur Blanc", "sous la table du jardin"]
+    answers: ["dans les salades de la voisine"]
+    paragraph: 5
+    evidence: "Elle est dans mes salades depuis ce matin."
+    explanation: "§5 : « Vous cherchez votre tortue ? Elle est dans mes salades depuis ce matin. »"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-ex006"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Madame Petitjean a apporté pour le dîner ?"
+    options: ["une tarte aux fraises", "un gâteau au chocolat", "une salade verte"]
+    answers: ["une tarte aux fraises"]
+    paragraph: 7
+    evidence: "Elle a apporté une tarte aux fraises de son jardin."
+    explanation: "§7 : « Elle a apporté une tarte aux fraises de son jardin. »"
+glossary:
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-g001"
+    fr: "une tortue"
+    en: "a tortoise"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-g002"
+    fr: "la barrière"
+    en: "the fence"
+  - id: "reading-a2-la-tortue-de-monsieur-blanc-g003"
+    fr: "la voisine"
+    en: "the neighbour (woman)"
+---
+
+Cet été-là, Lou avait dix ans et elle passait ses vacances chez son grand-père, à Saint-Aubin. Monsieur Blanc habitait une vieille maison avec un grand jardin. Dans ce jardin, il y avait Caramel, une tortue de quarante ans. Elle était déjà là quand la mère de Lou était petite !
+
+Un matin, Lou est sortie pour donner de la salade à Caramel, mais la tortue n'était pas là. Elle l'a cherchée dans tout le jardin : derrière la maison, sous la table, dans les fleurs. Rien. Lou a couru à la cuisine. « Grand-père, Caramel a disparu ! »
+
+Son grand-père est resté calme. « Elle ne peut pas être loin. Une tortue, ça ne court pas vite ! » Lou et lui ont fait le tour du jardin. Près de la porte du jardin, ils ont trouvé un trou sous la barrière.
+
+De l'autre côté, il y avait le jardin de Madame Petitjean, la voisine. Monsieur Blanc et elle ne se parlaient pas beaucoup. Pour lui, elle était trop sérieuse.
+
+Ils ont sonné à sa porte. Madame Petitjean a ouvert, puis elle a souri. « Vous cherchez votre tortue ? Elle est dans mes salades depuis ce matin. Elle a très bon goût ! »
+
+Dans le jardin, Caramel mangeait une grande salade verte, très calme. Lou était très contente, et son grand-père aussi. Il s'est excusé : « Je vais réparer la barrière tout de suite ! »
+
+Le soir, pour dire merci, Monsieur Blanc a téléphoné à Madame Petitjean : « Vous voulez venir dîner ? » Elle a apporté une tarte aux fraises de son jardin. Ils ont parlé tard dans la soirée. Depuis cet été-là, pour Lou, Caramel est la tortue la plus intelligente du monde.
+
+===== content/reading/b1/un-dimanche-sans-ecrans.mdx =====
+---
+id: "reading-b1-un-dimanche-sans-ecrans"
+title: "Un dimanche sans écrans"
+description: "A local article about families who spend one Sunday a month without screens, and those who find it hard."
+level: "B1"
+order: 6
+textType: "article"
+topic: "technology-in-daily-life"
+access: "premium"
+words: 403
+exercises:
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que les familles font un dimanche par mois ?"
+    options: ["Elles vivent sans écrans.", "Elles font un pique-nique au parc.", "Elles vont à l'école des Platanes."]
+    answers: ["Elles vivent sans écrans."]
+    paragraph: 1
+    evidence: "vivent un dimanche par mois sans écrans"
+    explanation: "§1 : « Une trentaine de familles de Montaubert vivent un dimanche par mois sans écrans. »"
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Pour Nadia Ferhat, ces dimanches ne doivent pas être une punition."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 2
+    evidence: "je ne voulais pas que ce soit une punition"
+    explanation: "§2 : « Je voulais qu'on passe de nouveau du temps ensemble, mais je ne voulais pas que ce soit une punition. »"
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte ce que le fils d'Olivier a construit avec ses cousins : une ___."
+    answers: ["cabane"]
+    paragraph: 4
+    evidence: "il a construit une cabane dans le jardin avec ses cousins"
+    explanation: "§4 : « Le troisième, il a construit une cabane dans le jardin avec ses cousins, et il n'est rentré qu'à la nuit. »"
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex004"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre que certains jeunes n'aiment pas cette règle ?"
+    options: ["Certains adolescents trouvent la règle injuste.", "Six mois plus tard, le bilan est plutôt positif.", "L'association ne veut obliger personne."]
+    answers: ["Certains adolescents trouvent la règle injuste."]
+    paragraph: 5
+    evidence: "Certains adolescents trouvent la règle injuste."
+    explanation: "§5 : « Tout le monde n'est pas convaincu. Certains adolescents trouvent la règle injuste. »"
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Nadia Ferhat travaille à l'école des Platanes."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas où Nadia Ferhat travaille."
+  - id: "reading-b1-un-dimanche-sans-ecrans-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Pour l'infirmière, un dimanche entier sans ___, ce n'est pas possible."
+    answers: ["téléphone"]
+    paragraph: 5
+    evidence: "un dimanche entier sans téléphone, ce n'est pas possible"
+    explanation: "§5 : « Pour nous, un dimanche entier sans téléphone, ce n'est pas possible. »"
+glossary:
+  - id: "reading-b1-un-dimanche-sans-ecrans-g001"
+    fr: "une trentaine"
+    en: "about thirty"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g002"
+    fr: "dans son coin"
+    en: "in their own corner, apart"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g003"
+    fr: "une punition"
+    en: "a punishment"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g004"
+    fr: "reçoivent"
+    en: "receive (recevoir)"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g005"
+    fr: "plutôt"
+    en: "rather, fairly"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g006"
+    fr: "une cabane"
+    en: "a hut, a den"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g007"
+    fr: "injuste"
+    en: "unfair"
+  - id: "reading-b1-un-dimanche-sans-ecrans-g008"
+    fr: "une étape"
+    en: "a step, a stage"
+---
+
+Depuis la rentrée de septembre, une trentaine de familles de Montaubert vivent un dimanche par mois sans écrans : pas de télévision, pas de tablette, pas de jeux vidéo, et le téléphone seulement pour les appels importants. L'idée vient de l'association des parents d'élèves de l'école des Platanes.
+
+« Au début, c'était surtout une expérience, explique Nadia Ferhat, mère de deux enfants et présidente de l'association. Le soir, chez nous, chacun était sur son écran, dans son coin. Je voulais qu'on passe de nouveau du temps ensemble, mais je ne voulais pas que ce soit une punition. »
+
+Pour aider les familles, l'association organise ces dimanches-là des activités gratuites : une promenade en forêt le matin, un atelier de cuisine à la salle des fêtes et des jeux de société l'après-midi. Ceux qui préfèrent rester chez eux reçoivent une liste d'idées : faire un gâteau, ranger les photos de famille, jouer aux cartes ou écrire une lettre à un grand-parent.
+
+Six mois plus tard, le bilan est plutôt positif. Plusieurs parents disent qu'ils ont retrouvé le plaisir de lire ou de cuisiner avec leurs enfants. « Le premier dimanche, mon fils s'ennuyait et il venait me voir toutes les dix minutes, raconte Olivier, père d'un garçon de neuf ans. Le troisième, il a construit une cabane dans le jardin avec ses cousins, et il n'est rentré qu'à la nuit. »
+
+Tout le monde n'est pas convaincu. Certains adolescents trouvent la règle injuste. « Mes amis continuent à s'écrire le dimanche, et moi, je ne sais pas ce qui se passe, regrette Inès, quinze ans. Le lundi, j'ai l'impression que j'ai raté quelque chose. » Pour d'autres parents, c'est surtout une question de travail. « Je suis infirmière, et il faut que mon hôpital puisse me joindre, explique une mère. Pour nous, un dimanche entier sans téléphone, ce n'est pas possible. »
+
+L'association ne veut obliger personne. « Chaque famille fait comme elle peut, répond Nadia Ferhat. Si vous ne le faites qu'un dimanche sur deux, c'est déjà bien. Ce qui compte, ce n'est pas de tout faire parfaitement, c'est de passer un peu de temps ensemble. »
+
+Prochaine étape : un dimanche sans écrans pour toute la ville, au printemps, avec un grand pique-nique au parc. La mairie n'a pas encore donné sa réponse.
+
+===== content/reading/b1/benevole-pour-la-fete-des-lanternes.mdx =====
+---
+id: "reading-b1-benevole-pour-la-fete-des-lanternes"
+title: "Bénévole pour la fête des Lanternes"
+description: "A formal email from a student offering to volunteer at a town's summer lantern festival."
+level: "B1"
+order: 7
+textType: "email"
+topic: "festivals-and-traditions"
+access: "premium"
+words: 427
+exercises:
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pourquoi Lina écrit-elle ?"
+    options: ["pour proposer son aide comme bénévole", "pour réserver une place au camping", "pour se plaindre de la fête"]
+    answers: ["pour proposer son aide comme bénévole"]
+    paragraph: 2
+    evidence: "Je vous écris pour vous proposer mon aide."
+    explanation: "§2 : « Je vous écris pour vous proposer mon aide. »"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Cette année, Lina va venir à la fête des Lanternes pour la première fois."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "j'y suis venue pour la première fois avec mes parents quand j'avais huit ans"
+    explanation: "§3 : « J'y suis venue pour la première fois avec mes parents quand j'avais huit ans. »"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui manque. Lina a suivi une formation aux premiers ___."
+    answers: ["secours"]
+    paragraph: 4
+    evidence: "j'avais suivi une formation aux premiers secours"
+    explanation: "§4 : « Deux ans plus tôt, j'avais suivi une formation aux premiers secours, que j'ai refaite cette année. »"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Où Lina aimerait-elle travailler ?"
+    options: ["à l'accueil ou au point d'information", "au camping des bénévoles", "au marché de nuit"]
+    answers: ["à l'accueil ou au point d'information"]
+    paragraph: 7
+    evidence: "J'aimerais de préférence travailler à l'accueil ou au point d'information"
+    explanation: "§7 : « J'aimerais de préférence travailler à l'accueil ou au point d'information. »"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Lina a déjà travaillé dans un hôtel."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Lina a déjà travaillé dans un hôtel."
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-ex006"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Lina a cours tous les ___ jusqu'à la fin du mois de juin."
+    answers: ["matins"]
+    paragraph: 9
+    evidence: "j'ai cours tous les matins"
+    explanation: "§9 : « Il faudrait seulement que vous me préveniez un jour à l'avance, car j'ai cours tous les matins jusqu'à la fin du mois de juin. »"
+glossary:
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g001"
+    fr: "un bénévole"
+    en: "a volunteer"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g002"
+    fr: "une lanterne"
+    en: "a lantern"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g003"
+    fr: "s'allument"
+    en: "light up (s'allumer)"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g004"
+    fr: "accueillir"
+    en: "to welcome"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g005"
+    fr: "les commerçants"
+    en: "shopkeepers, traders"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g006"
+    fr: "les premiers secours"
+    en: "first aid"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g007"
+    fr: "à l'aise"
+    en: "at ease, comfortable"
+  - id: "reading-b1-benevole-pour-la-fete-des-lanternes-g008"
+    fr: "la veille"
+    en: "the day before"
+---
+
+Madame, Monsieur,
+
+Votre site indique que vous cherchez des bénévoles pour la prochaine fête des Lanternes de Valrose, du 14 au 17 août. Je vous écris pour vous proposer mon aide.
+
+Je m'appelle Lina Moreau, j'ai vingt-deux ans et je suis étudiante en tourisme à l'université de Clairmont. Je connais bien votre fête : j'y suis venue pour la première fois avec mes parents quand j'avais huit ans, et je n'en ai presque jamais manqué une depuis. Le soir où des centaines de lanternes s'allument au-dessus de la rivière est un de mes plus beaux souvenirs d'enfance.
+
+J'ai déjà une petite expérience de ce type d'événement. L'été dernier, j'ai été bénévole au marché de nuit de ma ville : j'accueillais les visiteurs, je répondais à leurs questions et j'aidais les commerçants à installer leurs stands. Deux ans plus tôt, j'avais suivi une formation aux premiers secours, que j'ai refaite cette année.
+
+Ce qui me plaît le plus dans cette fête, c'est son ambiance : des gens de tous les âges qui se retrouvent le soir au bord de l'eau, la musique dans les rues, les enfants qui fabriquent leur propre lanterne l'après-midi. J'aimerais que d'autres enfants en gardent d'aussi beaux souvenirs que les miens.
+
+Je parle couramment anglais et espagnol, ce qui pourrait être utile pour accueillir les touristes étrangers. Je suis à l'aise avec le public, je sais rester calme quand il y a beaucoup de monde, et les longues journées ne me font pas peur.
+
+Je serais disponible pendant toute la durée de la fête, ainsi que la veille pour la préparation. J'aimerais de préférence travailler à l'accueil ou au point d'information, mais je suis prête à aider là où vous en aurez besoin.
+
+J'aurais aussi deux questions. D'abord, Clairmont est à deux heures de route de Valrose : serait-il possible de dormir sur place, par exemple au camping des bénévoles dont parle votre site ? Ensuite, les repas sont-ils prévus pour les bénévoles, ou faut-il les apporter ?
+
+Vous trouverez mon CV en pièce jointe. Je reste à votre disposition pour un entretien par téléphone. Il faudrait seulement que vous me préveniez un jour à l'avance, car j'ai cours tous les matins jusqu'à la fin du mois de juin.
+
+En vous remerciant de l'attention que vous porterez à ma demande, je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées.
+
+Lina Moreau
+
+===== content/reading/b1/elle-a-commence-a-courir-a-cinquante-ans.mdx =====
+---
+id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans"
+title: "Elle a commencé à courir à cinquante ans"
+description: "An interview with a woman who started running at fifty and now helps beginners (her story, not health advice)."
+level: "B1"
+order: 8
+textType: "interview"
+topic: "hobbies-and-sport"
+access: "premium"
+words: 436
+exercises:
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qui a offert à Martine ses chaussures de course ?"
+    options: ["sa fille", "sa voisine", "son médecin"]
+    answers: ["sa fille"]
+    paragraph: 2
+    evidence: "Ma fille m'avait offert des chaussures de course pour mon anniversaire"
+    explanation: "§2 : « Ma fille m'avait offert des chaussures de course pour mon anniversaire. »"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Au début, Sylvie et Martine couraient sans s'arrêter."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "on faisait une minute de course, puis une minute de marche"
+    explanation: "§3 : « Elle était très patiente : on faisait une minute de course, puis une minute de marche. »"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le mot qui manque. Sylvie a inscrit Martine à un semi-marathon sans lui demander son ___."
+    answers: ["avis"]
+    paragraph: 4
+    evidence: "sans me demander mon avis"
+    explanation: "§4 : « Puis Sylvie m'a inscrite à un semi-marathon, sans me demander mon avis ! »"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex004"
+    type: "fill-in"
+    prompt: "Répondez en un mot. La deuxième année, Martine a eu mal au ___."
+    answers: ["genou"]
+    paragraph: 5
+    evidence: "j'ai eu mal au genou"
+    explanation: "§5 : « La deuxième année, j'ai eu mal au genou et je n'ai pas pu courir pendant deux mois. »"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex005"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qu'est-ce que Martine dit aux débutants ?"
+    options: ["qu'on peut commencer à tout âge", "qu'il faut courir vite", "qu'il faut voir un médecin chaque mois"]
+    answers: ["qu'on peut commencer à tout âge"]
+    paragraph: 6
+    evidence: "Je leur dis qu'on peut commencer à tout âge"
+    explanation: "§6 : « Je leur dis qu'on peut commencer à tout âge et que la vitesse n'a aucune importance. »"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex006"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Le mari de Martine court aussi."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Martine a un mari, ni s'il court."
+glossary:
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g001"
+    fr: "par hasard"
+    en: "by chance"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g002"
+    fr: "respirer"
+    en: "to breathe"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g003"
+    fr: "neuves"
+    en: "new (neuf)"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g004"
+    fr: "inscrite"
+    en: "signed up (inscrire)"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g005"
+    fr: "la vitesse"
+    en: "speed"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g006"
+    fr: "une poussette"
+    en: "a pushchair, a stroller"
+  - id: "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-g007"
+    fr: "s'encouragent"
+    en: "encourage each other (s'encourager)"
+---
+
+À cinquante-huit ans, Martine Royer court trois fois par semaine sur les chemins autour de Beauchêne. Il y a huit ans, elle n'avait jamais couru plus de cinq minutes. Le mois dernier, elle a terminé son troisième marathon. Nous l'avons rencontrée au club d'athlétisme de la ville, où elle s'occupe maintenant d'un groupe de débutants.
+
+**Comment avez-vous commencé à courir ?** Un peu par hasard. À cinquante ans, je venais de changer de travail et je passais mes journées assise devant un ordinateur. Ma fille m'avait offert des chaussures de course pour mon anniversaire, mais elles étaient restées dans leur boîte pendant des mois. Un dimanche, je les ai mises, juste pour voir. Au bout de quatre minutes, je ne pouvais plus respirer !
+
+**Qu'est-ce qui vous a donné envie de continuer ?** Ma voisine, Sylvie. Elle courait déjà depuis longtemps. Un jour, elle m'a vue dans la rue avec mes chaussures neuves, et elle m'a proposé de venir avec elle le samedi matin. Elle était très patiente : on faisait une minute de course, puis une minute de marche. Toute seule, je n'avais pas assez de courage.
+
+**Comment êtes-vous arrivée au marathon ?** Petit à petit. Au bout d'un an, je courais dix kilomètres sans m'arrêter. Puis Sylvie m'a inscrite à un semi-marathon, sans me demander mon avis ! J'ai couru mon premier marathon à cinquante-cinq ans. À l'arrivée, j'ai pleuré, de fatigue et de joie.
+
+**Votre corps a-t-il suivi ?** Pas toujours. Avant de commencer, je suis allée voir mon médecin pour faire un bilan. La deuxième année, j'ai eu mal au genou et je n'ai pas pu courir pendant deux mois. C'était dur pour le moral. Mais je ne donne pas de conseils de santé : je ne suis pas médecin, et chaque corps est différent.
+
+**Aujourd'hui, vous vous occupez de débutants. Qu'est-ce que vous leur dites ?** Je leur dis qu'on peut commencer à tout âge et que la vitesse n'a aucune importance. Dans mon groupe, il y a un retraité de soixante-dix ans et une jeune mère qui vient avec la poussette de son bébé. Ce que j'aime, c'est qu'ils s'encouragent les uns les autres. Le plus beau jour, c'est quand quelqu'un court trente minutes pour la première fois.
+
+**Avez-vous un nouvel objectif ?** Sylvie et moi, nous aimerions courir un marathon à l'étranger pour nos soixante ans. Il y en a beaucoup, et nous n'avons pas encore choisi lequel !
+
+===== content/reading/b1/le-concours-de-tartes.mdx =====
+---
+id: "reading-b1-le-concours-de-tartes"
+title: "Le concours de tartes"
+description: "A story about a village apple-tart competition, a surprising winner and a recipe that brings two old friends back together."
+level: "B1"
+order: 9
+textType: "story"
+topic: "food-and-cooking"
+access: "premium"
+words: 450
+exercises:
+  - id: "reading-b1-le-concours-de-tartes-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Qui gagnait le concours depuis dix ans ?"
+    options: ["Colette Fabre", "Maya", "Odette Lemaire"]
+    answers: ["Colette Fabre"]
+    paragraph: 1
+    evidence: "Depuis dix ans, une seule personne gagnait : Colette Fabre"
+    explanation: "§1 : « Depuis dix ans, une seule personne gagnait : Colette Fabre. »"
+  - id: "reading-b1-le-concours-de-tartes-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Cette année-là, la tarte de Colette était deuxième."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Vrai"]
+    paragraph: 3
+    evidence: "celle de Colette était deuxième"
+    explanation: "§3 : « La tarte de Maya avait gagné, et celle de Colette était deuxième. »"
+  - id: "reading-b1-le-concours-de-tartes-ex003"
+    type: "multiple-choice"
+    prompt: "Quelle phrase du texte montre l'émotion de Colette quand elle goûte la tarte de Maya ?"
+    options: ["Elle avait les larmes aux yeux.", "Les gens avaient peur qu'elle soit fâchée.", "Sur la place, tout le monde s'est tourné vers Colette."]
+    answers: ["Elle avait les larmes aux yeux."]
+    paragraph: 4
+    evidence: "Elle avait les larmes aux yeux."
+    explanation: "§4 : « Elle a goûté un morceau de sa tarte et elle est restée longtemps sans rien dire. Elle avait les larmes aux yeux. »"
+  - id: "reading-b1-le-concours-de-tartes-ex004"
+    type: "fill-in"
+    prompt: "Répondez en un mot. Odette est partie de Roquebel à ___ ans."
+    answers: ["vingt", "20"]
+    paragraph: 5
+    evidence: "elle est partie à vingt ans"
+    explanation: "§5 : « Elle a grandi ici, mais elle est partie à vingt ans et elle n'est jamais revenue. »"
+  - id: "reading-b1-le-concours-de-tartes-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Odette a d'autres petits-enfants."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas si Odette a d'autres petits-enfants."
+  - id: "reading-b1-le-concours-de-tartes-ex006"
+    type: "fill-in"
+    prompt: "Relevez dans le texte l'expression qui manque. La dernière tarte ne pouvait pas gagner : elle était ___."
+    answers: ["hors concours"]
+    paragraph: 9
+    evidence: "Elle était hors concours."
+    explanation: "§9 : « Les juges l'ont goûtée avec plaisir, mais ils ont décidé de ne pas lui donner de note. Elle était hors concours. »"
+glossary:
+  - id: "reading-b1-le-concours-de-tartes-g001"
+    fr: "un concours"
+    en: "a competition"
+  - id: "reading-b1-le-concours-de-tartes-g002"
+    fr: "une institutrice"
+    en: "a primary school teacher (woman)"
+  - id: "reading-b1-le-concours-de-tartes-g003"
+    fr: "la vallée"
+    en: "the valley"
+  - id: "reading-b1-le-concours-de-tartes-g004"
+    fr: "battre"
+    en: "to beat"
+  - id: "reading-b1-le-concours-de-tartes-g005"
+    fr: "les juges"
+    en: "the judges"
+  - id: "reading-b1-le-concours-de-tartes-g006"
+    fr: "la cannelle"
+    en: "cinnamon"
+  - id: "reading-b1-le-concours-de-tartes-g007"
+    fr: "les larmes"
+    en: "tears"
+  - id: "reading-b1-le-concours-de-tartes-g008"
+    fr: "hors concours"
+    en: "not competing, outside the competition"
+---
+
+Chaque année, le premier dimanche d'octobre, le village de Roquebel organise un concours de tartes aux pommes sur la place du marché. Depuis dix ans, une seule personne gagnait : Colette Fabre, une ancienne institutrice de quatre-vingt-quatre ans, dont la tarte était connue dans toute la vallée.
+
+Mais cette année-là, une nouvelle candidate s'était inscrite : Maya, une jeune femme de trente ans qui venait d'ouvrir une petite boulangerie dans la rue principale. Depuis l'été, elle essayait sa recette tous les soirs après la fermeture, et ses voisins sentaient l'odeur des pommes jusque dans la rue. Les habitants l'aimaient bien, mais pour eux, personne ne pouvait battre Colette.
+
+Le jour du concours, trois juges ont goûté les douze tartes en silence. Il y avait des tartes très simples, des tartes à la cannelle et même une tarte au caramel. Puis ils ont annoncé le résultat : la tarte de Maya avait gagné, et celle de Colette était deuxième.
+
+Sur la place, tout le monde s'est tourné vers Colette. Les gens avaient peur qu'elle soit fâchée. Mais elle s'est approchée de la table de Maya, elle a goûté un morceau de sa tarte et elle est restée longtemps sans rien dire. Elle avait les larmes aux yeux.
+
+« Où avez-vous trouvé cette recette ? » a-t-elle enfin demandé. Maya a souri. « C'est la recette de ma grand-mère, Odette. Elle a grandi ici, mais elle est partie à vingt ans et elle n'est jamais revenue. »
+
+Colette a pris la main de Maya. « Odette Lemaire ? Nous étions à l'école ensemble. C'était ma meilleure amie. Cette tarte, elle me l'a apprise quand nous avions seize ans. Après son départ, nous ne nous sommes plus jamais écrit, et je l'ai toujours regretté. Pendant toutes ces années, j'ai fait sa tarte pour ne pas l'oublier. »
+
+« Elle a quatre-vingt-cinq ans et elle habite au bord de la mer, a répondu Maya. Elle va bien. Si vous voulez, je peux lui téléphoner ce soir. »
+
+Le mois suivant, Odette est revenue à Roquebel pour la première fois depuis soixante-cinq ans. Les deux amies ont passé l'après-midi dans la cuisine de Colette, à parler de leur jeunesse et à éplucher des pommes. Maya, qui les regardait depuis la porte, n'avait jamais vu sa grand-mère rire autant.
+
+L'année suivante, il y avait une tarte un peu spéciale sur la table du concours : elle portait les noms d'Odette, de Colette et de Maya. Les juges l'ont goûtée avec plaisir, mais ils ont décidé de ne pas lui donner de note. Elle était hors concours.
+
+===== content/reading/b1/premieres-semaines-a-la-fac.mdx =====
+---
+id: "reading-b1-premieres-semaines-a-la-fac"
+title: "Premières semaines à la fac"
+description: "An email from a first-year architecture student to her cousin about university life, doubts included."
+level: "B1"
+order: 10
+textType: "email"
+topic: "studies"
+access: "premium"
+words: 448
+exercises:
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex001"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Quelles études Romane fait-elle ?"
+    options: ["l'architecture", "la médecine", "la musique"]
+    answers: ["l'architecture"]
+    paragraph: 3
+    evidence: "Ici, en architecture, nous sommes deux cents en première année"
+    explanation: "§3 : « Ici, en architecture, nous sommes deux cents en première année. »"
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex002"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? À la fac, les profs vérifient si les étudiants viennent en cours."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["Faux"]
+    paragraph: 3
+    evidence: "personne ne vérifie si tu viens en cours"
+    explanation: "§3 : « Personne ne vérifie si tu viens en cours ou si tu fais tes exercices. »"
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex003"
+    type: "fill-in"
+    prompt: "Relevez dans le texte le prénom de l'étudiante qui a donné une méthode à Romane : ___."
+    answers: ["Salomé"]
+    paragraph: 4
+    evidence: "une étudiante de deuxième année, Salomé, m'a donné une méthode"
+    explanation: "§4 : « Heureusement, une étudiante de deuxième année, Salomé, m'a donné une méthode qui m'a sauvée. »"
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex004"
+    type: "multiple-choice"
+    prompt: "Choisissez la bonne réponse. Pourquoi le loyer n'est-il pas cher ?"
+    options: ["L'appartement est au cinquième étage sans ascenseur.", "L'appartement est très petit.", "L'appartement est loin du centre."]
+    answers: ["L'appartement est au cinquième étage sans ascenseur."]
+    paragraph: 6
+    evidence: "parce que l'appartement est au cinquième étage sans ascenseur"
+    explanation: "§6 : « Le loyer n'est pas cher, parce que l'appartement est au cinquième étage sans ascenseur. »"
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex005"
+    type: "multiple-choice"
+    prompt: "Vrai, faux ou on ne sait pas ? Les deux colocataires de Romane sont plus âgées qu'elle."
+    options: ["Vrai", "Faux", "On ne sait pas"]
+    answers: ["On ne sait pas"]
+    explanation: "Le texte ne dit pas l'âge des deux colocataires de Romane."
+  - id: "reading-b1-premieres-semaines-a-la-fac-ex006"
+    type: "fill-in"
+    prompt: "Complétez avec un mot du texte. Le samedi, Romane travaille dans une ___ du centre."
+    answers: ["librairie"]
+    paragraph: 6
+    evidence: "je travaille le samedi dans une librairie du centre"
+    explanation: "§6 : « Pour le payer, je travaille le samedi dans une librairie du centre. »"
+glossary:
+  - id: "reading-b1-premieres-semaines-a-la-fac-g001"
+    fr: "un choc"
+    en: "a shock"
+  - id: "reading-b1-premieres-semaines-a-la-fac-g002"
+    fr: "les matières"
+    en: "subjects (at school)"
+  - id: "reading-b1-premieres-semaines-a-la-fac-g003"
+    fr: "colle"
+    en: "stick (coller)"
+  - id: "reading-b1-premieres-semaines-a-la-fac-g004"
+    fr: "la façade"
+    en: "the front of a building"
+  - id: "reading-b1-premieres-semaines-a-la-fac-g005"
+    fr: "le logement"
+    en: "housing, accommodation"
+---
+
+Coucou Jules,
+
+Merci pour ton message, et désolée de te répondre si tard ! Depuis que je suis arrivée à Bellerive, je n'ai pas eu une minute à moi. Tu veux savoir comment ça se passe à la fac ? Alors voilà, je te raconte tout.
+
+Les premières semaines ont été un vrai choc. Au lycée, les profs nous connaissaient et nous disaient exactement ce qu'il fallait faire. Ici, en architecture, nous sommes deux cents en première année, et personne ne vérifie si tu viens en cours ou si tu fais tes exercices. Le premier mois, j'ai pris du retard dans deux matières, et je ne l'ai compris qu'à la fin d'octobre.
+
+Heureusement, une étudiante de deuxième année, Salomé, m'a donné une méthode qui m'a sauvée : chaque dimanche soir, j'écris sur une grande feuille tout ce que je dois faire dans la semaine, et je la colle au-dessus de mon bureau. Ce n'est pas magique, mais au moins, je n'oublie plus rien.
+
+Ce qui me plaît le plus, ce sont les cours de dessin. Nous passons des après-midi entiers à dessiner les vieux bâtiments de la ville, et notre prof, un vieux monsieur très exigeant, ne laisse rien passer. La semaine dernière, il a refusé trois fois mon dessin de la même façade ! Mais quand il a enfin dit « Pas mal », j'étais aussi fière que pour un vingt sur vingt.
+
+Pour le logement, j'ai eu de la chance. Je partage un appartement avec deux filles : l'une étudie la médecine, l'autre la musique. Nous nous entendons bien, mais nous ne nous voyons que le soir. Le loyer n'est pas cher, parce que l'appartement est au cinquième étage sans ascenseur. Pour le payer, je travaille le samedi dans une librairie du centre. C'est fatigant, mais j'adore aider les clients à choisir un livre.
+
+Je ne vais pas te mentir : il y a des soirs où je me demande si j'ai fait le bon choix. Quand je vois les projets des étudiants de troisième année, je me dis que je ne serai jamais aussi bonne qu'eux. Mais ils me disent tous qu'ils ont eu les mêmes doutes en première année, alors je continue.
+
+Et toi, tu sais ce que tu veux faire après ton bac ? Si tu veux visiter l'école, viens me voir pendant les vacances de février : je te montrerai les ateliers, et tu pourras dormir sur le canapé. Il faudrait juste que tu me dises tes dates assez tôt, parce que j'aurai sûrement des examens à la fin du mois.
+
+Je t'embrasse fort,
+
+Romane
+

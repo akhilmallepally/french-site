@@ -15,15 +15,20 @@
 //   "On ne sait pas" answer has none;
 // - glossary: at most 8 words;
 // - access: the first texts of each level by order are free (A1 4, A2 4, B1 2, B2 2), the rest premium;
-//   at most 5 texts per level, orders unique; levels listed as complete have exactly 5;
-// - topics: "topic" from the allowed list, and no banned-topic word in any text, question or glossary.
+//   at most TEXTS_PER_LEVEL texts per level (A1, A2 and B1 10, the others 5), orders unique; levels
+//   listed as complete have exactly that many;
+// - topics: "topic" from the allowed list, and no banned-topic word in any text, question or glossary;
+// - phone numbers: any French phone number is in a range Arcep keeps for fiction (FICTION_PHONE_PREFIXES).
 // Warnings: a glossary word not found in the text.
 import fs from "node:fs";
 import path from "node:path";
 import { LEVELS, levelToSlug, type Level } from "../lib/lessons.ts";
 import {
   expectedAccess,
+  FICTION_PHONE_PREFIXES,
+  frenchPhoneNumbers,
   INSTRUCTIONS,
+  isFictionPhoneNumber,
   MAX_GLOSSARY,
   NOT_IN_TEXT,
   parseReading,
@@ -49,7 +54,7 @@ export type ReadingValidationOptions = {
   publishedFile?: string;
   /** Fail unless the readings have exactly these totals (the real site; fixtures leave it out). */
   expectedTotals?: ReadingTotals;
-  /** Levels that must have all 5 texts (filled in as rollout steps 2 and 3 add texts). */
+  /** Levels that must have all their texts (TEXTS_PER_LEVEL; filled in as rollout steps add texts). */
   completeLevels?: readonly Level[];
 };
 
@@ -153,10 +158,11 @@ export function validateReadings(readingDir: string | null, options: ReadingVali
     }
   }
 
-  // Per level: at most 5 texts, unique orders, free by order; complete levels have all 5.
+  // Per level: at most TEXTS_PER_LEVEL texts, unique orders, free by order; complete levels have them all.
   for (const level of LEVELS) {
     const inLevel = readings.filter((r) => r.meta.level === level);
-    if (inLevel.length > TEXTS_PER_LEVEL) errors.push(`reading ${levelToSlug(level)}/: ${inLevel.length} texts, at most ${TEXTS_PER_LEVEL} per level`);
+    const max = TEXTS_PER_LEVEL[level];
+    if (inLevel.length > max) errors.push(`reading ${levelToSlug(level)}/: ${inLevel.length} texts, at most ${max} in ${level}`);
     const byOrder = new Map<number, string>();
     for (const r of inLevel) {
       const file = fileOf.get(r)!;
@@ -165,8 +171,8 @@ export function validateReadings(readingDir: string | null, options: ReadingVali
       const want = expectedAccess(level, r.meta.order);
       if (r.meta.access !== want) errors.push(`${file}: access is "${r.meta.access}", but text ${r.meta.order} of ${level} must be "${want}"`);
     }
-    if (options.completeLevels?.includes(level) && inLevel.length !== TEXTS_PER_LEVEL) {
-      errors.push(`reading ${levelToSlug(level)}/: ${inLevel.length} texts, but ${level} is complete: it needs exactly ${TEXTS_PER_LEVEL}`);
+    if (options.completeLevels?.includes(level) && inLevel.length !== max) {
+      errors.push(`reading ${levelToSlug(level)}/: ${inLevel.length} texts, but ${level} is complete: it needs exactly ${max}`);
     }
   }
 
@@ -203,7 +209,7 @@ export function validateReadings(readingDir: string | null, options: ReadingVali
   return { readings, totals, errors, warnings };
 }
 
-/** One text's own checks: length, questions, French, evidence, glossary and banned topics. */
+/** One text's own checks: length, questions, French, evidence, glossary, banned topics and phone numbers. */
 function checkReading(r: Reading, file: string, errors: string[], warnings: string[]): void {
   const { meta, paragraphs, questions, glossary } = r;
 
@@ -289,5 +295,15 @@ function checkReading(r: Reading, file: string, errors: string[], warnings: stri
   for (const [where, value] of fields) {
     const found = bannedWordsIn(value);
     if (found.length) errors.push(`${file}: ${where} has a banned-topic word (${found.join(", ")}): no politics, religion, elections, wars or divisive social issues`);
+  }
+
+  // Phone numbers: only the ranges France's regulator keeps for fiction (lib/reading.ts).
+  const withEvidence: [string, string][] = [...fields, ...questions.map((q) => [q.id, q.evidence ?? ""] as [string, string])];
+  for (const [where, value] of withEvidence) {
+    for (const n of frenchPhoneNumbers(value)) {
+      if (!isFictionPhoneNumber(n)) {
+        errors.push(`${file}: ${where} has the phone number "${n}"; use one Arcep keeps for fiction (${FICTION_PHONE_PREFIXES.join(", ")}, then 4 digits)`);
+      }
+    }
   }
 }

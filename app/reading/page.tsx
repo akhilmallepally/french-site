@@ -9,7 +9,7 @@ import { READING_SECTION_NAME } from "@/lib/reading-name";
 
 export const metadata: Metadata = {
   title: READING_SECTION_NAME,
-  description: "Short original French texts from A1 to C2, five per level, each with six comprehension questions in French.",
+  description: "Short original French texts from A1 to C2, ten per level from A1 to B1 and five from B2 to C2, each with six comprehension questions in French.",
   alternates: { canonical: "/reading" },
 };
 
@@ -42,7 +42,7 @@ export default function ReadingPage() {
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="font-serif text-4xl font-semibold tracking-tight">{READING_SECTION_NAME}</h1>
       <p className="mt-3 max-w-2xl text-muted">
-        Short original texts in French, five per level from A1 to C2: messages, notices, articles, letters, interviews and stories.
+        Short original texts in French, ten per level from A1 to B1 and five from B2 to C2: messages, notices, articles, letters, interviews and stories.
         Each has a short glossary and six questions in French, and your best score is saved like a lesson&apos;s.
       </p>
       <ReadingList levels={levels} locks={locks} />

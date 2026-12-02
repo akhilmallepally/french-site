@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, test } from "node:test";
 import { validateSyncPayload, type ProgressIndexData } from "../lib/progress-validate.ts";
-import { expectedAccess, listReadings, loadReadingFull, wordRange, type ReadingAccess } from "../lib/reading.ts";
+import { expectedAccess, frenchPhoneNumbers, isFictionPhoneNumber, listReadings, loadReadingFull, TEXTS_PER_LEVEL, wordRange, type ReadingAccess } from "../lib/reading.ts";
 import { decideReadingAccess, grantFreeReading, type ReadingGateDeps } from "../lib/reading-gate.ts";
 import { progressIndexText } from "./build-progress-index.ts";
 import { publishedReadingIdsText } from "./build-reading-ids.ts";
@@ -123,19 +123,23 @@ describe("reading format and validation", () => {
     assert.ok(merged.readings.includes(PREMIUM_ID) && merged.readings.includes("reading-a1-la-piscine-municipale"));
   });
 
-  test("access by order: A1 1–4, A2 1–4, B1 1–2, B2 1–2 free; the rest (all of C1 and C2) premium", () => {
+  test("access by order: A1 1–4, A2 1–4, B1 1–2, B2 1–2 free; the rest (texts 6–10, all of C1 and C2) premium", () => {
     assert.deepEqual(
-      (["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((l) => [1, 2, 3, 4, 5].map((o) => (expectedAccess(l, o) === "free" ? "F" : "P")).join("")),
-      ["FFFFP", "FFFFP", "FFPPP", "FFPPP", "PPPPP", "PPPPP"],
+      (["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((l) =>
+        Array.from({ length: TEXTS_PER_LEVEL[l] }, (_, i) => (expectedAccess(l, i + 1) === "free" ? "F" : "P")).join(""),
+      ),
+      ["FFFFPPPPPP", "FFFFPPPPPP", "FFPPPPPPPP", "FFPPP", "PPPPP", "PPPPP"],
     );
     expectError(changed(PREMIUM_FILE, (t) => t.replace('access: "premium"', 'access: "free"')), /access is "free", but text 5 of A1 must be "premium"/);
     expectError(changed(FREE_FILE, (t) => t.replace('access: "free"', 'access: "premium"')), /access is "premium", but text 1 of A1 must be "free"/);
   });
 
-  test("in between rollout steps: fewer than 5 texts is fine, unless the level is listed as complete", () => {
+  test("in between rollout steps: fewer texts is fine, unless the level is listed as complete (A1 10, B2 5)", () => {
     assert.deepEqual(errorsFor(fixture), []);
-    expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 5/, { completeLevels: ["A1"] });
+    expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 10/, { completeLevels: ["A1"] });
     expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 1")), /order 1 is already used in A1/);
+    assert.deepEqual(errorsFor(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 10"))), [], "A1 has texts 1 to 10");
+    expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 5", "order: 11")), /"order" must be a whole number from 1 to 10/);
     const totals = validateReadings(fixture, { expectedTotals: { readings: 15, questions: 90 } }).errors;
     assert.ok(totals.some((e) => /reading totals are 2 texts and 12 questions, expected 15 and 90/.test(e)));
   });
@@ -146,6 +150,23 @@ describe("reading format and validation", () => {
     assert.deepEqual(bannedWordsIn("Le gouvernement et l'Église"), ["gouvernement*", "église*"]);
     assert.deepEqual(bannedWordsIn("une soirée warm et une administration"), [], "word starts only: warm isn't war, administration isn't ministre");
     assert.deepEqual(bannedWordsIn("La guerre des boutons"), ["guerre*"], "harmless in context, still refused: rephrase");
+  });
+
+  test("phone numbers: only the ranges Arcep keeps for fiction (01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49, 06 39 98)", () => {
+    expectError(
+      changed(FREE_FILE, (t) => t.replace("06 39 98 56 78", "06 12 34 56 78")),
+      /§\d+ has the phone number "06 12 34 56 78"; use one Arcep keeps for fiction/,
+    );
+    expectError(changed(PREMIUM_FILE, (t) => t.replace("04 65 71 20 30", "04.72.10.20.30")), /has the phone number "04\.72\.10\.20\.30"/);
+    for (const ok of ["01 99 00 12 34", "02 61 91 00 00", "03 53 01 99 99", "04.65.71.20.30", "0536491234", "06-39-98-56-78", "+33 6 39 98 56 78", "+33 (0)1 99 00 12 34", "0033 5 36 49 12 34"]) {
+      assert.deepEqual(frenchPhoneNumbers(`Appelez le ${ok} !`), [ok], ok);
+      assert.ok(isFictionPhoneNumber(ok), ok);
+    }
+    for (const bad of ["01 43 22 65 90", "06 39 99 12 34", "07 39 98 12 34", "+33 1 43 22 65 90", "0800 12 34 56", "09 99 00 12 34"]) {
+      assert.deepEqual(frenchPhoneNumbers(`Appelez le ${bad} !`), [bad], bad);
+      assert.ok(!isFictionPhoneNumber(bad), bad);
+    }
+    assert.deepEqual(frenchPhoneNumbers("le train de 7 h 42, du 3 au 14 mars, 2 000 euros, 14 rue des Lilas"), [], "times, dates and prices aren't numbers");
   });
 
   test("the body is paragraphs only", () => {
@@ -256,12 +277,12 @@ describe("the gate (per text; the proof only from lib/reading-gate.ts)", () => {
     assert.equal(full.paragraphs.length, 6);
   });
 
-  test("the site has every level (step 3): 5 texts each, in order, free by order", () => {
+  test("the site has every level: A1, A2 and B1 10 texts each (Prompt 94), B2 to C2 5, in order, free by order", () => {
     const all = listReadings();
-    assert.equal(all.length, 30);
+    assert.equal(all.length, 45);
     for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"] as const) {
       const inLevel = all.filter((r) => r.level === level);
-      assert.deepEqual(inLevel.map((r) => r.order), [1, 2, 3, 4, 5]);
+      assert.deepEqual(inLevel.map((r) => r.order), Array.from({ length: TEXTS_PER_LEVEL[level] }, (_, i) => i + 1));
       for (const r of inLevel) assert.equal(r.access, expectedAccess(level, r.order));
     }
   });

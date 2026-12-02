@@ -711,7 +711,7 @@ The claims are grouped by lesson in course order, with the riskiest claim first 
 
 ## 4. Reading texts (A1 to C2)
 
-The reading section has 30 short original texts, 5 per level, each followed by 6 questions in French. All names, places and organizations are invented. The B1 to C2 texts are collected in docs/review/reading-b1-c2.txt; A1 and A2 are in content/reading/a1 and content/reading/a2.
+The reading section has 45 short original texts (10 per level from A1 to B1, 5 per level from B2 to C2), each followed by 6 questions in French. All names, places and organizations are invented. Texts 1 to 5 of B1 and all of B2 to C2 are collected in docs/review/reading-b1-c2.txt, and texts 6 to 10 of A1, A2 and B1 in docs/review/reading-a1-b1-6-10.txt; texts 1 to 5 of A1 and A2 are in content/reading/a1 and content/reading/a2.
 
 For each text:
 - [ ] Natural? Does the French read like a real text of its kind (email, notice, article, letter, interview, story)?

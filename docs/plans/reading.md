@@ -1,13 +1,13 @@
 # Reading section plan (compréhension écrite)
 
-Status: step 1 (format, validation and gating) is built (Prompt 86); step 2 wrote the 15 texts for A1, A2 and B1 (Prompt 87) and step 3 the 15 for B2, C1 and C2 (Prompt 88; docs/reading-writing-log.md). Step 4 built the pages, the header menu, the links and the real-browser test (Prompt 89). The decisions in "Fixed" and the answers in section 9 are the owner's and final.
+Status: step 1 (format, validation and gating) is built (Prompt 86); step 2 wrote the 15 texts for A1, A2 and B1 (Prompt 87) and step 3 the 15 for B2, C1 and C2 (Prompt 88; docs/reading-writing-log.md). Step 4 built the pages, the header menu, the links and the real-browser test (Prompt 89). Prompt 94 added texts 6 to 10 for A1, A2 and B1, all premium, and the phone-number rule (section 11). The decisions in "Fixed" and the answers in section 9 are the owner's and final.
 
 **Fixed (owner, Prompt 85):**
-- Levels A1 to C2, 5 texts per level (30 in all), 6 questions per text.
+- Levels A1 to C2, 5 texts per level (30 in all), 6 questions per text. Since Prompt 94, A1, A2 and B1 have 10 texts each (45 in all; `TEXTS_PER_LEVEL` in lib/reading.ts).
 - Questions and their instructions are in French (simple French at A1 and A2).
 - Target lengths, in words: A1 150, A2 250, B1 400, B2 550, C1 700, C2 850.
 - DELF-style text types: stories, emails and messages, notices and adverts at the lower levels; articles and opinion pieces on neutral topics higher up.
-- Free per text: A1 4 of 5, A2 4 of 5, B1 2 of 5, B2 2 of 5, C1 none, C2 none. That's 12 free and 18 premium.
+- Free per text: A1 4 of 5, A2 4 of 5, B1 2 of 5, B2 2 of 5, C1 none, C2 none. That's 12 free and 18 premium. Texts 6 to 10 (Prompt 94) are all premium: 12 free and 33 premium.
 - Every text is original: written new, never copied, adapted or closely paraphrased from a book, article, website or exam paper.
 - No political opinions and no contested topics. Opinion pieces stay on everyday subjects.
 
@@ -140,7 +140,7 @@ In validate:content (they fail the build):
   - `evidence` found verbatim in the body, and `paragraph` within the text.
 - **Questions in French:** prompts and explanations start with one of the fixed French instructions. A simple check also rejects common English words (the, which, what, true, false…) in prompts, options and explanations.
 - **Access counts:**
-  - Exactly 5 texts per level, `order` 1 to 5.
+  - Exactly 5 texts per level, `order` 1 to 5 (since Prompt 94: 10 for A1, A2 and B1, `order` 1 to 10).
   - The free count per level is exactly A1 4, A2 4, B1 2, B2 2, C1 0, C2 0.
 - **Ids:** unique, stable, with the `reading-` prefix; slugs unique within a level.
 
@@ -235,3 +235,10 @@ In audit:content (they warn, for a person to judge):
   - scripts/reading-imports.test.ts: no client module reaches lib/reading.ts, the gate or the access check; only lib/reading.ts names content/reading; only lib/reading-access.ts loads full texts; only lib/reading-gate.ts creates the proof.
   - scripts/reading-bundle.test.ts scans .next/static, public/ and every prerendered page for each premium text's sentences, prompts and glossary words (glossary words that are already free lesson vocabulary are public). It covers both the site's premium texts (none yet) and the premium fixture, and its detector is tested on a planted leak.
 - **Tests:** `npm run test:reading` (scripts/reading.test.ts, reading-imports.test.ts, reading-bundle.test.ts), also run by test:content. They use two fixtures in scripts/fixtures/reading (one free, one premium); no real texts are in content/.
+
+## 11. Texts 6 to 10 for A1, A2 and B1 (Prompt 94)
+
+- **Counts:** `TEXTS_PER_LEVEL` (lib/reading.ts) is A1, A2 and B1 10, B2, C1 and C2 5; `order` runs from 1 to that number. `EXPECTED_READING_TOTALS` is 45 texts and 270 questions, and every level is complete.
+- **Access:** unchanged rule: the first texts by order are free (A1 1–4, A2 1–4, B1 1–2, B2 1–2) and every other text is premium, so texts 6 to 10 are premium.
+- **Phone numbers:** a reading text may only use a French phone number from the ranges France's regulator keeps for fiction: Arcep decision 2018-0881 as modified (national numbering plan, version of 1 January 2026), "Numéros pour oeuvres audiovisuelles", the numbers starting 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49 and 06 39 98 (then 4 digits), which Arcep never assigns. validate:content finds French numbers (0X XX XX XX XX with spaces, dots, hyphens or none, and +33 or 0033 forms) in the title, description, text, questions, evidence and glossary, and rejects any other number. Four texts were changed to fit (ids unchanged): *La fête de la rue des Lilas*, *Les cours de cuisine de Margot*, *Peux-tu garder Pacha ?* and *Travaux dans l'immeuble*, plus the two test fixtures.
+- **The texts:** docs/reading-writing-log.md, "Texts 6 to 10".

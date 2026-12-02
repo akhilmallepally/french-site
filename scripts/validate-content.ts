@@ -65,13 +65,14 @@ export const EXPECTED_TOTALS: ContentTotals = { lessons: 326, exercises: 4620, w
 
 /**
  * The reading texts today (docs/plans/reading.md): step 2 wrote A1, A2 and B1, step 3 wrote B2, C1 and C2
- * (30 texts, 180 questions; every level complete).
+ * (30 texts, 180 questions), and Prompt 94 added texts 6 to 10 for A1, A2 and B1, all premium
+ * (45 texts, 270 questions; every level complete: TEXTS_PER_LEVEL in lib/reading.ts).
  * The in-between state: step 2 (A1 to B1) set 15 texts and 90 questions and listed A1, A2
  * and B1 in COMPLETE_READING_LEVELS; step 3 (B2 to C2) set 30 and 180 and listed every level. Until
- * a level is listed, it may have fewer than 5 texts, but never more, and each text's access must
- * already follow the rule by its order.
+ * a level is listed, it may have fewer texts than TEXTS_PER_LEVEL, but never more, and each text's
+ * access must already follow the rule by its order.
  */
-export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 30, questions: 180 };
+export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 45, questions: 270 };
 export const COMPLETE_READING_LEVELS: readonly Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 /** The reading ids published so far (never removed): regenerate with npm run build:reading-ids. */

@@ -26,9 +26,37 @@ export const READING_DIR = path.join(process.cwd(), "content", "reading");
 export const TARGET_WORDS: Record<Level, number> = { A1: 150, A2: 250, B1: 400, B2: 550, C1: 700, C2: 850 };
 export const WORD_TOLERANCE = 0.15;
 
-/** Texts per level, and how many of them (the first by order) are free. */
-export const TEXTS_PER_LEVEL = 5;
+/**
+ * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1), and how many of
+ * them (the first by order) are free. Every text after the free ones is premium, so texts 6 to 10 are.
+ */
+export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 10, A2: 10, B1: 10, B2: 5, C1: 5, C2: 5 };
 export const FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
+const MAX_TEXTS_PER_LEVEL = Math.max(...Object.values(TEXTS_PER_LEVEL));
+
+/**
+ * Phone numbers in a text must come from the ranges France's regulator keeps for fiction: Arcep
+ * decision 2018-0881 as modified (the national numbering plan, version of 1 January 2026), "Numéros pour
+ * oeuvres audiovisuelles": the numbers starting with these six digits, which Arcep never assigns and
+ * which "peuvent être utilisés comme numéros de téléphone dans des fictions".
+ */
+export const FICTION_PHONE_PREFIXES = ["01 99 00", "02 61 91", "03 53 01", "04 65 71", "05 36 49", "06 39 98"] as const;
+
+/** French phone numbers in a text: 0X XX XX XX XX (spaces, dots, hyphens or none), +33 or 0033 forms. */
+const FRENCH_PHONE = /(?<![0-9])(?:(?:\+|00)33[\s. -]?(?:\(0\)[\s. -]?)?|0)[1-9](?:[\s. -]?[0-9]{2}){4}(?![0-9])/g;
+
+export function frenchPhoneNumbers(text: string): string[] {
+  return [...text.matchAll(FRENCH_PHONE)].map((m) => m[0]);
+}
+
+/** True when a French number (any format above) is in one of the fiction ranges. */
+export function isFictionPhoneNumber(n: string): boolean {
+  let digits = n.replace(/\D/g, "");
+  if (digits.startsWith("0033")) digits = digits.slice(4);
+  else if (n.trim().startsWith("+")) digits = digits.slice(2);
+  const national = "0" + digits.replace(/^0/, "");
+  return FICTION_PHONE_PREFIXES.some((p) => national.startsWith(p.replace(/ /g, "")));
+}
 
 export const QUESTIONS_PER_TEXT = 6;
 export const MAX_GLOSSARY = 8;
@@ -75,7 +103,7 @@ export type ReadingMeta = {
   title: string; // French
   description: string; // English, one short sentence (listings, the locked page, SEO)
   level: Level;
-  order: number; // 1 to 5 within the level
+  order: number; // 1 to TEXTS_PER_LEVEL[level] within the level
   textType: TextType;
   topic: Topic;
   access: ReadingAccessLevel;
@@ -171,8 +199,9 @@ export function parseReading(src: ReadingSource): { reading?: Reading; errors: s
     }
   }
   if (!SLUG_PATTERN.test(src.slug)) errors.push(`filename must be lowercase letters, digits and hyphens (got "${src.slug}.mdx")`);
-  if (!Number.isInteger(d.order) || (d.order as number) < 1 || (d.order as number) > TEXTS_PER_LEVEL) {
-    errors.push(`"order" must be a whole number from 1 to ${TEXTS_PER_LEVEL} (got ${JSON.stringify(d.order)})`);
+  const maxOrder = LEVELS.includes(d.level as Level) ? TEXTS_PER_LEVEL[d.level as Level] : MAX_TEXTS_PER_LEVEL;
+  if (!Number.isInteger(d.order) || (d.order as number) < 1 || (d.order as number) > maxOrder) {
+    errors.push(`"order" must be a whole number from 1 to ${maxOrder} (got ${JSON.stringify(d.order)})`);
   }
   if (!TEXT_TYPES.includes(d.textType as TextType)) errors.push(`"textType" must be one of ${TEXT_TYPES.join(", ")} (got ${JSON.stringify(d.textType)})`);
   if (!TOPICS.includes(d.topic as Topic)) errors.push(`"topic" must be one of ${TOPICS.join(", ")} (got ${JSON.stringify(d.topic)})`);

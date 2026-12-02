@@ -2420,6 +2420,20 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Reading texts A1 to B1, texts 6 to 10 (Prompt 94)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium. All names, places and organizations are invented; the texts are bundled in docs/review/reading-a1-b1-6-10.txt.
+
+- **A1:** *Le marché du dimanche* · *Une semaine à la montagne* · *Des choses à donner* · *Ce soir, au cinéma ?* · *Le pique-nique de la famille Martin*
+- **A2:** *Des vacances à Port-Ravel* · *Ateliers téléphone à la bibliothèque* · *Le camping des Trois Pins recrute* · *Un mois pour mieux dormir* · *La tortue de Monsieur Blanc*
+- **B1:** *Un dimanche sans écrans* · *Bénévole pour la fête des Lanternes* · *Elle a commencé à courir à cinquante ans* · *Le concours de tartes* · *Premières semaines à la fac*
+
+Points to confirm:
+- *Un mois pour mieux dormir* (A2) and *Elle a commencé à courir à cinquante ans* (B1) are personal experiences, labelled as not advice: "Je ne suis pas médecin, et ce n'est pas un conseil : c'est mon expérience, c'est tout." and "je ne donne pas de conseils de santé : je ne suis pas médecin, et chaque corps est différent." Confirm neither reads as health advice.
+- *Bénévole pour la fête des Lanternes* (B1): the closing formula "En vous remerciant de l'attention que vous porterez à ma demande, je vous prie d'agréer, Madame, Monsieur, mes salutations distinguées." Confirm it's natural for a student's formal email.
+- *Premières semaines à la fac* (B1): "en architecture, nous sommes deux cents en première année". An invented school; confirm it doesn't read as a fact about real schools of architecture.
+- **Phone numbers (all reading texts):** every number is now in a range France's regulator keeps for fiction (Arcep decision 2018-0881 as modified, national numbering plan of 1 January 2026, "Numéros pour oeuvres audiovisuelles": 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49, 06 39 98). Changed in *La fête de la rue des Lilas*, *Les cours de cuisine de Margot*, *Peux-tu garder Pacha ?* (A1) and *Travaux dans l'immeuble* (A2).
+
 ## Reading texts B2 to C2 (Prompt 88)
 
 The same review as for A1 to B1 above (naturalness, level, answers), without blocking launch. All names, places and organizations are invented; the B1 to C2 texts are bundled in docs/review/reading-b1-c2.txt.

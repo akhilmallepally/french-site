@@ -68,3 +68,38 @@ The record that docs/plans/reading.md (section 7 and rollout step 2) asks for. O
 - **Premium leak scan:** *en vigueur* and *à défaut de* (B2 glossary) appear in public descriptions of C1 and C2 lessons, so the texts now say *les règles qui s'appliquent* and *Sans réponse de votre part* and the entries are gone.
 - **Similarity:** the beekeeper interview reused the B1 baker interview's last question word for word; it was reworded. No other shared 8-word run.
 - **Questions:** each "On ne sait pas" answer was checked against the whole text (for example, *Théo est fils unique* is Faux because Suzanne mentions his sister).
+
+## Texts 6 to 10: A1, A2 and B1 (Prompt 94)
+
+**Originality.** All 15 texts were written new, from a blank page, on invented situations: not copied, adapted or paraphrased from any book, article, website or exam. Names, places (Belcourt, Valclair, Port-Ravel, Saint-Aubin, Montaubert, Valrose, Clairmont, Beauchêne, Roquebel, Bellerive) and organizations are invented; no real people, brands or news events, no prices, laws or statistics presented as fact (the campsite advert says "cinq jours par semaine", not a number of hours). No setting, character or situation repeats texts 1 to 5 of the same level. Phone numbers come from Arcep's fiction ranges (docs/plans/reading.md, section 11).
+
+**The texts** (all premium):
+
+| Level | # | Title | Type | Topic | Words |
+|---|---|---|---|---|---|
+| A1 | 6 | Le marché du dimanche | blog | shopping | 171 |
+| A1 | 7 | Une semaine à la montagne | email | travel-and-holidays | 165 |
+| A1 | 8 | Des choses à donner | advert | daily-life | 167 |
+| A1 | 9 | Ce soir, au cinéma ? | message (thread) | culture-and-leisure | 167 |
+| A1 | 10 | Le pique-nique de la famille Martin | story | nature-and-weather | 171 |
+| A2 | 6 | Des vacances à Port-Ravel | email | travel-and-holidays | 279 |
+| A2 | 7 | Ateliers téléphone à la bibliothèque | notice | technology-in-daily-life | 281 |
+| A2 | 8 | Le camping des Trois Pins recrute | advert | work-habits | 277 |
+| A2 | 9 | Un mois pour mieux dormir | blog | health-habits | 282 |
+| A2 | 10 | La tortue de Monsieur Blanc | story | animals | 282 |
+| B1 | 6 | Un dimanche sans écrans | article | technology-in-daily-life | 403 |
+| B1 | 7 | Bénévole pour la fête des Lanternes | email (formal) | festivals-and-traditions | 427 |
+| B1 | 8 | Elle a commencé à courir à cinquante ans | interview | hobbies-and-sport | 436 |
+| B1 | 9 | Le concours de tartes | story | food-and-cooking | 450 |
+| B1 | 10 | Premières semaines à la fac | email (informal) | studies | 448 |
+
+**Difficulty.** Each text is at least as long as text 5 of its level (A1 169, A2 276, B1 397), A1 within its 172-word ceiling. A1 uses the present, near future, imperative (also negative: *Ne soyez pas tristes*), modal and reflexive verbs. A2 uses the passé composé with the imparfait in narrative, the futur simple, object pronouns, *y*, *en* and the superlative. B1 adds the plus-que-parfait, the conditionnel, the subjunctive after *vouloir que*, *il faut que*, *avoir peur que*, *il faudrait que* and *j'aimerais que*, *dont*, *ce qui / ce que*, *ne… que*, *celle de*, *les miens*, *lequel* and *me l'a apprise*.
+
+**Quality checks (the same scratch scripts as steps 2 and 3, not committed):**
+- **Coverage** (words outside course vocab up to the level, the cognate list and the glossary): A1 0 to 2.3% (*lis/lit* from *lire*, counted only because of the script's stemming, and the names Alice and Noé). A2 0.7 to 3.0%, all transparent cognates (*camping*, *caravane*, *énergie*, *expérience*, *groupe*, *adresse*, *code*, *horrible*). B1 1.6 to 5.3%. First drafts were at 6 to 14% at A1 and 6 to 14% at A2 (*chez*, *acheter*, *beaucoup*, *même*, *envoyer*, *voisin* aren't taught by then), so they were rewritten.
+- **Structures** (check:structures rules, each text at the end of its level): no hits. Rephrased before the final check: *en riant* (gérondif, A2), *il disait qu'elle était*, *Lou dit toujours que* (reported speech, A2), *je n'aurais pas eu* (conditionnel passé, B1), *d'être logée* and *d'être parfait* (read as past infinitives, B1). Also avoided by hand because A2 doesn't teach them: *arriver à*, *promettre de*, *demander à quelqu'un de*.
+- **Glossary:** removed because already taught at or below the level: *un trou* (A2); *éplucher* (B1) was taken out before the list was written. Kept: *les premiers secours* (B1), because the course teaches *les secours* only as "the emergency services".
+- **Similarity:** no 8-word run shared with any lesson or other reading text.
+- **Premium leak scan** (scripts/reading-bundle.test.ts): three strings matched free lesson pages by coincidence, so they changed: *Je voudrais aller au cinéma.* (a sentence of a1-modal-verbs) became *Il y a La Maison sur la plage au cinéma, un film français.* (*On va au cinéma ?*, tried first, is in a1-writing-a-short-message); the glossary entry *les fleurs* ("flowers", on an A2 lesson page) was dropped, so *fleurs* is the one A1 word left unglossed in *Le marché du dimanche*; the gloss of *dans son coin* is now "in their own corner, apart" ("on their own" is on an A2 page).
+- **Questions:** each "On ne sait pas" answer was checked against the whole text; *Karim aime les comédies* (he wants to see the film on Sunday) was replaced by *Karim a une voiture*. Every distractor is contradicted by the text or plainly absent from it.
+- **Sensitive wording:** *les vacances de la Toussaint* (A2) was replaced by "une semaine à la fin du mois d'octobre" (festivals stay in a non-religious frame).

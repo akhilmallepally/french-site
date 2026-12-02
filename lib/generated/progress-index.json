@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 30,
-    "questions": 180
+    "readings": 45,
+    "questions": 270
   },
   "lessons": {
     "a1-greetings": {
@@ -7006,6 +7006,76 @@
       ],
       "kind": "reading"
     },
+    "reading-a1-le-marche-du-dimanche": {
+      "slug": "le-marche-du-dimanche",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-le-marche-du-dimanche-ex001",
+        "reading-a1-le-marche-du-dimanche-ex002",
+        "reading-a1-le-marche-du-dimanche-ex003",
+        "reading-a1-le-marche-du-dimanche-ex004",
+        "reading-a1-le-marche-du-dimanche-ex005",
+        "reading-a1-le-marche-du-dimanche-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-une-semaine-a-la-montagne": {
+      "slug": "une-semaine-a-la-montagne",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-une-semaine-a-la-montagne-ex001",
+        "reading-a1-une-semaine-a-la-montagne-ex002",
+        "reading-a1-une-semaine-a-la-montagne-ex003",
+        "reading-a1-une-semaine-a-la-montagne-ex004",
+        "reading-a1-une-semaine-a-la-montagne-ex005",
+        "reading-a1-une-semaine-a-la-montagne-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-des-choses-a-donner": {
+      "slug": "des-choses-a-donner",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-des-choses-a-donner-ex001",
+        "reading-a1-des-choses-a-donner-ex002",
+        "reading-a1-des-choses-a-donner-ex003",
+        "reading-a1-des-choses-a-donner-ex004",
+        "reading-a1-des-choses-a-donner-ex005",
+        "reading-a1-des-choses-a-donner-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-ce-soir-au-cinema": {
+      "slug": "ce-soir-au-cinema",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-ce-soir-au-cinema-ex001",
+        "reading-a1-ce-soir-au-cinema-ex002",
+        "reading-a1-ce-soir-au-cinema-ex003",
+        "reading-a1-ce-soir-au-cinema-ex004",
+        "reading-a1-ce-soir-au-cinema-ex005",
+        "reading-a1-ce-soir-au-cinema-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-le-pique-nique-de-la-famille-martin": {
+      "slug": "le-pique-nique-de-la-famille-martin",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex001",
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex002",
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex003",
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex004",
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex005",
+        "reading-a1-le-pique-nique-de-la-famille-martin-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-a2-une-soiree-chez-sofia": {
       "slug": "une-soiree-chez-sofia",
       "level": "A2",
@@ -7076,6 +7146,76 @@
       ],
       "kind": "reading"
     },
+    "reading-a2-des-vacances-a-port-ravel": {
+      "slug": "des-vacances-a-port-ravel",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-des-vacances-a-port-ravel-ex001",
+        "reading-a2-des-vacances-a-port-ravel-ex002",
+        "reading-a2-des-vacances-a-port-ravel-ex003",
+        "reading-a2-des-vacances-a-port-ravel-ex004",
+        "reading-a2-des-vacances-a-port-ravel-ex005",
+        "reading-a2-des-vacances-a-port-ravel-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-ateliers-telephone-a-la-bibliotheque": {
+      "slug": "ateliers-telephone-a-la-bibliotheque",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex001",
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex002",
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex003",
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex004",
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex005",
+        "reading-a2-ateliers-telephone-a-la-bibliotheque-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-camping-des-trois-pins-recrute": {
+      "slug": "le-camping-des-trois-pins-recrute",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-camping-des-trois-pins-recrute-ex001",
+        "reading-a2-le-camping-des-trois-pins-recrute-ex002",
+        "reading-a2-le-camping-des-trois-pins-recrute-ex003",
+        "reading-a2-le-camping-des-trois-pins-recrute-ex004",
+        "reading-a2-le-camping-des-trois-pins-recrute-ex005",
+        "reading-a2-le-camping-des-trois-pins-recrute-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-un-mois-pour-mieux-dormir": {
+      "slug": "un-mois-pour-mieux-dormir",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-un-mois-pour-mieux-dormir-ex001",
+        "reading-a2-un-mois-pour-mieux-dormir-ex002",
+        "reading-a2-un-mois-pour-mieux-dormir-ex003",
+        "reading-a2-un-mois-pour-mieux-dormir-ex004",
+        "reading-a2-un-mois-pour-mieux-dormir-ex005",
+        "reading-a2-un-mois-pour-mieux-dormir-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-la-tortue-de-monsieur-blanc": {
+      "slug": "la-tortue-de-monsieur-blanc",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-la-tortue-de-monsieur-blanc-ex001",
+        "reading-a2-la-tortue-de-monsieur-blanc-ex002",
+        "reading-a2-la-tortue-de-monsieur-blanc-ex003",
+        "reading-a2-la-tortue-de-monsieur-blanc-ex004",
+        "reading-a2-la-tortue-de-monsieur-blanc-ex005",
+        "reading-a2-la-tortue-de-monsieur-blanc-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-b1-une-commande-incomplete": {
       "slug": "une-commande-incomplete",
       "level": "B1",
@@ -7143,6 +7283,76 @@
         "reading-b1-des-nouvelles-de-vaulnay-ex004",
         "reading-b1-des-nouvelles-de-vaulnay-ex005",
         "reading-b1-des-nouvelles-de-vaulnay-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-un-dimanche-sans-ecrans": {
+      "slug": "un-dimanche-sans-ecrans",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-un-dimanche-sans-ecrans-ex001",
+        "reading-b1-un-dimanche-sans-ecrans-ex002",
+        "reading-b1-un-dimanche-sans-ecrans-ex003",
+        "reading-b1-un-dimanche-sans-ecrans-ex004",
+        "reading-b1-un-dimanche-sans-ecrans-ex005",
+        "reading-b1-un-dimanche-sans-ecrans-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-benevole-pour-la-fete-des-lanternes": {
+      "slug": "benevole-pour-la-fete-des-lanternes",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex001",
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex002",
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex003",
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex004",
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex005",
+        "reading-b1-benevole-pour-la-fete-des-lanternes-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-elle-a-commence-a-courir-a-cinquante-ans": {
+      "slug": "elle-a-commence-a-courir-a-cinquante-ans",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex001",
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex002",
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex003",
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex004",
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex005",
+        "reading-b1-elle-a-commence-a-courir-a-cinquante-ans-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-le-concours-de-tartes": {
+      "slug": "le-concours-de-tartes",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-le-concours-de-tartes-ex001",
+        "reading-b1-le-concours-de-tartes-ex002",
+        "reading-b1-le-concours-de-tartes-ex003",
+        "reading-b1-le-concours-de-tartes-ex004",
+        "reading-b1-le-concours-de-tartes-ex005",
+        "reading-b1-le-concours-de-tartes-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-premieres-semaines-a-la-fac": {
+      "slug": "premieres-semaines-a-la-fac",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-premieres-semaines-a-la-fac-ex001",
+        "reading-b1-premieres-semaines-a-la-fac-ex002",
+        "reading-b1-premieres-semaines-a-la-fac-ex003",
+        "reading-b1-premieres-semaines-a-la-fac-ex004",
+        "reading-b1-premieres-semaines-a-la-fac-ex005",
+        "reading-b1-premieres-semaines-a-la-fac-ex006"
       ],
       "kind": "reading"
     },

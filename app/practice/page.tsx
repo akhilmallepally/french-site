@@ -54,7 +54,7 @@ export default function PracticePage() {
         <h2 id="practice-reading-heading" className="font-serif text-xl font-semibold">
           {READING_SECTION_NAME}
         </h2>
-        <p className="mt-1 text-sm text-muted">Short original texts in French, five per level, each with six questions and your best score.</p>
+        <p className="mt-1 text-sm text-muted">Short original texts in French, from A1 to C2, each with six questions and your best score.</p>
         <Link
           href="/reading"
           className="mt-3 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"

@@ -1152,3 +1152,21 @@ The reading conventions are now in CLAUDE.md, and section 10 of the plan describ
 **Tests:** e2e/reading.spec.ts: the header at 375 and 320 px (Pricing outside the menu, no overlap or sideways scroll, items and targets in order, Sign in last, no shift, Esc, click outside, keyboard, navigation) and a desktop test (links, targets, Sign in at the end of the row, no Menu or Pricing button).
 
 **Checks:** validate:content, test:content, test:reading, tsc, build, test:gating (fresh server, stopped afterwards), test:progress-e2e (14 of 14, then npm run build): all pass.
+
+## Reading: texts 6 to 10 for A1, A2 and B1 (Prompt 94)
+
+**Texts:** 15 new texts, all premium, written as in docs/reading-writing-log.md ("Texts 6 to 10": titles, types, topics, word counts and the quality checks). A1: *Le marché du dimanche*, *Une semaine à la montagne*, *Des choses à donner*, *Ce soir, au cinéma ?*, *Le pique-nique de la famille Martin*. A2: *Des vacances à Port-Ravel*, *Ateliers téléphone à la bibliothèque*, *Le camping des Trois Pins recrute*, *Un mois pour mieux dormir*, *La tortue de Monsieur Blanc*. B1: *Un dimanche sans écrans*, *Bénévole pour la fête des Lanternes*, *Elle a commencé à courir à cinquante ans*, *Le concours de tartes*, *Premières semaines à la fac*.
+
+**Rule and totals:** lib/reading.ts `TEXTS_PER_LEVEL` (A1, A2, B1 10; B2, C1, C2 5), `order` up to that number; free texts unchanged (A1 1–4, A2 1–4, B1 1–2, B2 1–2), so texts 6–10 are premium. `EXPECTED_READING_TOTALS` 45 texts, 270 questions. scripts/validate-reading.ts checks the per-level counts.
+
+**Phone numbers:** Arcep decision 2018-0881 as modified (numbering plan of 1 January 2026, "Numéros pour oeuvres audiovisuelles"): 01 99 00, 02 61 91, 03 53 01, 04 65 71, 05 36 49, 06 39 98, then 4 digits. lib/reading.ts (`FICTION_PHONE_PREFIXES`, `frenchPhoneNumbers`, `isFictionPhoneNumber`); validate:content rejects any other French number in a reading's title, description, text, questions, evidence or glossary. Fixed (ids unchanged): *La fête de la rue des Lilas*, *Les cours de cuisine de Margot*, *Peux-tu garder Pacha ?*, *Travaux dans l'immeuble*, and the two test fixtures.
+
+**Generated:** lib/generated/reading-published-ids.json, lib/generated/progress-index.json, and the three supabase/backfill files (15 new rows each; nothing to run again, `exercise_results` is already empty).
+
+**Wording:** /reading and /practice and public/llms.txt no longer say "five per level" (/reading: "ten per level from A1 to B1 and five from B2 to C2").
+
+**Docs:** CLAUDE.md (reading conventions: counts, access, phone numbers), docs/plans/reading.md (status, section 6, new section 11), docs/reading-writing-log.md, docs/review-needed.md (the 15 titles and points to confirm), docs/reviewer-brief.md, docs/review/reading-a1-b1-6-10.txt (bundle for the reviewer).
+
+**Tests:** scripts/reading.test.ts: access by order up to 10, complete levels (A1 needs 10), order 11 refused, the site has 45 texts in order, and the phone-number check (fiction ranges accepted in every format, other numbers refused, times, dates and prices not taken for numbers).
+
+**Checks:** validate:content, test:content (28), test:reading (28; leak scan of 1,256 premium needles from 33 texts), tsc, build, test:progress (159), and test:sql (the backfill files match the index): all pass.
