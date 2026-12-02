@@ -1260,3 +1260,25 @@ Checks for the privacy change: tsc, test:checkout (94, its privacy test now expe
 **Guard:** scripts/conjugation-format.ts allows only index.json and verbs/<slug>.json, with exactly the known fields, a short "to …" meaning, and verb forms (a subject or *que*, at most 6 words, letters, apostrophes, spaces and hyphens only).
 - It runs in test:conjugation (now 15 tests), test:review and test:reading.
 - test:conjugation plants seven kinds of extra content (a note, an example sentence, punctuation, a long meaning, an extra tense, an extra file, an extra index field) and checks that each one is caught.
+
+## Conjugation trainer step 2: the page (Prompt 99)
+
+**What it does:** /conjugation (static). A searchable verb list (French or English, accents optional) in a fixed-height box, each verb with its English, Free or a lock, and its best scores. "One verb, one tense": tenses grouped A1 to B2, six boxes (three for the impératif), Check marks each form right or wrong with the correct form and a Listen button, then Try again. "Mixed drill": 10 questions (random verb, tense and subject from what the learner can open), optional level filter. Accent buttons (é è ê ë à â ç î ï ô û ù œ) insert at the cursor without taking focus. Details in docs/plans/conjugation.md, "Step 2".
+
+**Locks:** in the page only. Signed out or without access: lock badges, and choosing a premium verb or tense shows the lock with "See pricing →" (/pricing). A failed access check shows "Couldn't check your access" with Retry. The label is "Lifetime access" before the founding-offer deadline and "Paid access" after.
+
+**Answer rules (lib/conjugation-check.ts):** on top of `answerKey`. Subject and *que* optional; reflexive pronoun required (note); accents count (wrong, with a note); *je ai* wrong (elision note); hyphens, capitals, spacing and apostrophe style ignored; il/elle/on follows the subject typed (elle est allé: accepted with the agreement hint).
+
+**Results:** localStorage only (`parlons-conjugation-v1`, try/catch), best per verb and tense. Nothing sent to the server (checked in e2e). Covered by the privacy page's existing "stored locally on your device" line; not changed.
+
+**Verb pages:** /conjugation/<slug> for the 100 verbs. Free verbs: présent and passé composé tables (with the *être* agreement shown from the data), Practise button, indexable, in the sitemap (20 URLs). Premium verbs: name and lock (Practise with access), noindex, not in the sitemap, no English meaning in the HTML (it would trip the paid-vocab scan with *envoyer* "to send"). The trainer fetches the data from public/conjugation, so no page or bundle holds it; test:review and test:reading pass unchanged.
+
+**Links:** mobile menu after Practice; desktop header after Reading (owner's request in this prompt, replacing "don't change the desktop header"); a block on /practice; one llms.txt line.
+
+**Bug found by e2e and fixed:** in the Mixed drill, "Next" and "Check" shared one button element, which became the submit button during the click and submitted the next question empty. The buttons now have distinct keys.
+
+**Tests:** lib/conjugation-check.test.ts (10 tests, in test:conjugation, now 25): whole form or without subject/que, elision, accent mistakes wrong, être agreement for every subject, reflexives, variant spellings and both auxiliaries, every stored form of all 100 verbs typed back is right, Mixed drill questions, score storage. e2e/conjugation.spec.ts (6 tests): être scored with an accent button and kept after refresh; premium tense and verb locked signed out; the free verb page at 320 px and the sitemap; the Mixed drill answered from the data (5/10); the TEST account with premium open and a failed check showing the neutral state; JS size and the desktop header at 768 px. reading.spec.ts header tests include Conjugation. test:gating: six /conjugation checks (indexable pages, noindex premium page with no table, index.json served as the static file, 404 for an unknown verb).
+
+**JS size:** /conjugation loads 17 scripts, 672 KB raw, 194 KB gzipped (/reading: 203 KB).
+
+**Checks:** validate:content, test:content, test:checker (36), test:reading (29), test:review (96), test:progress (159), tsc, build, test:no-supabase-env, test:webhook, test:checkout (94), test:safe-next (7), check:sql, test:sql: all pass. test:gating passes (one failure on the first run, not captured, then three clean runs on fresh servers). test:progress-e2e: two full runs each had one different failure in a spec this change doesn't touch (placement "paid" once, listen "375 px layout" once); each passed alone (placement 4/4, listen 24/24 over 3 repeats), and the conjugation and header tests passed in both runs. Normal build restored after.

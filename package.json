@@ -40,7 +40,7 @@
     "test:subscription-preview": "node --env-file-if-exists=.env.local scripts/test-subscription-preview.mjs",
     "check:live-subscription": "node --env-file-if-exists=.env.local scripts/check-live-subscription.mjs",
     "build:conjugation": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-conjugation.ts",
-    "test:conjugation": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/conjugation.test.ts",
+    "test:conjugation": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/conjugation.test.ts lib/conjugation-check.test.ts",
     "build:reading-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-reading-ids.ts",
     "test:reading": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/reading.test.ts scripts/reading-imports.test.ts scripts/reading-bundle.test.ts"
   },

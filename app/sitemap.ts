@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllLessons, isFreeLevel, LEVELS, levelToSlug } from "@/lib/lessons";
+import { conjugationIndex, verbHref } from "@/lib/conjugation-data";
 import { listReadings } from "@/lib/reading";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -27,6 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/placement`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/conjugation`,
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.8,
@@ -93,5 +100,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: r.access === "free" ? 0.7 : 0.5,
   }));
 
-  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes];
+  // Conjugation: free verbs' pages only (their free tenses); premium verbs' pages aren't indexed.
+  const verbRoutes: MetadataRoute.Sitemap = conjugationIndex()
+    .verbs.filter((v) => v.free)
+    .map((v) => ({ url: `${baseUrl}${verbHref(v.slug)}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 }));
+
+  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes, ...verbRoutes];
 }

@@ -317,6 +317,21 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   record("/practice is indexable", r.status === 200 && !/<meta name="robots" content="noindex/.test(r.text), `status ${r.status}`);
 }
 
+// /conjugation (Prompt 99): the trainer and free verb pages are indexable, a premium verb's page isn't
+// and holds no table, and the static data files win over the /conjugation/[slug] route.
+{
+  const page = await get(BASE_URL + "/conjugation");
+  record("/conjugation is indexable", page.status === 200 && !/<meta name="robots" content="noindex/.test(page.text), `status ${page.status}`);
+  record("/conjugation is linked from /practice", (await get(BASE_URL + "/practice")).text.includes('href="/conjugation"'), "");
+  const free = await get(BASE_URL + "/conjugation/etre");
+  record("a free verb page has its table and is indexable", free.status === 200 && free.text.includes("nous sommes") && !/<meta name="robots" content="noindex/.test(free.text), `status ${free.status}`);
+  const paid = await get(BASE_URL + "/conjugation/envoyer");
+  record("a premium verb page is noindex with no table", paid.status === 200 && /<meta name="robots" content="noindex/.test(paid.text) && !paid.text.includes("nous envoyons"), `status ${paid.status}`);
+  const data = await get(BASE_URL + "/conjugation/index.json");
+  record("/conjugation/index.json is the static file", data.status === 200 && data.text.trimStart().startsWith("{") && data.text.includes('"freeTenses"'), `status ${data.status}`);
+  record("an unknown verb is a 404", (await get(BASE_URL + "/conjugation/not-a-verb")).status === 404, "");
+}
+
 // The shared (cached) price is part of the prerendered shell; only per-visitor slots stream.
 // React streams a delayed part as <div hidden id="S:n">, so whatever comes before the first one was
 // in the first pass with the rest of the page.

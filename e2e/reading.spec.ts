@@ -122,11 +122,12 @@ test.describe.serial("reading", () => {
   });
 
   // Prompt 93: below md, Pricing is a button beside the menu; the menu holds Lessons, Reading,
-  // Practice, Daily review, Progress, then the account control.
+  // Practice, Conjugation, Daily review, Progress, then the account control.
   const MENU = [
     ["Lessons", "/pricing"],
     ["Reading", "/reading"],
     ["Practice", "/practice"],
+    ["Conjugation", "/conjugation"],
     ["Daily review", "/review"],
     ["Progress", "/progress"],
   ];
@@ -200,16 +201,16 @@ test.describe.serial("reading", () => {
     });
   }
 
-  test("the desktop header is unchanged: the row of links, then Sign in, and no Menu or Pricing button", async ({ browser }) => {
+  test("the desktop header: the row of links (Conjugation after Reading), then Sign in, and no Menu or Pricing button", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto("/");
     const header = page.locator("header").first();
     await expect(header.getByRole("button", { name: "Menu" })).toBeHidden();
     const links = header.locator("a:visible");
-    await expect(links).toHaveText(["French Properly.", "Lessons", "Progress", "Reading", "Pricing"]);
+    await expect(links).toHaveText(["French Properly.", "Lessons", "Progress", "Reading", "Conjugation", "Pricing"]);
     const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-    expect(hrefs).toEqual(["/", "/pricing", "/progress", "/reading", "/pricing"]);
+    expect(hrefs).toEqual(["/", "/pricing", "/progress", "/reading", "/conjugation", "/pricing"]);
     for (const name of ["Practice", "Daily review"]) await expect(header.getByRole("link", { name })).toHaveCount(0);
     // The account control sits at the end of the row, on the same line as the links.
     const signIn = header.getByRole("button", { name: "Sign in with Google" });

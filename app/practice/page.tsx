@@ -50,7 +50,21 @@ export default function PracticePage() {
         to practise on its own page.
       </p>
       <PracticeLevels levels={levels} levelNames={levelNames} locks={locks} />
-      <section aria-labelledby="practice-reading-heading" className="mt-10 rounded-2xl border border-border bg-card p-5">
+      <section aria-labelledby="practice-conjugation-heading" className="mt-10 rounded-2xl border border-border bg-card p-5">
+        <h2 id="practice-conjugation-heading" className="font-serif text-xl font-semibold">
+          Conjugation
+        </h2>
+        <p className="mt-1 text-sm text-muted">
+          Type the forms of the 100 most common verbs in 13 tenses, or take a mixed drill. The first 20 verbs are free in the présent and the passé composé.
+        </p>
+        <Link
+          href="/conjugation"
+          className="mt-3 inline-block text-sm font-medium text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          Go to Conjugation →
+        </Link>
+      </section>
+      <section aria-labelledby="practice-reading-heading" className="mt-4 rounded-2xl border border-border bg-card p-5">
         <h2 id="practice-reading-heading" className="font-serif text-xl font-semibold">
           {READING_SECTION_NAME}
         </h2>

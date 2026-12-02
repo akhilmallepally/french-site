@@ -6,11 +6,12 @@ import { useEffect, useId, useRef, useState } from "react";
 import AuthButton from "@/components/auth-button";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
-/** The desktop row, with its targets unchanged ("Lessons" goes to /pricing, as before). */
+/** The desktop row ("Lessons" goes to /pricing, as before; Conjugation added in Prompt 99). */
 const LINKS: { label: string; href: string }[] = [
   { label: "Lessons", href: "/pricing" },
   { label: "Progress", href: "/progress" },
   { label: READING_SECTION_NAME, href: "/reading" },
+  { label: "Conjugation", href: "/conjugation" },
   { label: "Pricing", href: "/pricing" },
 ];
 
@@ -19,6 +20,7 @@ const MENU_LINKS: { label: string; href: string }[] = [
   { label: "Lessons", href: "/pricing" },
   { label: READING_SECTION_NAME, href: "/reading" },
   { label: "Practice", href: "/practice" },
+  { label: "Conjugation", href: "/conjugation" },
   { label: "Daily review", href: "/review" },
   { label: "Progress", href: "/progress" },
 ];
