@@ -122,7 +122,7 @@ test.describe.serial("reading", () => {
   });
 
   // Prompt 93: below md, Pricing is a button beside the menu; the menu holds Lessons, Reading,
-  // Practice, Conjugation, Daily review, Progress, then the account control.
+  // Practice, Conjugation, Daily review, Progress (Prompt 103: then Tenses, Placement test), then the account control.
   const MENU = [
     ["Lessons", "/pricing"],
     ["Reading", "/reading"],
@@ -130,6 +130,8 @@ test.describe.serial("reading", () => {
     ["Conjugation", "/conjugation"],
     ["Daily review", "/review"],
     ["Progress", "/progress"],
+    ["Tenses", "/tenses"],
+    ["Placement test", "/placement"],
   ];
   for (const width of [375, 320]) {
     test(`the header at ${width} px: Pricing beside the menu; the menu's items, Esc, click outside, navigation, no shift`, async ({ browser }) => {
@@ -164,9 +166,9 @@ test.describe.serial("reading", () => {
       await expect(panel.getByRole("link")).toHaveText(MENU.map(([name]) => name));
       for (const [name, href] of MENU) await expect(panel.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
       await expect(panel.getByRole("link", { name: "Pricing" })).toHaveCount(0);
-      const signIn = panel.getByRole("button", { name: /^Sign in/ });
+      const signIn = panel.getByRole("button", { name: "Sign in", exact: true });
       await expect(signIn).toBeVisible();
-      const lastLink = (await panel.getByRole("link", { name: "Progress" }).boundingBox())!;
+      const lastLink = (await panel.getByRole("link", { name: "Placement test" }).boundingBox())!;
       expect((await signIn.boundingBox())!.y).toBeGreaterThan(lastLink.y);
       const panelBox = (await panel.boundingBox())!;
       expect(panelBox.x).toBeGreaterThanOrEqual(0);
@@ -201,24 +203,84 @@ test.describe.serial("reading", () => {
     });
   }
 
-  test("the desktop header: the row of links (Conjugation after Reading), then Sign in, and no Menu or Pricing button", async ({ browser }) => {
+  test("the desktop header: Lessons, Reading, Conjugation, Pricing, More, then Sign in, and no Menu button", async ({ browser }) => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto("/");
     const header = page.locator("header").first();
     await expect(header.getByRole("button", { name: "Menu" })).toBeHidden();
     const links = header.locator("a:visible");
-    await expect(links).toHaveText(["French Properly.", "Lessons", "Progress", "Reading", "Conjugation", "Pricing"]);
+    await expect(links).toHaveText(["French Properly.", "Lessons", "Reading", "Conjugation", "Pricing"]);
     const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-    expect(hrefs).toEqual(["/", "/pricing", "/progress", "/reading", "/conjugation", "/pricing"]);
-    for (const name of ["Practice", "Daily review"]) await expect(header.getByRole("link", { name })).toHaveCount(0);
-    // The account control sits at the end of the row, on the same line as the links.
-    const signIn = header.getByRole("button", { name: "Sign in with Google" });
+    expect(hrefs).toEqual(["/", "/pricing", "/reading", "/conjugation", "/pricing"]);
+    for (const name of ["Practice", "Daily review", "Progress", "Tenses"]) await expect(header.getByRole("link", { name, exact: true })).toBeHidden();
+    // More, then the account control, at the end of the row on the same line as the links.
+    const more = header.getByRole("button", { name: "More" });
+    const signIn = header.getByRole("button", { name: "Sign in", exact: true });
+    await expect(more).toBeVisible();
     await expect(signIn).toBeVisible();
+    await expect(header.getByText("with Google")).toHaveCount(0);
     const pricingBox = (await header.getByRole("link", { name: "Pricing" }).boundingBox())!;
+    const moreBox = (await more.boundingBox())!;
     const signInBox = (await signIn.boundingBox())!;
-    expect(signInBox.x).toBeGreaterThan(pricingBox.x + pricingBox.width);
-    expect(Math.abs(signInBox.y + signInBox.height / 2 - (pricingBox.y + pricingBox.height / 2))).toBeLessThan(2);
+    expect(moreBox.x).toBeGreaterThan(pricingBox.x + pricingBox.width);
+    expect(signInBox.x).toBeGreaterThan(moreBox.x + moreBox.width);
+    for (const box of [moreBox, signInBox]) expect(Math.abs(box.y + box.height / 2 - (pricingBox.y + pricingBox.height / 2))).toBeLessThan(2);
+    await context.close();
+  });
+
+  // Prompt 103: the desktop "More" dropdown.
+  test("the desktop More dropdown: its items, click, Enter, Space, Esc, click outside, the active page", async ({ browser }) => {
+    const MORE = [
+      ["Tenses", "/tenses"],
+      ["Progress", "/progress"],
+      ["Placement test", "/placement"],
+      ["Daily review", "/review"],
+    ];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("/");
+    const header = page.locator("header").first();
+    const more = header.getByRole("button", { name: "More" });
+    const list = page.locator(`[id="${await more.getAttribute("aria-controls")}"]`);
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toBeHidden();
+
+    // Click opens it: the four items in order, none marked current on the home page.
+    await more.click();
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    await expect(list.getByRole("link")).toHaveText(MORE.map(([name]) => name));
+    for (const [name, href] of MORE) await expect(list.getByRole("link", { name, exact: true })).toHaveAttribute("href", href);
+    await expect(list.locator('[aria-current="page"]')).toHaveCount(0);
+
+    // Esc closes it and focus goes back to the button.
+    await list.getByRole("link", { name: "Tenses" }).focus();
+    await page.keyboard.press("Escape");
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await expect(more).toBeFocused();
+
+    // Enter and Space open and close it from the keyboard; Tab then reaches the first item.
+    await page.keyboard.press("Enter");
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Space");
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await page.keyboard.press("Space");
+    await expect(more).toHaveAttribute("aria-expanded", "true");
+    await page.keyboard.press("Tab");
+    await expect(list.getByRole("link", { name: "Tenses" })).toBeFocused();
+
+    // A click outside closes it.
+    await page.locator("main h1").first().click();
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await expect(list).toBeHidden();
+
+    // Navigating from it closes it, and the page is then marked as current.
+    await more.click();
+    await list.getByRole("link", { name: "Placement test" }).click();
+    await expect(page).toHaveURL(/\/placement$/);
+    await expect(more).toHaveAttribute("aria-expanded", "false");
+    await more.click();
+    await expect(list.locator('[aria-current="page"]')).toHaveText("Placement test");
     await context.close();
   });
 

@@ -259,9 +259,16 @@ test.describe.serial("conjugation", () => {
     await page.setViewportSize({ width: 768, height: 800 });
     const header = page.locator("header").first();
     const links = header.locator("a:visible");
-    await expect(links).toHaveText(["French Properly.", "Lessons", "Progress", "Reading", "Conjugation", "Pricing"]);
+    await expect(links).toHaveText(["French Properly.", "Lessons", "Reading", "Conjugation", "Pricing"]);
     const tops = await links.evaluateAll((els) => els.slice(1).map((e) => Math.round(e.getBoundingClientRect().top)));
     expect(new Set(tops).size, "the header links sit on one line").toBe(1);
+    // More and Sign in (Prompt 103) sit on the same line, after Pricing.
+    for (const name of ["More", "Sign in"]) {
+      const box = (await header.getByRole("button", { name, exact: true }).boundingBox())!;
+      const linkBox = (await links.last().boundingBox())!;
+      expect(box.x, `${name} after Pricing`).toBeGreaterThan(linkBox.x + linkBox.width);
+      expect(Math.abs(box.y + box.height / 2 - (linkBox.y + linkBox.height / 2)), `${name} on the links' line`).toBeLessThan(4);
+    }
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
     await context.close();
   });

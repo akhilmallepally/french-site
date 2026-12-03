@@ -6,13 +6,20 @@ import { useEffect, useId, useRef, useState } from "react";
 import AuthButton from "@/components/auth-button";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
-/** The desktop row ("Lessons" goes to /pricing, as before; Conjugation added in Prompt 99). */
+/** The desktop row ("Lessons" goes to /pricing, as before), then More (Prompt 103), then the account control. */
 const LINKS: { label: string; href: string }[] = [
   { label: "Lessons", href: "/pricing" },
-  { label: "Progress", href: "/progress" },
   { label: READING_SECTION_NAME, href: "/reading" },
   { label: "Conjugation", href: "/conjugation" },
   { label: "Pricing", href: "/pricing" },
+];
+
+/** The desktop "More" dropdown, in this order (Prompt 103). */
+const MORE_LINKS: { label: string; href: string }[] = [
+  { label: "Tenses", href: "/tenses" },
+  { label: "Progress", href: "/progress" },
+  { label: "Placement test", href: "/placement" },
+  { label: "Daily review", href: "/review" },
 ];
 
 /** The menu below md (Prompt 93): Pricing sits outside it, as a button beside it. */
@@ -23,6 +30,8 @@ const MENU_LINKS: { label: string; href: string }[] = [
   { label: "Conjugation", href: "/conjugation" },
   { label: "Daily review", href: "/review" },
   { label: "Progress", href: "/progress" },
+  { label: "Tenses", href: "/tenses" },
+  { label: "Placement test", href: "/placement" },
 ];
 
 const linkStyle = "text-sm font-medium text-muted transition-colors hover:text-accent";
@@ -76,6 +85,7 @@ export function SiteNav() {
           </li>
         ))}
       </ul>
+      <MoreMenu pathname={pathname} />
       <Link
         href="/pricing"
         className={`inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white transition hover:opacity-90 md:hidden ${focusRing}`}
@@ -117,6 +127,86 @@ export function SiteNav() {
           <AuthButton />
         </div>
       </div>
+    </div>
+  );
+}
+
+const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
+/**
+ * The desktop "More" dropdown (md and up): a disclosure button and a list of links. The button opens it
+ * on click, Enter or Space; Esc closes it and puts focus back on the button; a click outside, focus
+ * leaving it, or a navigation closes it. The current page is marked (aria-current) in the list, and the
+ * button is coloured while one of its pages is open. The list stays in the markup, hidden, when closed.
+ */
+function MoreMenu({ pathname }: { pathname: string }) {
+  const [open, setOpen] = useState(false);
+  const listId = useId();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const current = MORE_LINKS.some((l) => isActive(pathname, l.href));
+
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [open]);
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative hidden md:block"
+      onBlur={(e) => {
+        if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((o) => !o)}
+        className={`inline-flex items-center gap-1 rounded text-sm font-medium transition-colors hover:text-accent ${current ? "text-accent" : "text-muted"} ${focusRing}`}
+      >
+        More
+        <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`}>
+          <path d="M5.5 8l4.5 4.5L14.5 8" />
+        </svg>
+      </button>
+      <ul
+        id={listId}
+        className={`${open ? "block" : "hidden"} absolute right-0 top-full z-40 mt-3 w-52 rounded-2xl border border-border bg-card p-2 shadow-lg`}
+      >
+        {MORE_LINKS.map((l) => {
+          const active = isActive(pathname, l.href);
+          return (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                className={`flex min-h-10 items-center rounded-xl px-3 text-sm font-medium transition-colors hover:bg-background hover:text-accent ${active ? "bg-background text-accent" : "text-foreground"} ${focusRing}`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

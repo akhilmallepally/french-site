@@ -1336,3 +1336,17 @@ Not done (out of scope): quiz, search, theme switcher, nav links; verb-card exam
 **Build warning fixed:** the first build warned that `getTenses(file)` (a path passed in) made Turbopack trace the whole project. The page now reads a literal path (content/tenses), and the validator's file path carries `turbopackIgnore`, as in lib/reading.ts. Rebuilt: no warnings; /tenses is static (○).
 
 **Checks (full set, each once; build and test:tenses again after the fix above):** validate:content, test:content (with test:tenses 6), test:checker (36), test:reading (29), test:review (96), test:progress (159), test:progress-e2e (passed), tsc, build, test:no-supabase-env, test:gating, test:webhook (155), test:checkout (94), test:safe-next (7), check:sql, test:sql (8). All pass; no server left running.
+
+## Header: More dropdown, "Sign in" (Prompt 103)
+
+**Desktop header** (components/site-nav.tsx): Lessons · Reading · Conjugation · Pricing · More ▾ · Sign in. Lessons still goes to /pricing (owner's choice this prompt). Progress moved from the row into More. **More** lists Tenses (/tenses), Progress (/progress), Placement test (/placement), Daily review (/review). It's a disclosure button with a link list (not an ARIA menu): opens on click, Enter or Space; Esc closes it and focus returns to the button; a click outside, focus leaving it, or a navigation closes it. The current page's item has aria-current="page" and accent colour, and the More button turns accent while one of its pages is open. The list stays in the markup (hidden) when closed, so the server HTML keeps the /progress link (test:gating's header check).
+
+**Phone menu:** unchanged, with Tenses and Placement test added after Progress (Daily review and Progress were already there).
+
+**Sign in:** the header button reads "Sign in" at every width (components/auth-button.tsx; " with Google" removed). Behaviour unchanged. The "Sign in with Google to…" panels and pricing buttons outside the header are untouched.
+
+**Tests:** e2e/reading.spec.ts: phone menu list (8 items), the desktop row (More and Sign in after Pricing, on one line), and a new More dropdown test (order and hrefs, click, Enter, Space, Esc with focus return, click outside, navigation closes it, active page marked). e2e/conjugation.spec.ts: the 768 px row, with More and Sign in on the same line.
+
+**Pre-existing failure fixed:** test:reading's build scan flagged *le poste* (an A2 premium glossary word) on /tenses since Prompt 102, from the example *Il a accepté le poste tout en sachant que…*. It's ordinary vocabulary, so scripts/reading-bundle.test.ts now counts the /tenses text as public, as it already did for free reading texts. Found on the first test:reading run; re-run once for the failure text, then after the build via test:content.
+
+**Checks (full set):** validate:content, test:checker (36), test:review, test:progress, test:webhook (155), test:checkout, test:safe-next, check:sql with test:sql: pass. test:content and test:reading: failed on the first run (above), pass after the fix (test:reading 29). tsc, build, test:progress-e2e (33 passed, including the 5 header tests), build, test:no-supabase-env, test:gating (all, header Progress link 9/9): pass. No server left running.

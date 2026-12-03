@@ -105,7 +105,7 @@ export default function AuthButton() {
       onClick={() => startGoogleSignIn(window.location.pathname + window.location.search).catch(() => {})}
       className={linkStyle}
     >
-      Sign in<span className="hidden sm:inline"> with Google</span>
+      Sign in
     </button>
   )
 }

@@ -30,14 +30,16 @@ function freeVocab(): string[] {
 /**
  * The private text of every premium reading in `dir`: sentences of 5+ words, prompts, and glossary
  * words that aren't already public (a glossary word that's also free lesson vocab, such as
- * "la natation" inside "faire de la natation", or a word of a free text, such as "le trajet", is
+ * "la natation" inside "faire de la natation", or a word of a free text or of /tenses, such as "le trajet", is
  * ordinary vocabulary, not the premium text).
  */
 export function premiumNeedles(dir: string): Needle[] {
   const readings = readReadingSources(dir).map((s) => parseReading(s).reading).filter((r): r is Reading => !!r);
   const free = readings.filter((r) => r.meta.access === "free");
   const publicText = new Set(free.flatMap((r) => r.paragraphs.flatMap(sentences)));
-  const freeWords = free.map((r) => r.paragraphs.join(" ").toLowerCase()).join("\n");
+  // The free tense reference at /tenses (Prompt 102) is public too: its examples use ordinary words such as "le poste".
+  const tenses = fs.readFileSync(path.join(root, "content", "tenses", "tenses.json"), "utf8");
+  const freeWords = [...free.map((r) => r.paragraphs.join(" ")), tenses].join("\n").toLowerCase();
   const vocab = freeVocab();
   // A glossary entry is public when it's free lesson vocab, or when its word (without the article) is in a free text.
   const bare = (s: string) => s.toLowerCase().replace(/^(?:(?:une|un|les|le|la|des|du|de)\s+|l')/, "");
