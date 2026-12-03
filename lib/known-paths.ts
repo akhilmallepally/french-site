@@ -25,7 +25,8 @@ const CONJUGATION_FILES = new Set(["index.json"]);
 
 /**
  * True only for a path that one of these routes would answer with notFound():
- * /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug> and /conjugation/<slug>.
+ * /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug>, /conjugation/<slug> and
+ * anything below /tenses.
  * Every other path (other routes, deeper paths, the routes' own index pages) is left alone.
  */
 export function isUnknownPath(pathname: string, known: KnownPaths): boolean {
@@ -41,5 +42,7 @@ export function isUnknownPath(pathname: string, known: KnownPaths): boolean {
   }
   if (route === "reading" && parts.length === 3) return !has(at(known.readings, a), b);
   if (route === "conjugation" && parts.length === 2) return !CONJUGATION_FILES.has(a) && !has(known.verbs, a);
+  // /tenses (the C1 tense reference) is a single page: nothing exists below it.
+  if (route === "tenses") return parts.length > 1;
   return false;
 }

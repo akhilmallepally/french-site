@@ -2602,3 +2602,196 @@ Data: public/conjugation/ (built from lib/conjugation-verbs.ts). Every form of t
 | 98 | rire | to laugh | avoir | ri |  |
 | 99 | naître | to be born | être | né |  |
 | 100 | rencontrer | to meet | avoir | rencontré |  |
+
+## tenses (/tenses, C1 tense reference, Prompt 102)
+
+All of content/tenses/tenses.json is new French content, ported from an AI Studio app with the corrections of docs/c1-reference-handoff.md section 1. Riskiest first: grammar tables and notes, then rules and usage notes, then example sentences.
+
+### Grammar tables and notes
+
+- **Voix passive tables (rewritten): Présenter (être présenté), Choisir (être choisi), and être fait, être pris, être mis, être vu, être écrit, être dit, être résolu, être conduit, six present forms each.** Agreement marks for a participle in -s: *sommes pris(es)*, *êtes pris(e)(es)*. Confirm the notation.
+- **Passé récent: "forme rare, peu naturelle" on *viens d’aller*, *viens de pouvoir*, *viens de devoir*, *viens de savoir*, *viens de venir*.** Confirm the label (handoff item 15).
+- **Impératif présent, devoir: "quasi inusité à l’impératif"; pouvoir: "veuillez (de vouloir)".** Confirm both notes.
+- **Impératif passé keeps devoir (*aie dû, ayons dû, ayez dû*) and savoir (*aie su, ayons su, ayez su*) as full tables.** The handoff didn't touch them; with devoir now "quasi inusité" in the présent, confirm whether they should be notes too.
+- **Futur simple, -IR: the highlighted ending is now *-ai, -as, -a, -ons, -ez, -ont* (finir**ai**).** Confirm.
+- **Présent, Aide-mémoire (new): "Plusieurs verbes irréguliers changent de radical à nous et vous : je viens, nous venons ; je dois, nous devons."**
+- **Passé composé, Aide-mémoire (new): "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles."**
+- **Futur simple, Aide-mémoire (new): "Le futur se forme sur l’infinitif ; les verbes en -re perdent leur e final : prendre, je prendrai."**
+- **Plus-que-parfait, Aide-mémoire (new): "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles."**
+- **Futur antérieur, Aide-mémoire (new): "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles."**
+- **Futur proche, Registre (new): "courant, surtout à l’oral."**
+- **Subjonctif présent, Aide-mémoire (new): "Les verbes qui changent de radical gardent souvent ce changement au subjonctif : que je vienne, que nous venions ; que je doive, que nous devions."**
+- **Subjonctif passé, Aide-mémoire (new): "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles."**
+- **Conditionnel passé, Aide-mémoire (new): "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles."**
+- **Impératif passé, Registre (new): "soutenu ; temps rare."**
+- **Participe présent, Registre (new): "surtout écrit (presse, textes juridiques et administratifs)."**
+- **Voix passive, Aide-mémoire (new): "Le participe passé s’accorde avec le sujet : le projet est présenté, la loi est présentée, les lois sont présentées."**
+- **Voix passive, Registre (new): "fréquent dans les textes académiques, diplomatiques et journalistiques."**
+
+### Rules and usage notes, by tense
+
+- **Présent (present), règle:** "Radical + Terminaisons (-e, -es, -e, -ons, -ez, -ent pour -ER | -is, -is, -it, -issons, -issez, -issent pour -IR)"
+  - usage: "Utilisé pour exprimer des vérités générales, des faits scientifiques, des argumentations au présent d’énonciation et l’actualité historique (présent de narration). Essentiel pour la rédaction de synthèses C1."
+- **Passé composé (passe-compose), règle:** "Auxiliaire AVOIR ou ÊTRE au présent + Participe Passé du verbe principal"
+  - usage: "Marque des actions ponctuelles, achevées dans le passé avec un impact sur le présent. Attention à l’accord du participe passé avec le COD placé avant le verbe (ex: "les mesures qu’il a prises")."
+- **Imparfait (imparfait), règle:** "Radical de « NOUS » au présent + Terminaisons (-ais, -ais, -ait, -ions, -iez, -aient)"
+  - usage: "Exprime des descriptions, décors, habitudes passées, ou des actions durables en toile de fond. En C1, s’utilise aussi dans l’hypothèse feinte ou l’atténuation de politesse ("Je voulais vous demander...")."
+- **Futur simple (futur-simple), règle:** "Infinitif (ou radical irrégulier) + Terminaisons (-ai, -as, -a, -ons, -ez, -ont)"
+  - usage: "Exprime des actions futures, des prévisions, des programmes, ou des impératifs atténués ("Vous veillerez à l’application des consignes"). Fait partie du système hypothétique de 1er degré."
+- **Plus-que-parfait (plus-que-parfait), règle:** "Auxiliaire AVOIR ou ÊTRE à l’imparfait + Participe Passé"
+  - usage: "S’utilise pour exprimer une action antérieure à une autre action passée. Crucial dans le système hypothétique irréel du passé ("Si j’avais su, j’aurais agi différemment")."
+- **Futur antérieur (futur-anterieur), règle:** "Auxiliaire AVOIR ou ÊTRE au futur simple + Participe Passé"
+  - usage: "Marque une action future qui sera accomplie avant une autre action future ("Quand il aura fini, il partira"). S’utilise aussi pour exprimer une supposition ou une certitude sur un fait passé ("Il aura oublié notre rendez-vous")."
+- **Futur proche (futur-proche), règle:** "ALLER au présent + Infinitif du verbe principal"
+  - usage: "Exprime une action imminente ou une intention ferme. En style C1, il est souvent préféré au futur simple lors des discours oraux ou des transitions argumentatives dynamiques ("Nous allons voir à présent...")."
+- **Passé récent (passe-recent), règle:** "VENIR au présent + DE (ou D’) + Infinitif du verbe principal"
+  - usage: "Exprime une action achevée quelques instants seulement avant le moment du discours. Utilisé pour introduire une actualité immédiate ou commenter un événement tout juste produit."
+- **Subjonctif présent (subjonctif-present), règle:** "Radical de « ILS » au présent + Terminaisons (-e, -es, -e, -ions, -iez, -ent) précédé de QUE"
+  - usage: "Indispensable au niveau C1 pour l’expression du doute, de la nécessité, de la volonté, des sentiments, ainsi qu’après les conjonctions de concession (bien que, quoique, encore que) ou de condition (à condition que, pourvu que)."
+- **Subjonctif passé (subjonctif-passe), règle:** "Auxiliaire AVOIR ou ÊTRE au subjonctif présent + Participe Passé du verbe"
+  - usage: "S’utilise lorsque l’action subordonnée est antérieure au verbe principal exigeant le subjonctif ("Je doute qu’il ait compris les enjeux"). Très apprécié en dissertation C1."
+- **Conditionnel présent (conditionnel-present), règle:** "Radical du Futur Simple + Terminaisons de l’Imparfait (-ais, -ais, -ait, -ions, -iez, -aient)"
+  - usage: "Clé pour l’expression de l’hypothèse réalisable ou potentielle dans le présent (si + imparfait -> conditionnel présent), l’atténuation de politesse ("Il conviendrait de..."), le conseil soutenu et l’information non confirmée dans le style journalistique."
+- **Conditionnel passé (conditionnel-passe), règle:** "Auxiliaire AVOIR ou ÊTRE au conditionnel présent + Participe Passé"
+  - usage: "Utilisé pour exprimer le regret, le reproche, ou l’hypothèse irréelle du passé (si + plus-que-parfait -> conditionnel passé). Indispensable dans le débat d’idées et l’analyse critique a posteriori."
+- **Impératif présent (imperatif-present), règle:** "Mêmes formes que le présent sans les pronoms sujets (3 personnes: TU, NOUS, VOUS). Pas de « s » à la 2e pers. sg des verbes en -ER."
+  - usage: "Utilisé pour inciter, donner des instructions, lancer un appel, ou dans la rhétorique oratoire ("Considérons à présent les chiffres...", "N’oublions pas que...")."
+- **Impératif passé (imperatif-passe), règle:** "Auxiliaire AVOIR ou ÊTRE à l’impératif présent + Participe Passé"
+  - usage: "Exprime un ordre imposant l’achèvement d’une action avant un moment futur donné ("Ayez fini ce rapport avant midi!"). Rare et très élégant en français formel."
+- **Gérondif (gerondif), règle:** "Préposition EN + Participe Présent (ou EN + ayant/étant + participe passé pour le gérondif passé)"
+  - usage: "Exprime la simultanéité, le moyen, la manière, la cause ou la concession ("tout en sachant que..."). Incontournable pour fluidifier et densifier le style écrit au C1."
+- **Participe présent (participe-present), règle:** "Radical de « NOUS » au présent + -ANT"
+  - usage: "Remplace une proposition relative ("les personnes souhaitant participer" = qui souhaitent participer) ou une cause ("Ne pouvant se déplacer..."). Très utilisé dans la presse écrite et les textes juridiques/administratifs."
+- **Infinitif passé (infinitif-passe), règle:** "Infinitif d’AVOIR ou ÊTRE + Participe Passé"
+  - usage: "Exprimer une action antérieure à celle du verbe principal après des prépositions comme « après », « pour » (cause achevée) ou « sans » ("Après avoir examiné le dossier...")."
+- **Voix passive (voix-passive), règle:** "ÊTRE (conjugué au temps désiré) + Participe Passé (qui s’accorde en genre et en nombre avec le sujet) + par / de"
+  - usage: "Structure fondamentale dans le style académique, diplomatique et journalistique C1 pour mettre en valeur le complément d’objet ou effacer le sujet agissant ("Le traité a été ratifié")."
+
+### Example sentences and verb cards, by tense
+
+- **Présent:** "Bien que les experts contestent cette mesure, le gouvernement maintient sa trajectoire économique." (Although experts challenge this measure, the government maintains its economic course.)
+  - -ER, *demander* (to ask / request): "Utilisé souvent sous la forme soutenue "solliciter" ou "enjoindre"." / "Il demande un réexamen approfondi du dossier."
+  - -ER, *penser* (to think): "Proche de "estimer", "considérer", "soutenir"." / "La commission pense que les retombées seront majeures."
+  - -ER, *expliquer* (to explain): "Proche de "expliciter", "démontrer"." / "Le rapport explique en détail les causes de l’inflation."
+  - -ER, *proposer* (to propose / suggest): "Formulation clé pour les dissertations et essais argumentatifs." / "Les auteurs proposent une alternative prometteuse."
+  - -ER, *préconiser* (to advocate / recommend): "Verbe C1 par excellence pour exprimer une recommandation officielle." / "Le Conseil préconise une réforme fiscale progressive."
+  - -ER, *privilégier* (to favour / give priority to): "Stratégique dans la prise de position." / "Nous privilégions une approche multilatérale."
+  - -ER, *déclencher* (to trigger / spark): "Aussi utilisé en rhétorique sociopolitique." / "Cette annonce déclenche des débats passionnés."
+  - -ER, *revendiquer* (to claim / demand): "S’utilise pour manifester ou assumer une paternité intellectuelle." / "L’artiste revendique son indépendance créative."
+  - -IR, *choisir* (to choose / opt for): "Équivalent soutenu: "opter pour", "élire"." / "Le comité choisit la rigueur budgétaire."
+  - -IR, *réussir* (to succeed / pass): "Souvent employé avec "à" + infinitif." / "Elle réussit à concilier tradition et modernité."
+  - -IR, *réfléchir* (to reflect / ponder): "Tournure C1: "réfléchir aux enjeux de..."." / "Les chercheurs réfléchissent aux répercussions éthiques."
+  - -IR, *agir* (to act / take action): "S’utilise dans "il s’agit de" (tournure impersonnelle essentielle)." / "Il s’agit d’agir sans délai face au changement climatique."
+  - -IR, *accomplir* (to accomplish / carry out): "Verbe C1 pour désigner la réalisation d’une tâche ambitieuse." / "L’équipe accomplit une avancée scientifique déterminante."
+  - -IR, *franchir* (to cross / overcome): "Métaphorique: franchir un cap, franchir un obstacle." / "L’entreprise franchit un nouveau palier de croissance."
+  - -IR, *approfondir* (to deepen / examine further): "Incontournable en analyse textuelle et rapport académique." / "Ce mémoire approfondit l’analyse sociologique du phénomène."
+  - -IR, *convertir* (to convert / transform): "Fréquent dans le secteur financier et écologique." / "La ville convertit son réseau de transport à l’électrique."
+  - irréguliers, *acquérir* (to acquire): "Radical variable: j’acquiers, nous acquérons, ils acquièrent." / "Elle acquiert une renommée internationale."
+  - irréguliers, *résoudre* (to resolve / solve): "Participe passé "résolu". Conjugaison: je résous, nous résolvons." / "Le sommet tente de résoudre le différend diplomatique."
+  - irréguliers, *joindre* (to join / attach): "Base des verbes en -eindre/-oindre: je joins, nous joignons." / "L’étude joint une analyse comparative."
+  - irréguliers, *conduire* (to lead / drive): "Verbes en -uire: je conduis, nous conduisons." / "Ces facteurs conduisent à une crise systémique."
+  - irréguliers, *paraître* (to appear / seem): "Accentué sur le î devant t: il paraît." / "Il paraît évident que des mesures s’imposent."
+- **Passé composé:** "Les parlementaires ont adopté le décret après de longs débats." (Members of parliament passed the decree after lengthy debates.)
+  - -ER, *demander* (to ask): "Le ministère a demandé une expertise indépendante."
+  - -ER, *penser* (to think): "Ils ont pensé au pire avant de trouver un compromis."
+  - -ER, *expliquer* (to explain): "Le délégué a expliqué les modalités du contrat."
+  - -ER, *proposer* (to propose): "L’ONG a proposé un plan de secours."
+  - -ER, *déclencher* (to trigger): "Le scandale a déclenché des démissions en chaîne."
+  - -ER, *privilégier* (to favour): "Le jury a privilégié la créativité."
+  - -IR, *choisir* (to choose): "Les électeurs ont choisi la continuité."
+  - -IR, *réussir* (to succeed): "L’équipe a réussi à stabiliser la situation."
+  - -IR, *réfléchir* (to ponder): "Les décideurs ont réfléchi aux implications de la loi."
+  - -IR, *accomplir* (to perform): "Le président a accompli sa mission."
+  - irréguliers, *acquérir* (to acquire): "Participe passé: acquis." / "Le musée a acquis un chef-d’œuvre."
+  - irréguliers, *résoudre* (to resolve): "Participe passé: résolu." / "Ils ont résolu la crise de manière pacifique."
+  - irréguliers, *joindre* (to join): "Participe passé: joint." / "Elle a joint le rapport comptable au dossier."
+- **Imparfait:** "À cette époque, la diplomatie privilégiait les accords secrets." (At that time, diplomacy favoured secret agreements.)
+  - -ER, *demander* (to ask): "Le public demandait une transparence accrue."
+  - -ER, *penser* (to think): "Les économistes pensaient que la crise serait passagère."
+  - -ER, *expliquer* (to explain): "Le professeur expliquait sans relâche la théorie du chaos."
+  - -ER, *préconiser* (to advocate): "L’expert préconisait déjà des solutions durables."
+  - -IR, *choisir* (to choose): "Chaque année, la société choisissait son orientation stratégique."
+  - -IR, *réfléchir* (to ponder): "Nous réfléchissions aux conséquences à long terme."
+  - -IR, *agir* (to act): "Le gouvernement agissait avec une prudence extrême."
+  - irréguliers, *acquérir* (to acquire): "Radical acquér-: j’acquérais." / "Le groupe acquérait régulièrement de nouvelles filiales."
+  - irréguliers, *résoudre* (to resolve): "Radical résolv-: je résolvais." / "Elle résolvait les litiges à l’amiable."
+- **Futur simple:** "La transition écologique modifiera profondément les structures industrielles." (The ecological transition will profoundly modify industrial structures.)
+  - -ER, *demander* (to ask): "La direction demandera un audit externe."
+  - -ER, *expliquer* (to explain): "Le conférencier expliquera les résultats au public."
+  - -ER, *proposer* (to propose): "Le ministre proposera un nouveau projet de loi."
+  - -ER, *privilégier* (to favour): "L’administration privilégiera les circuits courts."
+  - -IR, *choisir* (to choose): "Le jury choisira le projet le plus innovant."
+  - -IR, *réussir* (to succeed): "Nous réussirons si nous unissons nos efforts."
+  - -IR, *franchir* (to cross / overcome): "La société franchira la barre du milliard d’euros."
+  - irréguliers, *acquérir* (to acquire): "Radical acquerr-: j’acquerrai." / "Le pays acquerra une autosuffisance énergétique."
+  - irréguliers, *valoir* (to be worth): "Radical vaudr-: il vaudra." / "Cette initiative vaudra la peine d’être soutenue."
+- **Plus-que-parfait:** "Le gouvernement avait déjà anticipé la pénurie avant que la crise ne survienne." (The government had already anticipated the shortage before the crisis occurred.)
+  - -ER, *expliquer* (to explain): "L’expert avait expliqué les risques au préalable."
+  - -ER, *déclencher* (to trigger): "Cette mesure avait déclenché de nombreuses polémiques."
+  - -IR, *accomplir* (to accomplish): "Le chercheur avait accompli sa tâche avant l’échéance."
+  - irréguliers, *résoudre* (to resolve): "S’utilise fréquemment dans la formulation de regrets rétroactifs." / "S’ils avaient résolu le problème plus tôt, nous n’aurions pas subi ces pertes."
+- **Futur antérieur:** "D’ici 2030, la commission aura révisé l’ensemble des directives européennes." (By 2030, the commission will have revised all European directives.)
+  - -ER, *proposer* (to propose): "Aussitôt que l’équipe aura proposé un plan, nous le validerons."
+  - -IR, *accomplir* (to perform): "Une fois que la mission aura accompli ses objectifs, elle se retirera."
+  - irréguliers, *acquérir* (to acquire): "Il aura acquis des compétences uniques à la fin de cette formation." / "Le candidat aura acquis une solide maîtrise."
+- **Futur proche:** "Nous allons aborder la dimension éthique de l’intelligence artificielle." (We are now going to address the ethical dimension of artificial intelligence.)
+  - -ER, *expliquer* (to explain): "Le chercheur va expliciter son protocole expérimental."
+  - -IR, *réfléchir* (to ponder): "Le conseil va réfléchir aux arbitrages budgétaires."
+  - irréguliers, *résoudre* (to solve): "Utilisé pour annoncer une solution imminente." / "Ce nouveau logiciel va résoudre les problèmes d’incompatibilité."
+- **Passé récent:** "Le ministre vient de publier un communiqué de presse clarifiant sa position." (The minister has just released a press statement clarifying his stance.)
+  - -ER, *proposer* (to propose): "Le député vient de proposer un amendement majeur."
+  - -IR, *accomplir* (to complete): "L’observatoire vient d’accomplir un relevé inédit."
+  - irréguliers, *acquérir* (to acquire): "Il vient d’acquérir la majorité des parts sociales." / "Le groupe vient d’acquérir un concurrent majeur."
+- **Subjonctif présent:** "Bien qu’il subsiste des incertitudes, la réforme doit être engagée." (Although uncertainties remain, the reform must be initiated.)
+  - -ER, *préconiser* (to recommend): "Il est indispensable que le comité préconise ces mesures."
+  - -ER, *privilégier* (to favour): "Afin que nous privilégiions la qualité, il faut augmenter le budget."
+  - -ER, *déclencher* (to spark): "Sans que cela déclenche de panique, informons la population."
+  - -IR, *réfléchir* (to ponder): "Pourvu que les décideurs réfléchissent à l’impact écologique."
+  - -IR, *accomplir* (to accomplish): "Il faut que l’État accomplisse ses engagements."
+  - irréguliers, *acquérir* (to acquire): "Que j’acquière, que nous acquérions." / "Avant qu’il n’acquière trop de pouvoir, il faut fixer des limites."
+  - irréguliers, *résoudre* (to solve): "Que je résolve, que nous résolvions." / "Il convient que nous résolvions ce problème en priorité."
+- **Subjonctif passé:** "Bien que le projet ait suscité de vives controverses, il a fini par s’imposer." (Although the project caused intense controversy, it ended up prevailing.)
+  - -ER, *proposer* (to propose): "Je regrette que nous n’ayons pas proposé cette solution plus tôt."
+  - -IR, *accomplir* (to accomplish): "Il est remarquable qu’elle ait accompli cette avancée seule."
+  - irréguliers, *résoudre* (to solve): "Je doute qu’ils aient résolu l’énigme juridique." / "C’est une bonne chose qu’ils aient résolu le litige."
+- **Conditionnel présent:** "Une hausse des taux d’intérêt risquerait d’asphyxier la reprise économique." (An interest rate hike would risk stifling economic recovery.)
+  - -ER, *préconiser* (to advocate): "Tout spécialiste préconiserait une prudence renforcée."
+  - -ER, *privilégier* (to favour): "Il privilégierait la négociation plutôt que la confrontation."
+  - -ER, *demander* (to request): "Je demanderais un avis juridique avant de signer."
+  - -IR, *choisir* (to choose): "À votre place, je choisirais la seconde option."
+  - -IR, *réfléchir* (to ponder): "Nous réfléchirions davantage si nous disposions de plus de temps."
+  - irréguliers, *valoir* (to be worth): "Formulation soutenue: "il vaudrait mieux"." / "Il vaudrait mieux différer la décision."
+  - irréguliers, *falloir* (must (impersonal)): "Il faudrait + infinitif / subjonctif." / "Il faudrait réévaluer l’ensemble du projet."
+- **Conditionnel passé:** "Sans cette intervention étatique, l’entreprise aurait fait faillite l’an dernier." (Without this state intervention, the company would have gone bankrupt last year.)
+  - -ER, *expliquer* (to explain): "J’aurais expliqué ma démarche si l’occasion s’était présentée."
+  - -IR, *réussir* (to succeed): "Ils auraient réussi avec un soutien financier adéquat."
+  - irréguliers, *vouloir* (would have wanted): "J’aurais voulu souligner un point fondamental." / "J’aurais voulu aborder la question écologique."
+- **Impératif présent:** "Privilégions le dialogue constructif afin de surmonter nos désaccords." (Let us favour constructive dialogue in order to overcome our disagreements.)
+  - -ER, *penser* (think!): "Pensez à vérifier les sources avant toute publication."
+  - -ER, *proposer* (propose!): "Proposons une alternative viable aux instances décisionnelles."
+  - -IR, *réfléchir* (reflect!): "Réfléchissons aux conséquences collectives de nos choix."
+  - irréguliers, *savoir* (sachez que): "Tournure très fréquente dans le style administratif soutenu." / "Sachez que nous mettons tout en œuvre pour vous répondre."
+- **Impératif passé:** "Soyez revenus avant le début de la séance plénière." (Be back before the plenary session begins.)
+  - -ER, *expliquer* (have explained!): "Ayez expliqué le problème au directeur avant la réunion."
+  - -IR, *accomplir* (have accomplished!): "Ayez accompli la procédure avant vendredi soir."
+  - irréguliers, *résoudre* (have resolved!): "Utilisé pour imposer un délai de résolution strict." / "Ayez résolu le problème informatique d’ici demain matin."
+- **Gérondif:** "En adoptant cette législation, le Parlement renforce la protection des consommateurs." (By adopting this legislation, Parliament reinforces consumer protection.)
+  - -ER, *privilégier* (by favouring): "En privilégiant les énergies renouvelables, nous réduirons nos émissions."
+  - -ER, *déclencher* (by triggering): "En déclenchant cette alerte, il a sauvé des milliers de vies."
+  - -IR, *réfléchir* (by reflecting): "C’est en réfléchissant à l’avenir que l’on évite les écueils."
+  - -IR, *accomplir* (by accomplishing): "En accomplissant ce projet, l’équipe a fait preuve d’audace."
+  - irréguliers, *savoir* (knowing that): "Tournure concessive: "tout en sachant que"." / "Il a accepté le poste tout en sachant que la mission serait difficile."
+- **Participe présent:** "Les investisseurs redoutant une récession ont préféré se retirer du marché." (Investors fearing a recession preferred to withdraw from the market.)
+  - -ER, *demander* (asking): "Les citoyens demandant justice ont manifesté pacifiquement."
+  - -ER, *expliquer* (explaining): "Un document expliquant les nouvelles règles a été publié."
+  - -IR, *agir* (acting): "Les ONG agissant sur le terrain ont besoin de dons."
+  - irréguliers, *savoir* (knowing): "Ne sachant pas quelle décision prendre, il s’est abstenu." / "Ne sachant que répondre, il garda le silence."
+- **Infinitif passé:** "Après avoir écouté les deux parties, le juge a mis sa décision en délibéré." (After having listened to both parties, the judge reserved his decision.)
+  - -ER, *expliquer* (after explaining): "Après avoir expliqué sa vision, la présidente a répondu aux questions."
+  - -IR, *accomplir* (after accomplishing): "Après avoir accompli cet exploit, l’athlète a pris sa retraite."
+  - irréguliers, *avoir été* (having been): "Après avoir été nommé ambassadeur, il a rejoint son poste." / "Après avoir été récompensé, le chercheur a remercié ses pairs."
+- **Voix passive:** "Les nouvelles réglementations seront appliquées dès le premier trimestre." (The new regulations will be applied starting in the first quarter.)
+  - -ER, *proposer* (to be proposed): "Cette loi est proposée par le ministre de l’Intérieur."
+  - -ER, *déclencher* (to be triggered): "L’état d’urgence a été déclenché par les autorités."
+  - -IR, *accomplir* (to be accomplished): "La réforme a été accomplie en un temps record."
+  - irréguliers, *résoudre* (to be resolved): "Ce conflit sera résolu par la voie diplomatique." / "Le problème a été résolu hier soir."

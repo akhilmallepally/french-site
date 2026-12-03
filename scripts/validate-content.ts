@@ -33,6 +33,8 @@ import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
 import { checkPlanClaims } from "../lib/plan-features.ts";
 import { PLACEMENT_QUESTIONS } from "../lib/placement-questions.ts";
 import { PLACEMENT_PUBLISHED_FILE, readPublishedPlacementIds, validatePlacement } from "./validate-placement.ts";
+import { getTenses, TENSES_FILE } from "../lib/tenses-data.ts";
+import { validateTenses } from "./validate-tenses.ts";
 
 export const SYLLABUS_FILE = path.join(process.cwd(), "docs", "syllabus.md");
 
@@ -66,6 +68,8 @@ export type ValidationOptions = {
   checkPlanClaims?: boolean;
   /** Check the placement test's questions (lib/placement-questions.ts) against this published-ids file. */
   placementPublishedFile?: string;
+  /** Check the C1 tense reference (/tenses) in this file. */
+  tensesFile?: string;
 };
 
 /** The site's content today (docs/plans/progress.md, section 2). Change it here when lessons are added. */
@@ -322,6 +326,9 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     errors.push(...validatePlacement(PLACEMENT_QUESTIONS, readPublishedPlacementIds(options.placementPublishedFile)));
   }
 
+  // 11e. The C1 tense reference (/tenses, Prompt 102): scripts/validate-tenses.ts.
+  if (options.tensesFile) errors.push(...validateTenses(getTenses(options.tensesFile)));
+
   // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.
   //     One record per lesson or reading text (600 per learner), one per writing task (200), and a
   //     run's total of 1 to 1,000 graded exercises. At most one writing task per lesson is checked
@@ -448,6 +455,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           completeReadingLevels: COMPLETE_READING_LEVELS,
           checkPlanClaims: true,
           placementPublishedFile: PLACEMENT_PUBLISHED_FILE,
+          tensesFile: TENSES_FILE,
         }
       : {},
   );

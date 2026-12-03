@@ -53,3 +53,6 @@ dodo-payloads.txt
 
 # Test output: gating failure details and server logs, Playwright traces and screenshots (Prompt 100)
 /test-output/
+
+# The AI Studio app the /tenses page was ported from (reference only, Prompt 102)
+/import/

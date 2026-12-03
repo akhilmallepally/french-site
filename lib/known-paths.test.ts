@@ -9,7 +9,7 @@ import { isUnknownPath, type KnownPaths } from "./known-paths.ts";
 const K: KnownPaths = { levels: ["a1", "b1"], lessons: { a1: ["greetings"], b1: ["subjunctive"] }, readings: { a1: ["peux-tu"], b1: [] }, verbs: ["etre"] };
 
 test("existing pages, the routes' own pages and other paths are left alone", () => {
-  for (const p of ["/", "/lessons", "/lessons/", "/lessons/a1", "/lessons/a1/greetings", "/lessons/a1/greetings/", "/lessons/b1/subjunctive", "/reading", "/reading/a1/peux-tu", "/conjugation", "/conjugation/etre", "/pricing", "/lessons/a1/greetings/extra", "/reading/a1", "/api/founder-offer", "/_next/static/x.js"]) {
+  for (const p of ["/", "/lessons", "/lessons/", "/lessons/a1", "/lessons/a1/greetings", "/lessons/a1/greetings/", "/lessons/b1/subjunctive", "/reading", "/reading/a1/peux-tu", "/conjugation", "/conjugation/etre", "/tenses", "/tenses/", "/pricing", "/lessons/a1/greetings/extra", "/reading/a1", "/api/founder-offer", "/_next/static/x.js"]) {
     assert.equal(isUnknownPath(p, K), false, p);
   }
 });
@@ -19,7 +19,7 @@ test("public conjugation files are never judged as verbs", () => {
 });
 
 test("unknown levels, lessons, texts and verbs are unknown, whatever the spelling", () => {
-  for (const p of ["/lessons/zz", "/lessons/A1", "/lessons/a1/nope", "/lessons/b1/greetings", "/lessons/zz/greetings", "/reading/a1/nope", "/reading/b1/peux-tu", "/reading/zz/x", "/conjugation/nope", "/conjugation/Etre", "/conjugation/index", "/conjugation/etre.json"]) {
+  for (const p of ["/lessons/zz", "/lessons/A1", "/lessons/a1/nope", "/lessons/b1/greetings", "/lessons/zz/greetings", "/reading/a1/nope", "/reading/b1/peux-tu", "/reading/zz/x", "/conjugation/nope", "/conjugation/Etre", "/conjugation/index", "/conjugation/etre.json", "/tenses/present", "/tenses/x/y"]) {
     assert.equal(isUnknownPath(p, K), true, p);
   }
 });

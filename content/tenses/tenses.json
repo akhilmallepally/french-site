@@ -1,0 +1,5718 @@
+{
+  "tenses": [
+    {
+      "id": "present",
+      "name": "Présent",
+      "category": "Indicatif",
+      "en": "Present Indicative",
+      "formula": "Radical + Terminaisons (-e, -es, -e, -ons, -ez, -ent pour -ER | -is, -is, -it, -issons, -issez, -issent pour -IR)",
+      "usage": "Utilisé pour exprimer des vérités générales, des faits scientifiques, des argumentations au présent d’énonciation et l’actualité historique (présent de narration). Essentiel pour la rédaction de synthèses C1.",
+      "example": {
+        "fr": "Bien que les experts contestent cette mesure, le gouvernement maintient sa trajectoire économique.",
+        "en": "Although experts challenge this measure, the government maintains its economic course."
+      },
+      "memo": "Plusieurs verbes irréguliers changent de radical à nous et vous : je viens, nous venons ; je dois, nous devons.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je / j’",
+            "f": "parle",
+            "end": "e"
+          },
+          {
+            "p": "tu",
+            "f": "parles",
+            "end": "es"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "parle",
+            "end": "e"
+          },
+          {
+            "p": "nous",
+            "f": "parlons",
+            "end": "ons"
+          },
+          {
+            "p": "vous",
+            "f": "parlez",
+            "end": "ez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "parlent",
+            "end": "ent"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "demander",
+            "en": "to ask / request",
+            "context": "Utilisé souvent sous la forme soutenue \"solliciter\" ou \"enjoindre\".",
+            "example": "Il demande un réexamen approfondi du dossier."
+          },
+          {
+            "verb": "penser",
+            "en": "to think",
+            "context": "Proche de \"estimer\", \"considérer\", \"soutenir\".",
+            "example": "La commission pense que les retombées seront majeures."
+          },
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "context": "Proche de \"expliciter\", \"démontrer\".",
+            "example": "Le rapport explique en détail les causes de l’inflation."
+          },
+          {
+            "verb": "proposer",
+            "en": "to propose / suggest",
+            "context": "Formulation clé pour les dissertations et essais argumentatifs.",
+            "example": "Les auteurs proposent une alternative prometteuse."
+          },
+          {
+            "verb": "préconiser",
+            "en": "to advocate / recommend",
+            "context": "Verbe C1 par excellence pour exprimer une recommandation officielle.",
+            "example": "Le Conseil préconise une réforme fiscale progressive."
+          },
+          {
+            "verb": "privilégier",
+            "en": "to favour / give priority to",
+            "context": "Stratégique dans la prise de position.",
+            "example": "Nous privilégions une approche multilatérale."
+          },
+          {
+            "verb": "déclencher",
+            "en": "to trigger / spark",
+            "context": "Aussi utilisé en rhétorique sociopolitique.",
+            "example": "Cette annonce déclenche des débats passionnés."
+          },
+          {
+            "verb": "revendiquer",
+            "en": "to claim / demand",
+            "context": "S’utilise pour manifester ou assumer une paternité intellectuelle.",
+            "example": "L’artiste revendique son indépendance créative."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "finis",
+            "end": "is"
+          },
+          {
+            "p": "tu",
+            "f": "finis",
+            "end": "is"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "finit",
+            "end": "it"
+          },
+          {
+            "p": "nous",
+            "f": "finissons",
+            "end": "issons"
+          },
+          {
+            "p": "vous",
+            "f": "finissez",
+            "end": "issez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "finissent",
+            "end": "issent"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "choisir",
+            "en": "to choose / opt for",
+            "context": "Équivalent soutenu: \"opter pour\", \"élire\".",
+            "example": "Le comité choisit la rigueur budgétaire."
+          },
+          {
+            "verb": "réussir",
+            "en": "to succeed / pass",
+            "context": "Souvent employé avec \"à\" + infinitif.",
+            "example": "Elle réussit à concilier tradition et modernité."
+          },
+          {
+            "verb": "réfléchir",
+            "en": "to reflect / ponder",
+            "context": "Tournure C1: \"réfléchir aux enjeux de...\".",
+            "example": "Les chercheurs réfléchissent aux répercussions éthiques."
+          },
+          {
+            "verb": "agir",
+            "en": "to act / take action",
+            "context": "S’utilise dans \"il s’agit de\" (tournure impersonnelle essentielle).",
+            "example": "Il s’agit d’agir sans délai face au changement climatique."
+          },
+          {
+            "verb": "accomplir",
+            "en": "to accomplish / carry out",
+            "context": "Verbe C1 pour désigner la réalisation d’une tâche ambitieuse.",
+            "example": "L’équipe accomplit une avancée scientifique déterminante."
+          },
+          {
+            "verb": "franchir",
+            "en": "to cross / overcome",
+            "context": "Métaphorique: franchir un cap, franchir un obstacle.",
+            "example": "L’entreprise franchit un nouveau palier de croissance."
+          },
+          {
+            "verb": "approfondir",
+            "en": "to deepen / examine further",
+            "context": "Incontournable en analyse textuelle et rapport académique.",
+            "example": "Ce mémoire approfondit l’analyse sociologique du phénomène."
+          },
+          {
+            "verb": "convertir",
+            "en": "to convert / transform",
+            "context": "Fréquent dans le secteur financier et écologique.",
+            "example": "La ville convertit son réseau de transport à l’électrique."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "to have",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai"
+              },
+              {
+                "p": "tu",
+                "f": "as"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a"
+              },
+              {
+                "p": "nous",
+                "f": "avons"
+              },
+              {
+                "p": "vous",
+                "f": "avez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "to be",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis"
+              },
+              {
+                "p": "tu",
+                "f": "es"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est"
+              },
+              {
+                "p": "nous",
+                "f": "sommes"
+              },
+              {
+                "p": "vous",
+                "f": "êtes"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "to do / make",
+            "rows": [
+              {
+                "p": "je",
+                "f": "fais"
+              },
+              {
+                "p": "tu",
+                "f": "fais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "fait"
+              },
+              {
+                "p": "nous",
+                "f": "faisons"
+              },
+              {
+                "p": "vous",
+                "f": "faites"
+              },
+              {
+                "p": "ils / elles",
+                "f": "font"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "to go",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais"
+              },
+              {
+                "p": "tu",
+                "f": "vas"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va"
+              },
+              {
+                "p": "nous",
+                "f": "allons"
+              },
+              {
+                "p": "vous",
+                "f": "allez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "can / to be able to",
+            "rows": [
+              {
+                "p": "je",
+                "f": "peux"
+              },
+              {
+                "p": "tu",
+                "f": "peux"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "peut"
+              },
+              {
+                "p": "nous",
+                "f": "pouvons"
+              },
+              {
+                "p": "vous",
+                "f": "pouvez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "peuvent"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "must / to have to",
+            "rows": [
+              {
+                "p": "je",
+                "f": "dois"
+              },
+              {
+                "p": "tu",
+                "f": "dois"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "doit"
+              },
+              {
+                "p": "nous",
+                "f": "devons"
+              },
+              {
+                "p": "vous",
+                "f": "devez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "doivent"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "to know (facts/skills)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "sais"
+              },
+              {
+                "p": "tu",
+                "f": "sais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "sait"
+              },
+              {
+                "p": "nous",
+                "f": "savons"
+              },
+              {
+                "p": "vous",
+                "f": "savez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "savent"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "to come",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens"
+              },
+              {
+                "p": "tu",
+                "f": "viens"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient"
+              },
+              {
+                "p": "nous",
+                "f": "venons"
+              },
+              {
+                "p": "vous",
+                "f": "venez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Radical variable: j’acquiers, nous acquérons, ils acquièrent.",
+            "example": "Elle acquiert une renommée internationale."
+          },
+          {
+            "verb": "résoudre",
+            "en": "to resolve / solve",
+            "context": "Participe passé \"résolu\". Conjugaison: je résous, nous résolvons.",
+            "example": "Le sommet tente de résoudre le différend diplomatique."
+          },
+          {
+            "verb": "joindre",
+            "en": "to join / attach",
+            "context": "Base des verbes en -eindre/-oindre: je joins, nous joignons.",
+            "example": "L’étude joint une analyse comparative."
+          },
+          {
+            "verb": "conduire",
+            "en": "to lead / drive",
+            "context": "Verbes en -uire: je conduis, nous conduisons.",
+            "example": "Ces facteurs conduisent à une crise systémique."
+          },
+          {
+            "verb": "paraître",
+            "en": "to appear / seem",
+            "context": "Accentué sur le î devant t: il paraît.",
+            "example": "Il paraît évident que des mesures s’imposent."
+          }
+        ]
+      }
+    },
+    {
+      "id": "passe-compose",
+      "name": "Passé composé",
+      "category": "Indicatif",
+      "en": "Compound Past / Present Perfect",
+      "formula": "Auxiliaire AVOIR ou ÊTRE au présent + Participe Passé du verbe principal",
+      "usage": "Marque des actions ponctuelles, achevées dans le passé avec un impact sur le présent. Attention à l’accord du participe passé avec le COD placé avant le verbe (ex: \"les mesures qu’il a prises\").",
+      "example": {
+        "fr": "Les parlementaires ont adopté le décret après de longs débats.",
+        "en": "Members of parliament passed the decree after lengthy debates."
+      },
+      "memo": "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "ai parlé",
+            "end": "é"
+          },
+          {
+            "p": "tu",
+            "f": "as parlé",
+            "end": "é"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "a parlé",
+            "end": "é"
+          },
+          {
+            "p": "nous",
+            "f": "avons parlé",
+            "end": "é"
+          },
+          {
+            "p": "vous",
+            "f": "avez parlé",
+            "end": "é"
+          },
+          {
+            "p": "ils / elles",
+            "f": "ont parlé",
+            "end": "é"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "demander",
+            "en": "to ask",
+            "example": "Le ministère a demandé une expertise indépendante."
+          },
+          {
+            "verb": "penser",
+            "en": "to think",
+            "example": "Ils ont pensé au pire avant de trouver un compromis."
+          },
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "Le délégué a expliqué les modalités du contrat."
+          },
+          {
+            "verb": "proposer",
+            "en": "to propose",
+            "example": "L’ONG a proposé un plan de secours."
+          },
+          {
+            "verb": "déclencher",
+            "en": "to trigger",
+            "example": "Le scandale a déclenché des démissions en chaîne."
+          },
+          {
+            "verb": "privilégier",
+            "en": "to favour",
+            "example": "Le jury a privilégié la créativité."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "ai fini",
+            "end": "i"
+          },
+          {
+            "p": "tu",
+            "f": "as fini",
+            "end": "i"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "a fini",
+            "end": "i"
+          },
+          {
+            "p": "nous",
+            "f": "avons fini",
+            "end": "i"
+          },
+          {
+            "p": "vous",
+            "f": "avez fini",
+            "end": "i"
+          },
+          {
+            "p": "ils / elles",
+            "f": "ont fini",
+            "end": "i"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "choisir",
+            "en": "to choose",
+            "example": "Les électeurs ont choisi la continuité."
+          },
+          {
+            "verb": "réussir",
+            "en": "to succeed",
+            "example": "L’équipe a réussi à stabiliser la situation."
+          },
+          {
+            "verb": "réfléchir",
+            "en": "to ponder",
+            "example": "Les décideurs ont réfléchi aux implications de la loi."
+          },
+          {
+            "verb": "accomplir",
+            "en": "to perform",
+            "example": "Le président a accompli sa mission."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "participe: eu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai eu"
+              },
+              {
+                "p": "tu",
+                "f": "as eu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a eu"
+              },
+              {
+                "p": "nous",
+                "f": "avons eu"
+              },
+              {
+                "p": "vous",
+                "f": "avez eu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "participe: été",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai été"
+              },
+              {
+                "p": "tu",
+                "f": "as été"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a été"
+              },
+              {
+                "p": "nous",
+                "f": "avons été"
+              },
+              {
+                "p": "vous",
+                "f": "avez été"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "participe: fait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai fait"
+              },
+              {
+                "p": "tu",
+                "f": "as fait"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a fait"
+              },
+              {
+                "p": "nous",
+                "f": "avons fait"
+              },
+              {
+                "p": "vous",
+                "f": "avez fait"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "auxiliaire Être: allé(e)(s)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis allé(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es allé(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est allé(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes allé(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes allé(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont allé(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "participe: pu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai pu"
+              },
+              {
+                "p": "tu",
+                "f": "as pu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a pu"
+              },
+              {
+                "p": "nous",
+                "f": "avons pu"
+              },
+              {
+                "p": "vous",
+                "f": "avez pu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "participe: dû",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai dû"
+              },
+              {
+                "p": "tu",
+                "f": "as dû"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a dû"
+              },
+              {
+                "p": "nous",
+                "f": "avons dû"
+              },
+              {
+                "p": "vous",
+                "f": "avez dû"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "participe: su",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "ai su"
+              },
+              {
+                "p": "tu",
+                "f": "as su"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "a su"
+              },
+              {
+                "p": "nous",
+                "f": "avons su"
+              },
+              {
+                "p": "vous",
+                "f": "avez su"
+              },
+              {
+                "p": "ils / elles",
+                "f": "ont su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "auxiliaire Être: venu(e)(s)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis venu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es venu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est venu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes venu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes venu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont venu(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Participe passé: acquis.",
+            "example": "Le musée a acquis un chef-d’œuvre."
+          },
+          {
+            "verb": "résoudre",
+            "en": "to resolve",
+            "context": "Participe passé: résolu.",
+            "example": "Ils ont résolu la crise de manière pacifique."
+          },
+          {
+            "verb": "joindre",
+            "en": "to join",
+            "context": "Participe passé: joint.",
+            "example": "Elle a joint le rapport comptable au dossier."
+          }
+        ]
+      }
+    },
+    {
+      "id": "imparfait",
+      "name": "Imparfait",
+      "category": "Indicatif",
+      "en": "Imperfect Indicative",
+      "formula": "Radical de « NOUS » au présent + Terminaisons (-ais, -ais, -ait, -ions, -iez, -aient)",
+      "usage": "Exprime des descriptions, décors, habitudes passées, ou des actions durables en toile de fond. En C1, s’utilise aussi dans l’hypothèse feinte ou l’atténuation de politesse (\"Je voulais vous demander...\").",
+      "example": {
+        "fr": "À cette époque, la diplomatie privilégiait les accords secrets.",
+        "en": "At that time, diplomacy favoured secret agreements."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je / j’",
+            "f": "parlais",
+            "end": "ais"
+          },
+          {
+            "p": "tu",
+            "f": "parlais",
+            "end": "ais"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "parlait",
+            "end": "ait"
+          },
+          {
+            "p": "nous",
+            "f": "parlions",
+            "end": "ions"
+          },
+          {
+            "p": "vous",
+            "f": "parliez",
+            "end": "iez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "parlaient",
+            "end": "aient"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "demander",
+            "en": "to ask",
+            "example": "Le public demandait une transparence accrue."
+          },
+          {
+            "verb": "penser",
+            "en": "to think",
+            "example": "Les économistes pensaient que la crise serait passagère."
+          },
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "Le professeur expliquait sans relâche la théorie du chaos."
+          },
+          {
+            "verb": "préconiser",
+            "en": "to advocate",
+            "example": "L’expert préconisait déjà des solutions durables."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "finissais",
+            "end": "issais"
+          },
+          {
+            "p": "tu",
+            "f": "finissais",
+            "end": "issais"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "finissait",
+            "end": "issait"
+          },
+          {
+            "p": "nous",
+            "f": "finissions",
+            "end": "issions"
+          },
+          {
+            "p": "vous",
+            "f": "finissiez",
+            "end": "issiez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "finissaient",
+            "end": "issaient"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "choisir",
+            "en": "to choose",
+            "example": "Chaque année, la société choisissait son orientation stratégique."
+          },
+          {
+            "verb": "réfléchir",
+            "en": "to ponder",
+            "example": "Nous réfléchissions aux conséquences à long terme."
+          },
+          {
+            "verb": "agir",
+            "en": "to act",
+            "example": "Le gouvernement agissait avec une prudence extrême."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "radical av-",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais"
+              },
+              {
+                "p": "tu",
+                "f": "avais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait"
+              },
+              {
+                "p": "nous",
+                "f": "avions"
+              },
+              {
+                "p": "vous",
+                "f": "aviez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "radical ét-",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "étais"
+              },
+              {
+                "p": "tu",
+                "f": "étais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "était"
+              },
+              {
+                "p": "nous",
+                "f": "étions"
+              },
+              {
+                "p": "vous",
+                "f": "étiez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "étaient"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "radical fais-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "faisais"
+              },
+              {
+                "p": "tu",
+                "f": "faisais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "faisait"
+              },
+              {
+                "p": "nous",
+                "f": "faisions"
+              },
+              {
+                "p": "vous",
+                "f": "faisiez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "faisaient"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "radical all-",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "allais"
+              },
+              {
+                "p": "tu",
+                "f": "allais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "allait"
+              },
+              {
+                "p": "nous",
+                "f": "allions"
+              },
+              {
+                "p": "vous",
+                "f": "alliez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "allaient"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "radical pouv-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "pouvais"
+              },
+              {
+                "p": "tu",
+                "f": "pouvais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "pouvait"
+              },
+              {
+                "p": "nous",
+                "f": "pouvions"
+              },
+              {
+                "p": "vous",
+                "f": "pouviez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "pouvaient"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "radical dev-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "devais"
+              },
+              {
+                "p": "tu",
+                "f": "devais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "devait"
+              },
+              {
+                "p": "nous",
+                "f": "devions"
+              },
+              {
+                "p": "vous",
+                "f": "deviez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "devaient"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "radical sav-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "savais"
+              },
+              {
+                "p": "tu",
+                "f": "savais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "savait"
+              },
+              {
+                "p": "nous",
+                "f": "savions"
+              },
+              {
+                "p": "vous",
+                "f": "saviez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "savaient"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "radical ven-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "venais"
+              },
+              {
+                "p": "tu",
+                "f": "venais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "venait"
+              },
+              {
+                "p": "nous",
+                "f": "venions"
+              },
+              {
+                "p": "vous",
+                "f": "veniez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "venaient"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Radical acquér-: j’acquérais.",
+            "example": "Le groupe acquérait régulièrement de nouvelles filiales."
+          },
+          {
+            "verb": "résoudre",
+            "en": "to resolve",
+            "context": "Radical résolv-: je résolvais.",
+            "example": "Elle résolvait les litiges à l’amiable."
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-simple",
+      "name": "Futur simple",
+      "category": "Indicatif",
+      "en": "Simple Future",
+      "formula": "Infinitif (ou radical irrégulier) + Terminaisons (-ai, -as, -a, -ons, -ez, -ont)",
+      "usage": "Exprime des actions futures, des prévisions, des programmes, ou des impératifs atténués (\"Vous veillerez à l’application des consignes\"). Fait partie du système hypothétique de 1er degré.",
+      "example": {
+        "fr": "La transition écologique modifiera profondément les structures industrielles.",
+        "en": "The ecological transition will profoundly modify industrial structures."
+      },
+      "memo": "Le futur se forme sur l’infinitif ; les verbes en -re perdent leur e final : prendre, je prendrai.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je / j’",
+            "f": "parlerai",
+            "end": "ai"
+          },
+          {
+            "p": "tu",
+            "f": "parleras",
+            "end": "as"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "parlera",
+            "end": "a"
+          },
+          {
+            "p": "nous",
+            "f": "parlerons",
+            "end": "ons"
+          },
+          {
+            "p": "vous",
+            "f": "parlerez",
+            "end": "ez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "parleront",
+            "end": "ont"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "demander",
+            "en": "to ask",
+            "example": "La direction demandera un audit externe."
+          },
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "Le conférencier expliquera les résultats au public."
+          },
+          {
+            "verb": "proposer",
+            "en": "to propose",
+            "example": "Le ministre proposera un nouveau projet de loi."
+          },
+          {
+            "verb": "privilégier",
+            "en": "to favour",
+            "example": "L’administration privilégiera les circuits courts."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "finirai",
+            "end": "ai"
+          },
+          {
+            "p": "tu",
+            "f": "finiras",
+            "end": "as"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "finira",
+            "end": "a"
+          },
+          {
+            "p": "nous",
+            "f": "finirons",
+            "end": "ons"
+          },
+          {
+            "p": "vous",
+            "f": "finirez",
+            "end": "ez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "finiront",
+            "end": "ont"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "choisir",
+            "en": "to choose",
+            "example": "Le jury choisira le projet le plus innovant."
+          },
+          {
+            "verb": "réussir",
+            "en": "to succeed",
+            "example": "Nous réussirons si nous unissons nos efforts."
+          },
+          {
+            "verb": "franchir",
+            "en": "to cross / overcome",
+            "example": "La société franchira la barre du milliard d’euros."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "radical aur-",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai"
+              },
+              {
+                "p": "tu",
+                "f": "auras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura"
+              },
+              {
+                "p": "nous",
+                "f": "aurons"
+              },
+              {
+                "p": "vous",
+                "f": "aurez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "radical ser-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serai"
+              },
+              {
+                "p": "tu",
+                "f": "seras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "sera"
+              },
+              {
+                "p": "nous",
+                "f": "serons"
+              },
+              {
+                "p": "vous",
+                "f": "serez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seront"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "radical fer-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "ferai"
+              },
+              {
+                "p": "tu",
+                "f": "feras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "fera"
+              },
+              {
+                "p": "nous",
+                "f": "ferons"
+              },
+              {
+                "p": "vous",
+                "f": "ferez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "feront"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "radical ir-",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "irai"
+              },
+              {
+                "p": "tu",
+                "f": "iras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "ira"
+              },
+              {
+                "p": "nous",
+                "f": "irons"
+              },
+              {
+                "p": "vous",
+                "f": "irez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "iront"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "radical pourr-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "pourrai"
+              },
+              {
+                "p": "tu",
+                "f": "pourras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "pourra"
+              },
+              {
+                "p": "nous",
+                "f": "pourrons"
+              },
+              {
+                "p": "vous",
+                "f": "pourrez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "pourront"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "radical devr-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "devrai"
+              },
+              {
+                "p": "tu",
+                "f": "devras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "devra"
+              },
+              {
+                "p": "nous",
+                "f": "devrons"
+              },
+              {
+                "p": "vous",
+                "f": "devrez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "devront"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "radical saur-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "saurai"
+              },
+              {
+                "p": "tu",
+                "f": "sauras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "saura"
+              },
+              {
+                "p": "nous",
+                "f": "saurons"
+              },
+              {
+                "p": "vous",
+                "f": "saurez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sauront"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "radical viendr-",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viendrai"
+              },
+              {
+                "p": "tu",
+                "f": "viendras"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "viendra"
+              },
+              {
+                "p": "nous",
+                "f": "viendrons"
+              },
+              {
+                "p": "vous",
+                "f": "viendrez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viendront"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Radical acquerr-: j’acquerrai.",
+            "example": "Le pays acquerra une autosuffisance énergétique."
+          },
+          {
+            "verb": "valoir",
+            "en": "to be worth",
+            "context": "Radical vaudr-: il vaudra.",
+            "example": "Cette initiative vaudra la peine d’être soutenue."
+          }
+        ]
+      }
+    },
+    {
+      "id": "plus-que-parfait",
+      "name": "Plus-que-parfait",
+      "category": "Indicatif",
+      "en": "Pluperfect / Past Perfect",
+      "formula": "Auxiliaire AVOIR ou ÊTRE à l’imparfait + Participe Passé",
+      "usage": "S’utilise pour exprimer une action antérieure à une autre action passée. Crucial dans le système hypothétique irréel du passé (\"Si j’avais su, j’aurais agi différemment\").",
+      "example": {
+        "fr": "Le gouvernement avait déjà anticipé la pénurie avant que la crise ne survienne.",
+        "en": "The government had already anticipated the shortage before the crisis occurred."
+      },
+      "memo": "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "avais parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "tu",
+            "f": "avais parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "avait parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "nous",
+            "f": "avions parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "vous",
+            "f": "aviez parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "ils / elles",
+            "f": "avaient parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "L’expert avait expliqué les risques au préalable."
+          },
+          {
+            "verb": "déclencher",
+            "en": "to trigger",
+            "example": "Cette mesure avait déclenché de nombreuses polémiques."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "avais fini",
+            "end": "fini"
+          },
+          {
+            "p": "tu",
+            "f": "avais fini",
+            "end": "fini"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "avait fini",
+            "end": "fini"
+          },
+          {
+            "p": "nous",
+            "f": "avions fini",
+            "end": "fini"
+          },
+          {
+            "p": "vous",
+            "f": "aviez fini",
+            "end": "fini"
+          },
+          {
+            "p": "ils / elles",
+            "f": "avaient fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "to accomplish",
+            "example": "Le chercheur avait accompli sa tâche avant l’échéance."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "avais eu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais eu"
+              },
+              {
+                "p": "tu",
+                "f": "avais eu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait eu"
+              },
+              {
+                "p": "nous",
+                "f": "avions eu"
+              },
+              {
+                "p": "vous",
+                "f": "aviez eu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "avais été",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais été"
+              },
+              {
+                "p": "tu",
+                "f": "avais été"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait été"
+              },
+              {
+                "p": "nous",
+                "f": "avions été"
+              },
+              {
+                "p": "vous",
+                "f": "aviez été"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "avais fait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais fait"
+              },
+              {
+                "p": "tu",
+                "f": "avais fait"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait fait"
+              },
+              {
+                "p": "nous",
+                "f": "avions fait"
+              },
+              {
+                "p": "vous",
+                "f": "aviez fait"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "étais allé(e)",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "étais allé(e)"
+              },
+              {
+                "p": "tu",
+                "f": "étais allé(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "était allé(e)"
+              },
+              {
+                "p": "nous",
+                "f": "étions allé(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "étiez allé(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "étaient allé(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "avais pu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais pu"
+              },
+              {
+                "p": "tu",
+                "f": "avais pu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait pu"
+              },
+              {
+                "p": "nous",
+                "f": "avions pu"
+              },
+              {
+                "p": "vous",
+                "f": "aviez pu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "avais dû",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais dû"
+              },
+              {
+                "p": "tu",
+                "f": "avais dû"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait dû"
+              },
+              {
+                "p": "nous",
+                "f": "avions dû"
+              },
+              {
+                "p": "vous",
+                "f": "aviez dû"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "avais su",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "avais su"
+              },
+              {
+                "p": "tu",
+                "f": "avais su"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "avait su"
+              },
+              {
+                "p": "nous",
+                "f": "avions su"
+              },
+              {
+                "p": "vous",
+                "f": "aviez su"
+              },
+              {
+                "p": "ils / elles",
+                "f": "avaient su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "étais venu(e)",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "étais venu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "étais venu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "était venu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "étions venu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "étiez venu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "étaient venu(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "résoudre",
+            "en": "to resolve",
+            "context": "S’utilise fréquemment dans la formulation de regrets rétroactifs.",
+            "example": "S’ils avaient résolu le problème plus tôt, nous n’aurions pas subi ces pertes."
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-anterieur",
+      "name": "Futur antérieur",
+      "category": "Indicatif",
+      "en": "Future Perfect",
+      "formula": "Auxiliaire AVOIR ou ÊTRE au futur simple + Participe Passé",
+      "usage": "Marque une action future qui sera accomplie avant une autre action future (\"Quand il aura fini, il partira\"). S’utilise aussi pour exprimer une supposition ou une certitude sur un fait passé (\"Il aura oublié notre rendez-vous\").",
+      "example": {
+        "fr": "D’ici 2030, la commission aura révisé l’ensemble des directives européennes.",
+        "en": "By 2030, the commission will have revised all European directives."
+      },
+      "memo": "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "aurai parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "tu",
+            "f": "auras parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "aura parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "nous",
+            "f": "aurons parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "vous",
+            "f": "aurez parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "ils / elles",
+            "f": "auront parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "proposer",
+            "en": "to propose",
+            "example": "Aussitôt que l’équipe aura proposé un plan, nous le validerons."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "aurai fini",
+            "end": "fini"
+          },
+          {
+            "p": "tu",
+            "f": "auras fini",
+            "end": "fini"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "aura fini",
+            "end": "fini"
+          },
+          {
+            "p": "nous",
+            "f": "aurons fini",
+            "end": "fini"
+          },
+          {
+            "p": "vous",
+            "f": "aurez fini",
+            "end": "fini"
+          },
+          {
+            "p": "ils / elles",
+            "f": "auront fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "to perform",
+            "example": "Une fois que la mission aura accompli ses objectifs, elle se retirera."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "aurai eu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai eu"
+              },
+              {
+                "p": "tu",
+                "f": "auras eu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura eu"
+              },
+              {
+                "p": "nous",
+                "f": "aurons eu"
+              },
+              {
+                "p": "vous",
+                "f": "aurez eu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "aurai été",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai été"
+              },
+              {
+                "p": "tu",
+                "f": "auras été"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura été"
+              },
+              {
+                "p": "nous",
+                "f": "aurons été"
+              },
+              {
+                "p": "vous",
+                "f": "aurez été"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "aurai fait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai fait"
+              },
+              {
+                "p": "tu",
+                "f": "auras fait"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura fait"
+              },
+              {
+                "p": "nous",
+                "f": "aurons fait"
+              },
+              {
+                "p": "vous",
+                "f": "aurez fait"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "serai allé(e)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serai allé(e)"
+              },
+              {
+                "p": "tu",
+                "f": "seras allé(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "sera allé(e)"
+              },
+              {
+                "p": "nous",
+                "f": "serons allé(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "serez allé(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seront allé(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "aurai pu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai pu"
+              },
+              {
+                "p": "tu",
+                "f": "auras pu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura pu"
+              },
+              {
+                "p": "nous",
+                "f": "aurons pu"
+              },
+              {
+                "p": "vous",
+                "f": "aurez pu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "aurai dû",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai dû"
+              },
+              {
+                "p": "tu",
+                "f": "auras dû"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura dû"
+              },
+              {
+                "p": "nous",
+                "f": "aurons dû"
+              },
+              {
+                "p": "vous",
+                "f": "aurez dû"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "aurai su",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurai su"
+              },
+              {
+                "p": "tu",
+                "f": "auras su"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aura su"
+              },
+              {
+                "p": "nous",
+                "f": "aurons su"
+              },
+              {
+                "p": "vous",
+                "f": "aurez su"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auront su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "serai venu(e)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serai venu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "seras venu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "sera venu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "serons venu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "serez venu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seront venu(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Il aura acquis des compétences uniques à la fin de cette formation.",
+            "example": "Le candidat aura acquis une solide maîtrise."
+          }
+        ]
+      }
+    },
+    {
+      "id": "futur-proche",
+      "name": "Futur proche",
+      "category": "Indicatif",
+      "en": "Near Future",
+      "formula": "ALLER au présent + Infinitif du verbe principal",
+      "usage": "Exprime une action imminente ou une intention ferme. En style C1, il est souvent préféré au futur simple lors des discours oraux ou des transitions argumentatives dynamiques (\"Nous allons voir à présent...\").",
+      "example": {
+        "fr": "Nous allons aborder la dimension éthique de l’intelligence artificielle.",
+        "en": "We are now going to address the ethical dimension of artificial intelligence."
+      },
+      "register": "courant, surtout à l’oral.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je",
+            "f": "vais parler",
+            "end": "parler"
+          },
+          {
+            "p": "tu",
+            "f": "vas parler",
+            "end": "parler"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "va parler",
+            "end": "parler"
+          },
+          {
+            "p": "nous",
+            "f": "allons parler",
+            "end": "parler"
+          },
+          {
+            "p": "vous",
+            "f": "allez parler",
+            "end": "parler"
+          },
+          {
+            "p": "ils / elles",
+            "f": "vont parler",
+            "end": "parler"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "Le chercheur va expliciter son protocole expérimental."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "vais finir",
+            "end": "finir"
+          },
+          {
+            "p": "tu",
+            "f": "vas finir",
+            "end": "finir"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "va finir",
+            "end": "finir"
+          },
+          {
+            "p": "nous",
+            "f": "allons finir",
+            "end": "finir"
+          },
+          {
+            "p": "vous",
+            "f": "allez finir",
+            "end": "finir"
+          },
+          {
+            "p": "ils / elles",
+            "f": "vont finir",
+            "end": "finir"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "réfléchir",
+            "en": "to ponder",
+            "example": "Le conseil va réfléchir aux arbitrages budgétaires."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "vais avoir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais avoir"
+              },
+              {
+                "p": "tu",
+                "f": "vas avoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va avoir"
+              },
+              {
+                "p": "nous",
+                "f": "allons avoir"
+              },
+              {
+                "p": "vous",
+                "f": "allez avoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont avoir"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "vais être",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais être"
+              },
+              {
+                "p": "tu",
+                "f": "vas être"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va être"
+              },
+              {
+                "p": "nous",
+                "f": "allons être"
+              },
+              {
+                "p": "vous",
+                "f": "allez être"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont être"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "vais faire",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais faire"
+              },
+              {
+                "p": "tu",
+                "f": "vas faire"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va faire"
+              },
+              {
+                "p": "nous",
+                "f": "allons faire"
+              },
+              {
+                "p": "vous",
+                "f": "allez faire"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont faire"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "vais aller",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais aller"
+              },
+              {
+                "p": "tu",
+                "f": "vas aller"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va aller"
+              },
+              {
+                "p": "nous",
+                "f": "allons aller"
+              },
+              {
+                "p": "vous",
+                "f": "allez aller"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont aller"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "vais pouvoir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais pouvoir"
+              },
+              {
+                "p": "tu",
+                "f": "vas pouvoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va pouvoir"
+              },
+              {
+                "p": "nous",
+                "f": "allons pouvoir"
+              },
+              {
+                "p": "vous",
+                "f": "allez pouvoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont pouvoir"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "vais devoir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais devoir"
+              },
+              {
+                "p": "tu",
+                "f": "vas devoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va devoir"
+              },
+              {
+                "p": "nous",
+                "f": "allons devoir"
+              },
+              {
+                "p": "vous",
+                "f": "allez devoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont devoir"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "vais savoir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais savoir"
+              },
+              {
+                "p": "tu",
+                "f": "vas savoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va savoir"
+              },
+              {
+                "p": "nous",
+                "f": "allons savoir"
+              },
+              {
+                "p": "vous",
+                "f": "allez savoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont savoir"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "vais venir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "vais venir"
+              },
+              {
+                "p": "tu",
+                "f": "vas venir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "va venir"
+              },
+              {
+                "p": "nous",
+                "f": "allons venir"
+              },
+              {
+                "p": "vous",
+                "f": "allez venir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "vont venir"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "résoudre",
+            "en": "to solve",
+            "context": "Utilisé pour annoncer une solution imminente.",
+            "example": "Ce nouveau logiciel va résoudre les problèmes d’incompatibilité."
+          }
+        ]
+      }
+    },
+    {
+      "id": "passe-recent",
+      "name": "Passé récent",
+      "category": "Indicatif",
+      "en": "Recent Past",
+      "formula": "VENIR au présent + DE (ou D’) + Infinitif du verbe principal",
+      "usage": "Exprime une action achevée quelques instants seulement avant le moment du discours. Utilisé pour introduire une actualité immédiate ou commenter un événement tout juste produit.",
+      "example": {
+        "fr": "Le ministre vient de publier un communiqué de presse clarifiant sa position.",
+        "en": "The minister has just released a press statement clarifying his stance."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je",
+            "f": "viens de parler",
+            "end": "parler"
+          },
+          {
+            "p": "tu",
+            "f": "viens de parler",
+            "end": "parler"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "vient de parler",
+            "end": "parler"
+          },
+          {
+            "p": "nous",
+            "f": "venons de parler",
+            "end": "parler"
+          },
+          {
+            "p": "vous",
+            "f": "venez de parler",
+            "end": "parler"
+          },
+          {
+            "p": "ils / elles",
+            "f": "viennent de parler",
+            "end": "parler"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "proposer",
+            "en": "to propose",
+            "example": "Le député vient de proposer un amendement majeur."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "viens de finir",
+            "end": "finir"
+          },
+          {
+            "p": "tu",
+            "f": "viens de finir",
+            "end": "finir"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "vient de finir",
+            "end": "finir"
+          },
+          {
+            "p": "nous",
+            "f": "venons de finir",
+            "end": "finir"
+          },
+          {
+            "p": "vous",
+            "f": "venez de finir",
+            "end": "finir"
+          },
+          {
+            "p": "ils / elles",
+            "f": "viennent de finir",
+            "end": "finir"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "to complete",
+            "example": "L’observatoire vient d’accomplir un relevé inédit."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "viens d’avoir",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens d’avoir"
+              },
+              {
+                "p": "tu",
+                "f": "viens d’avoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient d’avoir"
+              },
+              {
+                "p": "nous",
+                "f": "venons d’avoir"
+              },
+              {
+                "p": "vous",
+                "f": "venez d’avoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent d’avoir"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "viens d’être",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens d’être"
+              },
+              {
+                "p": "tu",
+                "f": "viens d’être"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient d’être"
+              },
+              {
+                "p": "nous",
+                "f": "venons d’être"
+              },
+              {
+                "p": "vous",
+                "f": "venez d’être"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent d’être"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "viens de faire",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens de faire"
+              },
+              {
+                "p": "tu",
+                "f": "viens de faire"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient de faire"
+              },
+              {
+                "p": "nous",
+                "f": "venons de faire"
+              },
+              {
+                "p": "vous",
+                "f": "venez de faire"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent de faire"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "viens d’aller",
+            "note": "forme rare, peu naturelle",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens d’aller"
+              },
+              {
+                "p": "tu",
+                "f": "viens d’aller"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient d’aller"
+              },
+              {
+                "p": "nous",
+                "f": "venons d’aller"
+              },
+              {
+                "p": "vous",
+                "f": "venez d’aller"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent d’aller"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "viens de pouvoir",
+            "note": "forme rare, peu naturelle",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens de pouvoir"
+              },
+              {
+                "p": "tu",
+                "f": "viens de pouvoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient de pouvoir"
+              },
+              {
+                "p": "nous",
+                "f": "venons de pouvoir"
+              },
+              {
+                "p": "vous",
+                "f": "venez de pouvoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent de pouvoir"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "viens de devoir",
+            "note": "forme rare, peu naturelle",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens de devoir"
+              },
+              {
+                "p": "tu",
+                "f": "viens de devoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient de devoir"
+              },
+              {
+                "p": "nous",
+                "f": "venons de devoir"
+              },
+              {
+                "p": "vous",
+                "f": "venez de devoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent de devoir"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "viens de savoir",
+            "note": "forme rare, peu naturelle",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens de savoir"
+              },
+              {
+                "p": "tu",
+                "f": "viens de savoir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient de savoir"
+              },
+              {
+                "p": "nous",
+                "f": "venons de savoir"
+              },
+              {
+                "p": "vous",
+                "f": "venez de savoir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent de savoir"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "viens de venir",
+            "note": "forme rare, peu naturelle",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viens de venir"
+              },
+              {
+                "p": "tu",
+                "f": "viens de venir"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "vient de venir"
+              },
+              {
+                "p": "nous",
+                "f": "venons de venir"
+              },
+              {
+                "p": "vous",
+                "f": "venez de venir"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viennent de venir"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Il vient d’acquérir la majorité des parts sociales.",
+            "example": "Le groupe vient d’acquérir un concurrent majeur."
+          }
+        ]
+      }
+    },
+    {
+      "id": "subjonctif-present",
+      "name": "Subjonctif présent",
+      "category": "Subjonctif",
+      "en": "Present Subjunctive",
+      "formula": "Radical de « ILS » au présent + Terminaisons (-e, -es, -e, -ions, -iez, -ent) précédé de QUE",
+      "usage": "Indispensable au niveau C1 pour l’expression du doute, de la nécessité, de la volonté, des sentiments, ainsi qu’après les conjonctions de concession (bien que, quoique, encore que) ou de condition (à condition que, pourvu que).",
+      "example": {
+        "fr": "Bien qu’il subsiste des incertitudes, la réforme doit être engagée.",
+        "en": "Although uncertainties remain, the reform must be initiated."
+      },
+      "memo": "Les verbes qui changent de radical gardent souvent ce changement au subjonctif : que je vienne, que nous venions ; que je doive, que nous devions.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "que je / que j’",
+            "f": "parle",
+            "end": "e"
+          },
+          {
+            "p": "que tu",
+            "f": "parles",
+            "end": "es"
+          },
+          {
+            "p": "qu’il / elle / on",
+            "f": "parle",
+            "end": "e"
+          },
+          {
+            "p": "que nous",
+            "f": "parlions",
+            "end": "ions"
+          },
+          {
+            "p": "que vous",
+            "f": "parliez",
+            "end": "iez"
+          },
+          {
+            "p": "qu’ils / elles",
+            "f": "parlent",
+            "end": "ent"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "préconiser",
+            "en": "to recommend",
+            "example": "Il est indispensable que le comité préconise ces mesures."
+          },
+          {
+            "verb": "privilégier",
+            "en": "to favour",
+            "example": "Afin que nous privilégiions la qualité, il faut augmenter le budget."
+          },
+          {
+            "verb": "déclencher",
+            "en": "to spark",
+            "example": "Sans que cela déclenche de panique, informons la population."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "que je",
+            "f": "finisse",
+            "end": "isse"
+          },
+          {
+            "p": "que tu",
+            "f": "finisses",
+            "end": "isses"
+          },
+          {
+            "p": "qu’il / elle / on",
+            "f": "finisse",
+            "end": "isse"
+          },
+          {
+            "p": "que nous",
+            "f": "finissions",
+            "end": "issions"
+          },
+          {
+            "p": "que vous",
+            "f": "finissiez",
+            "end": "issiez"
+          },
+          {
+            "p": "qu’ils / elles",
+            "f": "finissent",
+            "end": "issent"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "réfléchir",
+            "en": "to ponder",
+            "example": "Pourvu que les décideurs réfléchissent à l’impact écologique."
+          },
+          {
+            "verb": "accomplir",
+            "en": "to accomplish",
+            "example": "Il faut que l’État accomplisse ses engagements."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "irrégulier: aie/ayons",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie"
+              },
+              {
+                "p": "que tu",
+                "f": "aies"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "irrégulier: sois/soyons",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "sois"
+              },
+              {
+                "p": "que tu",
+                "f": "sois"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "soit"
+              },
+              {
+                "p": "que nous",
+                "f": "soyons"
+              },
+              {
+                "p": "que vous",
+                "f": "soyez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "soient"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "radical fasse-",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "fasse"
+              },
+              {
+                "p": "que tu",
+                "f": "fasses"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "fasse"
+              },
+              {
+                "p": "que nous",
+                "f": "fassions"
+              },
+              {
+                "p": "que vous",
+                "f": "fassiez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "fassent"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "radical aille-/all-",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aille"
+              },
+              {
+                "p": "que tu",
+                "f": "ailles"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "aille"
+              },
+              {
+                "p": "que nous",
+                "f": "allions"
+              },
+              {
+                "p": "que vous",
+                "f": "alliez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aillent"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "radical puisse-",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "puisse"
+              },
+              {
+                "p": "que tu",
+                "f": "puisses"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "puisse"
+              },
+              {
+                "p": "que nous",
+                "f": "puissions"
+              },
+              {
+                "p": "que vous",
+                "f": "puissiez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "puissent"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "radical doiv-/dev-",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "doive"
+              },
+              {
+                "p": "que tu",
+                "f": "doives"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "doive"
+              },
+              {
+                "p": "que nous",
+                "f": "devions"
+              },
+              {
+                "p": "que vous",
+                "f": "deviez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "doivent"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "radical sach-",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "sache"
+              },
+              {
+                "p": "que tu",
+                "f": "saches"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "sache"
+              },
+              {
+                "p": "que nous",
+                "f": "sachions"
+              },
+              {
+                "p": "que vous",
+                "f": "sachiez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "sachent"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "radical vienn-/ven-",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "vienne"
+              },
+              {
+                "p": "que tu",
+                "f": "viennes"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "vienne"
+              },
+              {
+                "p": "que nous",
+                "f": "venions"
+              },
+              {
+                "p": "que vous",
+                "f": "veniez"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "viennent"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "acquérir",
+            "en": "to acquire",
+            "context": "Que j’acquière, que nous acquérions.",
+            "example": "Avant qu’il n’acquière trop de pouvoir, il faut fixer des limites."
+          },
+          {
+            "verb": "résoudre",
+            "en": "to solve",
+            "context": "Que je résolve, que nous résolvions.",
+            "example": "Il convient que nous résolvions ce problème en priorité."
+          }
+        ]
+      }
+    },
+    {
+      "id": "subjonctif-passe",
+      "name": "Subjonctif passé",
+      "category": "Subjonctif",
+      "en": "Past Subjunctive",
+      "formula": "Auxiliaire AVOIR ou ÊTRE au subjonctif présent + Participe Passé du verbe",
+      "usage": "S’utilise lorsque l’action subordonnée est antérieure au verbe principal exigeant le subjonctif (\"Je doute qu’il ait compris les enjeux\"). Très apprécié en dissertation C1.",
+      "example": {
+        "fr": "Bien que le projet ait suscité de vives controverses, il a fini par s’imposer.",
+        "en": "Although the project caused intense controversy, it ended up prevailing."
+      },
+      "memo": "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "que j’",
+            "f": "aie parlé",
+            "end": "aie parlé"
+          },
+          {
+            "p": "que tu",
+            "f": "aies parlé",
+            "end": "aies parlé"
+          },
+          {
+            "p": "qu’il / elle / on",
+            "f": "ait parlé",
+            "end": "ait parlé"
+          },
+          {
+            "p": "que nous",
+            "f": "ayons parlé",
+            "end": "ayons parlé"
+          },
+          {
+            "p": "que vous",
+            "f": "ayez parlé",
+            "end": "ayez parlé"
+          },
+          {
+            "p": "qu’ils / elles",
+            "f": "aient parlé",
+            "end": "aient parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "proposer",
+            "en": "to propose",
+            "example": "Je regrette que nous n’ayons pas proposé cette solution plus tôt."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "que j’",
+            "f": "aie fini",
+            "end": "aie fini"
+          },
+          {
+            "p": "que tu",
+            "f": "aies fini",
+            "end": "aies fini"
+          },
+          {
+            "p": "qu’il / elle / on",
+            "f": "ait fini",
+            "end": "ait fini"
+          },
+          {
+            "p": "que nous",
+            "f": "ayons fini",
+            "end": "ayons fini"
+          },
+          {
+            "p": "que vous",
+            "f": "ayez fini",
+            "end": "ayez fini"
+          },
+          {
+            "p": "qu’ils / elles",
+            "f": "aient fini",
+            "end": "aient fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "to accomplish",
+            "example": "Il est remarquable qu’elle ait accompli cette avancée seule."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "que j’aie eu",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie eu"
+              },
+              {
+                "p": "que tu",
+                "f": "aies eu"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait eu"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons eu"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez eu"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "que j’aie été",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie été"
+              },
+              {
+                "p": "que tu",
+                "f": "aies été"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait été"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons été"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez été"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "que j’aie fait",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie fait"
+              },
+              {
+                "p": "que tu",
+                "f": "aies fait"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait fait"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons fait"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez fait"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "que je sois allé(e)",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "sois allé(e)"
+              },
+              {
+                "p": "que tu",
+                "f": "sois allé(e)"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "soit allé(e)"
+              },
+              {
+                "p": "que nous",
+                "f": "soyons allé(e)s"
+              },
+              {
+                "p": "que vous",
+                "f": "soyez allé(e)(s)"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "soient allé(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "que j’aie pu",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie pu"
+              },
+              {
+                "p": "que tu",
+                "f": "aies pu"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait pu"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons pu"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez pu"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "que j’aie dû",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie dû"
+              },
+              {
+                "p": "que tu",
+                "f": "aies dû"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait dû"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons dû"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez dû"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "que j’aie su",
+            "rows": [
+              {
+                "p": "que j’",
+                "f": "aie su"
+              },
+              {
+                "p": "que tu",
+                "f": "aies su"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "ait su"
+              },
+              {
+                "p": "que nous",
+                "f": "ayons su"
+              },
+              {
+                "p": "que vous",
+                "f": "ayez su"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "aient su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "que je sois venu(e)",
+            "rows": [
+              {
+                "p": "que je",
+                "f": "sois venu(e)"
+              },
+              {
+                "p": "que tu",
+                "f": "sois venu(e)"
+              },
+              {
+                "p": "qu’il / elle / on",
+                "f": "soit venu(e)"
+              },
+              {
+                "p": "que nous",
+                "f": "soyons venu(e)s"
+              },
+              {
+                "p": "que vous",
+                "f": "soyez venu(e)(s)"
+              },
+              {
+                "p": "qu’ils / elles",
+                "f": "soient venu(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "résoudre",
+            "en": "to solve",
+            "context": "Je doute qu’ils aient résolu l’énigme juridique.",
+            "example": "C’est une bonne chose qu’ils aient résolu le litige."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conditionnel-present",
+      "name": "Conditionnel présent",
+      "category": "Conditionnel",
+      "en": "Present Conditional",
+      "formula": "Radical du Futur Simple + Terminaisons de l’Imparfait (-ais, -ais, -ait, -ions, -iez, -aient)",
+      "usage": "Clé pour l’expression de l’hypothèse réalisable ou potentielle dans le présent (si + imparfait -> conditionnel présent), l’atténuation de politesse (\"Il conviendrait de...\"), le conseil soutenu et l’information non confirmée dans le style journalistique.",
+      "example": {
+        "fr": "Une hausse des taux d’intérêt risquerait d’asphyxier la reprise économique.",
+        "en": "An interest rate hike would risk stifling economic recovery."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "je / j’",
+            "f": "parlerais",
+            "end": "ais"
+          },
+          {
+            "p": "tu",
+            "f": "parlerais",
+            "end": "ais"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "parlerait",
+            "end": "ait"
+          },
+          {
+            "p": "nous",
+            "f": "parlerions",
+            "end": "ions"
+          },
+          {
+            "p": "vous",
+            "f": "parleriez",
+            "end": "iez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "parleraient",
+            "end": "aient"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "préconiser",
+            "en": "to advocate",
+            "example": "Tout spécialiste préconiserait une prudence renforcée."
+          },
+          {
+            "verb": "privilégier",
+            "en": "to favour",
+            "example": "Il privilégierait la négociation plutôt que la confrontation."
+          },
+          {
+            "verb": "demander",
+            "en": "to request",
+            "example": "Je demanderais un avis juridique avant de signer."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "je",
+            "f": "finirais",
+            "end": "irais"
+          },
+          {
+            "p": "tu",
+            "f": "finirais",
+            "end": "irais"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "finirait",
+            "end": "irait"
+          },
+          {
+            "p": "nous",
+            "f": "finirions",
+            "end": "irions"
+          },
+          {
+            "p": "vous",
+            "f": "finiriez",
+            "end": "iriez"
+          },
+          {
+            "p": "ils / elles",
+            "f": "finiraient",
+            "end": "iraient"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "choisir",
+            "en": "to choose",
+            "example": "À votre place, je choisirais la seconde option."
+          },
+          {
+            "verb": "réfléchir",
+            "en": "to ponder",
+            "example": "Nous réfléchirions davantage si nous disposions de plus de temps."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "aur- + imparfait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais"
+              },
+              {
+                "p": "tu",
+                "f": "aurais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait"
+              },
+              {
+                "p": "nous",
+                "f": "aurions"
+              },
+              {
+                "p": "vous",
+                "f": "auriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "ser- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serais"
+              },
+              {
+                "p": "tu",
+                "f": "serais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "serait"
+              },
+              {
+                "p": "nous",
+                "f": "serions"
+              },
+              {
+                "p": "vous",
+                "f": "seriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seraient"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "fer- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "ferais"
+              },
+              {
+                "p": "tu",
+                "f": "ferais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "ferait"
+              },
+              {
+                "p": "nous",
+                "f": "ferions"
+              },
+              {
+                "p": "vous",
+                "f": "feriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "feraient"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "ir- + imparfait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "irais"
+              },
+              {
+                "p": "tu",
+                "f": "irais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "irait"
+              },
+              {
+                "p": "nous",
+                "f": "irions"
+              },
+              {
+                "p": "vous",
+                "f": "iriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "iraient"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "pourr- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "pourrais"
+              },
+              {
+                "p": "tu",
+                "f": "pourrais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "pourrait"
+              },
+              {
+                "p": "nous",
+                "f": "pourrions"
+              },
+              {
+                "p": "vous",
+                "f": "pourriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "pourraient"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "devr- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "devrais"
+              },
+              {
+                "p": "tu",
+                "f": "devrais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "devrait"
+              },
+              {
+                "p": "nous",
+                "f": "devrions"
+              },
+              {
+                "p": "vous",
+                "f": "devriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "devraient"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "saur- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "saurais"
+              },
+              {
+                "p": "tu",
+                "f": "saurais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "saurait"
+              },
+              {
+                "p": "nous",
+                "f": "saurions"
+              },
+              {
+                "p": "vous",
+                "f": "sauriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sauraient"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "viendr- + imparfait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "viendrais"
+              },
+              {
+                "p": "tu",
+                "f": "viendrais"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "viendrait"
+              },
+              {
+                "p": "nous",
+                "f": "viendrions"
+              },
+              {
+                "p": "vous",
+                "f": "viendriez"
+              },
+              {
+                "p": "ils / elles",
+                "f": "viendraient"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "valoir",
+            "en": "to be worth",
+            "context": "Formulation soutenue: \"il vaudrait mieux\".",
+            "example": "Il vaudrait mieux différer la décision."
+          },
+          {
+            "verb": "falloir",
+            "en": "must (impersonal)",
+            "context": "Il faudrait + infinitif / subjonctif.",
+            "example": "Il faudrait réévaluer l’ensemble du projet."
+          }
+        ]
+      }
+    },
+    {
+      "id": "conditionnel-passe",
+      "name": "Conditionnel passé",
+      "category": "Conditionnel",
+      "en": "Past Conditional",
+      "formula": "Auxiliaire AVOIR ou ÊTRE au conditionnel présent + Participe Passé",
+      "usage": "Utilisé pour exprimer le regret, le reproche, ou l’hypothèse irréelle du passé (si + plus-que-parfait -> conditionnel passé). Indispensable dans le débat d’idées et l’analyse critique a posteriori.",
+      "example": {
+        "fr": "Sans cette intervention étatique, l’entreprise aurait fait faillite l’an dernier.",
+        "en": "Without this state intervention, the company would have gone bankrupt last year."
+      },
+      "memo": "Avec être, le participe passé s’accorde avec le sujet ; avec avoir, il s’accorde avec le COD placé avant le verbe. Les verbes pronominaux ont leurs propres règles.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "aurais parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "tu",
+            "f": "aurais parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "aurait parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "nous",
+            "f": "aurions parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "vous",
+            "f": "auriez parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "ils / elles",
+            "f": "auraient parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "expliquer",
+            "en": "to explain",
+            "example": "J’aurais expliqué ma démarche si l’occasion s’était présentée."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "j’",
+            "f": "aurais fini",
+            "end": "fini"
+          },
+          {
+            "p": "tu",
+            "f": "aurais fini",
+            "end": "fini"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "aurait fini",
+            "end": "fini"
+          },
+          {
+            "p": "nous",
+            "f": "aurions fini",
+            "end": "fini"
+          },
+          {
+            "p": "vous",
+            "f": "auriez fini",
+            "end": "fini"
+          },
+          {
+            "p": "ils / elles",
+            "f": "auraient fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "réussir",
+            "en": "to succeed",
+            "example": "Ils auraient réussi avec un soutien financier adéquat."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "aurais eu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais eu"
+              },
+              {
+                "p": "tu",
+                "f": "aurais eu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait eu"
+              },
+              {
+                "p": "nous",
+                "f": "aurions eu"
+              },
+              {
+                "p": "vous",
+                "f": "auriez eu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "aurais été",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais été"
+              },
+              {
+                "p": "tu",
+                "f": "aurais été"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait été"
+              },
+              {
+                "p": "nous",
+                "f": "aurions été"
+              },
+              {
+                "p": "vous",
+                "f": "auriez été"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "aurais fait",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais fait"
+              },
+              {
+                "p": "tu",
+                "f": "aurais fait"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait fait"
+              },
+              {
+                "p": "nous",
+                "f": "aurions fait"
+              },
+              {
+                "p": "vous",
+                "f": "auriez fait"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "serais allé(e)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serais allé(e)"
+              },
+              {
+                "p": "tu",
+                "f": "serais allé(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "serait allé(e)"
+              },
+              {
+                "p": "nous",
+                "f": "serions allé(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "seriez allé(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seraient allé(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "aurais pu",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais pu"
+              },
+              {
+                "p": "tu",
+                "f": "aurais pu"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait pu"
+              },
+              {
+                "p": "nous",
+                "f": "aurions pu"
+              },
+              {
+                "p": "vous",
+                "f": "auriez pu"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "aurais dû",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais dû"
+              },
+              {
+                "p": "tu",
+                "f": "aurais dû"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait dû"
+              },
+              {
+                "p": "nous",
+                "f": "aurions dû"
+              },
+              {
+                "p": "vous",
+                "f": "auriez dû"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "aurais su",
+            "rows": [
+              {
+                "p": "j’",
+                "f": "aurais su"
+              },
+              {
+                "p": "tu",
+                "f": "aurais su"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "aurait su"
+              },
+              {
+                "p": "nous",
+                "f": "aurions su"
+              },
+              {
+                "p": "vous",
+                "f": "auriez su"
+              },
+              {
+                "p": "ils / elles",
+                "f": "auraient su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "serais venu(e)",
+            "rows": [
+              {
+                "p": "je",
+                "f": "serais venu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "serais venu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "serait venu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "serions venu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "seriez venu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "seraient venu(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "vouloir",
+            "en": "would have wanted",
+            "context": "J’aurais voulu souligner un point fondamental.",
+            "example": "J’aurais voulu aborder la question écologique."
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperatif-present",
+      "name": "Impératif présent",
+      "category": "Impératif",
+      "en": "Present Imperative",
+      "formula": "Mêmes formes que le présent sans les pronoms sujets (3 personnes: TU, NOUS, VOUS). Pas de « s » à la 2e pers. sg des verbes en -ER.",
+      "usage": "Utilisé pour inciter, donner des instructions, lancer un appel, ou dans la rhétorique oratoire (\"Considérons à présent les chiffres...\", \"N’oublions pas que...\").",
+      "example": {
+        "fr": "Privilégions le dialogue constructif afin de surmonter nos désaccords.",
+        "en": "Let us favour constructive dialogue in order to overcome our disagreements."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "(tu)",
+            "f": "parle",
+            "end": "e"
+          },
+          {
+            "p": "(nous)",
+            "f": "parlons",
+            "end": "ons"
+          },
+          {
+            "p": "(vous)",
+            "f": "parlez",
+            "end": "ez"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "penser",
+            "en": "think!",
+            "example": "Pensez à vérifier les sources avant toute publication."
+          },
+          {
+            "verb": "proposer",
+            "en": "propose!",
+            "example": "Proposons une alternative viable aux instances décisionnelles."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "(tu)",
+            "f": "finis",
+            "end": "is"
+          },
+          {
+            "p": "(nous)",
+            "f": "finissons",
+            "end": "issons"
+          },
+          {
+            "p": "(vous)",
+            "f": "finissez",
+            "end": "issez"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "réfléchir",
+            "en": "reflect!",
+            "example": "Réfléchissons aux conséquences collectives de nos choix."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "aie, ayons, ayez",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "sois, soyons, soyez",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "sois"
+              },
+              {
+                "p": "(nous)",
+                "f": "soyons"
+              },
+              {
+                "p": "(vous)",
+                "f": "soyez"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "fais, faisons, faites",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "fais"
+              },
+              {
+                "p": "(nous)",
+                "f": "faisons"
+              },
+              {
+                "p": "(vous)",
+                "f": "faites"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "va, allons, allez",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "va"
+              },
+              {
+                "p": "(nous)",
+                "f": "allons"
+              },
+              {
+                "p": "(vous)",
+                "f": "allez"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "pas d’impératif direct (utiliser vouloir: veuillez)",
+            "rows": [
+              {
+                "p": "(note)",
+                "f": "veuillez (de vouloir)"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "quasi inusité à l’impératif",
+            "rows": [
+              {
+                "p": "(note)",
+                "f": "quasi inusité à l’impératif"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "sache, sachons, sachez",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "sache"
+              },
+              {
+                "p": "(nous)",
+                "f": "sachons"
+              },
+              {
+                "p": "(vous)",
+                "f": "sachez"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "viens, venons, venez",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "viens"
+              },
+              {
+                "p": "(nous)",
+                "f": "venons"
+              },
+              {
+                "p": "(vous)",
+                "f": "venez"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "savoir",
+            "en": "sachez que",
+            "context": "Tournure très fréquente dans le style administratif soutenu.",
+            "example": "Sachez que nous mettons tout en œuvre pour vous répondre."
+          }
+        ]
+      }
+    },
+    {
+      "id": "imperatif-passe",
+      "name": "Impératif passé",
+      "category": "Impératif",
+      "en": "Past Imperative",
+      "formula": "Auxiliaire AVOIR ou ÊTRE à l’impératif présent + Participe Passé",
+      "usage": "Exprime un ordre imposant l’achèvement d’une action avant un moment futur donné (\"Ayez fini ce rapport avant midi!\"). Rare et très élégant en français formel.",
+      "example": {
+        "fr": "Soyez revenus avant le début de la séance plénière.",
+        "en": "Be back before the plenary session begins."
+      },
+      "register": "soutenu ; temps rare.",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "(tu)",
+            "f": "aie parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "(nous)",
+            "f": "ayons parlé",
+            "end": "parlé"
+          },
+          {
+            "p": "(vous)",
+            "f": "ayez parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "expliquer",
+            "en": "have explained!",
+            "example": "Ayez expliqué le problème au directeur avant la réunion."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "(tu)",
+            "f": "aie fini",
+            "end": "fini"
+          },
+          {
+            "p": "(nous)",
+            "f": "ayons fini",
+            "end": "fini"
+          },
+          {
+            "p": "(vous)",
+            "f": "ayez fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "have accomplished!",
+            "example": "Ayez accompli la procédure avant vendredi soir."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "aie eu, ayons eu, ayez eu",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie eu"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons eu"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "aie été, ayons été, ayez été",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie été"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons été"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "aie fait, ayons fait, ayez fait",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie fait"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons fait"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "sois allé(e)...",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "sois allé(e)"
+              },
+              {
+                "p": "(nous)",
+                "f": "soyons allé(e)s"
+              },
+              {
+                "p": "(vous)",
+                "f": "soyez allé(e)(s)"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "non usité",
+            "rows": [
+              {
+                "p": "(note)",
+                "f": "non usité"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "aie dû...",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie dû"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons dû"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "aie su...",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "aie su"
+              },
+              {
+                "p": "(nous)",
+                "f": "ayons su"
+              },
+              {
+                "p": "(vous)",
+                "f": "ayez su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "sois venu(e)...",
+            "rows": [
+              {
+                "p": "(tu)",
+                "f": "sois venu(e)"
+              },
+              {
+                "p": "(nous)",
+                "f": "soyons venu(e)s"
+              },
+              {
+                "p": "(vous)",
+                "f": "soyez venu(e)(s)"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "résoudre",
+            "en": "have resolved!",
+            "context": "Utilisé pour imposer un délai de résolution strict.",
+            "example": "Ayez résolu le problème informatique d’ici demain matin."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gerondif",
+      "name": "Gérondif",
+      "category": "Formes impersonnelles et composées",
+      "en": "Gerund",
+      "formula": "Préposition EN + Participe Présent (ou EN + ayant/étant + participe passé pour le gérondif passé)",
+      "usage": "Exprime la simultanéité, le moyen, la manière, la cause ou la concession (\"tout en sachant que...\"). Incontournable pour fluidifier et densifier le style écrit au C1.",
+      "example": {
+        "fr": "En adoptant cette législation, le Parlement renforce la protection des consommateurs.",
+        "en": "By adopting this legislation, Parliament reinforces consumer protection."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "Gérondif présent",
+            "f": "en parlant",
+            "end": "ant"
+          },
+          {
+            "p": "Gérondif passé",
+            "f": "en ayant parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "privilégier",
+            "en": "by favouring",
+            "example": "En privilégiant les énergies renouvelables, nous réduirons nos émissions."
+          },
+          {
+            "verb": "déclencher",
+            "en": "by triggering",
+            "example": "En déclenchant cette alerte, il a sauvé des milliers de vies."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "Gérondif présent",
+            "f": "en finissant",
+            "end": "issant"
+          },
+          {
+            "p": "Gérondif passé",
+            "f": "en ayant fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "réfléchir",
+            "en": "by reflecting",
+            "example": "C’est en réfléchissant à l’avenir que l’on évite les écueils."
+          },
+          {
+            "verb": "accomplir",
+            "en": "by accomplishing",
+            "example": "En accomplissant ce projet, l’équipe a fait preuve d’audace."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "en ayant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en ayant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "en étant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en étant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "en faisant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en faisant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "en allant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en allant"
+              },
+              {
+                "p": "Passé",
+                "f": "en étant allé(e)"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "en pouvant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en pouvant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "en devant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en devant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "en sachant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en sachant"
+              },
+              {
+                "p": "Passé",
+                "f": "en ayant su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "en venant",
+            "rows": [
+              {
+                "p": "Présent",
+                "f": "en venant"
+              },
+              {
+                "p": "Passé",
+                "f": "en étant venu(e)"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "savoir",
+            "en": "knowing that",
+            "context": "Tournure concessive: \"tout en sachant que\".",
+            "example": "Il a accepté le poste tout en sachant que la mission serait difficile."
+          }
+        ]
+      }
+    },
+    {
+      "id": "participe-present",
+      "name": "Participe présent",
+      "category": "Formes impersonnelles et composées",
+      "en": "Present Participle",
+      "formula": "Radical de « NOUS » au présent + -ANT",
+      "usage": "Remplace une proposition relative (\"les personnes souhaitant participer\" = qui souhaitent participer) ou une cause (\"Ne pouvant se déplacer...\"). Très utilisé dans la presse écrite et les textes juridiques/administratifs.",
+      "example": {
+        "fr": "Les investisseurs redoutant une récession ont préféré se retirer du marché.",
+        "en": "Investors fearing a recession preferred to withdraw from the market."
+      },
+      "register": "surtout écrit (presse, textes juridiques et administratifs).",
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "Forme verbale",
+            "f": "parlant",
+            "end": "ant"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "demander",
+            "en": "asking",
+            "example": "Les citoyens demandant justice ont manifesté pacifiquement."
+          },
+          {
+            "verb": "expliquer",
+            "en": "explaining",
+            "example": "Un document expliquant les nouvelles règles a été publié."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "Forme verbale",
+            "f": "finissant",
+            "end": "issant"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "agir",
+            "en": "acting",
+            "example": "Les ONG agissant sur le terrain ont besoin de dons."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "ayant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "ayant"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "étant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "étant"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "faisant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "faisant"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "allant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "allant"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "pouvant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "pouvant"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "devant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "devant"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "sachant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "sachant"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "venant",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "venant"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "savoir",
+            "en": "knowing",
+            "context": "Ne sachant pas quelle décision prendre, il s’est abstenu.",
+            "example": "Ne sachant que répondre, il garda le silence."
+          }
+        ]
+      }
+    },
+    {
+      "id": "infinitif-passe",
+      "name": "Infinitif passé",
+      "category": "Formes impersonnelles et composées",
+      "en": "Past Infinitive",
+      "formula": "Infinitif d’AVOIR ou ÊTRE + Participe Passé",
+      "usage": "Exprimer une action antérieure à celle du verbe principal après des prépositions comme « après », « pour » (cause achevée) ou « sans » (\"Après avoir examiné le dossier...\").",
+      "example": {
+        "fr": "Après avoir écouté les deux parties, le juge a mis sa décision en délibéré.",
+        "en": "After having listened to both parties, the judge reserved his decision."
+      },
+      "er": {
+        "verb": "Parler",
+        "rows": [
+          {
+            "p": "Forme active",
+            "f": "avoir parlé",
+            "end": "parlé"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "expliquer",
+            "en": "after explaining",
+            "example": "Après avoir expliqué sa vision, la présidente a répondu aux questions."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Finir",
+        "rows": [
+          {
+            "p": "Forme active",
+            "f": "avoir fini",
+            "end": "fini"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "after accomplishing",
+            "example": "Après avoir accompli cet exploit, l’athlète a pris sa retraite."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Avoir",
+            "meaning": "avoir eu",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir eu"
+              }
+            ]
+          },
+          {
+            "verb": "Être",
+            "meaning": "avoir été",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir été"
+              }
+            ]
+          },
+          {
+            "verb": "Faire",
+            "meaning": "avoir fait",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir fait"
+              }
+            ]
+          },
+          {
+            "verb": "Aller",
+            "meaning": "être allé(e)",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "être allé(e)(s)"
+              }
+            ]
+          },
+          {
+            "verb": "Pouvoir",
+            "meaning": "avoir pu",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir pu"
+              }
+            ]
+          },
+          {
+            "verb": "Devoir",
+            "meaning": "avoir dû",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir dû"
+              }
+            ]
+          },
+          {
+            "verb": "Savoir",
+            "meaning": "avoir su",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "avoir su"
+              }
+            ]
+          },
+          {
+            "verb": "Venir",
+            "meaning": "être venu(e)",
+            "rows": [
+              {
+                "p": "Forme",
+                "f": "être venu(e)(s)"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "avoir été",
+            "en": "having been",
+            "context": "Après avoir été nommé ambassadeur, il a rejoint son poste.",
+            "example": "Après avoir été récompensé, le chercheur a remercié ses pairs."
+          }
+        ]
+      }
+    },
+    {
+      "id": "voix-passive",
+      "name": "Voix passive",
+      "category": "Formes impersonnelles et composées",
+      "en": "Passive Voice",
+      "formula": "ÊTRE (conjugué au temps désiré) + Participe Passé (qui s’accorde en genre et en nombre avec le sujet) + par / de",
+      "usage": "Structure fondamentale dans le style académique, diplomatique et journalistique C1 pour mettre en valeur le complément d’objet ou effacer le sujet agissant (\"Le traité a été ratifié\").",
+      "example": {
+        "fr": "Les nouvelles réglementations seront appliquées dès le premier trimestre.",
+        "en": "The new regulations will be applied starting in the first quarter."
+      },
+      "memo": "Le participe passé s’accorde avec le sujet : le projet est présenté, la loi est présentée, les lois sont présentées.",
+      "register": "fréquent dans les textes académiques, diplomatiques et journalistiques.",
+      "er": {
+        "verb": "Présenter (être présenté)",
+        "rows": [
+          {
+            "p": "je",
+            "f": "suis présenté(e)",
+            "end": "présenté(e)"
+          },
+          {
+            "p": "tu",
+            "f": "es présenté(e)",
+            "end": "présenté(e)"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "est présenté(e)",
+            "end": "présenté(e)"
+          },
+          {
+            "p": "nous",
+            "f": "sommes présenté(e)s",
+            "end": "présenté(e)s"
+          },
+          {
+            "p": "vous",
+            "f": "êtes présenté(e)(s)",
+            "end": "présenté(e)(s)"
+          },
+          {
+            "p": "ils / elles",
+            "f": "sont présenté(e)s",
+            "end": "présenté(e)s"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "proposer",
+            "en": "to be proposed",
+            "example": "Cette loi est proposée par le ministre de l’Intérieur."
+          },
+          {
+            "verb": "déclencher",
+            "en": "to be triggered",
+            "example": "L’état d’urgence a été déclenché par les autorités."
+          }
+        ]
+      },
+      "ir": {
+        "verb": "Choisir (être choisi)",
+        "rows": [
+          {
+            "p": "je",
+            "f": "suis choisi(e)",
+            "end": "choisi(e)"
+          },
+          {
+            "p": "tu",
+            "f": "es choisi(e)",
+            "end": "choisi(e)"
+          },
+          {
+            "p": "il / elle / on",
+            "f": "est choisi(e)",
+            "end": "choisi(e)"
+          },
+          {
+            "p": "nous",
+            "f": "sommes choisi(e)s",
+            "end": "choisi(e)s"
+          },
+          {
+            "p": "vous",
+            "f": "êtes choisi(e)(s)",
+            "end": "choisi(e)(s)"
+          },
+          {
+            "p": "ils / elles",
+            "f": "sont choisi(e)s",
+            "end": "choisi(e)s"
+          }
+        ],
+        "cards": [
+          {
+            "verb": "accomplir",
+            "en": "to be accomplished",
+            "example": "La réforme a été accomplie en un temps record."
+          }
+        ]
+      },
+      "irregular": {
+        "verbs": [
+          {
+            "verb": "Faire",
+            "meaning": "être fait",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis fait(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es fait(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est fait(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes fait(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes fait(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont fait(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Prendre",
+            "meaning": "être pris",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis pris(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es pris(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est pris(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes pris(es)"
+              },
+              {
+                "p": "vous",
+                "f": "êtes pris(e)(es)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont pris(es)"
+              }
+            ]
+          },
+          {
+            "verb": "Mettre",
+            "meaning": "être mis",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis mis(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es mis(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est mis(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes mis(es)"
+              },
+              {
+                "p": "vous",
+                "f": "êtes mis(e)(es)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont mis(es)"
+              }
+            ]
+          },
+          {
+            "verb": "Voir",
+            "meaning": "être vu",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis vu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es vu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est vu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes vu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes vu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont vu(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Écrire",
+            "meaning": "être écrit",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis écrit(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es écrit(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est écrit(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes écrit(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes écrit(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont écrit(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Dire",
+            "meaning": "être dit",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis dit(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es dit(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est dit(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes dit(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes dit(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont dit(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Résoudre",
+            "meaning": "être résolu",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis résolu(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es résolu(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est résolu(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes résolu(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes résolu(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont résolu(e)s"
+              }
+            ]
+          },
+          {
+            "verb": "Conduire",
+            "meaning": "être conduit",
+            "rows": [
+              {
+                "p": "je",
+                "f": "suis conduit(e)"
+              },
+              {
+                "p": "tu",
+                "f": "es conduit(e)"
+              },
+              {
+                "p": "il / elle / on",
+                "f": "est conduit(e)"
+              },
+              {
+                "p": "nous",
+                "f": "sommes conduit(e)s"
+              },
+              {
+                "p": "vous",
+                "f": "êtes conduit(e)(s)"
+              },
+              {
+                "p": "ils / elles",
+                "f": "sont conduit(e)s"
+              }
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "verb": "résoudre",
+            "en": "to be resolved",
+            "context": "Ce conflit sera résolu par la voie diplomatique.",
+            "example": "Le problème a été résolu hier soir."
+          }
+        ]
+      }
+    }
+  ]
+}
