@@ -1350,3 +1350,21 @@ Not done (out of scope): quiz, search, theme switcher, nav links; verb-card exam
 **Pre-existing failure fixed:** test:reading's build scan flagged *le poste* (an A2 premium glossary word) on /tenses since Prompt 102, from the example *Il a accepté le poste tout en sachant que…*. It's ordinary vocabulary, so scripts/reading-bundle.test.ts now counts the /tenses text as public, as it already did for free reading texts. Found on the first test:reading run; re-run once for the failure text, then after the build via test:content.
 
 **Checks (full set):** validate:content, test:checker (36), test:review, test:progress, test:webhook (155), test:checkout, test:safe-next, check:sql with test:sql: pass. test:content and test:reading: failed on the first run (above), pass after the fix (test:reading 29). tsc, build, test:progress-e2e (33 passed, including the 5 header tests), build, test:no-supabase-env, test:gating (all, header Progress link 9/9): pass. No server left running.
+
+## B1 translation audit (Prompt 104)
+
+Report only, no content or code changed. Checked the English of every B1 vocab entry, Example, dialogue, longer-text translation and exercise prompt and option in the 59 B1 lessons; results in docs/translation-audit/B1.md (lesson, where, French, current and suggested English, severity). Totals: 2 high, 23 medium, 29 low. No B1 exercise takes a typed English answer, so none marks a natural English answer wrong. Inline glosses in running teaching text weren't checked line by line. Check set: none.
+
+## B2 translation audit (Prompt 105)
+
+Report only, no content or code changed. Checked the English of every B2 vocab entry, Example, dialogue, longer-text translation and exercise prompt and option in the 58 B2 lessons; results in docs/translation-audit/B2.md (lesson, where, French, current and suggested English, severity). Totals: 0 high, 48 medium, 50 low. No B2 exercise takes a typed English answer, so none marks a natural English answer wrong. Recurring patterns: *il s'en dégage* as "emerges from it", *engagé* as "committed", *à ta place* as "in your place", *nettement* as "clearly". Inline glosses in running teaching text weren't checked line by line. Check set: none.
+
+## Founder spots in any currency (Prompt 107)
+- Bug: 0005's get_founder_spots_left() counted only active purchases with amount <= founder_price_cents, but amount is in the buyer's currency, so founder purchases in CAD, EUR and so on weren't counted.
+- New supabase/migrations/0018_founder_spots_any_currency.sql: founder_cap minus active purchases of the product in any amount or currency, leaving out provider_order_id like 'manual-%'; same security definer, search_path and grants. Rollback: supabase/rollback/0018_founder_spots_any_currency.sql (restores 0005's rule).
+- Nothing else used the amount rule: checkout, webhook and the pricing page only read get_founder_spots_left().
+- Tests: scripts/test-sql.mjs has a 0018 upgrade/rollback block (usd 800 + cad 1364 counted, manual grant and refunded not, cap floor 0). rls.sql seeds B's purchase as 1364 CAD and now needs 0001 to 0018; its comments and rollback_all.sql were updated. docs/db-setup.md describes the new rule (the test-access grant is left out by its manual- id).
+- Full checks, each once: check:sql (with test:sql), validate:content, test:content (with test:reading), test:checker, test:review, test:progress, test:progress-e2e (33 passed) then build, tsc, test:checkout, test:safe-next, test:webhook (155 passed), test:no-supabase-env all pass. test:gating fails one check ("/pricing: the card bullets, in order"): caused by the owner's uncommitted removal of "Every future lesson and update included" from lib/plan-features.ts, not by this change; left alone.
+
+## test:gating matches the pricing card (Prompt 108)
+- The owner removed "Every future lesson and update included" from lib/plan-features.ts on purpose. scripts/test-gating.mjs no longer expects it among the card bullets and now checks it stays gone (with the other old bullets). test:gating run once on a fresh server: all checks passed.

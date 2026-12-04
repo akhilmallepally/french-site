@@ -3,8 +3,8 @@
 -- (0007), the daily-review write path (0008), the founder deadline (0009) and the subscriptions with
 -- their entitlement (0010), the subscription webhooks' additions (0011), the yearly price (0012), no
 -- grace after a cancellation (0013), the provider cancellations (0014), the run counts (0015),
--- no per-question writes (0016) and the placement result (0017) on every table and every operation.
--- Run it in the Supabase SQL editor (or psql) AFTER migrations 0001 to 0017. It runs in
+-- no per-question writes (0016), the placement result (0017) and founder spots in any currency (0018) on every table and every operation.
+-- Run it in the Supabase SQL editor (or psql) AFTER migrations 0001 to 0018. It runs in
 -- one transaction that ends in ROLLBACK, so it leaves nothing behind: no users, no rows, no test
 -- schema.
 --
@@ -31,7 +31,7 @@ select public.get_founder_spots_left('lessons') as spots_left,
   from (select 1) as one
   left join public.pricing_settings as ps on ps.product = 'lessons';
 
--- Founder spots expected after `taken` more active purchases at or below the founder price.
+-- Founder spots expected after `taken` more active purchases (any amount or currency, not manual-%; 0018).
 create function rls_test.spots_expected(taken int) returns int language sql stable as $$
   select greatest(0, b.spots_left - taken) from rls_test.baseline as b;
 $$;
@@ -47,7 +47,7 @@ create function rls_test.pricing_rows() returns int language sql stable as $$
   select case when b.is_active then 1 else 0 end from rls_test.baseline as b;
 $$;
 
--- A purchase amount that counts as a founder purchase, and one that doesn't.
+-- The founder price in cents, for seeded purchases in usd.
 create function rls_test.founder_amount() returns int language sql stable as $$
   select coalesce(b.founder_price_cents, 800) from rls_test.baseline as b;
 $$;
@@ -481,7 +481,7 @@ create function rls_test.service_role_checks() returns void language plpgsql sec
 declare
   b text := '22222222-2222-4222-8222-222222222222';
 begin
-  -- purchases (amount above the real founder price, so get_founder_spots_left() is unaffected)
+  -- purchases (marked refunded straight after, so get_founder_spots_left() is unaffected by the time it's checked)
   perform rls_test.expect_affected('service_role inserts a purchase', format('insert into public.purchases (user_id, product, status, provider, provider_order_id, amount) values (%L, %L, %L, %L, %L, %s)', b, 'lessons', 'active', 'dodo', 'ord_test_srv_001', rls_test.founder_amount() + 1), 1);
   perform rls_test.expect_rows('service_role reads the purchase by provider_order_id', 'select 1 from public.purchases where provider_order_id = ''ord_test_srv_001''', 1);
   perform rls_test.expect_error('service_role inserts the same provider_order_id again', format('insert into public.purchases (user_id, product, status, provider, provider_order_id, amount) values (%L, %L, %L, %L, %L, %s)', b, 'lessons', 'active', 'dodo', 'ord_test_srv_001', rls_test.founder_amount() + 1), '23505');
@@ -1078,11 +1078,12 @@ end;
 $$;
 
 -- Seed initial test purchases for user A and user B (simulating the webhook service role), at the
--- real founder price, so each one takes a founder spot.
+-- founder price, so each one takes a founder spot. B pays in CAD with an amount above the usd founder
+-- price, which still takes a spot (0018: the amount is in the buyer's currency).
 insert into public.purchases (user_id, product, status, provider, provider_order_id, amount, currency)
 values
   ('11111111-1111-4111-8111-111111111111', 'lessons', 'active', 'dodo', 'ord_test_a_001', rls_test.founder_amount(), 'usd'),
-  ('22222222-2222-4222-8222-222222222222', 'lessons', 'active', 'dodo', 'ord_test_b_001', rls_test.founder_amount(), 'usd');
+  ('22222222-2222-4222-8222-222222222222', 'lessons', 'active', 'dodo', 'ord_test_b_001', 1364, 'cad');
 
 -- Seed user C at every cap (as postgres, which bypasses RLS and grants), review cards included.
 insert into public.review_cards (user_id, card_id, lesson_id, box, due_at, last_reviewed_at, review_count)

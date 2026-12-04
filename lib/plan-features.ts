@@ -14,7 +14,6 @@ export const PAID_FEATURES = [
   "All 60 reading texts with comprehension questions, A1 to C2",
   "Listen to the vocabulary, example sentences and every reading text",
   "Daily review to lock in the words you've learned",
-  "Every future lesson and update included",
 ] as const;
 
 /** The paid card's last bullet: the founding offer, the yearly plan after the switch, or "coming soon". */

@@ -162,7 +162,7 @@ Both files were run end to end in real Postgres (PGlite) before you got them, wi
 5. Undo: `supabase/rollback/0009_founder_deadline.sql` (it drops the column and the guard; the app then shows pricing as unavailable until 0009 runs again).
 
 **Test accounts (lifetime access without a founder spot):** the daily review is for learners with access, so the e2e and production smoke tests need the test account (PROGRESS_TEST_EMAIL in .env.local) to have access.
-- A founder spot is an active `lessons` purchase whose amount is at most the founder price (`get_founder_spots_left`). This grant's amount is one cent above it, so it never takes a spot, as in `supabase/tests/rls.sql`.
+- A founder spot is an active `lessons` purchase in any currency whose `provider_order_id` doesn't start with `manual-` (`get_founder_spots_left`, since 0018). This grant's id starts with `manual-`, so it never takes a spot. (Its amount, one cent above the founder price, kept it out under 0005's old rule.)
 - It's a manual record, not revenue. Its `provider_order_id` starts with `manual-test-access-`, so it's easy to find and leave out of reports.
 - Run it in the SQL editor of the project the tests use, replacing the email:
 
@@ -175,7 +175,7 @@ select u.id, 'lessons', 'active', 'dodo', 'manual-test-access-' || u.id::text, p
  where lower(u.email) = lower('TEST-ACCOUNT-EMAIL')
 on conflict (provider_order_id) do nothing;
 
--- Check: one row here, status active, amount one cent above the founder price; and the founder spots
+-- Check: one row here, status active, provider_order_id starting with manual-; and the founder spots
 -- are the same as before. No row means the email didn't match an account (compare with PROGRESS_TEST_EMAIL).
 select p.status, p.amount, p.provider_order_id
   from public.purchases as p join auth.users as u on u.id = p.user_id
@@ -329,7 +329,7 @@ Every policy on user-scoped tables compares `(select auth.uid())` with `user_id`
 
 **`touch_last_active()`** sets the caller's `last_active_at` to now. It is security invoker, so it runs with the caller's rights and RLS. Only `authenticated` can execute it. The app doesn't call it yet.
 
-**`get_founder_spots_left(p_product)`** returns `greatest(0, founder_cap - count(*))` of active purchases at or below `founder_price_cents` for active products. It is `security definer` with `set search_path = ''`, so `authenticated` and `anon` can read remaining spots for the paywall and `/pricing` without exposing individual purchase records.
+**`get_founder_spots_left(p_product)`** returns `greatest(0, founder_cap - count(*))` of active purchases of the product in any currency, leaving out `provider_order_id like 'manual-%'` (0018; 0005 counted only amounts at or below `founder_price_cents`, which missed purchases in other currencies), for active products. It is `security definer` with `set search_path = ''`, so `authenticated` and `anon` can read remaining spots for the paywall and `/pricing` without exposing individual purchase records.
 
 ## 6. How deleting an account removes the data
 

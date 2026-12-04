@@ -366,6 +366,55 @@ if (leftAfterTime.rows[0].n !== 0) {
   } else console.log("OK    0017: an existing profile starts empty, the learner saves a result, the rollback drops both columns, and a re-run adds them back");
 }
 
+// 0018 (founder spots in any currency) on a database with purchases, then its rollback and a re-run.
+// Seeded: usd 800 active, cad 1364 active, eur 799 refunded, a manual test grant (usd 801, active).
+// 0005's rule counts only the usd one (99 left); 0018 counts usd and cad (98), never the manual or
+// refunded ones.
+{
+  const up = new PGlite();
+  const problems = [];
+  const exec = async (label, sql) => {
+    try {
+      await up.exec(sql);
+    } catch (e) {
+      problems.push(`${label}: ${e.message}`);
+    }
+  };
+  const left = async () => (await up.query("select public.get_founder_spots_left('lessons') as n")).rows[0]?.n;
+  const ids = ["f0000000-0000-4000-8000-000000000181", "f0000000-0000-4000-8000-000000000182", "f0000000-0000-4000-8000-000000000183", "f0000000-0000-4000-8000-000000000184"];
+  await exec("stand-ins", SUPABASE_STANDINS);
+  for (const m of migrations.filter((m) => m < "0018")) await exec(m, readMigration(m));
+  await exec(
+    "purchases",
+    `insert into auth.users (id) values ${ids.map((id) => `('${id}')`).join(", ")};
+     insert into public.purchases (user_id, product, status, provider, provider_order_id, amount, currency, refunded_at) values
+       ('${ids[0]}', 'lessons', 'active', 'dodo', 'pay_usd', 800, 'usd', null),
+       ('${ids[1]}', 'lessons', 'active', 'dodo', 'pay_cad', 1364, 'cad', null),
+       ('${ids[2]}', 'lessons', 'refunded', 'dodo', 'pay_eur', 799, 'eur', now()),
+       ('${ids[3]}', 'lessons', 'active', 'dodo', 'manual-test-access-${ids[3]}', 801, 'usd', null);`,
+  );
+  const before = await left();
+  if (before !== 99) problems.push(`before 0018 (0005's rule) expected 99 left, got ${before}`);
+  await exec("0018", readMigration("0018_founder_spots_any_currency.sql"));
+  await exec("0018 again", readMigration("0018_founder_spots_any_currency.sql"));
+  const after = await left();
+  if (after !== 98) problems.push(`after 0018 expected 98 left (usd and cad counted), got ${after}`);
+  await exec("as anon", "set role anon; select public.get_founder_spots_left('lessons'); reset role;");
+  await exec("cap 1", "update public.pricing_settings set founder_cap = 1 where product = 'lessons';");
+  if ((await left()) !== 0) problems.push(`with founder_cap 1 and 2 taken expected 0, got ${await left()}`);
+  await exec("cap 100", "update public.pricing_settings set founder_cap = 100 where product = 'lessons';");
+  await exec("rollback/0018", readFile(path.join("supabase", "rollback", "0018_founder_spots_any_currency.sql")));
+  await exec("rollback 0018 again", readFile(path.join("supabase", "rollback", "0018_founder_spots_any_currency.sql")));
+  if ((await left()) !== 99) problems.push(`after the rollback expected 99 left (0005's rule), got ${await left()}`);
+  await exec("0018 after its rollback", readMigration("0018_founder_spots_any_currency.sql"));
+  if ((await left()) !== 98) problems.push(`0018 after its rollback expected 98 left, got ${await left()}`);
+  await up.close();
+  if (problems.length) {
+    failed++;
+    console.log(`FAIL  0018 upgrade and rollback: ${problems.join("; ")}`);
+  } else console.log("OK    0018: a CAD founder purchase takes a spot, manual and refunded ones don't, never below 0, the rollback restores 0005's rule, and a re-run fixes it again");
+}
+
 // The full undo, then a clean re-apply: rollback_all.sql really removes everything the migrations made.
 await run("supabase/rollback/rollback_all.sql", fs.readFileSync(path.join(root, "supabase", "rollback", "rollback_all.sql"), "utf8"));
 const leftover = await db.query(
