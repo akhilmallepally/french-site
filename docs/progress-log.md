@@ -1413,3 +1413,18 @@ English translations only; no French and no accepted answer changed. Sources: do
 - a1-greetings: "ma'am" → "madam" in the Example, the café dialogue line and the ex011 cue.
 - lib/generated/review-cards-paid.json regenerated (npm run build:review-cards), since validate:content flagged it as out of date after the B1/C1 changes.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: A2 (Prompt 116)
+
+English translations only; no French and no accepted answer changed. Source: docs/translation-audit/A2.md. No exercise explanation or option used these glosses.
+- a2-at-the-doctor: dialogue line 4 "Since when?" → "How long have you had it?"; v008 "Since when? How long?" → "How long (have you had it)?"
+- a2-depuis-pendant-il-y-a: dialogue line 1 "Since when have you worked here?" → "How long have you worked here?"
+- a2-emotions-and-feelings: v016 "What's the matter with you?" → "What's the matter? / What's wrong?"
+- a2-culture-holidays-and-festivals: v009 "Candlemas, the pancake day" → "Candlemas (2 February, traditionally crêpes)"
+- a2-pronoun-y: Example "Yes, I play it." → "Yes, I do."
+- a2-negative-expressions: Example "They didn't come any more." → "They never came again."
+- a2-time-expressions-past: dialogue line 3 "Me, I finished last night." → "As for me, I finished last night."
+- a2-invitations: v006 and informal line 4 "With pleasure!" → "I'd love to!"; formal last line "Yes, with pleasure." → "Yes, I'd be delighted."
+- a2-review-travel: model "With pleasure! I come from Canada…" → "I'd love to! I come from Canada…"
+- lib/generated review cards rebuilt (npm run build:review-cards) for the three changed vocab glosses.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
