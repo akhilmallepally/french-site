@@ -1399,3 +1399,17 @@ Report only, no content or code changed. Checked the English of every A1 vocab e
 ## A2 translation audit (Prompt 114)
 
 Report only, no content or code changed. Checked the English of every A2 vocab entry, all 526 Examples, the dialogues, longer texts and other French lines, and every exercise prompt, option and answer in the 56 A2 lessons; results in docs/translation-audit/A2.md (lesson, where, French, current and suggested English, severity). Totals: 0 high, 11 medium, 25 low, across 28 lessons. No A2 exercise takes a typed English answer, so none marks a natural English answer wrong or needs answerLanguage; no cue changes. Recurring: *Avec plaisir !* as "With pleasure!" for accepting an invitation (4 lines), *Depuis quand ?* as "Since when?" (a2-at-the-doctor, a2-depuis-pendant-il-y-a), "someone/something" in questions, *à midi* as "at noon". Also flagged: *Qu'est-ce que tu as ?* as "What's the matter with you?", and *la Chandeleur* as "the pancake day" (Pancake Day is Shrove Tuesday in Britain). Check set: none.
+
+## Translation fixes: high items and A1 (Prompt 115)
+
+English translations only; no French and no accepted answer changed. Sources: docs/translation-audit/*.md.
+- b1-travel-problems: dialogue line 8 "Normally tomorrow." → "It should be here tomorrow."
+- b1-expressing-doubt-certainty: v010 *sûrement* "surely, most likely" → "probably, most likely"; ex009's explanation, which repeated the gloss, changed to match.
+- c1-culture-regional-languages: article translation "the majority of people live simply:" → "many people live quite happily with both:" (French: *beaucoup d'habitants vivent très bien avec les deux*).
+- a1-near-future: "They're going to look for Marc." → "They're going to pick Marc up."
+- a1-telling-time: dialogue line 3 "And the train, what time is it?" → "And what time's the train?"
+- a1-modal-verbs, a1-writing-a-short-message: "eat at the restaurant" → "eat out".
+- a1-er-verbs-present, a1-likes-and-dislikes, a1-hobbies-and-sports: "Me, I…" → "As for me, I…".
+- a1-greetings: "ma'am" → "madam" in the Example, the café dialogue line and the ex011 cue.
+- lib/generated/review-cards-paid.json regenerated (npm run build:review-cards), since validate:content flagged it as out of date after the B1/C1 changes.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
