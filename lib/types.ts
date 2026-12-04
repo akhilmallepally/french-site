@@ -42,6 +42,7 @@ type ExerciseBase = {
   answers: string[];
   explanation: string;
   strictAccents?: boolean; // dropping the accent gives a different valid word, so it counts as wrong
+  answerLanguage?: "en"; // the accepted answers are English: contractions count as full forms (lib/check-answer.ts)
 };
 
 export type MultipleChoiceExercise = ExerciseBase & {

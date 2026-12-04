@@ -59,7 +59,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-border">
           <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-6 text-sm text-muted sm:flex-row">
             <div>French Properly. Learn French, one lesson at a time.</div>
-            <div className="flex items-center gap-6">
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
               <Link href="/pricing" className="transition-colors hover:text-accent">
                 Pricing
               </Link>
@@ -72,6 +72,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/refund" className="transition-colors hover:text-accent">
                 Refund Policy
               </Link>
+              <a href="mailto:support@frenchproperly.com" className="transition-colors hover:text-accent">
+                Contact
+              </a>
             </div>
           </div>
         </footer>

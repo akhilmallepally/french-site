@@ -21,12 +21,12 @@ for (const dir of dirs) for (const f of fs.readdirSync(dir).filter((x) => x.ends
     const strict = e.strictAccents === true;
     if (TYPED.has(e.type)) {
       checked++;
-      for (const a of answers) if (checkAnswer(a, answers, strict).status !== "correct") failures.push(`${e.id}: accepted answer fails: ${a}`);
+      for (const a of answers) if (checkAnswer(a, answers, strict, e.answerLanguage).status !== "correct") failures.push(`${e.id}: accepted answer fails: ${a}`);
       // The sentence after the instruction is what the learner starts from: it must not be accepted as is.
       const prompt = String(e.prompt ?? "");
       const cut = prompt.indexOf(" : ");
       const original = cut >= 0 ? prompt.slice(cut + 3).trim() : "";
-      if (original && checkAnswer(original, answers, strict).status !== "incorrect") failures.push(`${e.id}: the original sentence is accepted: ${original}`);
+      if (original && checkAnswer(original, answers, strict, e.answerLanguage).status !== "incorrect") failures.push(`${e.id}: the original sentence is accepted: ${original}`);
     } else if (e.type === "connector-choice") {
       checked++;
       for (const a of answers) if (checkChoice(a, answers).status !== "correct") failures.push(`${e.id}: answer fails: ${a}`);
@@ -39,7 +39,7 @@ for (const dir of dirs) for (const f of fs.readdirSync(dir).filter((x) => x.ends
       const words: string[] = e.words ?? [];
       for (const a of answers) {
         if (!sameWords(words, a)) failures.push(`${e.id}: chips don't match the answer: ${a}`);
-        if (checkAnswer(a, answers, strict).status !== "correct") failures.push(`${e.id}: accepted answer fails: ${a}`);
+        if (checkAnswer(a, answers, strict, e.answerLanguage).status !== "correct") failures.push(`${e.id}: accepted answer fails: ${a}`);
       }
     }
   }
@@ -52,7 +52,7 @@ for (const dir of dirs) for (const f of fs.readdirSync(dir).filter((x) => x.ends
   const all = fs.existsSync(dir) ? fs.readdirSync(dir).filter((x) => x.endsWith(".mdx")).flatMap((f) => (matter(fs.readFileSync(path.join(dir, f), "utf8")).data.exercises ?? []) as any[]) : [];
   for (const e of all.filter((x) => x.type === "fill-in" || x.type === "translate")) {
     checked++;
-    for (const a of e.answers ?? []) if (checkAnswer(a, e.answers, e.strictAccents === true).status !== "correct") failures.push(e.id + ": accepted answer fails: " + a);
+    for (const a of e.answers ?? []) if (checkAnswer(a, e.answers, e.strictAccents === true, e.answerLanguage).status !== "correct") failures.push(e.id + ": accepted answer fails: " + a);
   }
   const wrong: [string, string][] = [["c1-passe-simple-ex017", "commenca"], ["c1-passe-simple-ex017", "commensa"], ["c1-passe-simple-ex018", "falla"], ["c1-passe-simple-ex018", "faillit"]];
   for (const [id, w] of wrong) {

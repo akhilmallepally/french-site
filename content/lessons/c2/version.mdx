@@ -78,31 +78,37 @@ exercises:
     type: "error-correction"
     prompt: "Corrigez la traduction anglaise (le temps) : « Il est arrivé hier » → He has arrived yesterday."
     answers: ["He arrived yesterday"]
+    answerLanguage: "en"
     explanation: "With a finished time (yesterday), English uses the simple past, not the present perfect."
   - id: "c2-version-ex009"
     type: "error-correction"
     prompt: "Corrigez la traduction anglaise (le faux ami) : « Elle reviendrait, éventuellement pour de bon » → She would come back, eventually for good."
-    answers: ["She would come back, possibly for good", "She would come back, perhaps for good", "She would come back, maybe for good", "She'd come back, possibly for good", "She'd come back, perhaps for good"]
+    answers: ["She would come back, possibly for good", "She would come back, perhaps for good", "She would come back, maybe for good"]
+    answerLanguage: "en"
     explanation: "Éventuellement means possibly or perhaps, not eventually."
   - id: "c2-version-ex010"
     type: "reformulation"
     prompt: "Reformulez la traduction anglaise sans calque : « C'est avec plaisir que je vous écris » → It is with pleasure that I write to you."
-    answers: ["I am pleased to write to you", "I'm pleased to write to you", "I am delighted to write to you", "I'm delighted to write to you"]
+    answers: ["I am pleased to write to you", "I am delighted to write to you", "I am happy to write to you"]
+    answerLanguage: "en"
     explanation: "C'est avec plaisir que is a French construction; natural English says I'm pleased to."
   - id: "c2-version-ex011"
     type: "translate"
     prompt: "Traduisez en anglais : Elle ne put s'empêcher de rire."
-    answers: ["She couldn't help laughing", "She could not help laughing", "She couldn't help but laugh", "She could not help but laugh"]
+    answers: ["She couldn't help laughing", "She couldn't help but laugh", "She couldn't stop herself laughing", "She couldn't stop herself from laughing", "She couldn't keep from laughing"]
+    answerLanguage: "en"
     explanation: "Ne pas pouvoir s'empêcher de: can't help doing. The passé simple put becomes the simple past could."
   - id: "c2-version-ex012"
     type: "translate"
     prompt: "Traduisez en anglais, avec un passif : On ferme la boulangerie le lundi."
-    answers: ["The bakery is closed on Mondays", "The bakery is shut on Mondays"]
+    answers: ["The bakery is closed on Mondays", "The bakery is shut on Mondays", "The bakery is closed every Monday", "The bakery is shut every Monday"]
+    answerLanguage: "en"
     explanation: "On becomes a passive in English, and le lundi (every Monday) becomes on Mondays."
   - id: "c2-version-ex013"
     type: "translate"
     prompt: "Traduisez en anglais (faute de = for lack of) : L'école fermera faute d'élèves."
-    answers: ["The school will close for lack of pupils", "The school will close for lack of students"]
+    answers: ["The school will close for lack of pupils", "The school will close for lack of students", "The school will shut for lack of pupils", "The school will shut for lack of students"]
+    answerLanguage: "en"
     explanation: "Faute de: for lack of. Pupils is British for schoolchildren; students is also used."
   - id: "c2-version-ex014"
     type: "reorder"

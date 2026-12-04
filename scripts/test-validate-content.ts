@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { checkSyllabusOrder, validateContent } from "./validate-content.ts";
 import { checkPlanClaims } from "../lib/plan-features.ts";
+import { parseExercises } from "../lib/lessons.ts";
 
 const fixture = path.join(process.cwd(), "scripts", "fixtures", "planned-ids");
 const { errors, warnings } = validateContent(path.join(fixture, "lessons"), path.join(fixture, "syllabus.md"));
@@ -65,4 +66,14 @@ assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 59 }), [
 ]);
 assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 61 }).length, 1);
 
-console.log("Validator tests passed: pricing card numbers checked; planned ids allowed in related/LessonLink, rejected in prerequisites; B2 exercise types checked; C2 writing tasks and source-text sections checked; B2 syllabus order consistent.");
+// answerLanguage: only "en", only on typed exercises.
+{
+  const ex = (extra: Record<string, unknown>) => ({ id: "x-ex001", type: "translate", prompt: "Traduisez en anglais : Bonjour.", answers: ["Hello"], explanation: "e", ...extra });
+  const errs = (e: Record<string, unknown>) => { const out: string[] = []; parseExercises([e], out, "C2"); return out; };
+  assert.deepEqual(errs(ex({ answerLanguage: "en" })), []);
+  assert.equal(errs(ex({ answerLanguage: "fr" })).length, 1);
+  assert.equal(errs(ex({ type: "multiple-choice", options: ["Hello", "Bye"], answerLanguage: "en" })).length, 1);
+  assert.equal(errs({ id: "x-ex002", type: "writing-task", prompt: "p", model: "m", checklist: ["a", "b", "c"], answerLanguage: "en" }).length, 1);
+}
+
+console.log("Validator tests passed: pricing card numbers checked; planned ids allowed in related/LessonLink, rejected in prerequisites; B2 exercise types checked; C2 writing tasks and source-text sections checked; answerLanguage checked; B2 syllabus order consistent.");

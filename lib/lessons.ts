@@ -252,6 +252,12 @@ export function parseExercises(value: unknown, errors: string[], level: unknown)
     if (e.strictAccents !== undefined && typeof e.strictAccents !== "boolean") {
       errors.push(`${where}: "strictAccents" must be true or false`);
     }
+    if (e.answerLanguage !== undefined) {
+      if (e.answerLanguage !== "en") errors.push(`${where}: "answerLanguage" can only be "en"`);
+      else if (e.type === "multiple-choice" || e.type === "connector-choice" || e.type === "reorder") {
+        errors.push(`${where}: "answerLanguage" is only allowed on typed exercises`);
+      }
+    }
     if ((e.type === "fill-in" || e.type === "connector-choice") && isText(e.prompt) && !e.prompt.includes("___")) {
       errors.push(`${where}: ${e.type} prompts must mark the gap with ___`);
     }
@@ -271,7 +277,7 @@ function parseWritingTask(e: Record<string, unknown>, where: string, isC2: boole
     const ok = Array.isArray(t) && t.length === 2 && t.every((n) => Number.isInteger(n) && n > 0) && (t[0] as number) < (t[1] as number);
     if (!ok) errors.push(`${where}: "wordTarget" must be [min, max], two positive whole numbers with min < max`);
   }
-  for (const k of ["answers", "options", "words", "strictAccents"]) {
+  for (const k of ["answers", "options", "words", "strictAccents", "answerLanguage"]) {
     if (e[k] !== undefined) errors.push(`${where}: "${k}" is not allowed on a writing-task (it isn't graded)`);
   }
   return errors.length > before ? [] : [e as unknown as Exercise];

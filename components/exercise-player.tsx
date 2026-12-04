@@ -301,7 +301,7 @@ function Question({
     } else if (exercise.type === "reorder") {
       outcome = checkAnswer(placed.map((c) => c.word).join(" "), exercise.answers, exercise.strictAccents);
     } else {
-      outcome = checkAnswer(text, exercise.answers, exercise.strictAccents);
+      outcome = checkAnswer(text, exercise.answers, exercise.strictAccents, exercise.answerLanguage);
     }
     setResult(outcome);
     onAnswered(exercise.id, outcome.status);

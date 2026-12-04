@@ -115,6 +115,17 @@ export default function PricingPage() {
               currency conversions, and receipts. We never see or store your payment card details.
             </p>
           </div>
+          <div>
+            <h3 className="font-semibold text-foreground">How can I contact you?</h3>
+            <p className="mt-1 text-sm text-muted">
+              Email us at{" "}
+              <a href="mailto:support@frenchproperly.com" className="underline underline-offset-2 hover:text-accent">
+                support@frenchproperly.com
+              </a>
+              . We&apos;d love to hear from you, whether you have a question, found a problem, have an idea for a new
+              feature, or just want to tell us what you find useful. Your feedback helps us make French Properly better.
+            </p>
+          </div>
         </div>
       </section>
     </main>

@@ -40,18 +40,66 @@ export function stripAccents(text: string): string {
   return text.normalize("NFD").replace(/\p{M}/gu, "").normalize("NFC");
 }
 
+/** The language of an exercise's accepted answers. Only "en" changes anything (contractions). */
+export type AnswerLanguage = "fr" | "en";
+
+// English contractions with one reading. Applied to normalized text (lowercase, straight apostrophes).
+const FIXED_CONTRACTIONS: [RegExp, string][] = [
+  [/\bwon't\b/g, "will not"],
+  [/\bshan't\b/g, "shall not"],
+  [/\bcan't\b/g, "cannot"],
+  [/\bcan not\b/g, "cannot"],
+  [/\blet's\b/g, "let us"],
+  [/(\w)n't\b/g, "$1 not"],
+  [/(\w)'m\b/g, "$1 am"],
+  [/(\w)'re\b/g, "$1 are"],
+  [/(\w)'ve\b/g, "$1 have"],
+  [/(\w)'ll\b/g, "$1 will"],
+];
+// Contractions with more than one reading: every reading is tried ('s can also be a possessive).
+const AMBIGUOUS_CONTRACTIONS: [RegExp, string[]][] = [
+  [/(\w)'d\b/, ["$1 would", "$1 had"]],
+  [/(\w)'s\b/, ["$1 is", "$1 has", "$1\u0000s"]], // \u0000 keeps the possessive from matching again
+];
+const MAX_READINGS = 64;
+
+/** Every full-form reading of a normalized English answer: "she'd go" → "she would go", "she had go". */
+export function englishReadings(normalized: string): string[] {
+  let readings = [FIXED_CONTRACTIONS.reduce((t, [re, full]) => t.replace(re, full), normalized)];
+  for (const [re, fulls] of AMBIGUOUS_CONTRACTIONS) {
+    let changed = true;
+    while (changed && readings.length <= MAX_READINGS) {
+      changed = false;
+      readings = readings.flatMap((r) => {
+        if (!re.test(r)) return [r];
+        changed = true;
+        return fulls.map((full) => r.replace(re, full));
+      });
+    }
+  }
+  return readings.map((r) => r.replace(/\u0000/g, "'"));
+}
+
 /**
  * Checks typed or built answers. Accent-less input is never reported as an exact match.
  * With strictAccents, an answer that only matches without its accents is incorrect.
+ * With language "en", common English contractions count as their full forms (I'm = I am,
+ * couldn't = could not, she'd = she would or she had). French answers ("fr") are compared as before.
  */
-export function checkAnswer(input: string, answers: string[], strictAccents = false): AnswerResult {
+export function checkAnswer(input: string, answers: string[], strictAccents = false, language: AnswerLanguage = "fr"): AnswerResult {
   const given = normalizeAnswer(input);
   if (given) {
-    const exact = answers.find((a) => normalizeAnswer(a) === given);
+    const forms = (text: string): string[] => (language === "en" ? englishReadings(text) : [text]);
+    const givenForms = forms(given);
+    const matches = (answer: string, prep: (t: string) => string) => {
+      const answerForms = new Set(forms(normalizeAnswer(answer)).map(prep));
+      return givenForms.some((g) => answerForms.has(prep(g)));
+    };
+
+    const exact = answers.find((a) => matches(a, (t) => t));
     if (exact !== undefined) return { status: "correct", expected: exact };
 
-    const bare = stripAccents(given);
-    const nearly = answers.find((a) => stripAccents(normalizeAnswer(a)) === bare);
+    const nearly = answers.find((a) => matches(a, stripAccents));
     if (nearly !== undefined) {
       return strictAccents
         ? { status: "incorrect", expected: nearly, accentMismatch: true }

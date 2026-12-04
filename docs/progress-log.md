@@ -1368,3 +1368,26 @@ Report only, no content or code changed. Checked the English of every B2 vocab e
 
 ## test:gating matches the pricing card (Prompt 108)
 - The owner removed "Every future lesson and update included" from lib/plan-features.ts on purpose. scripts/test-gating.mjs no longer expects it among the card bullets and now checks it stays gone (with the other old bullets). test:gating run once on a fresh server: all checks passed.
+
+## C1 translation audit (Prompt 109)
+
+Report only, no content or code changed. Checked the English of every C1 vocab entry, Example, dialogue, longer-text translation and exercise prompt and option in the 57 C1 lessons; results in docs/translation-audit/C1.md (lesson, where, French, current and suggested English, severity). Totals: 1 high, 52 medium, 54 low, across 50 lessons. No C1 exercise takes a typed English answer, so none marks a natural English answer wrong. Recurring patterns: *je reste à votre disposition* as "I remain at your disposal" (4 lessons), *plus soigné* as "more careful", *spécialistes* as "specialists", and two dialogues that translate the French form being discussed. Inline glosses in running teaching text weren't checked line by line. Check set: none.
+
+## C2 translation audit (Prompt 110)
+
+Report only, no content or code changed. Checked the English of every C2 vocab entry, Example, dialogue, model-text and source-text translation, writing-task model and exercise prompt, option and answer in the 46 C2 lessons; results in docs/translation-audit/C2.md (lesson, where, French, current and suggested English, severity). Totals: 5 high, 24 medium, 76 low, across 42 lessons. All five high rows are c2-version exercises with typed English answers (ex009 to ex013) whose keys miss natural answers ("She couldn't stop herself laughing", "The bakery's closed on Mondays", "I'm happy to write to you", "She'd come back, maybe for good", "The school will shut…"). Suggested changes to English cues of translate-into-French exercises are marked CUE and keep the accepted French answers. Recurring: "I remain at your disposal" (2 lessons) and French dislocations copied into English with a colon.
+
+## English contractions in the answer checker (Prompt 111)
+
+- lib/check-answer.ts: `checkAnswer` takes an optional language. With "en", English contractions count as their full forms (n't, 'm, 're, 've, 'll, won't, can't/cannot/can not, let's; 'd as would or had; 's as is, has or a possessive). French ("fr", the default) is compared exactly as before.
+- lib/types.ts, lib/lessons.ts: new optional exercise field `answerLanguage: "en"`, typed exercises only; the validator rejects any other value or type. components/exercise-player.tsx and scripts/b2-exercise-check.ts pass it on.
+- c2-version: ex008 to ex013 and c2-review-writing ex003 set `answerLanguage: "en"`. Added the audit's High-table answers: ex010 "I am happy…", ex011 "stop herself (from) laughing" and "keep from laughing", ex012 "every Monday" (closed and shut), ex013 "will shut" (pupils and students). Contracted forms in the audit (She'd… maybe, bakery's, I'm happy) are accepted by the new rule. Dropped keys that only differed by a contraction (She'd…, I'm…, could not…), as they're now redundant.
+- Tests: lib/check-answer.test.ts covers the English rule, compares every French answer in the course (with accent, apostrophe, case and contraction probes) against the old checker, and checks the c2-version keys and c2-review-writing ex003; scripts/test-validate-content.ts checks the new field.
+- CLAUDE.md: one line on `answerLanguage` under the exercise-answer rules.
+- Check set: content checks plus test:checker (validate:content, test:content, test:checker, test:reading, tsc, build): all pass. test:b2-exercises also passes (1303 exercises).
+
+## Contact email on /pricing and in the footer (Prompt 112)
+
+- app/pricing/page.tsx: new last FAQ question "How can I contact you?", with the wording from the prompt and support@frenchproperly.com as a mailto: link. The page has no FAQPage structured data, so there was nothing to update there.
+- app/layout.tsx: "Contact" (mailto:support@frenchproperly.com) after Refund Policy in the footer. The link row now wraps (flex-wrap, centred) so five links fit at phone width.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build), test:checker and test:gating: all pass.
