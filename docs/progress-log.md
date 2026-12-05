@@ -1449,3 +1449,24 @@ English translations only; no French and no accepted answer changed. Source: doc
 - b1-subjonctif-wishes-emotions: v005 "to prefer that, to rather" → "to prefer that, would rather"; Example "It makes me happy that you're calling me." → "I'm really pleased you're calling."
 - lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for the v005 gloss.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: B2 (Prompt 118)
+
+English translations only; no French and no accepted answer changed. Source: docs/translation-audit/B2.md (Medium table). 64 replacements in 33 lessons.
+- Patterns: *à ta place, j'aurais…* → "If I were you, I'd have…" (conditionnel-passe v005, Example, line 7); *sûrement* → "probably" (economy-and-business); *nettement* → "markedly" (presenting-data chart commentary, review-work report); *engagé(e)* → "politically engaged" (culture-french-press v014, Example, ex012 cue; review-arts v002 and model), song → "This protest song…"; *il s'en dégage* → "It gives off a sense of…" (describing-a-work-of-art Example, line 5, review; review-arts model); *je reste à votre disposition* → "Please do not hesitate to contact me if you have any questions." (negotiating letter).
+- alternatives-to-passive line 7, argumentative-essay Example and essay, colloquial-french line 10, conditionnel-passe *bilan* (v015 and two Examples), debating summary, describing-a-work-of-art review ("we love / stays with us") and line 10, economy-and-business line 7, faire-causatif (two Examples, line 3), formal-report line 9, futur-anterieur Example and line 6, infinitif-passe line 2, mise-en-relief Example, mixed-conditionals line 2, negotiating (v018, Example, line 6, "looking forward to working with you", "That's all correct", "an opportunity"), nominalisation Example, nuancing-opinions line 3, participles-and-gerund line 4, presenting-data line 8, purpose-expressions Example, registers line 4 and story, relative-lequel lines 6 and last, reported-questions-orders line 6, reported-speech-past line 10, reporting-verbs Example, review-arts "breaks through", review-final model, si-plus-que-parfait v003 and line 2, social-issues dialogue line 2 (ex012 cue left as is), subjunctive-conjunctions line 2, subjunctive-relative-clauses lines 6 and 9, summarizing-an-article text.
+- Not changed (not in the prompt's list): faire-causatif ex014 cue "(send for: venir)", v002 and ex explanation; review-arts ex cue "(a committed work)" and warning callout; culture-french-press running gloss "(committed)"; si-plus-que-parfait running gloss "(by bad luck)"; mise-en-relief v011 "deep down"; presenting-data v013, line 7 and ex cue "clearly"; reported-questions-orders ex cue "(not to insist)"; the four audit rows the prompt didn't list.
+- lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for six vocab glosses.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: B2 follow-up (Prompt 119)
+
+English only; no French and no accepted answer changed.
+- culture-french-press ex012: cue reverted to "This paper has a committed (engagée) editorial line." *Politiquement* isn't taught anywhere in the course, so "politiquement engagée" can't be added as a key, and "très engagée" would change the meaning. Running gloss "(committed)" → "(politically engaged)".
+- faire-causatif: v002 "to send for, to call out (someone)" → "to have someone come, to call out (someone)"; ex explanation "Faire venir: to have someone come."; ex014 cue "(send for: venir)" → "(have … come: venir)" (key unchanged and still fits).
+- review-arts: warning callout "a committed work" → "a politically engaged work". Exercise cue "(a committed work)" left as it is: with "a politically engaged work" and no French hint, a learner could type the untaught *politiquement*, which the key doesn't accept.
+- si-plus-que-parfait: running gloss "(by bad luck)" → "(as bad luck would have it)".
+- presenting-data: v013 "clearly, markedly" → "markedly"; teaching gloss "(clearly)" → "(markedly)"; line 7 "That's clearly better than before!" → "That's markedly better than before!"; ex cue "(clearly: nettement)" → "(markedly: nettement)" (key fits).
+- reported-questions-orders: ex cue "(not to insist)" → "(not to push it)" (key *de ne pas insister* fits; the cue had no French hint).
+- lib/generated/review-cards-paid.json rebuilt for the two changed glosses.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
