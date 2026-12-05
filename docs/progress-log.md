@@ -1481,3 +1481,15 @@ English translations only; no French, accepted answer or exercise cue changed. S
 - Not changed: review-ideas English teaching text "debate of ideas" (intro, heading, two paragraphs); "a litote" in rhetorical-devices and review-rhetoric explanations and euphemism-and-synonyms teaching text; dissertation essay "can change our attention" (different sentence); the items the prompt excluded.
 - lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for three vocab glosses.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: C2, plus C1 leftovers (Prompt 121)
+
+English only; no French, accepted answer or exercise cue changed. Source: docs/translation-audit/C2.md. 42 replacements in 23 lessons (22 prompt items).
+- C2 meaning: anglicisms-and-official-terms model ("mercatique" team); review-final Example and model; paronyms line 8; advanced-false-friends line 1 "very polite".
+- C2 structure: agreement-with-infinitives Examples and review use a spaced en dash ("My daughter – I watched her…", both laisser Examples, "The young violinist – …").
+- *Je reste à votre disposition*: negotiation v013 "please do not hesitate to contact me", summing-up Example, email 2; review-words revised letter.
+- C2 lines: agreement-pronominal-verbs, agreement-with-infinitives "performed this well", contraction-de-texte title, francophone-literatures Example, medieval article, implicit-meaning "had promised…", interviews Example and transcript "these days", negotiation "two separate deliveries" (v016, ex explanation, teaching gloss, emails 3 and 4, line 7), reading-the-press "approved by", register-mastery Example and ex explanation "break in tone", review-literatures, review-mediation, review-reading.
+- C1 leftovers: "a litote" → litotes (rhetorical-devices ex explanation, review-rhetoric two explanations, euphemism-and-synonyms teaching text); review-ideas English "debate of ideas" → "intellectual debate" (intro, heading, two paragraphs); dissertation essay "the way we pay attention".
+- Not changed: "two slightly injured", "drawn by lot"; rhetorical-devices teaching text, table and warning callout still say "the litote" / "a litote" (not in the prompt).
+- lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for two negotiation glosses.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
