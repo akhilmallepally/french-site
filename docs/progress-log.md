@@ -1428,3 +1428,24 @@ English translations only; no French and no accepted answer changed. Source: doc
 - a2-review-travel: model "With pleasure! I come from Canada…" → "I'd love to! I come from Canada…"
 - lib/generated review cards rebuilt (npm run build:review-cards) for the three changed vocab glosses.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: B1 (Prompt 117)
+
+English translations only; no French and no accepted answer changed. Source: docs/translation-audit/B1.md. No exercise explanation repeated these translations.
+- b1-cause-and-consequence: line 1 "What heat today!" → "It's so hot today!"
+- b1-conditionnel-present: line 4 "There would be a flight on 12 May, for 200 euros." → "There seems to be a flight on 12 May, for 200 euros."
+- b1-culture-french-cinema: Example "The jury awards the best film and the best actor." → "The jury awards prizes to the best film and the best actor."
+- b1-culture-french-republic: Example "Voters vote on Sundays." → "Voters go to the polls on Sundays."; dialogue "The voters vote here." → "This is where people vote."
+- b1-demonstrative-pronouns: Example "These shoes are pretty, but these ones are cheaper." → "Those shoes are nice, but these ones are cheaper."
+- b1-giving-advice (Example) and b1-review-hypotheses (model translation): "What would you do in my place?" → "What would you do if you were me?"
+- b1-housing-and-renting: line 6 "The heating is in the charges." → "Heating is included in the service charges."
+- b1-job-interview: follow-up email "I was very happy to see your company and your team." → "It was a pleasure to see your company and meet your team."
+- b1-making-a-complaint: line 2 "What's happening?" → "What's the problem?"; ex013 reorder cue "Could the lift be repaired?" → "Would it be possible to repair the lift?"
+- b1-making-suggestions: last line "Saturday, museum and bouchon, here we go!" → "Saturday it is: museum and bouchon!"
+- b1-passive-voice-intro: line 4 "And the people? Are there any injured?" → "What about people? Was anyone hurt?"
+- b1-plus-que-parfait: last line "He was nice. He let me travel." → "He was nice about it. He let me carry on with my journey."
+- b1-review-home-money-problems: email "I attach to this email the hotel bill…" → "I attach the hotel bill…"; "…refund the hotel night…" → "…refund the cost of the night at the hotel…"
+- b1-review-stories: model "Just as we arrived at the airport, the plane had just left!" → "By the time we got to the airport, the plane had just left!"
+- b1-subjonctif-wishes-emotions: v005 "to prefer that, to rather" → "to prefer that, would rather"; Example "It makes me happy that you're calling me." → "I'm really pleased you're calling."
+- lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for the v005 gloss.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
