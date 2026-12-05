@@ -1470,3 +1470,14 @@ English only; no French and no accepted answer changed.
 - reported-questions-orders: ex cue "(not to insist)" → "(not to push it)" (key *de ne pas insister* fits; the cue had no French hint).
 - lib/generated/review-cards-paid.json rebuilt for the two changed glosses.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Translation fixes: C1 (Prompt 120)
+
+English translations only; no French, accepted answer or exercise cue changed. Source: docs/translation-audit/C1.md. 53 replacements in 32 lessons (35 prompt items).
+- Meaning: concession-and-hypothesis v003 *pour peu que* → "provided that, as long as (even slightly)" (summary table kept in step); advanced-connectors hearsay Example and line 6 ("apparently"); review-academic "benefits of the measure"; laicite "State schools are a special case. Under a 2004 law…", "Service users, on the other hand"; spoken-discourse-markers line 9; subjunctive-nuances Example; synthesis "how interested the public is"; review-final Example.
+- English errors: may-68 "On the night of" (3); rhetorical-devices line 10 "Litotes!"; review-towards-dalf model.
+- *Je reste / me tiens à votre disposition* → "Please do not hesitate to contact me…", fitted to each (diplomatic-language, formal-correspondence, register-shifting letter 4, review-living letter 3).
+- Lines: concession line 10, auteur-cinema review, enlightenment Example, satire article, diplomatic (email, line 8), dissertation Example (ex prompt left), euphemism Example, oral-presentation, written-tasks (2), formal-correspondence reply, formal-debate (2), law line 8 "annul", leading-a-meeting (record; v006, Example and line 5 "If I may interrupt you"), participle-clauses (line 3; "president" → "chair" ×6, incl. ex004 explanation and teaching text), passe-anterieur line 3 and stylistic-inversion line 2 (French form kept), philosophy line 6, public-speaking, review-academic (2), review-final model, review-ideas (v001, Example, model), review-living text 1, review-style, register-shifting message 2.
+- Not changed: review-ideas English teaching text "debate of ideas" (intro, heading, two paragraphs); "a litote" in rhetorical-devices and review-rhetoric explanations and euphemism-and-synonyms teaching text; dissertation essay "can change our attention" (different sentence); the items the prompt excluded.
+- lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for three vocab glosses.
+- Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
