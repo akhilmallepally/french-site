@@ -1551,3 +1551,20 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - content/reading/b1/mon-premier-covoiturage.mdx: the tip now reads "vérifie comment on paie : en ligne au moment de réserver, ou en espèces pour certains trajets". Ex006's explanation quotes the new sentence; its evidence and answer are unchanged.
 - To stay within 287 words (now 284), I cut the sentence about Quentin's suit. The glossary entry *un costume* became *en espèces* ("in cash"), and the glossary ids are renumbered (not yet committed).
 - Regenerated reading-published-ids, progress-index, known-paths and the backfill files. Updated docs/review-needed.md and docs/reading-writing-log.md.
+
+
+## Prompt 128: 15 premium reading texts (A1, A2, B1)
+
+- **Texts:** five premium texts each at the end of A1, A2 and B1 (orders 16 to 20), at each level's original length. The list is in docs/reading-writing-log.md, "Premium texts 16 to 20". Free texts and published ids are unchanged.
+- **Level:** the first drafts had too many untaught words, so all 15 were rewritten against the course vocab; 0 to 3.7% of words are now unseen. Taught words were removed from the glossaries (*une majuscule*, *le quai*, *réciter*, *prévenir*).
+- **Counts:** lib/reading.ts (`TEXTS_PER_LEVEL` 20 at A1, A2 and B1). scripts/validate-content.ts (95 texts, 570 questions). lib/plan-features.ts ("All 95 reading texts").
+- **Tests:** test-validate-content, test-gating (bullet), known-paths.test (95), reading.test (20-character access patterns, orders 1 to 20, 95 texts).
+- **Generated:** reading-published-ids, progress-index, known-paths and the backfill files.
+- **Wording:** app/reading/page.tsx, public/llms.txt and docs/reviewer-brief.md (twenty each at A1, A2 and B1, fifteen at B2, ten at C1 and C2; 95 texts).
+- **Docs:** CLAUDE.md (Texts and Access bullets), docs/plans/reading.md (section 15), docs/review-needed.md, docs/reading-writing-log.md.
+- **Repeat check** against all 95 texts:
+  - The surname Ferrand became Lhermitte, and the first name Zoé became Manon.
+  - Nine near-identical sentences were reworded.
+  - No storyline repeats at the same or an adjacent level.
+- **Leak scan:** two premium strings that also appear on public lesson pages were reworded; the scan now covers 63 premium texts.
+- **Check set:** content checks (validate:content, test:content, test:reading with the leak scan at 63 premium texts, tsc, build) all pass; test:gating passed once on a fresh server.

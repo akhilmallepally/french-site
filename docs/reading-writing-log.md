@@ -205,3 +205,38 @@ The record that docs/plans/reading.md (section 7 and rollout step 2) asks for. O
 - **Sentences:** reworded: the interview's last question (*Que diriez-vous à quelqu'un qui voudrait…*, close to the B1 baker and B2 beekeeper interviews), *Ce qui compte, ce n'est pas…* (B1 *Un dimanche sans écrans*), *Tout le monde n'est pas aussi enthousiaste* (same), *tout le monde ne peut pas se permettre* (B2 bike opinion piece), *Il y a eu un grand…* (B2 *La dernière rangée*). Left as is: *Personne ne leur avait rien demandé*, close to a C2 sentence two levels away.
 
 **Payment tip (Prompt 127).** *Mon premier covoiturage* now advises *vérifie comment on paie : en ligne au moment de réserver, ou en espèces pour certains trajets* instead of *prépare de la monnaie pour payer*. To stay under 287 words, the sentence about Quentin's suit was cut, so the glossary swaps *un costume* for *en espèces*. Ex006's explanation quotes the new sentence; its evidence and answer (*avis*) are unchanged.
+
+## Premium texts 16 to 20: A1, A2 and B1 (Prompt 128)
+
+Fifteen premium texts at the end of A1, A2 and B1 (orders 16 to 20), at each level's original length: A1 137 to 162 words (target 150), A2 216 to 265 (250), B1 342 to 369 (400, range 340 to 459). Free texts and every published id are unchanged.
+
+| Level | Order | Text | Type | Topic | Words |
+|---|---|---|---|---|---|
+| A1 | 16 | *Le code du wifi* | message | technology-in-daily-life | 158 |
+| A1 | 17 | *Un gâteau pour Papi* | story | festivals-and-traditions | 162 |
+| A1 | 18 | *La ferme du Petit Pré* | advert | animals | 149 |
+| A1 | 19 | *Le menu de la cantine* | notice | food-and-cooking | 137 |
+| A1 | 20 | *Ma guitare et moi* | blog | hobbies-and-sport | 153 |
+| A2 | 16 | *Tout est rose !* | story | daily-life | 265 |
+| A2 | 17 | *On arrive vers vingt heures* | message | travel-and-holidays | 259 |
+| A2 | 18 | *Les jeux de nos grands-parents* | notice | culture-and-leisure | 221 |
+| A2 | 19 | *Il a neigé à Cap-Rouvel !* | email | nature-and-weather | 216 |
+| A2 | 20 | *Mon tandem du jeudi* | blog | studies | 245 |
+| B1 | 16 | *Le crocodile de la dentiste* | story | health-habits | 357 |
+| B1 | 17 | *Guide au château pour l'été* | email | work-habits | 369 |
+| B1 | 18 | *Des moutons dans le parc* | article | city-and-village-life | 363 |
+| B1 | 19 | *Aux commandes d'un train régional* | interview | transport | 361 |
+| B1 | 20 | *Chez Madame Guérin* | email | home-and-neighbours | 342 |
+
+**Level.** The first drafts used too many words the course hasn't taught (5 to 22% of words not seen in any lesson up to the level, against 0 to 5% in the earlier premium texts). Every text was rewritten word by word against the vocab and lesson text up to its level, with at most 8 glossary words for the rest. Now, with names left out, 0 to 3.7% of words are unseen. Structures: A1 uses the present only; no B1 structure in A2 and no B2 structure in B1 (one *faire* causative, *ça me fait penser à*, was replaced by *je pense alors à*).
+
+**Questions.** Six per text, with at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in. Each answer has its evidence word for word in the named paragraph (validate:content). Questions whose answer had become a glossary word were rewritten (wifi: *frigo* became *sœur*; ferme: *chèvres* became *chevaux*; cantine: *jardin* became *carottes*; jeux: *billes* became *petite*; moutons: *tondeuses* and *embouteillage* became *familles* and *vingt*; crocodile: *crocodile* became *dents*).
+
+**Glossary.** Words the level already teaches were removed: *une majuscule* (A1), *le quai* (A2), *réciter* and *prévenir* (B1).
+
+**Repeat check against all 95 texts** (storylines at the same or an adjacent level, names, sentence similarity of 0.75 or more, shared 6-word runs):
+- **Names:** checked before and after drafting. After the check, the surname Ferrand (a different neighbour in B1 *Les clés oubliées*) became Lhermitte, and the granddaughter Zoé (A1 *Ma nouvelle école*) became Manon. No surname is shared with another text.
+- **Storylines:** no repeat at the same or an adjacent level. The closest pairs differ in plot: the A2 snow day against the B2 snowbound train (two levels apart), and the A2 toy museum against the B2 board-games article (two levels apart).
+- **Sentences:** reworded after the check: the train interview's questions (close to the B2 beekeeper and B1 dog-walker interviews), *Tu veux savoir comment ça se passe ?* (B1 *Premières semaines à la fac*), *Bien sûr, tout n'est pas toujours facile* and *Mais tout n'est pas parfait* (B1 *Des nouvelles de Vaulnay*), *Vous jouez de la guitare ou du…* (A1 *La fête de la rue des Lilas*), *Bonjour à tous ! Je m'appelle…* (A1 *Le marché du dimanche*), *La première semaine a été difficile* (A2 sleep blog), *Le premier dimanche du mois, il y a…* (A2 walking club) and *jusqu'à la fin du mois d'août* (B1 lantern festival). Left as is: everyday phrases such as *Ne vous inquiétez pas* and opening hours.
+
+**Leak scan.** Two premium strings were also on public lesson pages: *Le wifi ne marche pas.* (A2 lesson *Booking a hotel*) and the gloss *le frigo* / "on the fridge". They became *Le wifi ne marche plus.* and *sur le frigo* / "stuck on the fridge". The scan now covers 63 premium texts (48 before).

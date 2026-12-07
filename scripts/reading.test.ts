@@ -134,24 +134,24 @@ describe("reading format and validation", () => {
     assert.ok(merged.readings.includes(PREMIUM_ID) && merged.readings.includes("reading-a1-la-piscine-municipale"));
   });
 
-  test("access by order: A1 1–9, A2 1–9, B1 1–7, B2 1–7 free; the rest (A1, A2, B1 and B2 from 10 or 8 to 15, all of C1 and C2) premium", () => {
+  test("access by order: A1 1–9, A2 1–9, B1 1–7, B2 1–7 free; the rest (A1 and A2 10 to 20, B1 8 to 20, B2 8 to 15, all of C1 and C2) premium", () => {
     assert.deepEqual(
       (["A1", "A2", "B1", "B2", "C1", "C2"] as const).map((l) =>
         Array.from({ length: TEXTS_PER_LEVEL[l] }, (_, i) => (expectedAccess(l, i + 1) === "free" ? "F" : "P")).join(""),
       ),
-      ["FFFFFFFFFPPPPPP", "FFFFFFFFFPPPPPP", "FFFFFFFPPPPPPPP", "FFFFFFFPPPPPPPP", "PPPPPPPPPP", "PPPPPPPPPP"],
+      ["FFFFFFFFFPPPPPPPPPPP", "FFFFFFFFFPPPPPPPPPPP", "FFFFFFFPPPPPPPPPPPPP", "FFFFFFFPPPPPPPP", "PPPPPPPPPP", "PPPPPPPPPP"],
     );
     expectError(changed(PREMIUM_FILE, (t) => t.replace('access: "premium"', 'access: "free"')), /access is "free", but text 10 of A1 must be "premium"/);
     expectError(changed(FREE_FILE, (t) => t.replace('access: "free"', 'access: "premium"')), /access is "premium", but text 1 of A1 must be "free"/);
   });
 
-  test("in between rollout steps: fewer texts is fine, unless the level is listed as complete (A1 to B2 15, C1 and C2 10)", () => {
+  test("in between rollout steps: fewer texts is fine, unless the level is listed as complete (A1 to B1 20, B2 15, C1 and C2 10)", () => {
     assert.deepEqual(errorsFor(fixture), []);
-    expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 15/, { completeLevels: ["A1"] });
+    expectError(fixture, /reading a1\/: 2 texts, but A1 is complete: it needs exactly 20/, { completeLevels: ["A1"] });
     expectError(fixture, /reading b2\/: 0 texts, but B2 is complete: it needs exactly 15/, { completeLevels: ["B2"] });
     expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 10", "order: 1")), /order 1 is already used in A1/);
-    assert.deepEqual(errorsFor(changed(PREMIUM_FILE, (t) => t.replace("order: 10", "order: 15"))), [], "A1 has texts 1 to 15");
-    expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 10", "order: 16")), /"order" must be a whole number from 1 to 15/);
+    assert.deepEqual(errorsFor(changed(PREMIUM_FILE, (t) => t.replace("order: 10", "order: 20"))), [], "A1 has texts 1 to 20");
+    expectError(changed(PREMIUM_FILE, (t) => t.replace("order: 10", "order: 21")), /"order" must be a whole number from 1 to 20/);
     const totals = validateReadings(fixture, { expectedTotals: { readings: 15, questions: 90 } }).errors;
     assert.ok(totals.some((e) => /reading totals are 2 texts and 12 questions, expected 15 and 90/.test(e)));
   });
@@ -289,9 +289,9 @@ describe("the gate (per text; the proof only from lib/reading-gate.ts)", () => {
     assert.equal(full.paragraphs.length, 6);
   });
 
-  test("the site has every level (A1 and A2 15 texts since Prompt 122, B1 and B2 since Prompt 126, C1 and C2 10), in order, free by order", () => {
+  test("the site has every level (A1, A2 and B1 20 texts since Prompt 128, B2 15 since Prompt 126, C1 and C2 10), in order, free by order", () => {
     const all = listReadings();
-    assert.equal(all.length, 80);
+    assert.equal(all.length, 95);
     for (const level of ["A1", "A2", "B1", "B2", "C1", "C2"] as const) {
       const inLevel = all.filter((r) => r.level === level);
       assert.deepEqual(inLevel.map((r) => r.order), Array.from({ length: TEXTS_PER_LEVEL[level] }, (_, i) => i + 1));

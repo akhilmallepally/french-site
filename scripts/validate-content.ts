@@ -64,7 +64,7 @@ export type ValidationOptions = {
   expectedReadingTotals?: ReadingTotals;
   /** Levels whose 5 reading texts must all exist. */
   completeReadingLevels?: readonly Level[];
-  /** Check the pricing card's numbers ("220+ lessons", "All 80 reading texts") against the content (the real site). */
+  /** Check the pricing card's numbers ("220+ lessons", "All 95 reading texts") against the content (the real site). */
   checkPlanClaims?: boolean;
   /** Check the placement test's questions (lib/placement-questions.ts) against this published-ids file. */
   placementPublishedFile?: string;
@@ -80,14 +80,15 @@ export const EXPECTED_TOTALS: ContentTotals = { lessons: 326, exercises: 4620, w
  * (30 texts, 180 questions), Prompt 94 added texts 6 to 10 for A1, A2 and B1 (45 texts, 270
  * questions), Prompt 95 texts 6 to 10 for B2, C1 and C2, all premium (60 texts, 360 questions), and
  * Prompt 122 five free texts each for A1 and A2, placed after the first four (70 texts, 420 questions),
- * and Prompt 126 five free texts each for B1 and B2, placed after the first two (80 texts, 480 questions;
+ * Prompt 126 five free texts each for B1 and B2, placed after the first two (80 texts, 480 questions),
+ * and Prompt 128 five premium texts each for A1, A2 and B1, at orders 16 to 20 (95 texts, 570 questions;
  * every level complete: TEXTS_PER_LEVEL in lib/reading.ts).
  * The in-between state: step 2 (A1 to B1) set 15 texts and 90 questions and listed A1, A2
  * and B1 in COMPLETE_READING_LEVELS; step 3 (B2 to C2) set 30 and 180 and listed every level. Until
  * a level is listed, it may have fewer texts than TEXTS_PER_LEVEL, but never more, and each text's
  * access must already follow the rule by its order.
  */
-export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 80, questions: 480 };
+export const EXPECTED_READING_TOTALS: ReadingTotals = { readings: 95, questions: 570 };
 export const COMPLETE_READING_LEVELS: readonly Level[] = ["A1", "A2", "B1", "B2", "C1", "C2"];
 
 /** The reading ids published so far (never removed): regenerate with npm run build:reading-ids. */
@@ -317,7 +318,7 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
   warnings.push(...reading.warnings);
 
   // 11c. The pricing card's numbers (lib/plan-features.ts): "220+" at or below the B1–C2 lesson count,
-  //      "All 80 reading texts" equal to the reading texts.
+  //      "All 95 reading texts" equal to the reading texts.
   if (options.checkPlanClaims) {
     const paidLessons = lessons.filter((l) => l.level !== "A1" && l.level !== "A2").length;
     errors.push(...checkPlanClaims({ paidLessons, readingTexts: reading.totals.readings }));

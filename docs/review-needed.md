@@ -2420,6 +2420,24 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Premium reading texts A1, A2 and B1, texts 16 to 20 (Prompt 128)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium and at their level's original length (A1 about 150 words, A2 about 250, B1 about 400). All names, places and organizations are invented (Montaubin, the ferme du Petit Pré, Ronval, the école des Acacias, Valbrune, Castelroc, Cap-Rouvel, Vauclaire and its parc de la Garenne, the château de Montbrac, Valmont, Pierreval); confirm none is a real place or business. The two phone numbers (04 65 71 33 82, 02 61 91 48 05) are in Arcep's fiction ranges.
+
+- **A1:** *Le code du wifi* · *Un gâteau pour Papi* · *La ferme du Petit Pré* · *Le menu de la cantine* · *Ma guitare et moi*
+- **A2:** *Tout est rose !* · *On arrive vers vingt heures* · *Les jeux de nos grands-parents* · *Il a neigé à Cap-Rouvel !* · *Mon tandem du jeudi*
+- **B1:** *Le crocodile de la dentiste* · *Guide au château pour l'été* · *Des moutons dans le parc* · *Aux commandes d'un train régional* · *Chez Madame Guérin*
+
+Points to confirm (riskiest first):
+- **A1 tense:** *Un gâteau pour Papi* tells a story in the present only ("Samedi, Lucie, Victor et leur mère font un gâteau au chocolat."; "Après une heure, leur mère dit : « Le gâteau ! Non, non, non ! »"). Confirm it reads naturally.
+- *Le menu de la cantine* (A1): "Les enfants peuvent s'habiller en vert, en blanc ou en rouge." Confirm the phrasing for an Italian theme day.
+- *Chez Madame Guérin* (B1): "une association qui met en relation des jeunes et des personnes âgées qui vivent seules dans une grande maison" and "je paie très peu, mais en échange, je dois être à la maison beaucoup de soirs". Confirm this reads as a plausible description of intergenerational lodging, not as a claim about a real scheme.
+- *Des moutons dans le parc* (B1): a town replacing mowers with a shepherd's sheep, paid by the town ("la ville me paie pour ce travail"), and "Les moutons ne font pas de bruit et ils ne polluent pas." Confirm it reads as a plausible local story, not a claim about real policy.
+- *Aux commandes d'un train régional* (B1): a driver alone in the cab who "peut parler à tout moment avec les contrôleurs et avec mes collègues de la gare", a one-year training after the *lycée*, and "nous étions seulement deux femmes dans ma classe". Confirm these read as one invented person's account, not facts about the profession.
+- *Le crocodile de la dentiste* (B1): a dentist's chair that "monte comme un avion", a certificate "Le patient le plus calme de la semaine". Confirm the scene is plausible.
+- *Les jeux de nos grands-parents* (A2): *une toupie*, *des billes*, and old toys lent to a museum for a year. Confirm the toy vocabulary.
+- *Le code du wifi* (A1): *le propriétaire* as the landlord who changes the wifi code. Confirm the usage.
+
 ## Free reading texts B1 and B2, texts 3 to 7 (Prompt 126)
 
 The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 10 are free and about 250 words (the other B1 texts are about 400, B2 about 550). All names, places and organizations are invented.

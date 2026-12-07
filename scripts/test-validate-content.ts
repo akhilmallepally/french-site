@@ -55,16 +55,16 @@ assert.deepEqual(checkSyllabusOrder(path.join(process.cwd(), "scripts", "fixture
 ]);
 assert.deepEqual(checkSyllabusOrder(path.join(process.cwd(), "docs", "syllabus.md"), ["b2"]), []);
 
-// The pricing card's numbers (Prompt 95; 80 texts since Prompt 126): "220+" at or below the B1–C2 lessons, "80" exactly the reading texts.
-assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 80 }), []);
-assert.deepEqual(checkPlanClaims({ paidLessons: 220, readingTexts: 80 }), [], "220+ holds with exactly 220");
-assert.deepEqual(checkPlanClaims({ paidLessons: 219, readingTexts: 80 }), [
+// The pricing card's numbers (Prompt 95; 95 texts since Prompt 128): "220+" at or below the B1–C2 lessons, "95" exactly the reading texts.
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 95 }), []);
+assert.deepEqual(checkPlanClaims({ paidLessons: 220, readingTexts: 95 }), [], "220+ holds with exactly 220");
+assert.deepEqual(checkPlanClaims({ paidLessons: 219, readingTexts: 95 }), [
   'pricing card says "220+ lessons from B1 to C2", but B1 to C2 has 219 lessons (lib/plan-features.ts)',
 ]);
-assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 79 }), [
-  'pricing card says "All 80 reading texts", but the site has 79 (lib/plan-features.ts)',
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 94 }), [
+  'pricing card says "All 95 reading texts", but the site has 94 (lib/plan-features.ts)',
 ]);
-assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 81 }).length, 1);
+assert.deepEqual(checkPlanClaims({ paidLessons: 221, readingTexts: 96 }).length, 1);
 
 // answerLanguage: only "en", only on typed exercises.
 {

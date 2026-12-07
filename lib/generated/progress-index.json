@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 80,
-    "questions": 480
+    "readings": 95,
+    "questions": 570
   },
   "lessons": {
     "a1-greetings": {
@@ -7146,6 +7146,76 @@
       ],
       "kind": "reading"
     },
+    "reading-a1-le-code-du-wifi": {
+      "slug": "le-code-du-wifi",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-le-code-du-wifi-ex001",
+        "reading-a1-le-code-du-wifi-ex002",
+        "reading-a1-le-code-du-wifi-ex003",
+        "reading-a1-le-code-du-wifi-ex004",
+        "reading-a1-le-code-du-wifi-ex005",
+        "reading-a1-le-code-du-wifi-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-un-gateau-pour-papi": {
+      "slug": "un-gateau-pour-papi",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-un-gateau-pour-papi-ex001",
+        "reading-a1-un-gateau-pour-papi-ex002",
+        "reading-a1-un-gateau-pour-papi-ex003",
+        "reading-a1-un-gateau-pour-papi-ex004",
+        "reading-a1-un-gateau-pour-papi-ex005",
+        "reading-a1-un-gateau-pour-papi-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-la-ferme-du-petit-pre": {
+      "slug": "la-ferme-du-petit-pre",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-la-ferme-du-petit-pre-ex001",
+        "reading-a1-la-ferme-du-petit-pre-ex002",
+        "reading-a1-la-ferme-du-petit-pre-ex003",
+        "reading-a1-la-ferme-du-petit-pre-ex004",
+        "reading-a1-la-ferme-du-petit-pre-ex005",
+        "reading-a1-la-ferme-du-petit-pre-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-le-menu-de-la-cantine": {
+      "slug": "le-menu-de-la-cantine",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-le-menu-de-la-cantine-ex001",
+        "reading-a1-le-menu-de-la-cantine-ex002",
+        "reading-a1-le-menu-de-la-cantine-ex003",
+        "reading-a1-le-menu-de-la-cantine-ex004",
+        "reading-a1-le-menu-de-la-cantine-ex005",
+        "reading-a1-le-menu-de-la-cantine-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-ma-guitare-et-moi": {
+      "slug": "ma-guitare-et-moi",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-ma-guitare-et-moi-ex001",
+        "reading-a1-ma-guitare-et-moi-ex002",
+        "reading-a1-ma-guitare-et-moi-ex003",
+        "reading-a1-ma-guitare-et-moi-ex004",
+        "reading-a1-ma-guitare-et-moi-ex005",
+        "reading-a1-ma-guitare-et-moi-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-a2-une-soiree-chez-sofia": {
       "slug": "une-soiree-chez-sofia",
       "level": "A2",
@@ -7356,6 +7426,76 @@
       ],
       "kind": "reading"
     },
+    "reading-a2-tout-est-rose": {
+      "slug": "tout-est-rose",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-tout-est-rose-ex001",
+        "reading-a2-tout-est-rose-ex002",
+        "reading-a2-tout-est-rose-ex003",
+        "reading-a2-tout-est-rose-ex004",
+        "reading-a2-tout-est-rose-ex005",
+        "reading-a2-tout-est-rose-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-on-arrive-vers-vingt-heures": {
+      "slug": "on-arrive-vers-vingt-heures",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-on-arrive-vers-vingt-heures-ex001",
+        "reading-a2-on-arrive-vers-vingt-heures-ex002",
+        "reading-a2-on-arrive-vers-vingt-heures-ex003",
+        "reading-a2-on-arrive-vers-vingt-heures-ex004",
+        "reading-a2-on-arrive-vers-vingt-heures-ex005",
+        "reading-a2-on-arrive-vers-vingt-heures-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-les-jeux-de-nos-grands-parents": {
+      "slug": "les-jeux-de-nos-grands-parents",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-les-jeux-de-nos-grands-parents-ex001",
+        "reading-a2-les-jeux-de-nos-grands-parents-ex002",
+        "reading-a2-les-jeux-de-nos-grands-parents-ex003",
+        "reading-a2-les-jeux-de-nos-grands-parents-ex004",
+        "reading-a2-les-jeux-de-nos-grands-parents-ex005",
+        "reading-a2-les-jeux-de-nos-grands-parents-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-il-a-neige-a-cap-rouvel": {
+      "slug": "il-a-neige-a-cap-rouvel",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-il-a-neige-a-cap-rouvel-ex001",
+        "reading-a2-il-a-neige-a-cap-rouvel-ex002",
+        "reading-a2-il-a-neige-a-cap-rouvel-ex003",
+        "reading-a2-il-a-neige-a-cap-rouvel-ex004",
+        "reading-a2-il-a-neige-a-cap-rouvel-ex005",
+        "reading-a2-il-a-neige-a-cap-rouvel-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-mon-tandem-du-jeudi": {
+      "slug": "mon-tandem-du-jeudi",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-mon-tandem-du-jeudi-ex001",
+        "reading-a2-mon-tandem-du-jeudi-ex002",
+        "reading-a2-mon-tandem-du-jeudi-ex003",
+        "reading-a2-mon-tandem-du-jeudi-ex004",
+        "reading-a2-mon-tandem-du-jeudi-ex005",
+        "reading-a2-mon-tandem-du-jeudi-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-b1-une-commande-incomplete": {
       "slug": "une-commande-incomplete",
       "level": "B1",
@@ -7563,6 +7703,76 @@
         "reading-b1-premieres-semaines-a-la-fac-ex004",
         "reading-b1-premieres-semaines-a-la-fac-ex005",
         "reading-b1-premieres-semaines-a-la-fac-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-le-crocodile-de-la-dentiste": {
+      "slug": "le-crocodile-de-la-dentiste",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-le-crocodile-de-la-dentiste-ex001",
+        "reading-b1-le-crocodile-de-la-dentiste-ex002",
+        "reading-b1-le-crocodile-de-la-dentiste-ex003",
+        "reading-b1-le-crocodile-de-la-dentiste-ex004",
+        "reading-b1-le-crocodile-de-la-dentiste-ex005",
+        "reading-b1-le-crocodile-de-la-dentiste-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-guide-au-chateau-pour-l-ete": {
+      "slug": "guide-au-chateau-pour-l-ete",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-guide-au-chateau-pour-l-ete-ex001",
+        "reading-b1-guide-au-chateau-pour-l-ete-ex002",
+        "reading-b1-guide-au-chateau-pour-l-ete-ex003",
+        "reading-b1-guide-au-chateau-pour-l-ete-ex004",
+        "reading-b1-guide-au-chateau-pour-l-ete-ex005",
+        "reading-b1-guide-au-chateau-pour-l-ete-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-des-moutons-dans-le-parc": {
+      "slug": "des-moutons-dans-le-parc",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-des-moutons-dans-le-parc-ex001",
+        "reading-b1-des-moutons-dans-le-parc-ex002",
+        "reading-b1-des-moutons-dans-le-parc-ex003",
+        "reading-b1-des-moutons-dans-le-parc-ex004",
+        "reading-b1-des-moutons-dans-le-parc-ex005",
+        "reading-b1-des-moutons-dans-le-parc-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-aux-commandes-d-un-train-regional": {
+      "slug": "aux-commandes-d-un-train-regional",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-aux-commandes-d-un-train-regional-ex001",
+        "reading-b1-aux-commandes-d-un-train-regional-ex002",
+        "reading-b1-aux-commandes-d-un-train-regional-ex003",
+        "reading-b1-aux-commandes-d-un-train-regional-ex004",
+        "reading-b1-aux-commandes-d-un-train-regional-ex005",
+        "reading-b1-aux-commandes-d-un-train-regional-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-chez-madame-guerin": {
+      "slug": "chez-madame-guerin",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-chez-madame-guerin-ex001",
+        "reading-b1-chez-madame-guerin-ex002",
+        "reading-b1-chez-madame-guerin-ex003",
+        "reading-b1-chez-madame-guerin-ex004",
+        "reading-b1-chez-madame-guerin-ex005",
+        "reading-b1-chez-madame-guerin-ex006"
       ],
       "kind": "reading"
     },

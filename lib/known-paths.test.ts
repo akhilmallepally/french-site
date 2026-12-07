@@ -37,7 +37,7 @@ test("the committed list matches the content and lists every level, lesson, text
   const count = (r: Record<string, string[]>) => Object.values(r).reduce((n, l) => n + l.length, 0);
   const lessonFiles = fs.readdirSync(path.join(process.cwd(), "content", "lessons"), { recursive: true }).filter((f) => String(f).endsWith(".mdx")).length;
   assert.equal(count(k.lessons), lessonFiles);
-  assert.equal(count(k.readings), 80);
+  assert.equal(count(k.readings), 95);
   assert.equal(k.verbs.length, 100);
   assert.equal(knownPathsText(k), knownPathsText());
 });

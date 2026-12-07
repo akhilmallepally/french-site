@@ -30,10 +30,11 @@ export const WORD_TOLERANCE = 0.15;
  * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1, Prompt 95 for B2,
  * C1 and C2; Prompt 122 added five free texts to A1 and A2, placed after the first four, so the
  * premium texts there moved to orders 10 to 15; Prompt 126 did the same for B1 and B2, after the first
- * two, so their premium texts moved to orders 8 to 15), and how many of them (the first by order) are free.
+ * two, so their premium texts moved to orders 8 to 15; Prompt 128 added five premium texts each to A1,
+ * A2 and B1, at orders 16 to 20), and how many of them (the first by order) are free.
  * Every text after the free ones is premium.
  */
-export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 15, A2: 15, B1: 15, B2: 15, C1: 10, C2: 10 };
+export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 20, A2: 20, B1: 20, B2: 15, C1: 10, C2: 10 };
 export const FREE_PER_LEVEL: Record<Level, number> = { A1: 9, A2: 9, B1: 7, B2: 7, C1: 0, C2: 0 };
 const MAX_TEXTS_PER_LEVEL = Math.max(...Object.values(TEXTS_PER_LEVEL));
 
