@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 70,
-    "questions": 420
+    "readings": 80,
+    "questions": 480
   },
   "lessons": {
     "a1-greetings": {
@@ -7384,6 +7384,76 @@
       ],
       "kind": "reading"
     },
+    "reading-b1-mon-premier-covoiturage": {
+      "slug": "mon-premier-covoiturage",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-mon-premier-covoiturage-ex001",
+        "reading-b1-mon-premier-covoiturage-ex002",
+        "reading-b1-mon-premier-covoiturage-ex003",
+        "reading-b1-mon-premier-covoiturage-ex004",
+        "reading-b1-mon-premier-covoiturage-ex005",
+        "reading-b1-mon-premier-covoiturage-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-le-dimanche-elle-promene-les-chiens": {
+      "slug": "le-dimanche-elle-promene-les-chiens",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex001",
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex002",
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex003",
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex004",
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex005",
+        "reading-b1-le-dimanche-elle-promene-les-chiens-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-la-nuit-des-etoiles-filantes": {
+      "slug": "la-nuit-des-etoiles-filantes",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-la-nuit-des-etoiles-filantes-ex001",
+        "reading-b1-la-nuit-des-etoiles-filantes-ex002",
+        "reading-b1-la-nuit-des-etoiles-filantes-ex003",
+        "reading-b1-la-nuit-des-etoiles-filantes-ex004",
+        "reading-b1-la-nuit-des-etoiles-filantes-ex005",
+        "reading-b1-la-nuit-des-etoiles-filantes-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-echanger-sa-maison-pour-les-vacances": {
+      "slug": "echanger-sa-maison-pour-les-vacances",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex001",
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex002",
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex003",
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex004",
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex005",
+        "reading-b1-echanger-sa-maison-pour-les-vacances-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b1-ma-premiere-repetition": {
+      "slug": "ma-premiere-repetition",
+      "level": "B1",
+      "unit": "reading",
+      "exercises": [
+        "reading-b1-ma-premiere-repetition-ex001",
+        "reading-b1-ma-premiere-repetition-ex002",
+        "reading-b1-ma-premiere-repetition-ex003",
+        "reading-b1-ma-premiere-repetition-ex004",
+        "reading-b1-ma-premiere-repetition-ex005",
+        "reading-b1-ma-premiere-repetition-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-b1-une-nuit-avec-une-boulangere": {
       "slug": "une-nuit-avec-une-boulangere",
       "level": "B1",
@@ -7521,6 +7591,76 @@
         "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex004",
         "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex005",
         "reading-b2-en-ville-le-velo-n-a-pas-toujours-raison-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-une-annee-de-cesure-et-apres": {
+      "slug": "une-annee-de-cesure-et-apres",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-une-annee-de-cesure-et-apres-ex001",
+        "reading-b2-une-annee-de-cesure-et-apres-ex002",
+        "reading-b2-une-annee-de-cesure-et-apres-ex003",
+        "reading-b2-une-annee-de-cesure-et-apres-ex004",
+        "reading-b2-une-annee-de-cesure-et-apres-ex005",
+        "reading-b2-une-annee-de-cesure-et-apres-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-le-marche-du-jeudi-soir": {
+      "slug": "le-marche-du-jeudi-soir",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-le-marche-du-jeudi-soir-ex001",
+        "reading-b2-le-marche-du-jeudi-soir-ex002",
+        "reading-b2-le-marche-du-jeudi-soir-ex003",
+        "reading-b2-le-marche-du-jeudi-soir-ex004",
+        "reading-b2-le-marche-du-jeudi-soir-ex005",
+        "reading-b2-le-marche-du-jeudi-soir-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-les-voix-du-faubourg": {
+      "slug": "les-voix-du-faubourg",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-les-voix-du-faubourg-ex001",
+        "reading-b2-les-voix-du-faubourg-ex002",
+        "reading-b2-les-voix-du-faubourg-ex003",
+        "reading-b2-les-voix-du-faubourg-ex004",
+        "reading-b2-les-voix-du-faubourg-ex005",
+        "reading-b2-les-voix-du-faubourg-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-lettre-a-ma-libraire": {
+      "slug": "lettre-a-ma-libraire",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-lettre-a-ma-libraire-ex001",
+        "reading-b2-lettre-a-ma-libraire-ex002",
+        "reading-b2-lettre-a-ma-libraire-ex003",
+        "reading-b2-lettre-a-ma-libraire-ex004",
+        "reading-b2-lettre-a-ma-libraire-ex005",
+        "reading-b2-lettre-a-ma-libraire-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-la-nuit-de-la-grande-neige": {
+      "slug": "la-nuit-de-la-grande-neige",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-la-nuit-de-la-grande-neige-ex001",
+        "reading-b2-la-nuit-de-la-grande-neige-ex002",
+        "reading-b2-la-nuit-de-la-grande-neige-ex003",
+        "reading-b2-la-nuit-de-la-grande-neige-ex004",
+        "reading-b2-la-nuit-de-la-grande-neige-ex005",
+        "reading-b2-la-nuit-de-la-grande-neige-ex006"
       ],
       "kind": "reading"
     },

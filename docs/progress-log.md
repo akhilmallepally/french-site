@@ -1528,3 +1528,26 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - content/reading/a1/une-semaine-tres-sportive.mdx: new opening "Bonjour Mamie ! Ici, à Valbois, il fait beau et chaud. Et moi, je suis très sportive : voici ma semaine !" (262 words).
 - content/reading/a1/ma-nouvelle-routine.mdx: rewritten away from bedtime and yoga (breakfast, walking to work, lunch in the park, cycling); description and questions ex001, ex002, ex005, ex006 rewritten, evidence re-checked; same id, question ids and glossary (253 words).
 - Regenerated reading-published-ids, progress-index, known-paths and the backfill files; docs/review-needed.md and docs/reading-writing-log.md updated.
+
+## Prompt 126: five free reading texts each for B1 and B2
+
+- **New texts** (free, about 250 words, 6 questions each):
+  - B1 3–7: mon-premier-covoiturage (email, transport), le-dimanche-elle-promene-les-chiens (interview, animals), la-nuit-des-etoiles-filantes (story, nature-and-weather), echanger-sa-maison-pour-les-vacances (article, travel-and-holidays), ma-premiere-repetition (email, culture-and-leisure).
+  - B2 3–7: une-annee-de-cesure-et-apres (opinion, studies), le-marche-du-jeudi-soir (article, city-and-village-life), les-voix-du-faubourg (interview, technology-in-daily-life), lettre-a-ma-libraire (letter, shopping), la-nuit-de-la-grande-neige (story, nature-and-weather).
+- **Order:** the 16 premium B1 and B2 texts moved from orders 3–10 to 8–15; ids are unchanged.
+- **Code and data:** lib/reading.ts (B1 and B2 15 texts, free 1–7, 250-word target for texts 3–7), scripts/validate-content.ts (80 texts, 480 questions), lib/plan-features.ts ("All 80 reading texts"). Regenerated reading-published-ids, progress-index, known-paths and the backfill files.
+- **Tests:** scripts/reading.test.ts, scripts/test-validate-content.ts, lib/known-paths.test.ts, scripts/test-gating.mjs.
+- **Pages:** app/reading/page.tsx and public/llms.txt (fifteen each from A1 to B2, ten each at C1 and C2; 80 texts).
+- **Docs:** CLAUDE.md (reading texts, length and access), docs/plans/reading.md (section 14), docs/reading-writing-log.md, docs/review-needed.md, docs/reviewer-brief.md.
+- **Repeat check** against all 80 texts:
+  - The surname Marchal became Morvan; the first name Claire became Sandrine.
+  - The home-swap ending (an advert that exaggerates) was rewritten.
+  - Five shared phrases were reworded, among them an interview question close to the B1 baker and B2 beekeeper interviews.
+- **Glossary:** *le contrôleur* and *le comptoir* were removed because B1 already teaches them.
+- **Check set:** content checks (validate:content, test:content, test:reading with the leak scan, tsc, build) all pass, and test:gating passed once on a fresh server.
+
+## Prompt 127: the car-share payment tip
+
+- content/reading/b1/mon-premier-covoiturage.mdx: the tip now reads "vérifie comment on paie : en ligne au moment de réserver, ou en espèces pour certains trajets". Ex006's explanation quotes the new sentence; its evidence and answer are unchanged.
+- To stay within 287 words (now 284), I cut the sentence about Quentin's suit. The glossary entry *un costume* became *en espèces* ("in cash"), and the glossary ids are renumbered (not yet committed).
+- Regenerated reading-published-ids, progress-index, known-paths and the backfill files. Updated docs/review-needed.md and docs/reading-writing-log.md.

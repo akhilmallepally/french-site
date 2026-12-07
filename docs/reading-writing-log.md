@@ -169,3 +169,39 @@ The record that docs/plans/reading.md (section 7 and rollout step 2) asks for. O
 - **Questions:** 6 per text (each with at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in), evidence word for word in its paragraph (validate:content). Each "On ne sait pas" answer was checked against the whole text (*Emma joue au tennis*, *Il y a un parking derrière la bibliothèque*, *Jeanne a une voiture*, *Sarah a une sœur*, *Paul a des enfants*, *Inès habite près de l'université*, *Le magasin vend aussi des vélos*, *Les professeurs marcheront avec les enfants*, *Hélène a un frère*, *Lucette a des petits-enfants*).
 
 **Overlap fixes (Prompt 125).** After a check of the 10 texts against all 70: *Une nouvelle voisine*'s neighbour is now Monsieur Mercier (Madame Roux sells cheese in *Le marché du dimanche*); *Une semaine très sportive* opens "Bonjour Mamie ! Ici, à Valbois…" (no longer the opening of *Ma nouvelle école*); *Ma nouvelle routine* is now about breakfast, walking to work, lunch in the park with two friends from work and cycling on Saturdays, with no bedtime (so it no longer repeats the premium A2 *Un mois pour mieux dormir*) and no yoga (which *Une semaine très sportive* keeps). Its questions ex001, ex002, ex005 and ex006 were rewritten; ids and glossary are unchanged. Coverage 1.3% (*marchons*, a form of taught *marcher*); no structure hits.
+
+## Free texts 3 to 7: B1 and B2 (Prompt 126)
+
+**Originality.** All 10 texts were written new, from a blank page, on invented situations: not copied, adapted or paraphrased from any book, article, website or exam. Names, places (Valcourt, Ormelle, Bramont, Lormières, Vergèle, Montval, Brenay) and organizations (the refuge des Trois Collines, the podcast *Les Voix du Faubourg*) are invented; no real people, brands or news events, no prices, laws or statistics. Each text's topic is one its level hadn't used. No phone numbers.
+
+**The texts** (all free; orders 3 to 7, so the premium texts moved to 8 to 15 with their ids unchanged):
+
+| Level | # | Title | Type | Topic | Words |
+|---|---|---|---|---|---|
+| B1 | 3 | Mon premier covoiturage | email | transport | 284 |
+| B1 | 4 | Le dimanche, elle promène les chiens | interview | animals | 256 |
+| B1 | 5 | La nuit des étoiles filantes | story | nature-and-weather | 246 |
+| B1 | 6 | Échanger sa maison pour les vacances | article | travel-and-holidays | 255 |
+| B1 | 7 | Ma première répétition | email | culture-and-leisure | 238 |
+| B2 | 3 | Une année de césure, et après ? | opinion | studies | 275 |
+| B2 | 4 | Le marché du jeudi soir | article | city-and-village-life | 264 |
+| B2 | 5 | Les Voix du Faubourg | interview | technology-in-daily-life | 255 |
+| B2 | 6 | Lettre à ma libraire | letter | shopping | 255 |
+| B2 | 7 | La nuit de la grande neige | story | nature-and-weather | 276 |
+
+**Length.** 250 words ±15% (213 to 287), as for the A1 and A2 free texts; B1 and B2 keep their level's grammar and density in fewer words.
+
+**Grammar by level.** B1: the plus-que-parfait (*On ne s'était jamais vus*), the conditionnel (*je le referais*, *Ce ne serait pas juste*), the subjunctive after *il faut que*, *ne… que*, double pronouns (*si je te le dis*), the gérondif and *ce qui / ce que*. B2 adds the subjunctive after *jusqu'à ce que*, *à condition que* and in a relative (*quelqu'un qui se souvienne*), reported speech in the past (*Une voix a annoncé que… personne ne repartirait*), the past infinitive (*avoir appris*), *faire* + infinitive and *ce sont… qui*.
+
+**Quality checks (scratch scripts, not committed):**
+- **Coverage** (words outside course vocab up to the level, the cognate list and the glossary, names excluded): B1 4.5 to 7.1%, B2 4.9 to 7.0% (the first free texts score 10 to 13% on the same script). First drafts were at 7 to 13%, so untaught nouns were glossed or replaced (*rejoindre*, *tellement*, *dame*, *wagon*, *faiblir*, *étonnamment*, *de l'ouest*). What's left is mostly forms of taught verbs the script doesn't conjugate and words like *surtout* and *presque*.
+- **Structures** (check:structures rules on every text, question and explanation): no rule above the text's level. Rephrased in the B1 texts because B2 teaches them: *Elle m'a demandé de chanter* (reported order), *Tu m'avais demandé comment j'allais* and *tu m'as dit que tu hésitais* (reported speech in the past), *avec qui on se sent à l'aise* (preposition + relative). Also avoided by hand: *si stressée que*.
+- **Glossary:** at most 8 per text, each written as it appears in the text. Removed because B1 already teaches them: *le contrôleur*, *le comptoir*. Words a question asks the learner to find (*laisse*, *alto*, *basses*, *césure*, *grasse matinée*, *poêle*) aren't glossed.
+- **Questions:** 6 per text (at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in), evidence word for word in its paragraph (validate:content). Each "On ne sait pas" answer was checked against the whole text; *Étienne achète aussi des livres sur Internet* was replaced by *Étienne habite dans la même rue que la librairie*, because the letter half-implies it.
+
+**Repeat check against all 80 texts** (storylines at the same or an adjacent level, surnames, near-identical sentences; sentence similarity of 0.75 or more and shared 6-word runs):
+- **Names:** checked before and after drafting. Before: Bastien, Odile, Hugo, Solène, Clémence, Yanis and Madeleine (first names in other texts) and the dog Caramel became Maxime, Bernadette, Quentin, Pauline, Justine, Mehdi, Germaine and Réglisse. After: Marchal (the baker's surname in the premium B1 interview) became Morvan, and Claire (B1 *Une commande incomplète*) became Sandrine. No surname is shared with another text.
+- **Storylines:** changed after the check: the home-swap advice ended on an advert that exaggerates the distance to the beach, close to the premium B2 complaint *Un chalet sans vue sur le lac*; it now says to mention a small or old house. Avoided while planning: a mountain inn whose keeper shelters travellers (close to the C1 interview *Une saison au refuge*; the B2 story is set at a village station), strangers bonding over music in a traffic jam (close to that story; the B1 car-share turns on a coincidence instead), and a car-free Sunday street (close to the B1 article *Un dimanche sans écrans*; the B2 article is a summer evening market).
+- **Sentences:** reworded: the interview's last question (*Que diriez-vous à quelqu'un qui voudrait…*, close to the B1 baker and B2 beekeeper interviews), *Ce qui compte, ce n'est pas…* (B1 *Un dimanche sans écrans*), *Tout le monde n'est pas aussi enthousiaste* (same), *tout le monde ne peut pas se permettre* (B2 bike opinion piece), *Il y a eu un grand…* (B2 *La dernière rangée*). Left as is: *Personne ne leur avait rien demandé*, close to a C2 sentence two levels away.
+
+**Payment tip (Prompt 127).** *Mon premier covoiturage* now advises *vérifie comment on paie : en ligne au moment de réserver, ou en espèces pour certains trajets* instead of *prépare de la monnaie pour payer*. To stay under 287 words, the sentence about Quentin's suit was cut, so the glossary swaps *un costume* for *en espèces*. Ex006's explanation quotes the new sentence; its evidence and answer (*avis*) are unchanged.

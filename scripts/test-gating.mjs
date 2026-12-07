@@ -482,7 +482,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   const cardText = r.text.replace(/<!-- -->/g, "").replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
   const bullets = [
     "Beginner lessons (A1 & A2)", "Free reading texts from A1 to B2", "Exercises with instant feedback", "Everything in Introductory, plus:",
-    "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 70 reading texts with comprehension questions, A1 to C2",
+    "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 80 reading texts with comprehension questions, A1 to C2",
     "Listen to the vocabulary, example sentences and every reading text", "Daily review to lock in the words you've learned", "Pay once, keep it forever (founding offer)",
   ];
   const at = bullets.map((b) => cardText.indexOf(b));

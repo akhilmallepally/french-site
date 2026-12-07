@@ -257,3 +257,11 @@ In audit:content (they warn, for a person to judge):
 - **Length:** the new free texts target 250 words ±15% (213 to 287) at both levels (`targetWords` in lib/reading.ts); every other text keeps its level's target.
 - **Pricing card:** "Free reading texts from A1 to B2" on the Introductory card; "All 70 reading texts" on the paid card, which validate:content requires to equal the real count.
 - **The texts:** docs/reading-writing-log.md, "Free texts 5 to 9: A1 and A2".
+
+## 14. Five free texts each for B1 and B2 (Prompt 126)
+
+- **Counts:** `TEXTS_PER_LEVEL` is 15 from A1 to B2 and 10 at C1 and C2; `EXPECTED_READING_TOTALS` is 80 texts and 480 questions, and every level is complete.
+- **Access and order:** the new texts are free and sit right after the first two free texts, so B1 and B2 are free 1–7 and premium 8–15 (the premium texts moved from orders 3–10 to 8–15; every id is unchanged, and progress is stored by id).
+- **Length:** the new free texts target 250 words ±15% (213 to 287), like the A1 and A2 ones (`targetWords` in lib/reading.ts); every other text keeps its level's target.
+- **Pricing card:** "All 80 reading texts" on the paid card (validate:content requires it to equal the real count).
+- **The texts:** docs/reading-writing-log.md, "Free texts 3 to 7: B1 and B2".

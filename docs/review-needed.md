@@ -2420,6 +2420,23 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Free reading texts B1 and B2, texts 3 to 7 (Prompt 126)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 10 are free and about 250 words (the other B1 texts are about 400, B2 about 550). All names, places and organizations are invented.
+
+- **B1:** *Mon premier covoiturage* · *Le dimanche, elle promène les chiens* · *La nuit des étoiles filantes* · *Échanger sa maison pour les vacances* · *Ma première répétition*
+- **B2:** *Une année de césure, et après ?* · *Le marché du jeudi soir* · *Les Voix du Faubourg* · *Lettre à ma libraire* · *La nuit de la grande neige*
+
+Points to confirm (riskiest first):
+- *Mon premier covoiturage* (B1): "vérifie comment on paie : en ligne au moment de réserver, ou en espèces pour certains trajets." Confirm this reads as plausible general advice for car-share rides.
+- *Le dimanche, elle promène les chiens* (B1): "Les employés nous disent quels chiens peuvent sortir et avec qui." and "on ne vous donne jamais un chien difficile la première fois." Confirm this reads as a plausible description of a shelter's volunteer mornings, not as a fact about real shelters.
+- *Une année de césure, et après ?* (B2): the term *année de césure* for a year out between *le lycée* and higher education. Confirm the usage, and that the piece reads as a balanced everyday opinion.
+- *Ma première répétition* (B1): *la cheffe de chœur* (feminine form), *je suis alto*, *surtout des basses*. Confirm the choir vocabulary.
+- *La nuit des étoiles filantes* (B1): shooting stars on an August night and "Vos yeux ont besoin de temps pour s'habituer au noir." Confirm both read as plain, non-technical facts.
+- *Le marché du jeudi soir* (B2): "des tables et des bancs, que la mairie prête gratuitement" and the decision to stop the music at 22 h. An invented town; confirm it doesn't read as a claim about real rules.
+- *Les Voix du Faubourg* (B2): "je dépose aussi une copie de chaque épisode à la médiathèque." Confirm it's plausible as a personal habit.
+- *La nuit de la grande neige* (B2): the mayor, warned by the ticket inspector, opens the *salle des fêtes* for stranded passengers. Confirm it reads as a plausible story.
+
 ## Free reading texts A1 and A2, texts 5 to 9 (Prompt 122)
 
 The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 10 are free, and each is about 250 words (A1 included, where the other texts are about 150). All names, places and organizations are invented (Valbois, Rivebelle, Lanvic, Chaumelle, Fontbrune, Montclou, the rue Verte, the rue du Moulin, the rue du Lavoir, the parc des Saules, the école des Marronniers, the shop *le Grenier de Fontbrune*, the café *Chez Nous*); confirm none is a real place or business.

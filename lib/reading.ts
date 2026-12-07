@@ -29,17 +29,19 @@ export const WORD_TOLERANCE = 0.15;
 /**
  * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1, Prompt 95 for B2,
  * C1 and C2; Prompt 122 added five free texts to A1 and A2, placed after the first four, so the
- * premium texts there moved to orders 10 to 15), and how many of them (the first by order) are free.
+ * premium texts there moved to orders 10 to 15; Prompt 126 did the same for B1 and B2, after the first
+ * two, so their premium texts moved to orders 8 to 15), and how many of them (the first by order) are free.
  * Every text after the free ones is premium.
  */
-export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 15, A2: 15, B1: 10, B2: 10, C1: 10, C2: 10 };
-export const FREE_PER_LEVEL: Record<Level, number> = { A1: 9, A2: 9, B1: 2, B2: 2, C1: 0, C2: 0 };
+export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 15, A2: 15, B1: 15, B2: 15, C1: 10, C2: 10 };
+export const FREE_PER_LEVEL: Record<Level, number> = { A1: 9, A2: 9, B1: 7, B2: 7, C1: 0, C2: 0 };
 const MAX_TEXTS_PER_LEVEL = Math.max(...Object.values(TEXTS_PER_LEVEL));
 
 /** The first free texts of each level, written at the level's target (A1 1–4, A2 1–4, B1 1–2, B2 1–2). */
 const FIRST_FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
 
-/** Free texts added after the first ones (Prompt 122: A1 and A2 texts 5 to 9) target 250 words, ±15%. */
+/** Free texts added after the first ones (Prompt 122: A1 and A2 texts 5 to 9; Prompt 126:
+ * B1 and B2 texts 3 to 7) target 250 words, ±15%. */
 export const NEW_FREE_TARGET_WORDS = 250;
 
 /** A text's target length: 250 for the free texts added after the first ones, else the level's target. */

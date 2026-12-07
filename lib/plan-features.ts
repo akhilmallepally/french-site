@@ -1,6 +1,6 @@
 // The bullets on the pricing cards (Prompt 95), in one place so the pricing page shows them and
 // validate:content checks their numbers against the real content: "220+" must be at or below the
-// B1–C2 lesson count, and "70" must equal the number of reading texts (checkPlanClaims below).
+// B1–C2 lesson count, and "80" must equal the number of reading texts (checkPlanClaims below).
 // Pure: no I/O, so pages and scripts can import it.
 
 export const INTRODUCTORY_FEATURES = ["Beginner lessons (A1 & A2)", "Free reading texts from A1 to B2", "Exercises with instant feedback"] as const;
@@ -11,7 +11,7 @@ export const PAID_LEAD_IN = "Everything in Introductory, plus:";
 /** The paid card's bullets, in order; the last one follows the offer (PAID_LAST_FEATURE). */
 export const PAID_FEATURES = [
   "220+ lessons from B1 to C2, from everyday conversation to literary mastery",
-  "All 70 reading texts with comprehension questions, A1 to C2",
+  "All 80 reading texts with comprehension questions, A1 to C2",
   "Listen to the vocabulary, example sentences and every reading text",
   "Daily review to lock in the words you've learned",
 ] as const;
