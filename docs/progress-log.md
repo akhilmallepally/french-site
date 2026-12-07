@@ -1493,3 +1493,38 @@ English only; no French, accepted answer or exercise cue changed. Source: docs/t
 - Not changed: "two slightly injured", "drawn by lot"; rhetorical-devices teaching text, table and warning callout still say "the litote" / "a litote" (not in the prompt).
 - lib/generated/review-cards-paid.json rebuilt (npm run build:review-cards) for two negotiation glosses.
 - Check set: content checks (validate:content, test:content, test:reading, tsc, build): all pass.
+
+## Ten free reading texts for A1 and A2 (Prompt 122)
+
+**Texts:** 10 new free texts, about 250 words each, written as in docs/reading-writing-log.md ("Free texts 5 to 9: A1 and A2": types, topics, word counts, coverage, structures, similarity, questions). A1: *Une semaine très sportive*, *La nouvelle bibliothèque de Rivebelle*, *On prend le train samedi ?*, *Une nouvelle voisine*, *Ma nouvelle routine*. A2: *Les examens sont finis !*, *Le Grenier de Fontbrune ouvre ses portes*, *Le carnaval de l'école des Marronniers*, *La soupe de ma grand-mère*, *Le café de la Fontaine*.
+
+**Order and access:** the new texts are A1 and A2 orders 5–9 (free); the 12 premium texts there moved from 5–10 to 10–15 (only `order` changed; every id unchanged). lib/reading.ts: `TEXTS_PER_LEVEL` A1 and A2 15; `FREE_PER_LEVEL` A1 and A2 9; B1 to C2 unchanged.
+
+**Length rule:** `targetWords(level, order)` in lib/reading.ts gives 250 to free texts after a level's first ones (A1 and A2 texts 5–9), so they need 213 to 287 words; every other text keeps its level's target. `wordRange` and the validator use it (the error now names the text's order).
+
+**Totals and generated files:** `EXPECTED_READING_TOTALS` 70 texts, 420 questions. Regenerated: reading-published-ids.json (built from the committed list, so only the new ids were added), progress-index.json, known-paths.json and the three supabase/backfill files (10 new rows each; nothing to run).
+
+**Pricing card** (lib/plan-features.ts): Introductory "A few free reading texts to try" → "Free reading texts from A1 to B2". Lifetime "All 60 reading texts" → "All 70 reading texts": validate:content requires the number to equal the real count (checkPlanClaims), so it couldn't wait for B1–B2.
+
+**Wording:** /reading (metadata and intro: "fifteen each at A1 and A2, ten at every other level"), public/llms.txt (70 texts).
+
+**Docs:** CLAUDE.md (reading counts, access, length rule), docs/plans/reading.md (section 13), docs/reading-writing-log.md, docs/review-needed.md (the 10 titles and points to confirm), docs/reviewer-brief.md (70 texts).
+
+**Tests:** scripts/reading.test.ts (access pattern 15 texts at A1 and A2, the 250-word range for texts 5–9, orders up to 15, 70 texts), the premium fixture moved to order 10, scripts/test-validate-content.ts (pricing number 70), lib/known-paths.test.ts (70 texts), scripts/test-gating.mjs (new bullets; not run, it isn't in the content check set).
+
+**Check set:** content checks (validate:content, test:content, test:reading with the leak scan of 2,018 premium needles, tsc, build): all pass.
+
+## Prompt 123: test:gating after the free reading texts
+
+Ran npm run test:gating once on a fresh server (its own next start on the Prompt 122 build; no orphaned server was running): all gating checks passed, including the new pricing bullets.
+
+## Prompt 124: overlap check of the 10 new free reading texts
+
+Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storylines (descriptions), names (shared proper nouns) and sentences (similarity 0.75 or more, and shared 6-word runs; scratch script, not committed). No topic repeats within a level. Overlaps listed in the reply: the closest are Monsieur Roux (une-nouvelle-voisine) and Madame Roux (le-marche-du-dimanche) at A1, the bedtime storyline of ma-nouvelle-routine and a2 un-mois-pour-mieux-dormir, yoga in two new A1 texts, and the email opening shared with ma-nouvelle-ecole. Nothing changed.
+
+## Prompt 125: overlap fixes in three A1 free texts
+
+- content/reading/a1/une-nouvelle-voisine.mdx: Monsieur Roux renamed Monsieur Mercier (text and questions).
+- content/reading/a1/une-semaine-tres-sportive.mdx: new opening "Bonjour Mamie ! Ici, à Valbois, il fait beau et chaud. Et moi, je suis très sportive : voici ma semaine !" (262 words).
+- content/reading/a1/ma-nouvelle-routine.mdx: rewritten away from bedtime and yoga (breakfast, walking to work, lunch in the park, cycling); description and questions ex001, ex002, ex005, ex006 rewritten, evidence re-checked; same id, question ids and glossary (253 words).
+- Regenerated reading-published-ids, progress-index, known-paths and the backfill files; docs/review-needed.md and docs/reading-writing-log.md updated.

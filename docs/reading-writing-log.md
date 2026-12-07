@@ -137,3 +137,35 @@ The record that docs/plans/reading.md (section 7 and rollout step 2) asks for. O
 - **Premium leak scan** (scripts/reading-bundle.test.ts): four strings matched public pages by coincidence and were changed: two prompts of *Faut-il répondre aux messages le soir ?* were word for word those of the free B2 opinion piece (*Quelle est la position de l'auteur ?*, *L'auteur a des enfants.*); the glossary entries *un verbicruciste* (in the public title) and *une chemise* (on A1 pages, as "a shirt") were dropped.
 - **Questions:** each evidence quote is checked word for word against its paragraph (validate:content). Each "On ne sait pas" answer was checked against the whole text (for example, the B2 story's *Les étudiants sont payés pour vendanger*); every distractor is contradicted by the text or absent from it. Prompts that refer to the narrator of *La dernière veillée* avoid gender, since the text never gives it.
 - **Sensitive wording:** the refuge interview first had a paragraph on retreating glaciers; it was replaced by one on how walkers have changed, to keep away from contested topics. Health and food-safety sentences give no advice (docs/review-needed.md).
+
+## Free texts 5 to 9: A1 and A2 (Prompt 122)
+
+**Originality.** All 10 texts were written new, from a blank page, on invented situations: not copied, adapted or paraphrased from any book, article, website or exam. Names, places (Valbois, Rivebelle, Lanvic, Chaumelle, Fontbrune, Montclou) and organizations (the shop *le Grenier de Fontbrune*, the café *Chez Nous*, the école des Marronniers) are invented; no real people, brands or news events, no prices, laws or statistics. Each text's topic is one its level hadn't used, and no setting, character or situation repeats another reading text: the school was first called "école des Platanes", which a B1 text already uses, so it became "école des Marronniers"; the shop was first called *Seconde Vie*, a common name for real second-hand shops, so it became *le Grenier de Fontbrune*. Phone numbers come from Arcep's fiction ranges.
+
+**The texts** (all free; orders 5 to 9, so the premium texts moved to 10 to 15 with their ids unchanged):
+
+| Level | # | Title | Type | Topic | Words |
+|---|---|---|---|---|---|
+| A1 | 5 | Une semaine très sportive | email | hobbies-and-sport | 262 |
+| A1 | 6 | La nouvelle bibliothèque de Rivebelle | notice | city-and-village-life | 277 |
+| A1 | 7 | On prend le train samedi ? | message (thread) | transport | 281 |
+| A1 | 8 | Une nouvelle voisine | story | home-and-neighbours | 280 |
+| A1 | 9 | Ma nouvelle routine | blog | health-habits | 253 |
+| A2 | 5 | Les examens sont finis ! | email | studies | 273 |
+| A2 | 6 | Le Grenier de Fontbrune ouvre ses portes | advert | shopping | 257 |
+| A2 | 7 | Le carnaval de l'école des Marronniers | notice | festivals-and-traditions | 265 |
+| A2 | 8 | La soupe de ma grand-mère | blog | food-and-cooking | 276 |
+| A2 | 9 | Le café de la Fontaine | story | city-and-village-life | 279 |
+
+**Length.** The new free texts target 250 words ±15% (213 to 287) at both levels: `targetWords` in lib/reading.ts gives 250 to free texts after a level's first ones, and every other text keeps its level's target (A1 150). At A1 the extra length comes from more content (a whole week, a timetable, a longer thread), not harder language.
+
+**Grammar by level.** A1: the present, near future, imperative, reflexive verbs (*je me lève, je me douche, je m'habille*), modal verbs and *ne… pas*. Past events in the A1 story and blog are told in the present (listed in docs/review-needed.md). A2 adds the passé composé with the imparfait (memories in *La soupe*, the story of the café), the futur simple, object pronouns (*je l'aidais, apportez-les, ils l'ont trouvée*), *y*, *en*, *il faut*, *où* and the superlative.
+
+**Quality checks (scratch scripts, not committed):**
+- **Coverage** (words outside course vocab up to the level, the cognate list and the glossary, names excluded): A1 0 to 3.2%, A2 1.1 to 3.6%. What's left is forms of taught verbs the script doesn't conjugate (*prend*, *répond*, *comprenais*, *lèverai*, *reviendrons*, *prenaient*), *chien* (taught as *les chiens*), and *photo* and *possible* in the library notice. First drafts were at 5 to 8% at A1 (*vie*, *toujours*, *puis*, *venir*, *louer*, *rendez-vous*, *promenade*) and 7 to 13% at A2 (*chaque*, *même*, *vêtements*, *client*, *légumes*, *recette*, *série*: none is taught by the end of A2), so all ten were rewritten. One A1 draft used *jouait* (imparfait, A2) and one A1 question used *il faut* (A2): both rephrased.
+- **Structures** (check:structures rules on every text, question and explanation): no real hits. Two known false positives: *n'avais pas envie* (read as a plus-que-parfait) and *boîtes* (read as a passé simple). Rephrased before the check: *c'est moi qui ferai* (mise en relief) and *Je ne sais pas si tout est juste* (indirect question).
+- **Glossary:** at most 8 per text, each written as it appears in the text (validate:content warns otherwise). Removed because the course already teaches them by A2: *le défilé*, *ranger*, *fière*; *le lit* went with the sentence that used it.
+- **Similarity:** 8-word runs shared with any lesson or other reading text: the opening hours *du mardi au samedi, de dix heures à dix-huit heures* matched the premium A2 notice *Ateliers téléphone à la bibliothèque*, so the library and the shop give other hours; the gloss of *en bon état* ("in good condition", as in the premium *Des choses à donner*) is now "in good shape, still working well". Nothing else but question boilerplate.
+- **Questions:** 6 per text (each with at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in), evidence word for word in its paragraph (validate:content). Each "On ne sait pas" answer was checked against the whole text (*Emma joue au tennis*, *Il y a un parking derrière la bibliothèque*, *Jeanne a une voiture*, *Sarah a une sœur*, *Paul a des enfants*, *Inès habite près de l'université*, *Le magasin vend aussi des vélos*, *Les professeurs marcheront avec les enfants*, *Hélène a un frère*, *Lucette a des petits-enfants*).
+
+**Overlap fixes (Prompt 125).** After a check of the 10 texts against all 70: *Une nouvelle voisine*'s neighbour is now Monsieur Mercier (Madame Roux sells cheese in *Le marché du dimanche*); *Une semaine très sportive* opens "Bonjour Mamie ! Ici, à Valbois…" (no longer the opening of *Ma nouvelle école*); *Ma nouvelle routine* is now about breakfast, walking to work, lunch in the park with two friends from work and cycling on Saturdays, with no bedtime (so it no longer repeats the premium A2 *Un mois pour mieux dormir*) and no yoga (which *Une semaine très sportive* keeps). Its questions ex001, ex002, ex005 and ex006 were rewritten; ids and glossary are unchanged. Coverage 1.3% (*marchons*, a form of taught *marcher*); no structure hits.

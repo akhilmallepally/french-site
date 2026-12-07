@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 60,
-    "questions": 360
+    "readings": 70,
+    "questions": 420
   },
   "lessons": {
     "a1-greetings": {
@@ -6992,6 +6992,76 @@
       ],
       "kind": "reading"
     },
+    "reading-a1-une-semaine-tres-sportive": {
+      "slug": "une-semaine-tres-sportive",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-une-semaine-tres-sportive-ex001",
+        "reading-a1-une-semaine-tres-sportive-ex002",
+        "reading-a1-une-semaine-tres-sportive-ex003",
+        "reading-a1-une-semaine-tres-sportive-ex004",
+        "reading-a1-une-semaine-tres-sportive-ex005",
+        "reading-a1-une-semaine-tres-sportive-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-la-nouvelle-bibliotheque-de-rivebelle": {
+      "slug": "la-nouvelle-bibliotheque-de-rivebelle",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex001",
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex002",
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex003",
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex004",
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex005",
+        "reading-a1-la-nouvelle-bibliotheque-de-rivebelle-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-on-prend-le-train-samedi": {
+      "slug": "on-prend-le-train-samedi",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-on-prend-le-train-samedi-ex001",
+        "reading-a1-on-prend-le-train-samedi-ex002",
+        "reading-a1-on-prend-le-train-samedi-ex003",
+        "reading-a1-on-prend-le-train-samedi-ex004",
+        "reading-a1-on-prend-le-train-samedi-ex005",
+        "reading-a1-on-prend-le-train-samedi-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-une-nouvelle-voisine": {
+      "slug": "une-nouvelle-voisine",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-une-nouvelle-voisine-ex001",
+        "reading-a1-une-nouvelle-voisine-ex002",
+        "reading-a1-une-nouvelle-voisine-ex003",
+        "reading-a1-une-nouvelle-voisine-ex004",
+        "reading-a1-une-nouvelle-voisine-ex005",
+        "reading-a1-une-nouvelle-voisine-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a1-ma-nouvelle-routine": {
+      "slug": "ma-nouvelle-routine",
+      "level": "A1",
+      "unit": "reading",
+      "exercises": [
+        "reading-a1-ma-nouvelle-routine-ex001",
+        "reading-a1-ma-nouvelle-routine-ex002",
+        "reading-a1-ma-nouvelle-routine-ex003",
+        "reading-a1-ma-nouvelle-routine-ex004",
+        "reading-a1-ma-nouvelle-routine-ex005",
+        "reading-a1-ma-nouvelle-routine-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-a1-le-premier-jour-d-amadou": {
       "slug": "le-premier-jour-d-amadou",
       "level": "A1",
@@ -7129,6 +7199,76 @@
         "reading-a2-mon-jardin-sur-le-balcon-ex004",
         "reading-a2-mon-jardin-sur-le-balcon-ex005",
         "reading-a2-mon-jardin-sur-le-balcon-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-les-examens-sont-finis": {
+      "slug": "les-examens-sont-finis",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-les-examens-sont-finis-ex001",
+        "reading-a2-les-examens-sont-finis-ex002",
+        "reading-a2-les-examens-sont-finis-ex003",
+        "reading-a2-les-examens-sont-finis-ex004",
+        "reading-a2-les-examens-sont-finis-ex005",
+        "reading-a2-les-examens-sont-finis-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-grenier-de-fontbrune": {
+      "slug": "le-grenier-de-fontbrune",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-grenier-de-fontbrune-ex001",
+        "reading-a2-le-grenier-de-fontbrune-ex002",
+        "reading-a2-le-grenier-de-fontbrune-ex003",
+        "reading-a2-le-grenier-de-fontbrune-ex004",
+        "reading-a2-le-grenier-de-fontbrune-ex005",
+        "reading-a2-le-grenier-de-fontbrune-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-carnaval-de-l-ecole-des-marronniers": {
+      "slug": "le-carnaval-de-l-ecole-des-marronniers",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex001",
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex002",
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex003",
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex004",
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex005",
+        "reading-a2-le-carnaval-de-l-ecole-des-marronniers-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-la-soupe-de-ma-grand-mere": {
+      "slug": "la-soupe-de-ma-grand-mere",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-la-soupe-de-ma-grand-mere-ex001",
+        "reading-a2-la-soupe-de-ma-grand-mere-ex002",
+        "reading-a2-la-soupe-de-ma-grand-mere-ex003",
+        "reading-a2-la-soupe-de-ma-grand-mere-ex004",
+        "reading-a2-la-soupe-de-ma-grand-mere-ex005",
+        "reading-a2-la-soupe-de-ma-grand-mere-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-a2-le-cafe-de-la-fontaine": {
+      "slug": "le-cafe-de-la-fontaine",
+      "level": "A2",
+      "unit": "reading",
+      "exercises": [
+        "reading-a2-le-cafe-de-la-fontaine-ex001",
+        "reading-a2-le-cafe-de-la-fontaine-ex002",
+        "reading-a2-le-cafe-de-la-fontaine-ex003",
+        "reading-a2-le-cafe-de-la-fontaine-ex004",
+        "reading-a2-le-cafe-de-la-fontaine-ex005",
+        "reading-a2-le-cafe-de-la-fontaine-ex006"
       ],
       "kind": "reading"
     },

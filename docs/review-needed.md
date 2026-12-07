@@ -2420,6 +2420,22 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Free reading texts A1 and A2, texts 5 to 9 (Prompt 122)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 10 are free, and each is about 250 words (A1 included, where the other texts are about 150). All names, places and organizations are invented (Valbois, Rivebelle, Lanvic, Chaumelle, Fontbrune, Montclou, the rue Verte, the rue du Moulin, the rue du Lavoir, the parc des Saules, the école des Marronniers, the shop *le Grenier de Fontbrune*, the café *Chez Nous*); confirm none is a real place or business.
+
+- **A1:** *Une semaine très sportive* · *La nouvelle bibliothèque de Rivebelle* · *On prend le train samedi ?* · *Une nouvelle voisine* · *Ma nouvelle routine*
+- **A2:** *Les examens sont finis !* · *Le Grenier de Fontbrune ouvre ses portes* · *Le carnaval de l'école des Marronniers* · *La soupe de ma grand-mère* · *Le café de la Fontaine*
+
+Points to confirm (riskiest first):
+- **A1 tense:** A1 has only the present, so the story and the blog tell past events in the present: *Une nouvelle voisine* ("Un samedi matin, il y a une voiture devant la maison numéro 14") and *Ma nouvelle routine* ("Voici ma routine d'avant. Le matin, je ne prends pas de petit déjeuner…"; "Un jour, ma sœur Anne est chez moi"). Confirm both read naturally.
+- *Ma nouvelle routine* (A1) is a personal experience, not advice: "À midi, je ne mange pas devant mon ordinateur. Avec deux amis du bureau, nous allons au parc." Confirm it doesn't read as health advice.
+- *La soupe de ma grand-mère* (A2): the recipe ("un kilo de potiron, deux pommes de terre, une carotte, un poireau, un litre d'eau […] laissez cuire vingt-cinq minutes"). Confirm the quantities and the time are plausible.
+- *Le carnaval de l'école des Marronniers* (A2): a school carnival with a parade on a Saturday in March, kept in a non-religious frame (no Mardi gras). Confirm it reads as a normal French school event.
+- *Les examens sont finis !* (A2): "Les résultats arriveront le 10 juillet." An invented university; confirm it doesn't read as a fact about real exam calendars.
+- *Le Grenier de Fontbrune* (A2): "Pour un grand sac, nous vous donnons un bon d'achat pour le magasin." An invented shop's rule, not a fact.
+- **Phone numbers**, all in Arcep's fiction ranges: *Une semaine très sportive* (03 53 01 41 27), *La nouvelle bibliothèque de Rivebelle* (01 99 00 52 18), *Le Grenier de Fontbrune* (02 61 91 37 54), *Le carnaval de l'école des Marronniers* (05 36 49 61 08).
+
 ## Reading texts B2 to C2, texts 6 to 10 (Prompt 95)
 
 The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium. All names, places and organizations are invented (Aubrelle, Castelbrune, Montclarey, Pontivard, Merlanges, Sarzières, the hamlet of la Pézière, the refuge du Grand Pierrier, the résidence du Moulin); confirm none is a real place or business. The texts are bundled in docs/review/reading-b2-c2-6-10.txt.

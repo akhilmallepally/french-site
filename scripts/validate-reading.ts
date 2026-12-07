@@ -6,7 +6,8 @@
 // - ids: the reading id (reading-<level>-…), question ids <id>-ex001 … -ex006 and glossary ids
 //   <id>-g001 …, unique across readings, lessons, exercises and vocab, within the database limits;
 //   published ids may never disappear (lib/generated/reading-published-ids.json, like vocab ids);
-// - length: "words" equals the count (lib/word-count.ts), within ±15% of the level's target;
+// - length: "words" equals the count (lib/word-count.ts), within ±15% of the target: the level's, or 250
+//   for the free texts added after the first ones (targetWords in lib/reading.ts);
 // - exactly 6 questions, multiple-choice or fill-in only, with the mix (a Vrai / Faux / On ne sait pas,
 //   another multiple-choice, a fill-in); Vrai / Faux options exactly as fixed;
 // - in French: every prompt starts with a fixed French instruction, every explanation names the
@@ -14,8 +15,8 @@
 // - every answer's "evidence" is in the text word for word (in its "paragraph"); only an
 //   "On ne sait pas" answer has none;
 // - glossary: at most 8 words;
-// - access: the first texts of each level by order are free (A1 4, A2 4, B1 2, B2 2), the rest premium;
-//   at most TEXTS_PER_LEVEL texts per level (A1, A2 and B1 10, the others 5), orders unique; levels
+// - access: the first texts of each level by order are free (A1 9, A2 9, B1 2, B2 2), the rest premium;
+//   at most TEXTS_PER_LEVEL texts per level (A1 and A2 15, the others 10), orders unique; levels
 //   listed as complete have exactly that many;
 // - topics: "topic" from the allowed list, and no banned-topic word in any text, question or glossary;
 // - phone numbers: any French phone number is in a range Arcep keeps for fiction (FICTION_PHONE_PREFIXES).
@@ -216,8 +217,8 @@ function checkReading(r: Reading, file: string, errors: string[], warnings: stri
   // Length.
   const count = readingWordCount(paragraphs);
   if (meta.words !== count) errors.push(`${file}: "words" is ${meta.words}, but the text has ${count} words (lib/word-count.ts)`);
-  const { min, max } = wordRange(meta.level);
-  if (count < min || count > max) errors.push(`${file}: ${count} words; ${meta.level} texts need ${min} to ${max} (±15% of the target)`);
+  const { min, max } = wordRange(meta.level, meta.order);
+  if (count < min || count > max) errors.push(`${file}: ${count} words; ${meta.level} text ${meta.order} needs ${min} to ${max} (±15% of the target)`);
 
   // Questions: 6, with fixed ids, types and the mix.
   if (questions.length !== QUESTIONS_PER_TEXT) errors.push(`${file}: ${questions.length} questions; every text has exactly ${QUESTIONS_PER_TEXT}`);

@@ -22,18 +22,31 @@ import { countWords } from "./word-count.ts";
 
 export const READING_DIR = path.join(process.cwd(), "content", "reading");
 
-/** Target length in words per level; a text must be within ±15% of it. */
+/** Target length in words per level; a text must be within ±15% of it (see targetWords for the new free texts). */
 export const TARGET_WORDS: Record<Level, number> = { A1: 150, A2: 250, B1: 400, B2: 550, C1: 700, C2: 850 };
 export const WORD_TOLERANCE = 0.15;
 
 /**
  * Texts per level (5 each at first; Prompt 94 added texts 6 to 10 for A1, A2 and B1, Prompt 95 for B2,
- * C1 and C2), and how many of them (the first by order) are free. Every text after the free ones is
- * premium, so texts 6 to 10 are.
+ * C1 and C2; Prompt 122 added five free texts to A1 and A2, placed after the first four, so the
+ * premium texts there moved to orders 10 to 15), and how many of them (the first by order) are free.
+ * Every text after the free ones is premium.
  */
-export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 10, A2: 10, B1: 10, B2: 10, C1: 10, C2: 10 };
-export const FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
+export const TEXTS_PER_LEVEL: Record<Level, number> = { A1: 15, A2: 15, B1: 10, B2: 10, C1: 10, C2: 10 };
+export const FREE_PER_LEVEL: Record<Level, number> = { A1: 9, A2: 9, B1: 2, B2: 2, C1: 0, C2: 0 };
 const MAX_TEXTS_PER_LEVEL = Math.max(...Object.values(TEXTS_PER_LEVEL));
+
+/** The first free texts of each level, written at the level's target (A1 1–4, A2 1–4, B1 1–2, B2 1–2). */
+const FIRST_FREE_PER_LEVEL: Record<Level, number> = { A1: 4, A2: 4, B1: 2, B2: 2, C1: 0, C2: 0 };
+
+/** Free texts added after the first ones (Prompt 122: A1 and A2 texts 5 to 9) target 250 words, ±15%. */
+export const NEW_FREE_TARGET_WORDS = 250;
+
+/** A text's target length: 250 for the free texts added after the first ones, else the level's target. */
+export function targetWords(level: Level, order?: number): number {
+  const newFree = order !== undefined && order > FIRST_FREE_PER_LEVEL[level] && order <= FREE_PER_LEVEL[level];
+  return newFree ? NEW_FREE_TARGET_WORDS : TARGET_WORDS[level];
+}
 
 /**
  * Phone numbers in a text must come from the ranges France's regulator keeps for fiction: Arcep
@@ -276,9 +289,9 @@ export function readingWordCount(paragraphs: string[]): number {
   return countWords(paragraphs.join("\n"));
 }
 
-/** The allowed word range for a level (±15% of its target, whole words). */
-export function wordRange(level: Level): { min: number; max: number } {
-  const t = TARGET_WORDS[level];
+/** The allowed word range for a level, or for text `order` of it (±15% of its target, whole words). */
+export function wordRange(level: Level, order?: number): { min: number; max: number } {
+  const t = targetWords(level, order);
   return { min: Math.ceil(t * (1 - WORD_TOLERANCE)), max: Math.floor(t * (1 + WORD_TOLERANCE)) };
 }
 
