@@ -1568,3 +1568,19 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
   - No storyline repeats at the same or an adjacent level.
 - **Leak scan:** two premium strings that also appear on public lesson pages were reworded; the scan now covers 63 premium texts.
 - **Check set:** content checks (validate:content, test:content, test:reading with the leak scan at 63 premium texts, tsc, build) all pass; test:gating passed once on a fresh server.
+
+## Prompt 129: 15 premium reading texts (B2, C1, C2)
+
+- **Texts:** five premium texts each at the end of B2 (orders 16 to 20), C1 and C2 (orders 11 to 15), at each level's original length (B2 497 to 613 words, C1 632 to 685, C2 767 to 883). The list is in docs/reading-writing-log.md, "Premium texts: B2 16 to 20, C1 and C2 11 to 15". Free texts and published ids are unchanged.
+- **Level:** vocabulary coverage was checked against the course up to each level before finalising: 6.1 to 12.8% of words fall outside vocab, glossary and cognates, against 6.7 to 19.4% in the 28 earlier premium B2 to C2 texts. Two taught words were removed from glossaries (*le bail*, *une péniche*). There is no C1 form in B2 and no imparfait du subjonctif anywhere.
+- **Counts:** lib/reading.ts (`TEXTS_PER_LEVEL` 20 from A1 to B2, 15 at C1 and C2). scripts/validate-content.ts (110 texts, 660 questions). lib/plan-features.ts ("All 110 reading texts").
+- **Tests:** test-validate-content (110/109/111), test-gating (bullet), known-paths.test (110), reading.test (B2 pattern of 20, C1 and C2 patterns of 15, B2 "exactly 20", 110 texts).
+- **Generated:** reading-published-ids, progress-index, known-paths and the backfill files.
+- **Wording:** app/reading/page.tsx, public/llms.txt and docs/reviewer-brief.md (twenty each from A1 to B2, fifteen each at C1 and C2; 110 texts).
+- **Docs:** CLAUDE.md (Texts and Access bullets), docs/plans/reading.md (section 16), docs/review-needed.md, docs/reading-writing-log.md.
+- **Repeat check** against all 95 earlier texts:
+  - *Les chevreuils de l'aube* was rewritten because its arc matched the new C1 trumpet story.
+  - The cards piece got a new conclusion because it mirrored the C1 resolutions piece.
+  - Thirteen near-identical sentences were reworded.
+  - No names were shared.
+- **Check set:** content checks (validate:content, test:content, test:reading with the leak scan at 78 premium texts, tsc, build) all pass; test:gating passed once on a fresh server.

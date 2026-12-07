@@ -5,8 +5,8 @@
     "writingTasks": 25
   },
   "readingTotals": {
-    "readings": 95,
-    "questions": 570
+    "readings": 110,
+    "questions": 660
   },
   "lessons": {
     "a1-greetings": {
@@ -7986,6 +7986,76 @@
       ],
       "kind": "reading"
     },
+    "reading-b2-six-etages-a-pied": {
+      "slug": "six-etages-a-pied",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-six-etages-a-pied-ex001",
+        "reading-b2-six-etages-a-pied-ex002",
+        "reading-b2-six-etages-a-pied-ex003",
+        "reading-b2-six-etages-a-pied-ex004",
+        "reading-b2-six-etages-a-pied-ex005",
+        "reading-b2-six-etages-a-pied-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-une-epicerie-sans-emballages": {
+      "slug": "une-epicerie-sans-emballages",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-une-epicerie-sans-emballages-ex001",
+        "reading-b2-une-epicerie-sans-emballages-ex002",
+        "reading-b2-une-epicerie-sans-emballages-ex003",
+        "reading-b2-une-epicerie-sans-emballages-ex004",
+        "reading-b2-une-epicerie-sans-emballages-ex005",
+        "reading-b2-une-epicerie-sans-emballages-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-le-permis-a-quarante-deux-ans": {
+      "slug": "le-permis-a-quarante-deux-ans",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-le-permis-a-quarante-deux-ans-ex001",
+        "reading-b2-le-permis-a-quarante-deux-ans-ex002",
+        "reading-b2-le-permis-a-quarante-deux-ans-ex003",
+        "reading-b2-le-permis-a-quarante-deux-ans-ex004",
+        "reading-b2-le-permis-a-quarante-deux-ans-ex005",
+        "reading-b2-le-permis-a-quarante-deux-ans-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-une-semaine-sans-reunions": {
+      "slug": "une-semaine-sans-reunions",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-une-semaine-sans-reunions-ex001",
+        "reading-b2-une-semaine-sans-reunions-ex002",
+        "reading-b2-une-semaine-sans-reunions-ex003",
+        "reading-b2-une-semaine-sans-reunions-ex004",
+        "reading-b2-une-semaine-sans-reunions-ex005",
+        "reading-b2-une-semaine-sans-reunions-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux": {
+      "slug": "faut-il-encore-envoyer-des-cartes-de-voeux",
+      "level": "B2",
+      "unit": "reading",
+      "exercises": [
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex001",
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex002",
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex003",
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex004",
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex005",
+        "reading-b2-faut-il-encore-envoyer-des-cartes-de-voeux-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-c1-la-sieste-au-bureau": {
       "slug": "la-sieste-au-bureau",
       "level": "C1",
@@ -8126,6 +8196,76 @@
       ],
       "kind": "reading"
     },
+    "reading-c1-reparer-plutot-que-racheter": {
+      "slug": "reparer-plutot-que-racheter",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-reparer-plutot-que-racheter-ex001",
+        "reading-c1-reparer-plutot-que-racheter-ex002",
+        "reading-c1-reparer-plutot-que-racheter-ex003",
+        "reading-c1-reparer-plutot-que-racheter-ex004",
+        "reading-c1-reparer-plutot-que-racheter-ex005",
+        "reading-c1-reparer-plutot-que-racheter-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-le-minibus-de-la-sarvene": {
+      "slug": "le-minibus-de-la-sarvene",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-le-minibus-de-la-sarvene-ex001",
+        "reading-c1-le-minibus-de-la-sarvene-ex002",
+        "reading-c1-le-minibus-de-la-sarvene-ex003",
+        "reading-c1-le-minibus-de-la-sarvene-ex004",
+        "reading-c1-le-minibus-de-la-sarvene-ex005",
+        "reading-c1-le-minibus-de-la-sarvene-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-arbitrer-le-dimanche-matin": {
+      "slug": "arbitrer-le-dimanche-matin",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-arbitrer-le-dimanche-matin-ex001",
+        "reading-c1-arbitrer-le-dimanche-matin-ex002",
+        "reading-c1-arbitrer-le-dimanche-matin-ex003",
+        "reading-c1-arbitrer-le-dimanche-matin-ex004",
+        "reading-c1-arbitrer-le-dimanche-matin-ex005",
+        "reading-c1-arbitrer-le-dimanche-matin-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-la-trompette-d-aristide": {
+      "slug": "la-trompette-d-aristide",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-la-trompette-d-aristide-ex001",
+        "reading-c1-la-trompette-d-aristide-ex002",
+        "reading-c1-la-trompette-d-aristide-ex003",
+        "reading-c1-la-trompette-d-aristide-ex004",
+        "reading-c1-la-trompette-d-aristide-ex005",
+        "reading-c1-la-trompette-d-aristide-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c1-huit-jours-sans-reserver": {
+      "slug": "huit-jours-sans-reserver",
+      "level": "C1",
+      "unit": "reading",
+      "exercises": [
+        "reading-c1-huit-jours-sans-reserver-ex001",
+        "reading-c1-huit-jours-sans-reserver-ex002",
+        "reading-c1-huit-jours-sans-reserver-ex003",
+        "reading-c1-huit-jours-sans-reserver-ex004",
+        "reading-c1-huit-jours-sans-reserver-ex005",
+        "reading-c1-huit-jours-sans-reserver-ex006"
+      ],
+      "kind": "reading"
+    },
     "reading-c2-la-carte-papier-n-a-pas-dit-son-dernier-mot": {
       "slug": "la-carte-papier-n-a-pas-dit-son-dernier-mot",
       "level": "C2",
@@ -8263,6 +8403,76 @@
         "reading-c2-la-derniere-veillee-ex004",
         "reading-c2-la-derniere-veillee-ex005",
         "reading-c2-la-derniere-veillee-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-l-ennui-a-t-il-encore-une-chance": {
+      "slug": "l-ennui-a-t-il-encore-une-chance",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex001",
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex002",
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex003",
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex004",
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex005",
+        "reading-c2-l-ennui-a-t-il-encore-une-chance-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-travailler-seuls-ensemble": {
+      "slug": "travailler-seuls-ensemble",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-travailler-seuls-ensemble-ex001",
+        "reading-c2-travailler-seuls-ensemble-ex002",
+        "reading-c2-travailler-seuls-ensemble-ex003",
+        "reading-c2-travailler-seuls-ensemble-ex004",
+        "reading-c2-travailler-seuls-ensemble-ex005",
+        "reading-c2-travailler-seuls-ensemble-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-les-chevreuils-de-l-aube": {
+      "slug": "les-chevreuils-de-l-aube",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-les-chevreuils-de-l-aube-ex001",
+        "reading-c2-les-chevreuils-de-l-aube-ex002",
+        "reading-c2-les-chevreuils-de-l-aube-ex003",
+        "reading-c2-les-chevreuils-de-l-aube-ex004",
+        "reading-c2-les-chevreuils-de-l-aube-ex005",
+        "reading-c2-les-chevreuils-de-l-aube-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-vingt-ans-au-fil-de-l-eau": {
+      "slug": "vingt-ans-au-fil-de-l-eau",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex001",
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex002",
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex003",
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex004",
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex005",
+        "reading-c2-vingt-ans-au-fil-de-l-eau-ex006"
+      ],
+      "kind": "reading"
+    },
+    "reading-c2-lettre-a-un-frere-sans-smartphone": {
+      "slug": "lettre-a-un-frere-sans-smartphone",
+      "level": "C2",
+      "unit": "reading",
+      "exercises": [
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex001",
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex002",
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex003",
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex004",
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex005",
+        "reading-c2-lettre-a-un-frere-sans-smartphone-ex006"
       ],
       "kind": "reading"
     }

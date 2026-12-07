@@ -240,3 +240,38 @@ Fifteen premium texts at the end of A1, A2 and B1 (orders 16 to 20), at each lev
 - **Sentences:** reworded after the check: the train interview's questions (close to the B2 beekeeper and B1 dog-walker interviews), *Tu veux savoir comment ça se passe ?* (B1 *Premières semaines à la fac*), *Bien sûr, tout n'est pas toujours facile* and *Mais tout n'est pas parfait* (B1 *Des nouvelles de Vaulnay*), *Vous jouez de la guitare ou du…* (A1 *La fête de la rue des Lilas*), *Bonjour à tous ! Je m'appelle…* (A1 *Le marché du dimanche*), *La première semaine a été difficile* (A2 sleep blog), *Le premier dimanche du mois, il y a…* (A2 walking club) and *jusqu'à la fin du mois d'août* (B1 lantern festival). Left as is: everyday phrases such as *Ne vous inquiétez pas* and opening hours.
 
 **Leak scan.** Two premium strings were also on public lesson pages: *Le wifi ne marche pas.* (A2 lesson *Booking a hotel*) and the gloss *le frigo* / "on the fridge". They became *Le wifi ne marche plus.* and *sur le frigo* / "stuck on the fridge". The scan now covers 63 premium texts (48 before).
+
+## Premium texts: B2 16 to 20, C1 and C2 11 to 15 (Prompt 129)
+
+Fifteen premium texts at the end of B2 (orders 16 to 20), C1 and C2 (orders 11 to 15; these levels have no free texts), at each level's original length: B2 497 to 613 words (target 550, range 468 to 632), C1 632 to 685 (700, range 595 to 805), C2 767 to 883 (850, range 723 to 977). Free texts and every published id are unchanged.
+
+| Level | Order | Text | Type | Topic | Words |
+|---|---|---|---|---|---|
+| B2 | 16 | *Six étages à pied* | blog | health-habits | 561 |
+| B2 | 17 | *Une épicerie sans emballages* | article | shopping | 534 |
+| B2 | 18 | *Le permis à quarante-deux ans* | story | transport | 540 |
+| B2 | 19 | *Une semaine sans réunions* | email | work-habits | 497 |
+| B2 | 20 | *Faut-il encore envoyer des cartes de vœux ?* | opinion | festivals-and-traditions | 613 |
+| C1 | 11 | *Réparer plutôt que racheter : jusqu'où ?* | opinion | shopping | 644 |
+| C1 | 12 | *Le minibus de la Sarvène* | article | transport | 632 |
+| C1 | 13 | *Arbitrer le dimanche matin* | interview | hobbies-and-sport | 662 |
+| C1 | 14 | *La trompette d'Aristide* | story (passé simple) | festivals-and-traditions | 685 |
+| C1 | 15 | *Huit jours sans réserver* | blog | travel-and-holidays | 643 |
+| C2 | 11 | *L'ennui a-t-il encore une chance ?* | opinion | daily-life | 769 |
+| C2 | 12 | *Travailler seuls, ensemble* | article | work-habits | 767 |
+| C2 | 13 | *Les chevreuils de l'aube* | story (passé simple) | animals | 883 |
+| C2 | 14 | *Vingt ans au fil de l'eau* | interview | transport | 821 |
+| C2 | 15 | *Lettre à un frère sans smartphone* | letter | technology-in-daily-life | 784 |
+
+**Level, checked before finalising.** Each draft was scored against the vocab and lesson text up to its level (A1 to B2 for B2, up to C1 for C1, up to C2 for C2) before its questions and glossary were fixed, then again after every rewrite. Calibration: the 28 earlier premium B2 to C2 texts score 6.7 to 19.4% of words outside any vocab entry, glossary or cognate list (median about 10%). The new texts, with names left out, score B2 6.4 to 10.6% (5.1 to 8.3% not seen anywhere in the lessons), C1 8.1 to 12.3% (6.0 to 7.3%) and C2 6.1 to 12.8% (4.4 to 8.4%), so they sit at or below the earlier texts. Glossaries (3 to 8 words) cover the rest. Structures: no C1 form in the B2 texts (*encore faut-il*, *on a beau*, *non que*, inversion after *peut-être*, passé simple); the passé simple appears only in the two literary stories; no imparfait du subjonctif anywhere, and no answer depends on one.
+
+**Glossary.** Words the course already teaches were removed: *le bail* and *une péniche*. No glossary word is the answer to a fill-in.
+
+**Length.** Five first drafts were under their range and were lengthened with new content, not padding: a paragraph on preparing a match (*Arbitrer le dimanche matin*), the trumpeter's stories of past fêtes (*La trompette d'Aristide*), and longer passages in *Les chevreuils de l'aube*, *Lettre à un frère sans smartphone* and *Vingt ans au fil de l'eau*.
+
+**Questions.** Six per text, with at least one Vrai / Faux / On ne sait pas, one other multiple-choice and one fill-in; each answer has its evidence word for word in the named paragraph (validate:content).
+
+**Repeat check against all 95 earlier texts** (storylines at the same or an adjacent level, names, sentence similarity of 0.75 or more, shared 6-word runs):
+- **Names:** every name and place was checked before drafting and again after; none is shared with another text.
+- **Storylines:** two repeats were fixed. *Les chevreuils de l'aube* (C2) had the same arc as the new *La trompette d'Aristide* (C1): an ageing man who can no longer do his thing, a girl who takes over, and the old man in tears. It was rewritten: Agathe now goes with her uncle, who isn't in decline; she scares the deer off the first morning by moving, and on the second she listens instead of waiting. One question changed (why the first morning fails), and the "On ne sait pas" question now asks whether her mother comes with her. *Faut-il encore envoyer des cartes de vœux ?* (B2) ended like *Faut-il en finir avec les bonnes résolutions ?* (C1): another New Year piece closing on "keep it, on a modest scale". It now argues for changing when cards are sent (March or October, when there's news to tell), and its two closing questions follow. Other close pairs differ in plot: the C1 repair opinion piece and the B1 repair-café article (two levels apart); the C2 barge interview and the B1 train-driver interview (three levels apart); the B2 no-meetings email and the C1 nap-room article (different experiment, different outcome).
+- **Sentences:** reworded after the check: interview questions close to earlier interviews (*Comment êtes-vous devenue arbitre ?*, *À quoi ressemble une journée à bord ?*, *Le métier a-t-il changé en vingt ans ?*, *Qu'est-ce qui reste le plus difficile ?*), *Faut-il pour autant renoncer ? Je ne le crois pas.* (C1 resolutions piece), *Faut-il pour autant l'abandonner ?*, *Je n'en suis pas sûr.*, *Je crois que la vraie question n'est pas…* and *Ce n'est pas la même chose que…* (B2 and C1 opinion pieces), *a ouvert ses portes il y a deux ans* (B2 board-games article), *Un jour, je me suis dit que* (B2 *Les Voix du Faubourg*), and *que tout le monde n'a pas*, which two of the new C1 texts shared. Ordinary phrases (*ni l'un ni l'autre*, *sur la table de la cuisine*) were left.

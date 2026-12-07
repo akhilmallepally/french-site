@@ -273,3 +273,11 @@ In audit:content (they warn, for a person to judge):
 - **Length:** each new text keeps its level's original target (A1 150, A2 250, B1 400, ±15%); only the free texts added after the first ones target 250.
 - **Pricing card:** "All 95 reading texts" on the paid card (validate:content requires it to equal the real count).
 - **The texts:** docs/reading-writing-log.md, "Premium texts 16 to 20: A1, A2 and B1".
+
+## 16. Five premium texts each for B2, C1 and C2 (Prompt 129)
+
+- **Counts:** `TEXTS_PER_LEVEL` is 20 from A1 to B2 and 15 at C1 and C2; `EXPECTED_READING_TOTALS` is 110 texts and 660 questions, and every level is complete.
+- **Access and order:** the new texts are premium and sit at the end of each level (B2 orders 16 to 20; C1 and C2, which have no free texts, orders 11 to 15). Free texts are unchanged (A1 and A2 1–9, B1 and B2 1–7), every published id is unchanged, and the premium ranges are now A1 and A2 10–20, B1 and B2 8–20, all of C1 and C2.
+- **Length:** each new text keeps its level's original target (B2 550, C1 700, C2 850, ±15%).
+- **Pricing card:** "All 110 reading texts" on the paid card (validate:content requires it to equal the real count).
+- **The texts:** docs/reading-writing-log.md, "Premium texts: B2 16 to 20, C1 and C2 11 to 15".

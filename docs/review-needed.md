@@ -2420,6 +2420,24 @@ Original texts in content/reading, for a fluent speaker to read as a whole (natu
 - **B1:** *Une commande incomplète* · *Au café de la réparation* · *Une nuit avec une boulangère* · *Les clés oubliées* · *Des nouvelles de Vaulnay*
 - **One cultural detail to confirm:** *Ma nouvelle école* (A1): "Le mercredi après-midi, il n'y a pas d'école" (no school on Wednesday afternoon for an 11-year-old). Common, but schools vary.
 
+## Premium reading texts B2, C1 and C2 (Prompt 129)
+
+The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium and at their level's original length (B2 about 550 words, C1 about 700, C2 about 850). All names, places and organizations are invented (Mirebelle, the Sarvène valley, Vernousse, Aiglemont, Valgorge, Lussargues, the bois de Vellaure, the écluse de la Rouzade, Saint-Ambrel).
+
+- **B2 (orders 16 to 20):** *Six étages à pied* · *Une épicerie sans emballages* · *Le permis à quarante-deux ans* · *Une semaine sans réunions* · *Faut-il encore envoyer des cartes de vœux ?*
+- **C1 (orders 11 to 15):** *Réparer plutôt que racheter : jusqu'où ?* · *Le minibus de la Sarvène* · *Arbitrer le dimanche matin* · *La trompette d'Aristide* · *Huit jours sans réserver*
+- **C2 (orders 11 to 15):** *L'ennui a-t-il encore une chance ?* · *Travailler seuls, ensemble* · *Les chevreuils de l'aube* · *Vingt ans au fil de l'eau* · *Lettre à un frère sans smartphone*
+
+Points to confirm (riskiest first):
+- **Passé simple stories:** *La trompette d'Aristide* (C1) and *Les chevreuils de l'aube* (C2) narrate in the passé simple with the imparfait for background (no imparfait du subjonctif). Confirm the tense choices read naturally, for example "Ils partirent un mardi de février, à six heures, dans un froid qui mordait les joues."
+- *Une épicerie sans emballages* (B2): "Certains produits restent difficiles à vendre sans emballage, comme la viande, le fromage ou les produits frais, pour des raisons pratiques et d'hygiène." Confirm it reads as a general remark, not a claim about rules.
+- *Vingt ans au fil de l'eau* (C2): "une seule péniche peut transporter autant qu'une longue file de camions" and "On part tôt, dès que les écluses ouvrent". Confirm both read as plain, non-numerical general statements.
+- *Le minibus de la Sarvène* (C1): an on-demand minibus "lourd pour la communauté de communes, qui finance l'essentiel du service". An invented valley; confirm it doesn't read as a claim about how real services are funded.
+- *Lettre à un frère sans smartphone* (C2): "tu ne pourrais bientôt plus acheter un billet de train sans application, que ta banque fermait ses guichets les uns après les autres". Said by the children in the letter, not by the writer; confirm it reads as a family argument, not a factual claim.
+- *Arbitrer le dimanche matin* (C1): what a referee's training covers ("Les règles, bien sûr […] Mais surtout le placement"), and the saying "Un bon arbitre, dit-on, est un arbitre qu'on oublie." Confirm the saying is natural.
+- *Le permis à quarante-deux ans* (B2): a driving instructor (*moniteur*), a mother and her seventeen-year-old daughter both learning to drive. Confirm the scene is plausible.
+- *Travailler seuls, ensemble* (C2): an old hardware shop turned into a shared workspace for *télétravailleurs*. Confirm the vocabulary (*télétravail*, *espace de travail partagé*).
+
 ## Premium reading texts A1, A2 and B1, texts 16 to 20 (Prompt 128)
 
 The same review as above (naturalness, level, and that each question's answer is right), without blocking launch. All 15 are premium and at their level's original length (A1 about 150 words, A2 about 250, B1 about 400). All names, places and organizations are invented (Montaubin, the ferme du Petit Pré, Ronval, the école des Acacias, Valbrune, Castelroc, Cap-Rouvel, Vauclaire and its parc de la Garenne, the château de Montbrac, Valmont, Pierreval); confirm none is a real place or business. The two phone numbers (04 65 71 33 82, 02 61 91 48 05) are in Arcep's fiction ranges.
