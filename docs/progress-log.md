@@ -1584,3 +1584,25 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
   - Thirteen near-identical sentences were reworded.
   - No names were shared.
 - **Check set:** content checks (validate:content, test:content, test:reading with the leak scan at 78 premium texts, tsc, build) all pass; test:gating passed once on a fresh server.
+
+## Prompt 130: SEO and AI-search audit (read-only)
+
+- Audit only, no files changed (this entry was added with Prompt 131). The findings led to Prompt 131.
+
+## Prompt 131: SEO fixes from the audit
+
+- **Social image:** app/opengraph-image.tsx (1200×630, prerendered): "French Properly." in Fraunces and "Learn French properly, from A1 to C2" in Inter, on the site's cream, ink and terracotta. The fonts are WOFF files in assets/fonts (ImageResponse can't read WOFF2), with their OFL licences.
+- **Open Graph:** lib/seo.ts `openGraph()` and `pageMetadata()` merge each page's values onto siteName, locale and the image (Next.js replaces the parent's openGraph). The layout's twitter block is now only the card type, so X shows each page's own title. A test fails if any page sets openGraph directly.
+- **Structured data** (lib/seo.ts, components/json-ld.tsx, "<" escaped):
+  - Lessons: LearningResource (was Course), part of their level's Course; free only for A1 and A2.
+  - Level pages: Course with the lessons as parts.
+  - Reading texts: LearningResource in French; free only for free texts.
+  - /pricing: FAQPage, built from the same list the page shows (the FAQ is now a data list in the page).
+  - BreadcrumbList on lessons, reading texts and verb pages.
+- **Canonicals:** home, /lessons, the level pages, /pricing, /practice and the legal pages, plus /conjugation, /placement, /reading and /tenses moved to `pageMetadata()`.
+- **/lessons description:** "French lessons for English speakers in six CEFR levels, A1 to C2, with vocab tables and exercises. A1 and A2 are free." (owner's choice).
+- **Sitemap dates:** lastModified is the day each source file last changed, from lib/generated/content-dates.json (scripts/build-content-dates.ts: a hash per file; a changed file takes its last commit date, or today if uncommitted or without git). It runs in prebuild, because Vercel builds have no git history. Listing pages take the latest date of what they list. lib/lessons.ts and lib/reading.ts gained `lessonSourcePath` and `readingSourcePath`.
+- **llms.txt:** one count, "105 Free Lessons".
+- **Tests:** npm run test:seo (lib/seo.test.ts, scripts/content-dates.test.ts), now part of test:content.
+- **Not changed:** the /pricing FAQ still says "all 80+ introductory lessons" (customer-facing wording, now also in the FAQPage data).
+- **Check set (full checks):** all pass except test:progress, where two batching tests (progress-import, progress-store) fail on code this change doesn't touch: they expect at most two batches of 200, and the progress index (unchanged here) now has more than 400 entries. Not fixed, as it's outside this prompt. eslint on the changed files reports one existing error in app/pricing/page.tsx (`Date.now()` in the pricing slot), not from this change.

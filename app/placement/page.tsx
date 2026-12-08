@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PlacementTest } from "@/components/placement-test";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "French placement test",
   description: "A free 10-minute French placement test, from A1 to C1, that suggests the level to start at.",
-  alternates: { canonical: "/placement" },
-};
+  path: "/placement",
+});
 
 // Static: the test, its scoring and the questions run in the browser (components/placement-test.tsx).
 export default function PlacementPage() {

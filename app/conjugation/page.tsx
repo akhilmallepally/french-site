@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { ConjugationTrainer } from "@/components/conjugation-trainer";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "French conjugation trainer",
   description: "Practise the forms of the 100 most common French verbs in 13 tenses, A1 to B2. The first 20 verbs are free in the présent and the passé composé.",
-  alternates: { canonical: "/conjugation" },
-};
+  path: "/conjugation",
+});
 
 // Static: the verbs are fetched in the browser from public/conjugation, and premium verbs and tenses are
 // locked in the page only (docs/plans/conjugation.md).

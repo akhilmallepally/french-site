@@ -22,6 +22,9 @@ import { countWords } from "./word-count.ts";
 
 export const READING_DIR = path.join(process.cwd(), "content", "reading");
 
+/** A text's source file, relative to the project root with "/" (the sitemap's lastModified key). */
+export const readingSourcePath = (r: { level: Level; slug: string }) => `content/reading/${levelToSlug(r.level)}/${r.slug}.mdx`;
+
 /** Target length in words per level; a text must be within ±15% of it (see targetWords for the new free texts). */
 export const TARGET_WORDS: Record<Level, number> = { A1: 150, A2: 250, B1: 400, B2: 550, C1: 700, C2: 850 };
 export const WORD_TOLERANCE = 0.15;

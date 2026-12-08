@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConjugationVerbAccess } from "@/components/conjugation-verb-access";
+import { JsonLd } from "@/components/json-ld";
 import { TENSES } from "@/lib/conjugation";
 import { conjugationIndex, freeVerbTables, indexVerb, verbHref } from "@/lib/conjugation-data";
+import { breadcrumbList, openGraph } from "@/lib/seo";
 
 type Props = PageProps<"/conjugation/[slug]">;
 
@@ -20,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!verb.free) return { title: `${verb.inf}: conjugation`, robots: { index: false, follow: true }, alternates: { canonical: verbHref(slug) } };
   const title = `${verb.inf} conjugation: présent and passé composé`;
   const description = `The conjugation of the French verb ${verb.inf} (${verb.en}) in the présent and the passé composé, with a trainer to practise it.`;
-  return { title, description, alternates: { canonical: verbHref(slug) }, openGraph: { title, description, url: verbHref(slug) } };
+  return { title, description, alternates: { canonical: verbHref(slug) }, openGraph: openGraph({ title, description, url: verbHref(slug) }) };
 }
 
 export default async function ConjugationVerbPage({ params }: Props) {
@@ -28,9 +30,14 @@ export default async function ConjugationVerbPage({ params }: Props) {
   const verb = indexVerb(slug);
   if (!verb) notFound();
   const tables = verb.free ? freeVerbTables(slug) : null;
+  const breadcrumbs = breadcrumbList([
+    { name: "Conjugation", path: "/conjugation" },
+    { name: verb.inf, path: verbHref(slug) },
+  ]);
 
   return (
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <JsonLd data={breadcrumbs} />
       <nav className="text-sm text-muted">
         <Link href="/conjugation" className="transition-colors hover:text-accent">
           Conjugation

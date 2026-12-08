@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { TypeBadge } from "@/components/lesson-ui";
 import { LessonStatus } from "@/components/progress-status";
 import { LEVELS, getLevel, isFreeLevel, levelToSlug } from "@/lib/lessons";
+import { breadcrumbList, levelCourse, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return LEVELS.map((level) => ({ level: levelToSlug(level) }));
@@ -12,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/lessons/[level]">): Promise<Metadata> {
   const level = getLevel((await params).level);
   if (!level) return {};
-  return { title: `${level.level} ${level.name}`, description: level.summary };
+  return pageMetadata({ title: `${level.level} ${level.name}`, description: level.summary, path: `/lessons/${level.slug}` });
 }
 
 export default async function LevelPage({ params }: PageProps<"/lessons/[level]">) {
@@ -20,9 +22,26 @@ export default async function LevelPage({ params }: PageProps<"/lessons/[level]"
   if (!level) notFound();
 
   const lessonCount = level.units.reduce((n, u) => n + u.lessons.length, 0);
+  const levelName = `${level.level} ${level.name}`;
+  const path = `/lessons/${level.slug}`;
+  const jsonLd = [
+    levelCourse({
+      name: `${levelName} French`,
+      description: level.summary,
+      level: level.level,
+      path,
+      free: isFreeLevel(level.level),
+      lessons: level.units.flatMap((u) => u.lessons.map((l) => ({ title: l.title, path: l.href }))),
+    }),
+    breadcrumbList([
+      { name: "Lessons", path: "/lessons" },
+      { name: levelName, path },
+    ]),
+  ];
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
+      <JsonLd data={jsonLd} />
       <Link href="/lessons" className="text-sm text-muted transition-colors hover:text-accent">
         ← All levels
       </Link>

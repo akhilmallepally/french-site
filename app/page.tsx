@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PlacementPrompt } from "@/components/placement-prompt";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
+
+// Title, description and Open Graph come from the root layout.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Every card links somewhere; the unlinked style below stays for a card without a page.
 const features: { title: string; body: string; href?: string; label?: string }[] = [

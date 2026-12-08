@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { Suspense } from "react";
 import { AccessLock, LockSlot } from "@/components/access-lock";
@@ -7,10 +8,11 @@ import { getAllLessons, getProgressIndex, isFreeLevel, LEVEL_INFO, LEVELS } from
 import { buildPracticeIndex, type PracticeLesson } from "@/lib/practice";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Practice",
   description: "Every unit review and level review of the French course in one place, with your best score on each.",
-};
+  path: "/practice",
+});
 
 /**
  * An index of the review lessons that already exist, by level and unit, in course order. No new

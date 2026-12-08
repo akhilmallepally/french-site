@@ -11,16 +11,63 @@ import { PricingUnavailable } from "@/components/price-offer";
 import { getPriceOffer, type PriceOffer } from "@/lib/pricing-offer";
 import { accessLine } from "@/lib/access-wording";
 import { INTRODUCTORY_FEATURES, PAID_FEATURES, PAID_LAST_FEATURE, PAID_LEAD_IN } from "@/lib/plan-features";
+import { JsonLd } from "@/components/json-ld";
+import { faqPage, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Pricing",
   description:
     "A1 and A2 are free forever. B1–C2: a one-time payment for lifetime access during the founding offer (until 31 December 2026), then yearly access.",
-};
+  path: "/pricing",
+});
+
+// The FAQ: shown on the page and, as plain text, in its FAQPage structured data, so the two can't differ.
+type FaqPart = string | { text: string; href: string };
+const FAQ: { question: string; answer: FaqPart[] }[] = [
+  {
+    question: "Is it a one-time payment or a subscription?",
+    answer: [
+      "Until 31 December 2026 (11:59 a.m. ET), or until the founder places are taken if that comes first, B1–C2 is a one-time payment for lifetime access, with no recurring charges. After that, new learners get yearly access: a subscription that renews automatically each year until you cancel. Cancel any time, and your access runs to the end of the year you've paid for. Everyone who already has lifetime access keeps it.",
+    ],
+  },
+  {
+    question: "What is your refund policy?",
+    answer: [
+      "Because all introductory lessons across A1 and A2 are free to try without payment, lifetime purchases and yearly subscription payments for B1–C2 are final once unlocked, except for duplicate charges or where required by law. A refund ends access at once. Cancelling a subscription isn't a refund: it stops the next renewal, and access runs to the end of the paid year. Read our ",
+      { text: "Refund Policy", href: "/refund" },
+      ".",
+    ],
+  },
+  {
+    question: "Why are A1 and A2 free?",
+    answer: [
+      "We believe anyone should be able to try learning French without entering payment information or creating an account. You can complete all 80+ introductory lessons completely free.",
+    ],
+  },
+  {
+    question: "Who handles payment processing?",
+    answer: [
+      "Payments are securely processed through our Merchant of Record, handling all international taxes, currency conversions, and receipts. We never see or store your payment card details.",
+    ],
+  },
+  {
+    question: "How can I contact you?",
+    answer: [
+      "Email us at ",
+      { text: "support@frenchproperly.com", href: "mailto:support@frenchproperly.com" },
+      ". We'd love to hear from you, whether you have a question, found a problem, have an idea for a new feature, or just want to tell us what you find useful. Your feedback helps us make French Properly better.",
+    ],
+  },
+];
+
+const FAQ_JSON_LD = faqPage(
+  FAQ.map((f) => ({ question: f.question, answer: f.answer.map((p) => (typeof p === "string" ? p : p.text)).join("") })),
+);
 
 export default function PricingPage() {
   return (
     <main className="mx-auto max-w-5xl px-6 py-16">
+      <JsonLd data={FAQ_JSON_LD} />
       <header className="mx-auto max-w-2xl text-center">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Transparent Pricing</p>
         <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight sm:text-5xl">
@@ -79,53 +126,26 @@ export default function PricingPage() {
       <section className="mt-16 rounded-2xl border border-border bg-card p-8 sm:p-10">
         <h2 className="font-serif text-2xl font-semibold tracking-tight">Frequently Asked Questions</h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
-          <div>
-            <h3 className="font-semibold text-foreground">Is it a one-time payment or a subscription?</h3>
-            <p className="mt-1 text-sm text-muted">
-              Until 31 December 2026 (11:59 a.m. ET), or until the founder places are taken if that comes first, B1–C2
-              is a one-time payment for lifetime access, with no recurring charges. After that, new learners get yearly
-              access: a subscription that renews automatically each year until you cancel. Cancel any time, and your
-              access runs to the end of the year you&apos;ve paid for. Everyone who already has lifetime access keeps it.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground">What is your refund policy?</h3>
-            <p className="mt-1 text-sm text-muted">
-              Because all introductory lessons across A1 and A2 are free to try without payment, lifetime purchases and
-              yearly subscription payments for B1–C2 are final once unlocked, except for duplicate charges or where
-              required by law. A refund ends access at once. Cancelling a subscription isn&apos;t a refund: it stops the
-              next renewal, and access runs to the end of the paid year. Read our{" "}
-              <Link href="/refund" className="underline underline-offset-2 hover:text-accent">
-                Refund Policy
-              </Link>
-              .
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground">Why are A1 and A2 free?</h3>
-            <p className="mt-1 text-sm text-muted">
-              We believe anyone should be able to try learning French without entering payment information or creating
-              an account. You can complete all 80+ introductory lessons completely free.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground">Who handles payment processing?</h3>
-            <p className="mt-1 text-sm text-muted">
-              Payments are securely processed through our Merchant of Record, handling all international taxes,
-              currency conversions, and receipts. We never see or store your payment card details.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-semibold text-foreground">How can I contact you?</h3>
-            <p className="mt-1 text-sm text-muted">
-              Email us at{" "}
-              <a href="mailto:support@frenchproperly.com" className="underline underline-offset-2 hover:text-accent">
-                support@frenchproperly.com
-              </a>
-              . We&apos;d love to hear from you, whether you have a question, found a problem, have an idea for a new
-              feature, or just want to tell us what you find useful. Your feedback helps us make French Properly better.
-            </p>
-          </div>
+          {FAQ.map((item) => (
+            <div key={item.question}>
+              <h3 className="font-semibold text-foreground">{item.question}</h3>
+              <p className="mt-1 text-sm text-muted">
+                {item.answer.map((part, i) =>
+                  typeof part === "string" ? (
+                    part
+                  ) : part.href.startsWith("mailto:") ? (
+                    <a key={i} href={part.href} className="underline underline-offset-2 hover:text-accent">
+                      {part.text}
+                    </a>
+                  ) : (
+                    <Link key={i} href={part.href} className="underline underline-offset-2 hover:text-accent">
+                      {part.text}
+                    </Link>
+                  ),
+                )}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </main>

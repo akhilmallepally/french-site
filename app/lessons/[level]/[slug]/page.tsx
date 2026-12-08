@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { GatedLessonBody, LessonBody, LessonBodySkeleton } from "@/components/lesson-body";
 import { ConnectionSection, LessonChip, TypeBadge } from "@/components/lesson-ui";
 import { grantFreeAccess } from "@/lib/auth";
-import { compareLessons, getAllLessons, getLessonConnections, getLessonMeta, isFreeLevel, levelToSlug, type LessonMeta } from "@/lib/lessons";
+import { JsonLd } from "@/components/json-ld";
+import { compareLessons, getAllLessons, getLessonConnections, getLessonMeta, isFreeLevel, LEVEL_INFO, levelToSlug, type LessonMeta } from "@/lib/lessons";
+import { breadcrumbList, lessonResource, openGraph } from "@/lib/seo";
 
 type Props = PageProps<"/lessons/[level]/[slug]">;
 
@@ -28,12 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: {
       canonical: canonicalUrl,
     },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      type: "article",
-    },
+    openGraph: openGraph({ title, description, url: canonicalUrl, type: "article" }),
   };
 }
 
@@ -43,21 +40,25 @@ export default async function LessonPage({ params }: Props) {
   const meta = getLessonMeta(level, slug);
   if (!meta) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: `${meta.title} (${meta.level})`,
-    description: `${meta.level} French lesson: ${meta.description}`,
-    educationalLevel: meta.level,
-    inLanguage: "fr",
-    provider: {
-      "@type": "Organization",
-      name: "French Properly",
-      url: "https://frenchproperly.com",
-    },
-    url: `https://frenchproperly.com/lessons/${levelToSlug(meta.level)}/${meta.slug}`,
-    isAccessibleForFree: isFreeLevel(meta.level),
-  };
+  const levelName = `${meta.level} ${LEVEL_INFO[meta.level].name}`;
+  const levelPath = `/lessons/${levelToSlug(meta.level)}`;
+  const course = { name: `${levelName} French`, path: levelPath };
+  const jsonLd = [
+    lessonResource({
+      title: meta.title,
+      description: meta.description,
+      level: meta.level,
+      type: meta.type,
+      path: meta.href,
+      free: isFreeLevel(meta.level),
+      course,
+    }),
+    breadcrumbList([
+      { name: "Lessons", path: "/lessons" },
+      { name: levelName, path: levelPath },
+      { name: meta.title, path: meta.href },
+    ]),
+  ];
 
   const links = getLessonConnections(meta.id)!;
   const nearestFirst = [...links.prerequisites].sort((a, b) => compareLessons(b, a));
@@ -66,10 +67,7 @@ export default async function LessonPage({ params }: Props) {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <nav className="text-sm text-muted">
         <Link href="/lessons" className="transition-colors hover:text-accent">
           Lessons

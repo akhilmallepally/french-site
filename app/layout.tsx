@@ -9,28 +9,29 @@ import { prePaintScript } from "@/lib/founder-banner";
 import { FOUNDER_ENDS_AT } from "@/lib/founder-constants";
 import { PLACEMENT_PRE_PAINT } from "@/lib/placement-store";
 import { ACCESS_KEY } from "@/lib/review-access";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://frenchproperly.com"),
+  metadataBase: new URL(SITE_URL),
   title: { default: "French Properly: Learn French", template: "%s · French Properly" },
   description: "Clear, structured French lessons from A1 to C2.",
+  // The image comes from app/opengraph-image.tsx. Pages that set openGraph use openGraph() from
+  // lib/seo.ts, which keeps siteName, locale and the image.
   openGraph: {
-    siteName: "French Properly",
+    siteName: SITE_NAME,
     locale: "en_US",
     type: "website",
     title: "French Properly: Learn French",
     description: "Clear, structured French lessons from A1 to C2.",
-    url: "https://frenchproperly.com",
+    url: SITE_URL,
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "French Properly: Learn French",
-    description: "Clear, structured French lessons from A1 to C2.",
-  },
+  // Only the card type: Next.js fills the twitter title, description and image from each page's
+  // openGraph, so a page's own title shows instead of the site's.
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

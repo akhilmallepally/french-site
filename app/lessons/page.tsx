@@ -3,8 +3,14 @@ import Link from "next/link";
 import { PlacementPrompt } from "@/components/placement-prompt";
 import { LevelCompletion } from "@/components/progress-status";
 import { getLevelSummaries, isFreeLevel } from "@/lib/lessons";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Lessons" };
+export const metadata: Metadata = pageMetadata({
+  title: "Lessons",
+  description:
+    "French lessons for English speakers in six CEFR levels, A1 to C2, with vocab tables and exercises. A1 and A2 are free.",
+  path: "/lessons",
+});
 
 export default function LessonsPage() {
   const levels = getLevelSummaries();

@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "npm run validate:content",
+    "prebuild": "npm run -s build:content-dates && npm run validate:content",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "validate:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-content.ts",
-    "test:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-validate-content.ts && npm run -s test:reading && npm run -s test:speech && npm run -s test:placement && npm run -s test:conjugation && npm run -s test:known-paths && npm run -s test:tenses",
+    "test:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-validate-content.ts && npm run -s test:reading && npm run -s test:speech && npm run -s test:placement && npm run -s test:conjugation && npm run -s test:known-paths && npm run -s test:tenses && npm run -s test:seo",
     "test:checker": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/check-answer.test.ts lib/word-count.test.ts",
     "test:placement": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/placement.test.ts scripts/validate-placement.test.ts",
     "test:speech": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/speech.test.ts",
@@ -44,6 +44,8 @@
     "test:tenses": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/tenses.test.ts",
     "test:known-paths": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/known-paths.test.ts",
     "build:known-paths": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-known-paths.ts",
+    "build:content-dates": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-content-dates.ts",
+    "test:seo": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/seo.test.ts scripts/content-dates.test.ts",
     "build:reading-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-reading-ids.ts",
     "test:reading": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/reading.test.ts scripts/reading-imports.test.ts scripts/reading-bundle.test.ts"
   },

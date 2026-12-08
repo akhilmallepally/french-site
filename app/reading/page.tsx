@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Suspense } from "react";
 import { AccessLock, LockSlot } from "@/components/access-lock";
 import { ReadingList, type ReadingListLevel } from "@/components/reading-list";
@@ -7,11 +8,11 @@ import { listReadings } from "@/lib/reading";
 import { lengthLine, TEXT_TYPE_LABELS } from "@/lib/reading-labels";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: READING_SECTION_NAME,
   description: "Short original French texts from A1 to C2, ten or more per level, each with six comprehension questions in French.",
-  alternates: { canonical: "/reading" },
-};
+  path: "/reading",
+});
 
 /**
  * Every reading text by level (docs/plans/reading.md, section 4). The list is static metadata; best

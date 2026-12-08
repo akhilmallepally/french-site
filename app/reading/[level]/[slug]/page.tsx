@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { JsonLd } from "@/components/json-ld";
 import { FreeReadingBody, GatedReadingBody, ReadingBodySkeleton } from "@/components/reading-body";
 import { levelToSlug } from "@/lib/lessons";
 import { getReadingMeta, listReadings, type ReadingMeta } from "@/lib/reading";
 import { lengthLine, TEXT_TYPE_LABELS } from "@/lib/reading-labels";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
+import { breadcrumbList, openGraph, readingResource } from "@/lib/seo";
 
 type Props = PageProps<"/reading/[level]/[slug]">;
 
@@ -26,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: meta.href },
-    openGraph: { title, description, url: meta.href, type: "article" },
+    openGraph: openGraph({ title, description, url: meta.href, type: "article" }),
   };
 }
 
@@ -36,9 +38,24 @@ export default async function ReadingTextPage({ params }: Props) {
   const meta = getReadingMeta(level, slug);
   if (!meta) notFound();
   const next = listReadings().find((r) => r.level === meta.level && r.order === meta.order + 1);
+  const jsonLd = [
+    readingResource({
+      title: meta.title,
+      description: meta.description,
+      level: meta.level,
+      path: meta.href,
+      words: meta.words,
+      free: meta.access === "free",
+    }),
+    breadcrumbList([
+      { name: READING_SECTION_NAME, path: "/reading" },
+      { name: meta.title, path: meta.href },
+    ]),
+  ];
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-12">
+      <JsonLd data={jsonLd} />
       <nav className="text-sm text-muted">
         <Link href="/reading" className="transition-colors hover:text-accent">
           {READING_SECTION_NAME}

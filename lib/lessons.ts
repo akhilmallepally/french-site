@@ -32,6 +32,9 @@ export const LEVEL_INFO: Record<Level, { name: string; summary: string; comingLa
 
 export const CONTENT_DIR = path.join(process.cwd(), "content", "lessons");
 
+/** A lesson's source file, relative to the project root with "/" (the sitemap's lastModified key). */
+export const lessonSourcePath = (l: { level: Level; slug: string }) => `content/lessons/${l.level.toLowerCase()}/${l.slug}.mdx`;
+
 export function levelToSlug(level: Level): string {
   return level.toLowerCase();
 }

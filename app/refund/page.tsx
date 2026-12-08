@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Refund Policy",
   description: "Refund policy for French Properly digital access.",
-};
+  path: "/refund",
+});
 
 export default function RefundPolicyPage() {
   return (
