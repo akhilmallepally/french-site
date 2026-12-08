@@ -10,7 +10,7 @@ import { describe, test } from "node:test";
 import { LocalProgressStore, STORAGE_KEY, type ProgressData } from "./progress-core.ts";
 import { IMPORT_NOTICE, IMPORT_NOTICE_PARTIAL, IMPORT_OWNER_KEY, IMPORTED_MARKER_KEY, outboxKey, readLocalData, type SupabaseProgressStore } from "./progress-store.ts";
 import { MAX_PAYLOAD_BYTES } from "./progress-validate.ts";
-import { A, ALL_EXERCISES, ALL_LESSONS, B, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
+import { A, ALL_EXERCISES, ALL_LESSONS, B, batchSizes, facadeWorld, settle, world, type World } from "./progress-test-fakes.ts";
 
 const T = (s: number) => new Date(Date.UTC(2026, 10, 20, 9, 0, s)).toISOString();
 
@@ -125,7 +125,7 @@ describe("what's imported and how", () => {
     const f = facadeWorld(A, w);
     await f.facade.getAll();
     await w.clock.advance(1000);
-    assert.deepEqual(w.server.calls.map((c) => c.items.length), [200, ALL_LESSONS.length - 200]);
+    assert.deepEqual(w.server.calls.map((c) => c.items.length), batchSizes(ALL_LESSONS.length));
     for (const c of w.server.calls) assert.ok(new TextEncoder().encode(JSON.stringify(c)).length <= MAX_PAYLOAD_BYTES);
     assert.equal(w.server.rows(A).lessons.length, ALL_LESSONS.length);
     assert.equal(Object.keys(readLocalData(w.storage, A).exercises).length, 450);

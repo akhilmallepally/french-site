@@ -3,7 +3,7 @@ import "server-only";
 // Supabase auth server who the user is with getUser(), which verifies the token. Never use
 // getSession(), client auth state or proxy.ts as the check.
 import { getCurrentUser } from "@/lib/current-user";
-import { isFreeLevel, type LessonAccess, type LessonMeta } from "@/lib/lessons";
+import { isFreeLesson, type LessonAccess, type LessonMeta } from "@/lib/lessons";
 import { hasActiveEntitlement } from "@/lib/purchases";
 import type { PriceOffer } from "@/lib/pricing-offer";
 import { getSharedOffer } from "@/lib/shared-pricing";
@@ -19,15 +19,15 @@ export type LessonAccessResult =
   | { status: "unknown" };
 
 
-/** Access to an A1 or A2 lesson. Reads no request data, so free lessons stay prerendered. */
+/** Access to a free lesson (A1, A2 or a sample lesson). Reads no request data, so free lessons stay prerendered. */
 export function grantFreeAccess(meta: LessonMeta): LessonAccess {
-  if (!isFreeLevel(meta.level)) throw new Error(`${meta.id} is not in a free level`);
+  if (!isFreeLesson(meta)) throw new Error(`${meta.id} is not a free lesson`);
   return { grant: "lesson-access", lessonId: meta.id };
 }
 
 /**
  * Comprehensive access check for any lesson:
- * - Free levels (A1, A2) are always granted and read no request data.
+ * - Free lessons (A1, A2 and the sample lessons) are always granted and read no request data.
  * - Gated levels check the user session:
  *   * If signed out -> status: "signed-out"
  *   * If signed in and entitled -> status: "granted" with LessonAccess proof
@@ -36,7 +36,7 @@ export function grantFreeAccess(meta: LessonMeta): LessonAccess {
  * The offer is worked out for the time of this request (nowMs), never taken from the price cache.
  */
 export async function checkLessonAccess(meta: LessonMeta): Promise<LessonAccessResult> {
-  if (isFreeLevel(meta.level)) {
+  if (isFreeLesson(meta)) {
     return { status: "granted", access: grantFreeAccess(meta) };
   }
 

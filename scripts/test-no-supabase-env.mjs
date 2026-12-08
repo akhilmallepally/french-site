@@ -86,15 +86,18 @@ try {
   ok(a1.status === 200, `A1 lesson -> ${a1.status}`);
   ok(!a1.text.includes(PANEL) && a1.text.includes("By the end of this lesson"), "A1 lesson shows its body, no panel");
 
-  // Markers from content/lessons/b1/agreeing-disagreeing.mdx that are not in its public title or description.
-  const markers = ["be able to agree, disagree", "Moi non plus", "Au contraire", "du tout"];
+  // Markers from content/lessons/b1/agreeing-disagreeing.mdx that are not in its public title or
+  // description: an exercise option, two from the second section and a vocab respelling. Its intro
+  // ("be able to agree, disagree") is in the public preview (Prompt 132).
+  const markers = ["Moi non plus", "Au contraire", "du tout", "eh-truh dah-KOR"];
   const b1 = await get("/lessons/b1/agreeing-disagreeing");
   ok(b1.status === 200, `B1 lesson -> ${b1.status}`);
   ok(b1.text.includes(PANEL), "B1 lesson shows the sign-in panel");
-  ok(markers.every((m) => !b1.text.includes(m)), "B1 HTML has none of the lesson content");
+  ok(b1.text.includes("be able to agree, disagree"), "B1 lesson shows its public preview");
+  ok(markers.every((m) => !b1.text.includes(m)), "B1 HTML has none of the locked lesson content");
   const rsc = await get("/lessons/b1/agreeing-disagreeing", { RSC: "1" });
   ok(rsc.status === 200 && rsc.text.includes(PANEL), "B1 RSC payload has the panel");
-  ok(markers.every((m) => !rsc.text.includes(m)), "B1 RSC payload has none of the lesson content");
+  ok(markers.every((m) => !rsc.text.includes(m)), "B1 RSC payload has none of the locked lesson content");
 
   const signIn = await get("/sign-in?next=/lessons/b1/agreeing-disagreeing");
   ok(signIn.status === 200 && signIn.text.includes("Continue with Google"), `/sign-in -> ${signIn.status} with the Google button`);

@@ -10,7 +10,7 @@ import { BATCH_MAX_ITEMS, toWire, type Outbox } from "./progress-outbox.ts";
 import { cacheKey, createProgressStore, isActionNotFound, localKey, outboxKey, readLocalData, rejectedKey, RETRY_FIRST_MS, SupabaseProgressStore, type Wiring } from "./progress-store.ts";
 import { runSync } from "./progress-sync.ts";
 import { MAX_PAYLOAD_BYTES, type SyncItem } from "./progress-validate.ts";
-import { A, ALL_LESSONS, B, ex, facadeWorld, FakeStorage, INDEX, lid, outboxOf, settle, storeFor, world } from "./progress-test-fakes.ts";
+import { A, ALL_LESSONS, B, batchSizes, ex, facadeWorld, FakeStorage, INDEX, lid, outboxOf, settle, storeFor, world } from "./progress-test-fakes.ts";
 
 const lessonOf = (exerciseId: string) => exerciseId.replace(/-ex\d+$/, "");
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -217,7 +217,7 @@ describe("batches", () => {
     const store = storeFor(w);
     for (const id of ALL_LESSONS) await store.recordRun(id, 1, 2);
     await store.flush();
-    assert.deepEqual(w.server.calls.map((c) => c.items.length), [200, ALL_LESSONS.length - 200]);
+    assert.deepEqual(w.server.calls.map((c) => c.items.length), batchSizes(ALL_LESSONS.length));
     for (const c of w.server.calls) assert.ok(new TextEncoder().encode(JSON.stringify(c)).length <= MAX_PAYLOAD_BYTES);
     assert.equal(new Set(w.server.sentKeys()).size, ALL_LESSONS.length, "each entry sent exactly once");
     assert.equal(w.server.rows(A).lessons.length, ALL_LESSONS.length);

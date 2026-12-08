@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { TypeBadge } from "@/components/lesson-ui";
 import { LessonStatus } from "@/components/progress-status";
-import { LEVELS, getLevel, isFreeLevel, levelToSlug } from "@/lib/lessons";
+import { LEVELS, getLevel, isFreeLevel, isSampleLesson, levelToSlug } from "@/lib/lessons";
 import { breadcrumbList, levelCourse, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -22,6 +22,8 @@ export default async function LevelPage({ params }: PageProps<"/lessons/[level]"
   if (!level) notFound();
 
   const lessonCount = level.units.reduce((n, u) => n + u.lessons.length, 0);
+  // The level's free sample lesson (B1 to C2), if it has one.
+  const sample = level.units.flatMap((u) => u.lessons).find((l) => isSampleLesson(l.id));
   const levelName = `${level.level} ${level.name}`;
   const path = `/lessons/${level.slug}`;
   const jsonLd = [
@@ -58,6 +60,13 @@ export default async function LevelPage({ params }: PageProps<"/lessons/[level]"
         {!isFreeLevel(level.level) && (
           <p className="mt-3 text-sm font-medium text-accent">Google sign-in required</p>
         )}
+        {sample && (
+          <p className="mt-3 text-sm">
+            <Link href={sample.href} className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
+              Try a free sample lesson: {sample.title} →
+            </Link>
+          </p>
+        )}
       </header>
 
       {lessonCount === 0 ? (
@@ -86,6 +95,9 @@ export default async function LevelPage({ params }: PageProps<"/lessons/[level]"
                         <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
                           <span className="font-serif text-lg font-semibold group-hover:text-accent">{l.title}</span>
                           <TypeBadge type={l.type} />
+                          {isSampleLesson(l.id) && (
+                            <span className="rounded-full border border-accent/30 bg-accent/10 px-2 py-0.5 text-xs font-semibold text-accent">Free sample</span>
+                          )}
                           <LessonStatus lessonId={l.id} />
                         </span>
                         <span className="mt-0.5 block text-sm text-muted">{l.description}</span>

@@ -27,6 +27,8 @@ import {
   SAMPLE_FREE_CARD,
   SAMPLE_PAID_CARD,
 } from "./progress-action-http.mjs";
+import { isSampleLesson } from "../lib/free-levels.ts";
+import { LOCKED_CLASS, previewSource, splitLessonBody } from "../lib/lesson-preview.ts";
 import { freePort, killTree, OUTPUT_DIR, pidsOnPort, runDir, startNext } from "./server-control.mjs";
 
 const RUN_DIR = runDir("gating");
@@ -91,7 +93,7 @@ function markerFrom(body) {
   for (const line of candidates) {
     for (const run of plainRuns(line)) {
       const w = safeWindow(run);
-      if (w && w.length >= 50 && !PUBLIC_TEXT.includes(w)) return w;
+      if (w && w.length >= 50 && !PUBLIC_TEXT.includes(w) && !PREVIEW_TEXT.includes(w)) return w;
     }
   }
   return null;
@@ -100,26 +102,70 @@ function markerFrom(body) {
 // Titles, descriptions and unit names are public on purpose (page shell, metadata, level pages),
 // so a marker or answer that also appears there would prove nothing. Skip those.
 let PUBLIC_TEXT = "";
+// Every paid lesson's preview is public too (Prompt 132): a locked marker or answer that also appears in
+// any preview (an answer such as "voudrais" often does) would prove nothing, so those are skipped.
+let PREVIEW_TEXT = "";
 
 function answerFrom(exercises = []) {
-  for (const e of exercises) {
-    const a = (e.answers || []).find((x) => x.length >= 8 && SAFE.test(x) && !PUBLIC_TEXT.includes(x));
-    if (a) return a;
+  // 12+ characters where the lesson has one: shorter answers ("Quel que") can also occur in public client data.
+  for (const min of [12, 8]) {
+    for (const e of exercises) {
+      const a = (e.answers || []).find((x) => x.length >= min && SAFE.test(x) && !PUBLIC_TEXT.includes(x) && !PREVIEW_TEXT.includes(x));
+      if (a) return a;
+    }
   }
   return null;
 }
 
+/**
+ * The first safe window of at least `min` characters in a run of MDX lines (paragraphs, list items,
+ * table cells and <Example> sentences), not in `exclude`, or null. Tries 50 characters, then 35.
+ */
+function firstWindow(lines, exclude = "") {
+  for (const min of [50, 35]) {
+    for (const l of lines) {
+      const runs = /^\s*<Example\b/.test(l)
+        ? [...l.matchAll(/(?:fr|en)="([^"]*)"/g)].map((m) => m[1])
+        : /^\s*(#|<)/.test(l)
+          ? []
+          : plainRuns(l.replace(/^\s*(-|\d+\.)\s+/, "")).flatMap((r) => r.split("|"));
+      for (const run of runs) {
+        const m = run.match(new RegExp(`[^'"&<>*_\`[\\]{}|\\\\]{${min},}`));
+        const w = m ? m[0].trim().slice(0, 70).trim() : null;
+        if (w && w.length >= min && !PUBLIC_TEXT.includes(w) && !exclude.includes(w)) return w;
+      }
+    }
+  }
+  return null;
+}
+
+/** The last section of a piece of MDX (the preview's first teaching section). */
+function lastSection(text) {
+  const lines = text.split(/\r?\n/);
+  const start = lines.findLastIndex((l) => /^## /.test(l));
+  return lines.slice(start + 1);
+}
+
+/** A vocab respelling (`pron`): only vocab tables render it, so it proves a table is on the page. */
+function vocabFrom(vocab = []) {
+  const v = vocab.find((x) => typeof x.pron === "string" && x.pron.length >= 8 && x.pron.includes("-") && SAFE.test(x.pron) && !PUBLIC_TEXT.includes(x.pron));
+  return v ? v.pron : null;
+}
+
 function readLessons() {
   const sources = [];
+  const previews = [];
   for (const folder of fs.readdirSync(CONTENT)) {
     const dir = path.join(CONTENT, folder);
     if (!fs.statSync(dir).isDirectory()) continue;
     for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
-      const { data } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
+      const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
       sources.push([data.title, data.description, data.unit].join(" | "));
+      if (!FREE.has(folder)) previews.push(previewSource(content));
     }
   }
   PUBLIC_TEXT = sources.join(" | ");
+  PREVIEW_TEXT = previews.join(" | ");
   const out = [];
   for (const folder of fs.readdirSync(CONTENT)) {
     const dir = path.join(CONTENT, folder);
@@ -127,10 +173,36 @@ function readLessons() {
     for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
       const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
       const slug = file.replace(/\.mdx$/, "");
-      out.push({ folder, slug, type: data.type, path: `/lessons/${folder}/${slug}`, marker: markerFrom(content), answer: answerFrom(data.exercises) });
+      // Paid lessons (Prompt 132): the preview (intro and first teaching section) is public, so the
+      // locked markers come from what follows it: the En résumé or the first paragraph after the
+      // preview (marker), and the first text after the preview, from the second section on (section).
+      const { rest } = splitLessonBody(content);
+      const preview = previewSource(content);
+      const restLines = rest.split("\n").map((l) => l.replace(/\r$/, ""));
+      out.push({
+        id: data.id,
+        title: data.title,
+        folder,
+        slug,
+        type: data.type,
+        path: `/lessons/${folder}/${slug}`,
+        marker: markerFrom(FREE.has(folder) ? content : rest),
+        section: firstWindow(restLines, PREVIEW_TEXT),
+        preview: firstWindow(lastSection(preview)),
+        vocab: vocabFrom(data.vocab),
+        answer: answerFrom(data.exercises),
+      });
     }
   }
   return out;
+}
+
+/** A paid lesson's JSON-LD marks it not free, with hasPart naming the locked part, and that part is in the page. */
+function paywallMarkup(text) {
+  return (
+    /"isAccessibleForFree":false,"hasPart":\{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"\.([a-z-]+)"\}/.exec(text)?.[1] === LOCKED_CLASS &&
+    text.includes(`class="${LOCKED_CLASS}"`)
+  );
 }
 
 // ---------- Fetching ----------
@@ -264,8 +336,12 @@ function writeFailures() {
 }
 
 const lessons = readLessons();
-const gated = lessons.filter((l) => !FREE.has(l.folder));
+// Paid lessons, locked apart from their preview; the sample lessons (one each at B1 to C2) are free in full.
+const gated = lessons.filter((l) => !FREE.has(l.folder) && !isSampleLesson(l.id));
 const free = lessons.filter((l) => FREE.has(l.folder));
+const samples = lessons.filter((l) => isSampleLesson(l.id));
+/** What a visitor without access must never get: the locked part's markers, an exercise answer, a vocab respelling. */
+const lockedNeedles = (l) => [l.marker, l.section, l.answer, l.vocab].filter(Boolean);
 
 // Build output: client chunks and prerendered lesson files. Scanned before the first request (Prompt
 // 100): these seconds of disk work, in the middle of the requests, left the test's keep-alive connection
@@ -275,14 +351,14 @@ const staticText = staticFiles.map((f) => fs.readFileSync(f, "utf8")).join("\n")
 const prerenderedByLevel = new Map();
 for (const l of gated) {
   if (!prerenderedByLevel.has(l.folder)) prerenderedByLevel.set(l.folder, filesUnder(path.join(NEXT_DIR, "server", "app", "lessons", l.folder)));
-  if (l.marker) record("no marker in .next/static", !staticText.includes(l.marker), `${l.path}`, null);
+  for (const m of lockedNeedles(l)) record("no marker in .next/static", !staticText.includes(m), `${l.path}: ${m}`, null);
   const prerendered = prerenderedByLevel.get(l.folder).filter((f) => {
     const base = path.basename(f);
     return base.startsWith(l.slug + ".") || f.includes(`${path.sep}${l.slug}.segments${path.sep}`);
   });
   const leaked = prerendered.filter((f) => {
     const t = normalize(fs.readFileSync(f, "utf8"));
-    return (l.marker && t.includes(l.marker)) || (l.answer && t.includes(l.answer));
+    return lockedNeedles(l).some((m) => t.includes(m));
   });
   record("no content in prerendered files", leaked.length === 0, `${l.path}: ${leaked.map((f) => path.relative(ROOT, f)).join(", ")}`, null);
 }
@@ -296,12 +372,37 @@ try {
 
 for (const l of gated) {
   record("gated lesson has a marker and an answer", !!l.marker && !!l.answer, `${l.path} (marker ${!!l.marker}, answer ${!!l.answer})`, null);
+  record("gated lesson has second-section, vocab and preview markers", !!l.section && !!l.vocab && !!l.preview, `${l.path} (section ${!!l.section}, vocab ${!!l.vocab}, preview ${!!l.preview})`, null);
   for (const v of variants(l)) {
     const r = await get(BASE_URL + l.path, v.headers);
-    const leaked = [l.marker, l.answer].filter((m) => m && r.text.includes(m));
+    const leaked = lockedNeedles(l).filter((m) => r.text.includes(m));
     record(`no content in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, r.status !== 0 && leaked.length === 0, `${l.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
-    if (v.name === "html") record("sign-in panel in html", r.status === 200 && r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}`);
+    if (v.name === "html") {
+      record("sign-in panel in html", r.status === 200 && r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}`);
+      // The preview (intro and first teaching section) is in the server HTML, before the panel.
+      // React may stream part of the article after the panel and swap it in place, so only presence is checked.
+      record("preview in html", r.status === 200 && !!l.preview && r.text.includes(l.preview) && r.text.includes('data-testid="lesson-preview"'), `${l.path} status ${r.status}`);
+      record("no exercises section in html", !r.text.includes('id="practice-heading"'), `${l.path}`);
+      record("paywall markup: not free, locked part named and present", paywallMarkup(r.text), `${l.path}`);
+    }
   }
+}
+
+// Sample lessons: the whole lesson with no session, exercises and vocab included, marked free.
+for (const l of samples) {
+  const r = await get(BASE_URL + l.path);
+  const missing = [l.marker, l.section, l.answer, l.vocab].filter((m) => !m || !r.text.includes(m));
+  record("sample lesson returns full content", r.status === 200 && missing.length === 0 && !r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}, missing: ${missing.join(" | ")}`);
+  record("sample lesson is marked free", /"isAccessibleForFree":true/.test(r.text) && !r.text.includes('"cssSelector"'), l.path);
+}
+record("four sample lessons, one each at B1, B2, C1 and C2", samples.map((l) => l.folder).sort().join(",") === "b1,b2,c1,c2", samples.map((l) => l.path).join(", "), null);
+
+// Level pages: the sample's badge in the list and the link at the top.
+for (const l of samples) {
+  const r = await get(`${BASE_URL}/lessons/${l.folder}`);
+  const text = r.text.replace(/<!-- -->/g, "");
+  record("level page links its free sample lesson", r.status === 200 && text.includes(`Try a free sample lesson: ${l.title} →`) && text.includes(`href="${l.path}"`), `/lessons/${l.folder}`);
+  record("level page shows one Free sample badge", (text.match(/>Free sample</g) ?? []).length === 1, `/lessons/${l.folder}`);
 }
 
 // Free levels: a sample still returns the full lesson with no session.
@@ -354,8 +455,7 @@ for (const pagePath of ["/pricing", "/terms", "/refund", "/progress", "/practice
   record("public page returns 200", r.status === 200, `${pagePath} status ${r.status}`);
   const leaked = [];
   for (const l of gated) {
-    if (l.marker && r.text.includes(l.marker)) leaked.push(`${l.path} marker`);
-    if (l.answer && r.text.includes(l.answer)) leaked.push(`${l.path} answer`);
+    for (const m of lockedNeedles(l)) if (r.text.includes(m)) leaked.push(`${l.path}: ${m}`);
   }
   record("no gated lesson content in public page", leaked.length === 0, `${pagePath} leaked: ${leaked.join(" | ")}`);
 }
@@ -409,7 +509,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
 // answer, any premium text's markers, or a premium verb's forms.
 {
   const gatedNeedles = [
-    ...gated.flatMap((l) => [l.marker, l.answer].filter(Boolean).map((t) => ({ t, from: l.path }))),
+    ...gated.flatMap((l) => lockedNeedles(l).map((t) => ({ t, from: l.path }))),
     ...premiumReadings.flatMap((r) => r.markers.map((t) => ({ t, from: r.path }))),
   ];
   const leaksIn = (text) => gatedNeedles.filter((n) => text.includes(n.t)).map((n) => n.from);
@@ -481,7 +581,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   // The card bullets (Prompt 95; the Listen line, Prompt 96; "Every future lesson and update included" removed, Prompt 108): lib/plan-features.ts; validate:content checks their numbers against the content.
   const cardText = r.text.replace(/<!-- -->/g, "").replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
   const bullets = [
-    "Beginner lessons (A1 & A2)", "Free reading texts from A1 to B2", "Exercises with instant feedback", "Everything in Introductory, plus:",
+    "Beginner lessons (A1 & A2)", "Plus one free sample lesson at B1, B2, C1 and C2", "Free reading texts from A1 to B2", "Exercises with instant feedback", "Everything in Introductory, plus:",
     "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 110 reading texts with comprehension questions, A1 to C2",
     "Listen to the vocabulary, example sentences and every reading text", "Daily review to lock in the words you've learned", "Pay once, keep it forever (founding offer)",
   ];

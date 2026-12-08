@@ -31,6 +31,7 @@ import { READING_DIR } from "../lib/reading.ts";
 import type { Level } from "../lib/lessons.ts";
 import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
 import { checkPlanClaims } from "../lib/plan-features.ts";
+import { SAMPLE_LESSONS } from "../lib/free-levels.ts";
 import { PLACEMENT_QUESTIONS } from "../lib/placement-questions.ts";
 import { PLACEMENT_PUBLISHED_FILE, readPublishedPlacementIds, validatePlacement } from "./validate-placement.ts";
 import { getTenses, TENSES_FILE } from "../lib/tenses-data.ts";
@@ -323,6 +324,13 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
   if (options.checkPlanClaims) {
     const paidLessons = lessons.filter((l) => l.level !== "A1" && l.level !== "A2").length;
     errors.push(...checkPlanClaims({ paidLessons, readingTexts: reading.totals.readings }));
+    // "Plus one free sample lesson at B1, B2, C1 and C2": exactly one existing sample lesson per paid level.
+    const samples = SAMPLE_LESSONS.map((id) => lessons.find((l) => l.id === id));
+    SAMPLE_LESSONS.forEach((id, i) => {
+      if (!samples[i]) errors.push(`lib/free-levels.ts: sample lesson "${id}" doesn't exist`);
+    });
+    const sampleLevels = samples.map((l) => l?.level).filter(Boolean).sort().join(",");
+    if (sampleLevels !== "B1,B2,C1,C2") errors.push(`lib/free-levels.ts: expected one sample lesson each at B1, B2, C1 and C2, found ${sampleLevels || "none"}`);
   }
 
   // 11d. The placement test (/placement, Prompt 97): ids unique and stable, answers valid, levels even.

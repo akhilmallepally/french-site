@@ -56,6 +56,8 @@ export function lessonResource(l: {
   type: string;
   path: string;
   free: boolean;
+  /** For a paid lesson: the CSS selector of its locked part, marked as not free (hasPart). */
+  lockedSelector?: string;
   course: { name: string; path: string };
 }): JsonLd {
   return {
@@ -69,6 +71,7 @@ export function lessonResource(l: {
     inLanguage: "en",
     about: { "@type": "Language", name: "French", alternateName: "fr" },
     isAccessibleForFree: l.free,
+    ...(l.lockedSelector ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: l.lockedSelector } } : {}),
     isPartOf: { "@type": "Course", name: l.course.name, url: abs(l.course.path) },
     provider: PROVIDER,
   };

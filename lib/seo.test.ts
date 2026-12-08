@@ -4,7 +4,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, test } from "node:test";
-import { getAllLessons, isFreeLevel, LEVEL_INFO, LEVELS, levelToSlug } from "./lessons.ts";
+import { getAllLessons, isFreeLesson, isFreeLevel, isSampleLesson, LEVEL_INFO, LEVELS, levelToSlug } from "./lessons.ts";
+import { LOCKED_CLASS } from "./lesson-preview.ts";
 import { listReadings } from "./reading.ts";
 import {
   breadcrumbList,
@@ -59,23 +60,29 @@ function assertBreadcrumbs(ld: JsonLd, names: string[]) {
 }
 
 describe("JSON-LD shapes", () => {
-  test("every lesson: LearningResource (not Course), free exactly for A1 and A2, part of its level's course", () => {
+  test("every lesson: LearningResource (not Course), free exactly for A1, A2 and the samples, part of its level's course", () => {
     const lessons = getAllLessons();
     assert.ok(lessons.length > 0);
+    assert.equal(lessons.filter((l) => isSampleLesson(l.id)).map((l) => l.level).join(","), "B1,B2,C1,C2");
     for (const l of lessons) {
       const levelPath = `/lessons/${levelToSlug(l.level)}`;
+      const free = isFreeLesson(l);
       const ld = lessonResource({
         title: l.title,
         description: l.description,
         level: l.level,
         type: l.type,
         path: l.href,
-        free: isFreeLevel(l.level),
+        free,
+        lockedSelector: free ? undefined : `.${LOCKED_CLASS}`,
         course: { name: `${l.level} ${LEVEL_INFO[l.level].name} French`, path: levelPath },
       });
       assertShape(ld, "LearningResource", ["name", "description", "url", "educationalLevel", "isAccessibleForFree", "isPartOf", "provider"]);
-      assert.equal(ld.isAccessibleForFree, l.level === "A1" || l.level === "A2", l.id);
+      assert.equal(ld.isAccessibleForFree, l.level === "A1" || l.level === "A2" || isSampleLesson(l.id), l.id);
       assert.equal((ld.isPartOf as { "@type": string })["@type"], "Course");
+      // Paid lessons: Google's paywalled-content markup, naming the locked part; free lessons have none.
+      if (free) assert.equal(ld.hasPart, undefined, l.id);
+      else assert.deepEqual(ld.hasPart, { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".lesson-locked" }, l.id);
     }
   });
 
@@ -128,7 +135,8 @@ describe("pages", () => {
     const lesson = page("lessons/[level]/[slug]");
     assert.ok(!/"@type":\s*"Course"/.test(lesson), "a lesson isn't a Course");
     assert.match(lesson, /lessonResource\(/);
-    assert.match(lesson, /free: isFreeLevel\(meta\.level\)/);
+    assert.match(lesson, /const free = isFreeLesson\(meta\);/);
+    assert.match(lesson, /lockedSelector: free \? undefined : `\.\$\{LOCKED_CLASS\}`/);
     assert.match(lesson, /breadcrumbList\(/);
     const level = page("lessons/[level]");
     assert.match(level, /levelCourse\(/);
@@ -207,4 +215,6 @@ test("llms.txt gives one free-lesson count, and it's the number of A1 and A2 les
   const counts = [...llms.matchAll(/(\d+)\+? (?:Free|free|introductory|comprehensive) [Ll]essons|over (\d+) [a-z ]*lessons/g)];
   assert.equal(counts.length, 1, `one count, found: ${counts.map((m) => m[0]).join(" | ")}`);
   assert.equal(counts[0][0], `${free} Free Lessons`);
+  // The /pricing FAQ gives the same count (Prompt 132).
+  assert.match(src("app", "pricing", "page.tsx"), new RegExp(`complete all ${free} introductory lessons`));
 });

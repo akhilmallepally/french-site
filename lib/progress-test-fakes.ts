@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { LocalProgressStore, type ProgressData } from "./progress-core.ts";
 import { applyLesson, applyRun, applyWriting, lessonFromImport } from "./progress-merge.ts";
-import { parseOutbox, type Outbox } from "./progress-outbox.ts";
+import { BATCH_MAX_ITEMS, parseOutbox, type Outbox } from "./progress-outbox.ts";
 import { BrowserLocalStore, outboxKey, SupabaseProgressStore, SyncFacade, type FacadeEnv, type LocksLike, type StorageLike, type SyncActions, type Wiring } from "./progress-store.ts";
 import { rowsToProgress, runSync, type ProgressDb, type Rows } from "./progress-sync.ts";
 import type { ProgressIndexData, SyncItem } from "./progress-validate.ts";
@@ -228,6 +228,12 @@ export const ex = (n: number) => ALL_EXERCISES[n];
 export const ALL_LESSONS = Object.keys(INDEX.lessons);
 /** The nth lesson or reading text id of the content index. */
 export const lid = (n: number) => ALL_LESSONS[n];
+/** The call sizes for sending n entries in full batches of BATCH_MAX_ITEMS, then the rest. */
+export function batchSizes(n: number): number[] {
+  const sizes: number[] = [];
+  for (let left = n; left > 0; left -= BATCH_MAX_ITEMS) sizes.push(Math.min(left, BATCH_MAX_ITEMS));
+  return sizes;
+}
 
 /** A facade with a fake session. Pass `existing` to share storage and server, like a reload or a second tab. */
 export function facadeWorld(initialUser: string | null, existing?: World) {

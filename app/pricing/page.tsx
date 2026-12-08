@@ -41,7 +41,7 @@ const FAQ: { question: string; answer: FaqPart[] }[] = [
   {
     question: "Why are A1 and A2 free?",
     answer: [
-      "We believe anyone should be able to try learning French without entering payment information or creating an account. You can complete all 80+ introductory lessons completely free.",
+      "We believe anyone should be able to try learning French without entering payment information or creating an account. You can complete all 105 introductory lessons completely free.",
     ],
   },
   {
@@ -209,6 +209,13 @@ async function LifetimePrice() {
   return <FounderPrice offer={offer} nowMs={shared.readAtMs} ribbon />;
 }
 
+/** The offer for this request's time (read at request time, outside render, so the clock isn't read during render). */
+async function requestOffer() {
+  await connection();
+  const nowMs = Date.now();
+  return { offer: await getSharedOffer("lessons", nowMs), nowMs };
+}
+
 /**
  * The per-visitor part: a sign-in link, the buy button, or the learner's access line ("You have
  * lifetime access!", or a subscriber's renewal or end date, or a payment problem). Signed-out
@@ -217,9 +224,7 @@ async function LifetimePrice() {
  */
 async function LifetimeAction() {
   const user = await getCurrentUser();
-  await connection(); // the offer below is decided for this request's time
-  const nowMs = Date.now();
-  const offer = await getSharedOffer("lessons", nowMs);
+  const { offer, nowMs } = await requestOffer();
   const access = user ? await hasActiveEntitlement(user.id, "lessons") : "no";
   if (access === "unknown") return <AccessUnknown compact />;
   const details = user && access === "yes" ? await getAccessDetails(user.id, "lessons") : null;

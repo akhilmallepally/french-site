@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { sameWords } from "./check-answer.ts";
+import { previewSource } from "./lesson-preview.ts";
 import { B2_EXERCISE_TYPES, EXERCISE_TYPES, OPTION_TYPES, UNGRADED_TYPES, type Exercise, type ExerciseType, type VocabItem } from "./types.ts";
 
 export { EXERCISE_TYPES };
@@ -48,7 +49,7 @@ export function levelIndex(level: Level): number {
 }
 
 // Free levels (A1, A2) live in lib/free-levels.ts, so code that can't read the disk can share them.
-export { isFreeLevel } from "./free-levels.ts";
+export { isFreeLesson, isFreeLevel, isSampleLesson, SAMPLE_LESSONS } from "./free-levels.ts";
 
 // ---------- Data shapes ----------
 
@@ -91,6 +92,9 @@ export type LessonFull = {
   readonly vocab: VocabItem[];
   readonly exercises: Exercise[];
 };
+
+/** A paid lesson's public preview: MDX only, never vocab or exercises. */
+export type LessonPreview = { readonly kind: "lesson-preview"; readonly id: string; readonly body: string };
 
 export type Unit = { name: string; lessons: LessonMeta[] };
 
@@ -523,6 +527,18 @@ export function loadLessonFull(access: LessonAccess): LessonFull {
   const { lesson, errors } = parseLesson({ file: `${file.folder}/${file.slug}.mdx`, folder: file.folder, slug: file.slug, data, content });
   if (!lesson) throw new Error(`Invalid lesson ${file.folder}/${file.slug}.mdx: ${errors.join("; ")}`);
   return { kind: "lesson-full", id: lesson.meta.id, body: lesson.content, vocab: lesson.vocab, exercises: lesson.exercises };
+}
+
+/**
+ * The public preview of a lesson (lib/lesson-preview.ts): the intro and the first teaching section,
+ * with no vocab tables, vocab data or exercises. Needs no access: it's what every visitor without
+ * access sees, crawlers included.
+ */
+export function loadLessonPreview(meta: LessonMeta): LessonPreview {
+  const file = load().fileById.get(meta.id);
+  if (!file) throw new Error(`Unknown lesson id: ${meta.id}`);
+  const { content } = matter(fs.readFileSync(path.join(process.cwd(), "content", "lessons", file.folder, `${file.slug}.mdx`), "utf8"));
+  return { kind: "lesson-preview", id: meta.id, body: previewSource(content) };
 }
 
 export function getLevelSummaries() {

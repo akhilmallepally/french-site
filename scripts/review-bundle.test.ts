@@ -19,6 +19,7 @@ import { describe, test } from "node:test";
 import type { ReviewCard } from "../lib/review-catalogue.ts";
 import { conjugationFormatErrors } from "./conjugation-format.ts";
 import { findLeaks, isPhrase, isScanExempt, SCAN_EXEMPT_DIRS, type Needle } from "./leak-scan.ts";
+import { SAMPLE_LESSONS } from "../lib/free-levels.ts";
 
 const root = process.cwd();
 const read = (f: string) => JSON.parse(fs.readFileSync(path.join(root, "lib", "generated", f), "utf8")) as { cards: ReviewCard[] };
@@ -26,9 +27,15 @@ const read = (f: string) => JSON.parse(fs.readFileSync(path.join(root, "lib", "g
 export type { Needle } from "./leak-scan.ts";
 export { findLeaks, stringLiterals } from "./leak-scan.ts";
 
-/** Each paid card's French and English, with null for text that is also free card text. */
+/** A card with an entry from a free sample lesson (Prompt 132): its text is on that lesson's public page. */
+export const fromSampleLesson = (c: ReviewCard) => c.vocabIds.some((v) => SAMPLE_LESSONS.some((id) => v.startsWith(`${id}-v`)));
+
+/**
+ * Each paid card's French and English, with null for text that is also free card text or the text of
+ * a card from a sample lesson (public by design, like A1 and A2 vocab). Every other paid card is checked.
+ */
 export function paidNeedles(paid: ReviewCard[], free: ReviewCard[]): Needle[] {
-  const publicText = new Set(free.flatMap((c) => [c.fr, c.en]));
+  const publicText = new Set([...free, ...paid.filter(fromSampleLesson)].flatMap((c) => [c.fr, c.en]));
   return paid.map((c) => ({ id: c.id, fr: publicText.has(c.fr) ? null : c.fr, en: publicText.has(c.en) ? null : c.en }));
 }
 
@@ -54,6 +61,16 @@ describe("paid review card text in the client build", () => {
       [`chunk-1.js: ${a.id} fr`, `chunk-2.js: ${b.id} fr`, `chunk-4.js: ${w.id} fr+en`, `note.txt: ${b.id} fr`].sort(),
       "a phrase alone is a leak, a single word only with its other side, and free text never",
     );
+  });
+
+  test("sample lesson cards are public; every other paid card is still checked", () => {
+    const sample = paid.filter(fromSampleLesson);
+    assert.deepEqual([...new Set(sample.map((c) => c.level))].sort(), ["B1", "B2", "C1", "C2"], "cards from all four sample lessons");
+    const byId = new Map(needles.map((n) => [n.id, n]));
+    for (const c of sample) assert.deepEqual([byId.get(c.id)!.fr, byId.get(c.id)!.en], [null, null], c.id);
+    const others = paid.filter((c) => !fromSampleLesson(c));
+    const checked = others.filter((c) => byId.get(c.id)!.fr || byId.get(c.id)!.en).length;
+    assert.ok(checked > 0.95 * others.length, `checking ${checked} of ${others.length} other paid cards`);
   });
 
   test("the scan skips only public/conjugation, and that folder holds only conjugation tables", () => {

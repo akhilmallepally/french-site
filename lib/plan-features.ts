@@ -3,7 +3,12 @@
 // B1–C2 lesson count, and "110" must equal the number of reading texts (checkPlanClaims below).
 // Pure: no I/O, so pages and scripts can import it.
 
-export const INTRODUCTORY_FEATURES = ["Beginner lessons (A1 & A2)", "Free reading texts from A1 to B2", "Exercises with instant feedback"] as const;
+export const INTRODUCTORY_FEATURES = [
+  "Beginner lessons (A1 & A2)",
+  "Plus one free sample lesson at B1, B2, C1 and C2",
+  "Free reading texts from A1 to B2",
+  "Exercises with instant feedback",
+] as const;
 
 /** The paid card's lead-in, shown in bold above its bullets. */
 export const PAID_LEAD_IN = "Everything in Introductory, plus:";

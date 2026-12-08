@@ -35,7 +35,7 @@
     "test:webhook": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-payments-webhook.mjs",
     "check:sql": "node scripts/check-sql.mjs && npm run -s test:sql",
     "test:sql": "node scripts/test-sql.mjs && node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/access-over-time.test.ts",
-    "test:gating": "node scripts/test-gating.mjs",
+    "test:gating": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-gating.mjs",
     "test:no-supabase-env": "node scripts/test-no-supabase-env.mjs",
     "test:subscription-preview": "node --env-file-if-exists=.env.local scripts/test-subscription-preview.mjs",
     "check:live-subscription": "node --env-file-if-exists=.env.local scripts/check-live-subscription.mjs",
@@ -45,7 +45,7 @@
     "test:known-paths": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/known-paths.test.ts",
     "build:known-paths": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-known-paths.ts",
     "build:content-dates": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-content-dates.ts",
-    "test:seo": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/seo.test.ts scripts/content-dates.test.ts",
+    "test:seo": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/seo.test.ts lib/lesson-preview.test.ts scripts/content-dates.test.ts",
     "build:reading-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-reading-ids.ts",
     "test:reading": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/reading.test.ts scripts/reading-imports.test.ts scripts/reading-bundle.test.ts"
   },

@@ -6,8 +6,9 @@ import { GatedLessonBody, LessonBody, LessonBodySkeleton } from "@/components/le
 import { ConnectionSection, LessonChip, TypeBadge } from "@/components/lesson-ui";
 import { grantFreeAccess } from "@/lib/auth";
 import { JsonLd } from "@/components/json-ld";
-import { compareLessons, getAllLessons, getLessonConnections, getLessonMeta, isFreeLevel, LEVEL_INFO, levelToSlug, type LessonMeta } from "@/lib/lessons";
+import { compareLessons, getAllLessons, getLessonConnections, getLessonMeta, isFreeLesson, LEVEL_INFO, levelToSlug, type LessonMeta } from "@/lib/lessons";
 import { breadcrumbList, lessonResource, openGraph } from "@/lib/seo";
+import { LOCKED_CLASS } from "@/lib/lesson-preview";
 
 type Props = PageProps<"/lessons/[level]/[slug]">;
 
@@ -43,6 +44,7 @@ export default async function LessonPage({ params }: Props) {
   const levelName = `${meta.level} ${LEVEL_INFO[meta.level].name}`;
   const levelPath = `/lessons/${levelToSlug(meta.level)}`;
   const course = { name: `${levelName} French`, path: levelPath };
+  const free = isFreeLesson(meta);
   const jsonLd = [
     lessonResource({
       title: meta.title,
@@ -50,7 +52,9 @@ export default async function LessonPage({ params }: Props) {
       level: meta.level,
       type: meta.type,
       path: meta.href,
-      free: isFreeLevel(meta.level),
+      free,
+      // A paid lesson's locked part: everything after the public preview (Google's paywalled-content markup).
+      lockedSelector: free ? undefined : `.${LOCKED_CLASS}`,
       course,
     }),
     breadcrumbList([
@@ -115,11 +119,12 @@ export default async function LessonPage({ params }: Props) {
         </aside>
       )}
 
-      {isFreeLevel(meta.level) ? (
-        // A1 and A2: no request data, so the whole lesson is prerendered as before.
+      {free ? (
+        // A1, A2 and the sample lessons: no request data, so the whole lesson is prerendered.
         <LessonBody access={grantFreeAccess(meta)} />
       ) : (
-        // Other levels: checked on the server at request time; the static shell holds only the skeleton.
+        // Paid lessons: checked on the server at request time; the static shell holds only the skeleton.
+        // Without access: the public preview, then the unlock panel.
         <Suspense fallback={<LessonBodySkeleton />}>
           <GatedLessonBody meta={meta} />
         </Suspense>
