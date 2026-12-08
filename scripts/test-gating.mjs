@@ -28,7 +28,7 @@ import {
   SAMPLE_PAID_CARD,
 } from "./progress-action-http.mjs";
 import { isSampleLesson } from "../lib/free-levels.ts";
-import { LOCKED_CLASS, previewSource, splitLessonBody } from "../lib/lesson-preview.ts";
+import { LOCKED_CLASS, previewSource, splitLessonBody, upcomingSectionHeadings } from "../lib/lesson-preview.ts";
 import { freePort, killTree, OUTPUT_DIR, pidsOnPort, runDir, startNext } from "./server-control.mjs";
 
 const RUN_DIR = runDir("gating");
@@ -119,10 +119,10 @@ function answerFrom(exercises = []) {
 
 /**
  * The first safe window of at least `min` characters in a run of MDX lines (paragraphs, list items,
- * table cells and <Example> sentences), not in `exclude`, or null. Tries 50 characters, then 35.
+ * table cells and <Example> sentences), not in `exclude`, or null. Tries 50 characters, then 35 (or custom `mins`).
  */
-function firstWindow(lines, exclude = "") {
-  for (const min of [50, 35]) {
+function firstWindow(lines, exclude = "", mins = [50, 35]) {
+  for (const min of mins) {
     for (const l of lines) {
       const runs = /^\s*<Example\b/.test(l)
         ? [...l.matchAll(/(?:fr|en)="([^"]*)"/g)].map((m) => m[1])
@@ -188,7 +188,8 @@ function readLessons() {
         path: `/lessons/${folder}/${slug}`,
         marker: markerFrom(FREE.has(folder) ? content : rest),
         section: firstWindow(restLines, PREVIEW_TEXT),
-        preview: firstWindow(lastSection(preview)),
+        preview: firstWindow(lastSection(preview), "", [50, 35, 20]),
+        covers: upcomingSectionHeadings(content).join(", "),
         vocab: vocabFrom(data.vocab),
         answer: answerFrom(data.exercises),
       });
@@ -378,10 +379,11 @@ for (const l of gated) {
     const leaked = lockedNeedles(l).filter((m) => r.text.includes(m));
     record(`no content in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, r.status !== 0 && leaked.length === 0, `${l.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
     if (v.name === "html") {
-      record("sign-in panel in html", r.status === 200 && r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}`);
-      // The preview (intro and first teaching section) is in the server HTML, before the panel.
+      const htmlText = r.text.replace(/<!-- -->/g, "");
+      record("sign-in panel in html", r.status === 200 && htmlText.includes(PANEL_TEXT) && htmlText.includes(`The rest of this lesson covers: ${l.covers}`), `${l.path} status ${r.status}`);
+      // The preview is in the server HTML, before the panel.
       // React may stream part of the article after the panel and swap it in place, so only presence is checked.
-      record("preview in html", r.status === 200 && !!l.preview && r.text.includes(l.preview) && r.text.includes('data-testid="lesson-preview"'), `${l.path} status ${r.status}`);
+      record("preview in html", r.status === 200 && !!l.preview && r.text.includes(l.preview) && r.text.includes('data-testid="lesson-preview"') && !r.text.includes("You've finished the free levels. Bravo!"), `${l.path} status ${r.status}`);
       record("no exercises section in html", !r.text.includes('id="practice-heading"'), `${l.path}`);
       record("paywall markup: not free, locked part named and present", paywallMarkup(r.text), `${l.path}`);
     }

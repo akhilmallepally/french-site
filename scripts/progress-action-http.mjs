@@ -5,9 +5,14 @@ import path from "node:path";
 
 const MANIFEST = path.join(process.cwd(), ".next", "server", "server-reference-manifest.json");
 
+function matchesActionFile(manifestFilename, file) {
+  const normalized = String(manifestFilename ?? "").replace(/\\/g, "/");
+  return normalized === file || normalized.endsWith(`/${file}`);
+}
+
 export function progressActionId(name) {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
-  const found = Object.entries(manifest.node ?? {}).find(([, v]) => v.exportedName === name && v.filename === "app/actions/progress.ts");
+  const found = Object.entries(manifest.node ?? {}).find(([, v]) => v.exportedName === name && matchesActionFile(v.filename, "app/actions/progress.ts"));
   if (!found) throw new Error(`${name} isn't in the server-reference manifest (is a page importing the progress wiring?)`);
   return found[0];
 }
@@ -37,7 +42,7 @@ export const refusedSignedOut = (r) => r.status === 200 && /"status":"signed-out
 /** A review action's id from the build's manifest, or null if no page loads it. */
 export function reviewActionId(name, file = "app/actions/review.ts") {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST, "utf8"));
-  const found = Object.entries(manifest.node ?? {}).find(([, v]) => v.exportedName === name && v.filename === file);
+  const found = Object.entries(manifest.node ?? {}).find(([, v]) => v.exportedName === name && matchesActionFile(v.filename, file));
   return found ? found[0] : null;
 }
 

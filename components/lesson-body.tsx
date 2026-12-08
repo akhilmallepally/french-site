@@ -10,7 +10,7 @@ import { SignInPanel } from "@/components/sign-in-panel";
 import { PaywallPanel } from "@/components/paywall-panel";
 import { checkLessonAccess } from "@/lib/auth";
 import { AccessUnknown } from "@/components/access-unknown";
-import { getLessonById, loadLessonFull, loadLessonPreview, type LessonAccess, type LessonMeta } from "@/lib/lessons";
+import { getLessonById, loadLessonFull, loadLessonPreview, loadLessonUpcomingHeadings, type LessonAccess, type LessonMeta } from "@/lib/lessons";
 import { LOCKED_CLASS, splitLessonBody } from "@/lib/lesson-preview";
 
 /** The "Computer voice, may not be perfect." note, by the first Listen button of a pronunciation lesson. */
@@ -62,18 +62,24 @@ export function LessonBody({ access, paid = false }: { access: LessonAccess; pai
 }
 
 /**
- * A paid lesson's public preview (lib/lesson-preview.ts): the intro and the first teaching section,
- * with no vocab tables, vocab data or exercises. The same for every visitor without access.
+ * A paid lesson's public preview (lib/lesson-preview.ts): the objective and the start of the first
+ * teaching section, with no recaps, vocab tables, vocab data or exercises. The same for every
+ * visitor without access. A pointer-events-none gradient fades the bottom three lines into the page
+ * background without changing layout height.
  */
 export function LessonPreview({ meta }: { meta: LessonMeta }) {
   const preview = loadLessonPreview(meta);
   const takeNote = noteTaker(meta.tags.includes("pronunciation"));
   return (
-    <article className={PROSE} data-testid="lesson-preview">
+    <article className={`${PROSE} relative`} data-testid="lesson-preview">
       <MDXRemote
         source={preview.body}
         components={{ ...mdxComponents, Example: (props: { fr: string; en: string }) => <Example {...props} note={takeNote()} /> }}
         options={MDX_OPTIONS}
+      />
+      <div
+        aria-hidden="true"
+        className="not-prose pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background via-background/70 to-transparent"
       />
     </article>
   );
@@ -91,16 +97,24 @@ export async function GatedLessonBody({ meta }: { meta: LessonMeta }) {
 
   if (result.status === "unknown") return <AccessUnknown />;
   if (result.status === "unpaid") {
+    const upcomingHeadings = loadLessonUpcomingHeadings(meta);
     return (
       <PreviewThenPanel meta={meta}>
-        <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={meta.href} />
+        <PaywallPanel
+          offer={result.offer}
+          nowMs={result.nowMs}
+          next={meta.href}
+          upcomingHeadings={upcomingHeadings}
+          buttonLabelPrefix="Keep learning"
+        />
       </PreviewThenPanel>
     );
   }
   if (result.status === "signed-out") {
+    const upcomingHeadings = loadLessonUpcomingHeadings(meta);
     return (
       <PreviewThenPanel meta={meta}>
-        <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} />
+        <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} upcomingHeadings={upcomingHeadings} />
       </PreviewThenPanel>
     );
   }

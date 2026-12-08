@@ -3,8 +3,18 @@ import { safeNext } from "@/lib/safe-next";
 import { deadlineDate, formatPrice, TAX_ADDED_AT_CHECKOUT, yearlyOf, type PriceOffer } from "@/lib/pricing-offer";
 import { OfferSwitch } from "@/components/founder-offer";
 
-/** Shown instead of a gated lesson to signed-out visitors. Contains nothing from the lesson. */
-export function SignInPanel({ next, offer, nowMs }: { next: string; offer?: PriceOffer; nowMs?: number }) {
+/** Shown instead of a gated lesson to signed-out visitors. Contains nothing from the locked body. */
+export function SignInPanel({
+  next,
+  offer,
+  nowMs,
+  upcomingHeadings,
+}: {
+  next: string;
+  offer?: PriceOffer;
+  nowMs?: number;
+  upcomingHeadings?: string[];
+}) {
   const href = `/sign-in?next=${encodeURIComponent(safeNext(next))}`;
   // The price for this request's time, from the same rules as the pricing card; none when it's
   // unavailable. After the switch (on the page's clock too) the yearly price, or "coming soon".
@@ -38,6 +48,11 @@ export function SignInPanel({ next, offer, nowMs }: { next: string; offer?: Pric
       <h2 className="mt-3 font-serif text-2xl font-semibold sm:text-3xl">
         Sign in with Google to read this lesson
       </h2>
+      {upcomingHeadings && upcomingHeadings.length > 0 && (
+        <p className="mx-auto mt-3 max-w-xl font-medium text-foreground">
+          {`The rest of this lesson covers: ${upcomingHeadings.join("; ")}`}
+        </p>
+      )}
       {offer && nowMs !== undefined ? (
         <OfferSwitch offer={offer} nowMs={nowMs} founder={founderCopy} yearly={yearlyCopy} soon={soonCopy} unavailable={founderCopy} />
       ) : (

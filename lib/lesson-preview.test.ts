@@ -1,16 +1,16 @@
-// The public preview of paid lessons (Prompt 132): what lib/lesson-preview.ts keeps and leaves out,
+// The public preview of paid lessons: what lib/lesson-preview.ts keeps and leaves out,
 // on a made-up lesson and on every real B1 to C2 lesson. Run: npm run test:seo
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { serialize } from "next-mdx-remote/serialize";
 import remarkGfm from "remark-gfm";
 import { getAllLessons, isFreeLesson, loadLessonPreview, readLessonSources } from "./lessons.ts";
-import { previewSource, splitLessonBody } from "./lesson-preview.ts";
+import { previewSource, splitLessonBody, upcomingSectionHeadings } from "./lesson-preview.ts";
 
 const BODY = [
   "By the end of this lesson you'll know things.",
   "",
-  "## What you've learned",
+  "## What you already know",
   "",
   "A recap.",
   "",
@@ -25,34 +25,100 @@ const BODY = [
   "A rule.",
   "",
   '<Example fr="Je pars." en="I leave." />',
+  '<Example fr="Tu pars." en="You leave." />',
+  "",
+  "Rest of the first section.",
   "",
   "## Second section",
   "",
   "Locked text.",
+  "",
+  "## Third section",
+  "",
+  "More locked text.",
+  "",
+  "## The whole list",
+  "",
+  "- Summary item",
+  "",
+  "## En français",
+  "",
+  "- Dialogue line",
+  "",
+  "## En résumé",
+  "",
+  "Recap in French.",
+  "",
+  "## What's next",
+  "",
+  "Next lesson.",
+].join("\n");
+
+const NO_EXAMPLE_BODY = [
+  "By the end of this lesson you'll know more.",
+  "",
+  "## What you've learned",
+  "",
+  "Old recap.",
+  "",
+  "## Forming it",
+  "",
+  "<VocabTable />",
+  "",
+  "First paragraph of forming it.",
+  "",
+  "Second paragraph should stay locked.",
+  "",
+  "## Using it",
+  "",
+  "More locked text.",
 ].join("\n");
 
 describe("the preview", () => {
-  test("keeps the intro, the recap and the first teaching section; drops vocab tables and the new-words section", () => {
+  test("keeps the objective and start of the first teaching section through its first example; drops recaps, vocab tables, and the rest", () => {
     const { head, rest } = splitLessonBody(BODY);
-    assert.ok(head.endsWith('<Example fr="Je pars." en="I leave." />\n'));
-    assert.ok(rest.startsWith("## Second section"));
+    assert.ok(head.endsWith('<Example fr="Je pars." en="I leave." />'));
+    assert.ok(rest.startsWith('<Example fr="Tu pars." en="You leave." />'));
+    assert.ok(rest.includes("Rest of the first section."));
+    assert.ok(rest.includes("## Second section"));
+
     const preview = previewSource(BODY);
     assert.ok(preview.startsWith("By the end of this lesson"));
-    assert.ok(preview.includes("## What you've learned") && preview.includes("## First teaching section") && preview.includes("<Example"));
-    assert.ok(!preview.includes("VocabTable") && !preview.includes("A few new words") && !preview.includes("Locked text"));
+    assert.ok(preview.includes("## First teaching section") && preview.includes("A rule.") && preview.includes('<Example fr="Je pars." en="I leave." />'));
+    assert.ok(!preview.includes("What you already know") && !preview.includes("A recap."));
+    assert.ok(!preview.includes("VocabTable") && !preview.includes("A few new words"));
+    assert.ok(!preview.includes("Tu pars.") && !preview.includes("Rest of the first section.") && !preview.includes("Locked text."));
+  });
+
+  test("falls back to the first paragraph/table when the first teaching section has no Example", () => {
+    const { head, rest } = splitLessonBody(NO_EXAMPLE_BODY);
+    assert.ok(head.endsWith("First paragraph of forming it."));
+    assert.ok(rest.includes("Second paragraph should stay locked."));
+    const preview = previewSource(NO_EXAMPLE_BODY);
+    assert.ok(preview.includes("## Forming it") && preview.includes("First paragraph of forming it."));
+    assert.ok(!preview.includes("What you've learned") && !preview.includes("Old recap."));
+    assert.ok(!preview.includes("Second paragraph should stay locked."));
+  });
+
+  test("upcomingSectionHeadings lists up to 3 non-boilerplate headings after the previewed section", () => {
+    assert.deepEqual(upcomingSectionHeadings(BODY), ["Second section", "Third section"]);
+    assert.deepEqual(upcomingSectionHeadings(NO_EXAMPLE_BODY), ["Using it"]);
   });
 
   test("a body with no headings previews only its intro", () => {
     assert.deepEqual(splitLessonBody("Intro only."), { head: "Intro only.", rest: "" });
   });
 
-  test("every paid lesson: a non-empty preview with no vocab table, and a locked rest with the En résumé and What's next", () => {
+  test("every paid lesson: a non-empty preview without recaps or vocab tables, 2-3 upcoming headings, and a locked rest", () => {
     const paid = readLessonSources().filter((s) => !["a1", "a2"].includes(s.folder) && !isFreeLesson({ id: String(s.data.id), level: s.folder }));
     assert.ok(paid.length > 200);
     for (const s of paid) {
       const { head, rest } = splitLessonBody(s.content);
       const preview = previewSource(s.content);
+      const upcoming = upcomingSectionHeadings(s.content);
       assert.ok(preview.length > 0 && !preview.includes("<VocabTable"), String(s.data.id));
+      assert.ok(!/^## (What you already know|What you've learned|A few new words)\s*$/m.test(preview), `${s.data.id}: recap or vocab section leaked into preview`);
+      assert.ok(upcoming.length >= 2 && upcoming.length <= 3, `${s.data.id}: expected 2-3 upcoming headings, got ${upcoming.length}`);
       assert.ok(head.length + rest.length > 0 && rest.includes("## What's next"), `${s.data.id}: the locked part ends the lesson`);
       if (s.content.includes("## En résumé")) assert.ok(rest.includes("## En résumé"), `${s.data.id}: En résumé is locked`);
     }

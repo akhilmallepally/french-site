@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { sameWords } from "./check-answer.ts";
-import { previewSource } from "./lesson-preview.ts";
+import { previewSource, upcomingSectionHeadings } from "./lesson-preview.ts";
 import { B2_EXERCISE_TYPES, EXERCISE_TYPES, OPTION_TYPES, UNGRADED_TYPES, type Exercise, type ExerciseType, type VocabItem } from "./types.ts";
 
 export { EXERCISE_TYPES };
@@ -529,16 +529,24 @@ export function loadLessonFull(access: LessonAccess): LessonFull {
   return { kind: "lesson-full", id: lesson.meta.id, body: lesson.content, vocab: lesson.vocab, exercises: lesson.exercises };
 }
 
+function readLessonMarkdown(id: string): string {
+  const file = load().fileById.get(id);
+  if (!file) throw new Error(`Unknown lesson id: ${id}`);
+  return matter(fs.readFileSync(path.join(process.cwd(), "content", "lessons", file.folder, `${file.slug}.mdx`), "utf8")).content;
+}
+
 /**
- * The public preview of a lesson (lib/lesson-preview.ts): the intro and the first teaching section,
- * with no vocab tables, vocab data or exercises. Needs no access: it's what every visitor without
- * access sees, crawlers included.
+ * The public preview of a lesson (lib/lesson-preview.ts): the objective and the start of the
+ * first teaching section, with no recaps, vocab tables, vocab data or exercises. Needs no access:
+ * it's what every visitor without access sees, crawlers included.
  */
 export function loadLessonPreview(meta: LessonMeta): LessonPreview {
-  const file = load().fileById.get(meta.id);
-  if (!file) throw new Error(`Unknown lesson id: ${meta.id}`);
-  const { content } = matter(fs.readFileSync(path.join(process.cwd(), "content", "lessons", file.folder, `${file.slug}.mdx`), "utf8"));
-  return { kind: "lesson-preview", id: meta.id, body: previewSource(content) };
+  return { kind: "lesson-preview", id: meta.id, body: previewSource(readLessonMarkdown(meta.id)) };
+}
+
+/** Headings of the next teaching sections after a paid lesson's preview, for the paywall copy. */
+export function loadLessonUpcomingHeadings(meta: LessonMeta): string[] {
+  return upcomingSectionHeadings(readLessonMarkdown(meta.id));
 }
 
 export function getLevelSummaries() {
