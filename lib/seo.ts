@@ -85,6 +85,8 @@ export function readingResource(r: {
   path: string;
   words: number;
   free: boolean;
+  /** For a premium reading text: the CSS selector of its locked part, marked as not free (hasPart). */
+  lockedSelector?: string;
 }): JsonLd {
   return {
     "@context": "https://schema.org",
@@ -97,6 +99,7 @@ export function readingResource(r: {
     inLanguage: "fr",
     wordCount: r.words,
     isAccessibleForFree: r.free,
+    ...(r.lockedSelector ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: r.lockedSelector } } : {}),
     provider: PROVIDER,
   };
 }

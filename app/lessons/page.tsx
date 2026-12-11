@@ -22,6 +22,15 @@ export default function LessonsPage() {
         The course follows the six CEFR levels, from your first <em>bonjour</em> to fluent, nuanced French. Start at A1
         if you&apos;re new.
       </p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm">
+        <p className="text-muted">
+          <span className="font-medium text-foreground">A1–A2 lessons are completely free.</span>{" "}
+          B1–C2 unlock with a one-time payment (plus one free sample lesson per level).
+        </p>
+        <Link href="/pricing" className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
+          See pricing →
+        </Link>
+      </div>
       <PlacementPrompt className="mt-3" />
 
       <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

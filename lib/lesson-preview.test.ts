@@ -75,29 +75,33 @@ const NO_EXAMPLE_BODY = [
 ].join("\n");
 
 describe("the preview", () => {
-  test("keeps the objective and start of the first teaching section through its first example; drops recaps, vocab tables, and the rest", () => {
+  test("keeps the objective and full first teaching section; drops recaps, vocab tables, and further sections", () => {
     const { head, rest } = splitLessonBody(BODY);
-    assert.ok(head.endsWith('<Example fr="Je pars." en="I leave." />'));
-    assert.ok(rest.startsWith('<Example fr="Tu pars." en="You leave." />'));
-    assert.ok(rest.includes("Rest of the first section."));
-    assert.ok(rest.includes("## Second section"));
+    assert.ok(head.includes("Rest of the first section.") && head.includes('<Example fr="Tu pars." en="You leave." />'));
+    assert.ok(rest.startsWith("## Second section"));
 
     const preview = previewSource(BODY);
     assert.ok(preview.startsWith("By the end of this lesson"));
-    assert.ok(preview.includes("## First teaching section") && preview.includes("A rule.") && preview.includes('<Example fr="Je pars." en="I leave." />'));
+    assert.ok(
+      preview.includes("## First teaching section") &&
+        preview.includes("A rule.") &&
+        preview.includes('<Example fr="Je pars." en="I leave." />') &&
+        preview.includes('<Example fr="Tu pars." en="You leave." />') &&
+        preview.includes("Rest of the first section."),
+    );
     assert.ok(!preview.includes("What you already know") && !preview.includes("A recap."));
     assert.ok(!preview.includes("VocabTable") && !preview.includes("A few new words"));
-    assert.ok(!preview.includes("Tu pars.") && !preview.includes("Rest of the first section.") && !preview.includes("Locked text."));
+    assert.ok(!preview.includes("Locked text."));
   });
 
-  test("falls back to the first paragraph/table when the first teaching section has no Example", () => {
+  test("keeps all paragraphs in the first teaching section when it has no Example", () => {
     const { head, rest } = splitLessonBody(NO_EXAMPLE_BODY);
-    assert.ok(head.endsWith("First paragraph of forming it."));
-    assert.ok(rest.includes("Second paragraph should stay locked."));
+    assert.ok(head.includes("First paragraph of forming it.") && head.includes("Second paragraph should stay locked."));
+    assert.ok(rest.startsWith("## Using it"));
     const preview = previewSource(NO_EXAMPLE_BODY);
-    assert.ok(preview.includes("## Forming it") && preview.includes("First paragraph of forming it."));
+    assert.ok(preview.includes("## Forming it") && preview.includes("First paragraph of forming it.") && preview.includes("Second paragraph should stay locked."));
     assert.ok(!preview.includes("What you've learned") && !preview.includes("Old recap."));
-    assert.ok(!preview.includes("Second paragraph should stay locked."));
+    assert.ok(!preview.includes("More locked text."));
   });
 
   test("upcomingSectionHeadings lists up to 3 non-boilerplate headings after the previewed section", () => {

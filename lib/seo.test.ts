@@ -88,10 +88,21 @@ describe("JSON-LD shapes", () => {
 
   test("every reading text: LearningResource in French, free exactly when the text is free", () => {
     for (const r of listReadings()) {
-      const ld = readingResource({ title: r.title, description: r.description, level: r.level, path: r.href, words: r.words, free: r.access === "free" });
+      const free = r.access === "free";
+      const ld = readingResource({
+        title: r.title,
+        description: r.description,
+        level: r.level,
+        path: r.href,
+        words: r.words,
+        free,
+        lockedSelector: free ? undefined : `.${LOCKED_CLASS}`,
+      });
       assertShape(ld, "LearningResource", ["name", "description", "url", "educationalLevel", "inLanguage", "isAccessibleForFree", "provider"]);
       assert.equal(ld.inLanguage, "fr");
-      assert.equal(ld.isAccessibleForFree, r.access === "free", r.id);
+      assert.equal(ld.isAccessibleForFree, free, r.id);
+      if (free) assert.equal(ld.hasPart, undefined, r.id);
+      else assert.deepEqual(ld.hasPart, { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".lesson-locked" }, r.id);
     }
   });
 
@@ -144,7 +155,8 @@ describe("pages", () => {
     assert.match(level, /breadcrumbList\(/);
     const reading = page("reading/[level]/[slug]");
     assert.match(reading, /readingResource\(/);
-    assert.match(reading, /free: meta\.access === "free"/);
+    assert.match(reading, /const free = meta\.access === "free";/);
+    assert.match(reading, /lockedSelector: free \? undefined : `\.\$\{LOCKED_CLASS\}`/);
     assert.match(reading, /breadcrumbList\(/);
     assert.match(page("conjugation/[slug]"), /breadcrumbList\(/);
     for (const p of ["lessons/[level]/[slug]", "lessons/[level]", "reading/[level]/[slug]", "conjugation/[slug]", "pricing"]) {

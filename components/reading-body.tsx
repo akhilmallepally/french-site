@@ -2,13 +2,15 @@
 // component. The text is loaded only through lib/reading-access.ts: a free text is granted without
 // reading the request (so its page is prerendered whole), a premium one only after the server-side
 // sign-in and access check, inside <Suspense>.
+import type { ReactNode } from "react";
 import { ExercisePlayer } from "@/components/exercise-player";
 import { ListenAllButton, ListenButton, SlowSwitch } from "@/components/listen";
 import { AccessUnknown } from "@/components/access-unknown";
 import { PaywallPanel } from "@/components/paywall-panel";
 import { SignInPanel } from "@/components/sign-in-panel";
+import { LOCKED_CLASS } from "@/lib/lesson-preview";
 import { checkReadingAccess } from "@/lib/reading-access";
-import type { ReadingFull, ReadingMeta } from "@/lib/reading";
+import { loadReadingPreview, type ReadingFull, type ReadingMeta } from "@/lib/reading";
 import { paragraphAnchor } from "@/lib/reading-labels";
 
 /** A free text: granted at once, no request data. */
@@ -20,15 +22,73 @@ export async function FreeReadingBody({ meta }: { meta: ReadingMeta }) {
 
 /**
  * A premium text. Runs at request time inside <Suspense>:
- * - signed out: the sign-in panel; unpaid: the paywall; check failed: "Couldn't check your access";
- * - access: the text, glossary and questions.
+ * - signed out: the 2-paragraph preview + glossary excerpt, then SignInPanel inside .lesson-locked
+ * - unpaid: the 2-paragraph preview + glossary excerpt, then PaywallPanel inside .lesson-locked
+ * - check failed: "Couldn't check your access"
+ * - access: the full text, glossary and questions
  */
 export async function GatedReadingBody({ meta }: { meta: ReadingMeta }) {
   const result = await checkReadingAccess(meta);
-  if (result.status === "signed-out") return <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} />;
   if (result.status === "unknown") return <AccessUnknown />;
-  if (result.status === "unpaid") return <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={meta.href} />;
+  if (result.status === "signed-out") {
+    return (
+      <ReadingPreviewThenPanel meta={meta}>
+        <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} />
+      </ReadingPreviewThenPanel>
+    );
+  }
+  if (result.status === "unpaid") {
+    return (
+      <ReadingPreviewThenPanel meta={meta}>
+        <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={meta.href} />
+      </ReadingPreviewThenPanel>
+    );
+  }
   return <ReadingContent reading={result.reading} />;
+}
+
+function ReadingPreviewThenPanel({ meta, children }: { meta: ReadingMeta; children: ReactNode }) {
+  const preview = loadReadingPreview(meta);
+  return (
+    <>
+      <article lang="fr" aria-label="Extrait" className="relative mt-8 space-y-5" data-testid="reading-preview">
+        {preview.paragraphs.map((p, i) => (
+          <p
+            key={i}
+            id={paragraphAnchor(i + 1)}
+            className="font-serif text-lg leading-relaxed text-foreground"
+          >
+            <span className="mr-2 font-sans text-xs font-semibold text-muted">§{i + 1}</span>
+            {p}
+          </p>
+        ))}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-background via-background/70 to-transparent"
+        />
+      </article>
+
+      {preview.glossary.length > 0 && (
+        <section aria-labelledby="preview-glossary-heading" className="mt-8 rounded-2xl border border-border bg-card/60 p-5">
+          <h2 id="preview-glossary-heading" lang="fr" className="text-sm font-semibold">
+            Vocabulaire
+          </h2>
+          <dl className="mt-2 grid gap-x-6 sm:grid-cols-2">
+            {preview.glossary.map((g) => (
+              <div key={g.id} className="py-2 text-sm">
+                <dt lang="fr" className="inline font-semibold">
+                  {g.fr}
+                </dt>
+                <dd className="inline text-muted"> · {g.en}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      <div className={LOCKED_CLASS}>{children}</div>
+    </>
+  );
 }
 
 /** Stands in while a premium text streams in: about the text's height, and no text. */

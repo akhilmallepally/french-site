@@ -6,9 +6,9 @@ import { useEffect, useId, useRef, useState } from "react";
 import AuthButton from "@/components/auth-button";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 
-/** The desktop row ("Lessons" goes to /pricing, as before), then More (Prompt 103), then the account control. */
+/** The desktop row, then More (Prompt 103), then the account control. */
 const LINKS: { label: string; href: string }[] = [
-  { label: "Lessons", href: "/pricing" },
+  { label: "Lessons", href: "/lessons" },
   { label: READING_SECTION_NAME, href: "/reading" },
   { label: "Conjugation", href: "/conjugation" },
   { label: "Pricing", href: "/pricing" },
@@ -24,7 +24,7 @@ const MORE_LINKS: { label: string; href: string }[] = [
 
 /** The menu below md (Prompt 93): Pricing sits outside it, as a button beside it. */
 const MENU_LINKS: { label: string; href: string }[] = [
-  { label: "Lessons", href: "/pricing" },
+  { label: "Lessons", href: "/lessons" },
   { label: READING_SECTION_NAME, href: "/reading" },
   { label: "Practice", href: "/practice" },
   { label: "Conjugation", href: "/conjugation" },

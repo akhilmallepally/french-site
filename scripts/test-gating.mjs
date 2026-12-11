@@ -165,6 +165,18 @@ function readLessons() {
     }
   }
   PUBLIC_TEXT = sources.join(" | ");
+  const readingRoot = path.join(ROOT, "content", "reading");
+  if (fs.existsSync(readingRoot)) {
+    for (const folder of fs.readdirSync(readingRoot)) {
+      const dir = path.join(readingRoot, folder);
+      if (!fs.statSync(dir).isDirectory()) continue;
+      for (const file of fs.readdirSync(dir).filter((f) => f.endsWith(".mdx"))) {
+        const { data, content } = matter(fs.readFileSync(path.join(dir, file), "utf8"));
+        const paras = content.replace(/\r\n/g, "\n").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+        previews.push(paras.slice(0, 2).join(" "), ...(data.glossary || []).map((g) => `${g.fr} ${g.en}`));
+      }
+    }
+  }
   PREVIEW_TEXT = previews.join(" | ");
   const out = [];
   for (const folder of fs.readdirSync(CONTENT)) {
@@ -189,7 +201,7 @@ function readLessons() {
         marker: markerFrom(FREE.has(folder) ? content : rest),
         section: firstWindow(restLines, PREVIEW_TEXT),
         preview: firstWindow(lastSection(preview), "", [50, 35, 20]),
-        covers: upcomingSectionHeadings(content).join(", "),
+        covers: upcomingSectionHeadings(content).join("; "),
         vocab: vocabFrom(data.vocab),
         answer: answerFrom(data.exercises),
       });
@@ -415,28 +427,35 @@ for (const l of free.filter((_, i) => i % step === 0).slice(0, 8)) {
   record("free lesson returns full content", r.status === 200 && missing.length === 0 && !r.text.includes(PANEL_TEXT), `${l.path} status ${r.status}, missing: ${missing.join(" | ")}`);
 }
 
-// Reading texts (docs/plans/reading.md, section 3): a premium text's sentences and questions never
-// reach a visitor without a session, in any response form; a free text returns them in full.
+// Reading texts (docs/plans/reading.md, section 3): a premium text's locked paragraphs (§3+) and
+// questions never reach a visitor without a session, in any response form; §1-2 render as a preview
+// above .lesson-locked. A free text returns in full.
 const READING_DIR = path.join(ROOT, "content", "reading");
 const readings = fs.existsSync(READING_DIR)
   ? fs.readdirSync(READING_DIR).flatMap((folder) =>
       fs.readdirSync(path.join(READING_DIR, folder)).filter((f) => f.endsWith(".mdx")).map((f) => {
         const { data, content } = matter(fs.readFileSync(path.join(READING_DIR, folder, f), "utf8"));
         const paragraphs = content.replace(/\r\n/g, "\n").split(/\n\s*\n/).map((p) => p.replace(/\*+/g, "").replace(/\s+/g, " ").trim()).filter(Boolean);
-        const markers = [safeWindow(paragraphs[1] ?? paragraphs[0] ?? ""), safeWindow(data.exercises?.at(-1)?.prompt ?? "")].filter(Boolean);
-        return { path: `/reading/${folder}/${f.replace(/\.mdx$/, "")}`, folder, slug: f.replace(/\.mdx$/, ""), access: data.access, markers };
+        const markers = [safeWindow(paragraphs[2] ?? ""), safeWindow(data.exercises?.at(-1)?.prompt ?? "")].filter(Boolean);
+        const preview = safeWindow(paragraphs[0] ?? "") ?? safeWindow(paragraphs[1] ?? "") ?? firstWindow(paragraphs.slice(0, 2), "", [50, 35, 20]);
+        const freeMarkers = [safeWindow(paragraphs[1] ?? paragraphs[0] ?? ""), safeWindow(data.exercises?.at(-1)?.prompt ?? "")].filter(Boolean);
+        return { path: `/reading/${folder}/${f.replace(/\.mdx$/, "")}`, folder, slug: f.replace(/\.mdx$/, ""), access: data.access, preview, markers: data.access === "free" ? freeMarkers : markers };
       }),
     )
   : [];
 const premiumReadings = readings.filter((r) => r.access === "premium");
 for (const r of premiumReadings) {
-  record("premium reading has markers", r.markers.length > 0, r.path);
+  record("premium reading has markers", r.markers.length > 0 && !!r.preview, r.path);
   // segmentKeys reads the reading page's own .segments folder under .next/server/app/reading.
   for (const v of variants({ folder: `../reading/${r.folder}`, slug: r.slug })) {
     const res = await get(BASE_URL + r.path, v.headers);
     const leaked = r.markers.filter((m) => res.text.includes(m));
     record(`no reading text in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, res.status !== 0 && leaked.length === 0, `${r.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
-    if (v.name === "html") record("reading sign-in panel in html", res.status === 200 && res.text.includes(PANEL_TEXT), `${r.path} status ${res.status}`);
+    if (v.name === "html") {
+      record("reading sign-in panel in html", res.status === 200 && res.text.includes(PANEL_TEXT), `${r.path} status ${res.status}`);
+      record("reading preview in html", res.status === 200 && !!r.preview && res.text.includes(r.preview) && res.text.includes('data-testid="reading-preview"'), `${r.path} status ${res.status}`);
+      record("reading paywall markup: not free, locked part named and present", paywallMarkup(res.text), r.path);
+    }
   }
 }
 for (const r of readings.filter((x) => x.access === "free")) {

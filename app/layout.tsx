@@ -58,24 +58,41 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
 
         <footer className="border-t border-border">
-          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-6 text-sm text-muted sm:flex-row">
+          <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 py-6 text-sm text-muted md:flex-row">
             <div>French Properly. Learn French, one lesson at a time.</div>
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-              <Link href="/pricing" className="transition-colors hover:text-accent">
-                Pricing
-              </Link>
-              <Link href="/terms" className="transition-colors hover:text-accent">
-                Terms
-              </Link>
-              <Link href="/privacy" className="transition-colors hover:text-accent">
-                Privacy
-              </Link>
-              <Link href="/refund" className="transition-colors hover:text-accent">
-                Refund Policy
-              </Link>
-              <a href="mailto:support@frenchproperly.com" className="transition-colors hover:text-accent">
-                Contact
-              </a>
+              <div aria-label="Learn" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+                <span className="font-medium text-foreground">Learn:</span>
+                <Link href="/lessons" className="transition-colors hover:text-accent">
+                  Lessons
+                </Link>
+                <Link href="/reading" className="transition-colors hover:text-accent">
+                  Reading
+                </Link>
+                <Link href="/conjugation" className="transition-colors hover:text-accent">
+                  Conjugation
+                </Link>
+                <Link href="/tenses" className="transition-colors hover:text-accent">
+                  Tenses
+                </Link>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
+                <Link href="/pricing" className="transition-colors hover:text-accent">
+                  Pricing
+                </Link>
+                <Link href="/terms" className="transition-colors hover:text-accent">
+                  Terms
+                </Link>
+                <Link href="/privacy" className="transition-colors hover:text-accent">
+                  Privacy
+                </Link>
+                <Link href="/refund" className="transition-colors hover:text-accent">
+                  Refund Policy
+                </Link>
+                <a href="mailto:support@frenchproperly.com" className="transition-colors hover:text-accent">
+                  Contact
+                </a>
+              </div>
             </div>
           </div>
         </footer>

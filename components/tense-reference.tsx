@@ -253,7 +253,7 @@ export function TenseReference({ tenses }: { tenses: Tense[] }) {
               role="tab"
               id={`tab-${t.id}`}
               aria-selected={t === tense}
-              aria-controls="tense-panel"
+              aria-controls={`tense-panel-${t.id}`}
               tabIndex={t === tense ? 0 : -1}
               onClick={() => setTenseId(t.id)}
               className={`${chip(t === tense)} shrink-0 whitespace-nowrap`}
@@ -270,70 +270,81 @@ export function TenseReference({ tenses }: { tenses: Tense[] }) {
         {at + 1} / {visible.length}
       </p>
 
-      <div id="tense-panel" role="tabpanel" aria-labelledby={`tab-${tense.id}`} className="mt-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p className="text-sm text-muted">
-              {tense.category} · <span lang="en">{tense.en}</span>
-            </p>
-            <h2 className="font-serif text-3xl font-semibold tracking-tight">{tense.name}</h2>
-          </div>
-          <SlowSwitch label="Lent" lang="fr" />
-        </div>
+      {tenses.map((panelTense) => {
+        const active = panelTense.id === tense.id;
+        return (
+          <div
+            key={panelTense.id}
+            id={`tense-panel-${panelTense.id}`}
+            role="tabpanel"
+            aria-labelledby={`tab-${panelTense.id}`}
+            className={active ? "mt-6 block" : "mt-6 hidden"}
+          >
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <p className="text-sm text-muted">
+                  {panelTense.category} · <span lang="en">{panelTense.en}</span>
+                </p>
+                <h2 className="font-serif text-3xl font-semibold tracking-tight">{panelTense.name}</h2>
+              </div>
+              <SlowSwitch label="Lent" lang="fr" />
+            </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-            <h3 className={label}>Règle</h3>
-            <p className="mt-2 leading-relaxed">{tense.formula}</p>
-            {tense.memo && (
-              <p className="mt-3 text-sm text-muted">
-                <span className="font-semibold text-foreground">Aide-mémoire :</span> {tense.memo}
-              </p>
-            )}
-          </div>
-          <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
-            <h3 className={label}>Usage au niveau C1</h3>
-            <p className="mt-2 leading-relaxed">{tense.usage}</p>
-            {tense.register && (
-              <p className="mt-3 text-sm text-muted">
-                <span className="font-semibold text-foreground">Registre :</span> {tense.register}
-              </p>
-            )}
-          </div>
-        </div>
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
+                <h3 className={label}>Règle</h3>
+                <p className="mt-2 leading-relaxed">{panelTense.formula}</p>
+                {panelTense.memo && (
+                  <p className="mt-3 text-sm text-muted">
+                    <span className="font-semibold text-foreground">Aide-mémoire :</span> {panelTense.memo}
+                  </p>
+                )}
+              </div>
+              <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
+                <h3 className={label}>Usage au niveau C1</h3>
+                <p className="mt-2 leading-relaxed">{panelTense.usage}</p>
+                {panelTense.register && (
+                  <p className="mt-3 text-sm text-muted">
+                    <span className="font-semibold text-foreground">Registre :</span> {panelTense.register}
+                  </p>
+                )}
+              </div>
+            </div>
 
-        <div className="mt-4 rounded-xl border border-border bg-card py-4 pl-5 pr-2">
-          <h3 className={label}>Exemple</h3>
-          <div className="mt-1 flex items-start gap-2">
-            <p className="min-w-0 flex-1 pt-0.5 font-serif text-xl">{tense.example.fr}</p>
-            <div className="-my-1.5">
-              <Listen text={tense.example.fr} />
+            <div className="mt-4 rounded-xl border border-border bg-card py-4 pl-5 pr-2">
+              <h3 className={label}>Exemple</h3>
+              <div className="mt-1 flex items-start gap-2">
+                <p className="min-w-0 flex-1 pt-0.5 font-serif text-xl">{panelTense.example.fr}</p>
+                <div className="-my-1.5">
+                  <Listen text={panelTense.example.fr} />
+                </div>
+              </div>
+              <p lang="en" className="mt-1 pr-3 text-sm text-muted">
+                {panelTense.example.en}
+              </p>
+            </div>
+
+            <div role="group" aria-label="Colonne" className="mt-6 grid grid-cols-3 gap-1 rounded-full border border-border bg-card p-1 lg:hidden">
+              {COLUMNS.map((c) => (
+                <button
+                  key={c.key}
+                  type="button"
+                  aria-pressed={column === c.key}
+                  onClick={() => setColumn(c.key)}
+                  className={`min-h-10 rounded-full text-sm font-medium transition-colors ${column === c.key ? "bg-accent text-white" : "text-muted hover:text-foreground"} ${ring}`}
+                >
+                  {c.name}
+                </button>
+              ))}
+            </div>
+            <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-3">
+              <RegularColumn name="-ER" col={panelTense.er} shown={column === "er"} onOpen={setCard} />
+              <RegularColumn name="-IR" col={panelTense.ir} shown={column === "ir"} onOpen={setCard} />
+              <IrregularColumn tense={panelTense} shown={column === "irr"} onOpen={setCard} />
             </div>
           </div>
-          <p lang="en" className="mt-1 pr-3 text-sm text-muted">
-            {tense.example.en}
-          </p>
-        </div>
-
-        <div role="group" aria-label="Colonne" className="mt-6 grid grid-cols-3 gap-1 rounded-full border border-border bg-card p-1 lg:hidden">
-          {COLUMNS.map((c) => (
-            <button
-              key={c.key}
-              type="button"
-              aria-pressed={column === c.key}
-              onClick={() => setColumn(c.key)}
-              className={`min-h-10 rounded-full text-sm font-medium transition-colors ${column === c.key ? "bg-accent text-white" : "text-muted hover:text-foreground"} ${ring}`}
-            >
-              {c.name}
-            </button>
-          ))}
-        </div>
-        <div className="mt-4 grid gap-4 lg:mt-6 lg:grid-cols-3">
-          <RegularColumn name="-ER" col={tense.er} shown={column === "er"} onOpen={setCard} />
-          <RegularColumn name="-IR" col={tense.ir} shown={column === "ir"} onOpen={setCard} />
-          <IrregularColumn tense={tense} shown={column === "irr"} onOpen={setCard} />
-        </div>
-      </div>
+        );
+      })}
 
       <VerbDialog open={card} tense={tense} onClose={() => setCard(null)} />
     </div>

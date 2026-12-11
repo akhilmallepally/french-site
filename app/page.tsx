@@ -8,7 +8,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Every card links somewhere; the unlinked style below stays for a card without a page.
 const features: { title: string; body: string; href?: string; label?: string }[] = [
-  { title: "Clear lessons", body: "Short, focused lessons with vocab tables and real examples. No fluff.", href: "/pricing" },
+  { title: "Clear lessons", body: "Short, focused lessons with vocab tables and real examples. No fluff.", href: "/lessons" },
   { title: "Practice", body: "Every unit review in one place, with your best score.", href: "/practice" },
   { title: READING_SECTION_NAME, body: "Short original texts in French from A1 to C2, each with six questions.", href: "/reading" },
   { title: "Daily review", body: "A few minutes a day to keep the words you've learned.", href: "/review", label: "Included with paid access" },

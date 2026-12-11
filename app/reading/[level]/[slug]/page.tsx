@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { FreeReadingBody, GatedReadingBody, ReadingBodySkeleton } from "@/components/reading-body";
 import { levelToSlug } from "@/lib/lessons";
+import { LOCKED_CLASS } from "@/lib/lesson-preview";
 import { getReadingMeta, listReadings, type ReadingMeta } from "@/lib/reading";
 import { lengthLine, TEXT_TYPE_LABELS } from "@/lib/reading-labels";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
@@ -38,6 +39,7 @@ export default async function ReadingTextPage({ params }: Props) {
   const meta = getReadingMeta(level, slug);
   if (!meta) notFound();
   const next = listReadings().find((r) => r.level === meta.level && r.order === meta.order + 1);
+  const free = meta.access === "free";
   const jsonLd = [
     readingResource({
       title: meta.title,
@@ -45,7 +47,8 @@ export default async function ReadingTextPage({ params }: Props) {
       level: meta.level,
       path: meta.href,
       words: meta.words,
-      free: meta.access === "free",
+      free,
+      lockedSelector: free ? undefined : `.${LOCKED_CLASS}`,
     }),
     breadcrumbList([
       { name: READING_SECTION_NAME, path: "/reading" },

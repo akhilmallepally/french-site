@@ -157,6 +157,14 @@ export type ReadingFull = {
   readonly glossary: GlossaryItem[];
 };
 
+/** A premium reading text's public preview: first 2 paragraphs and up to 4 glossary items, no questions. */
+export type ReadingPreview = {
+  readonly kind: "reading-preview";
+  readonly meta: ReadingMeta;
+  readonly paragraphs: string[];
+  readonly glossary: GlossaryItem[];
+};
+
 export type ReadingSource = { file: string; folder: string; slug: string; data: Record<string, unknown>; content: string };
 
 // ---------- Reading and parsing ----------
@@ -355,4 +363,31 @@ export function loadReadingFull(access: ReadingAccess, dir?: string): ReadingFul
   const { reading, errors } = parseReading(src);
   if (!reading) throw new Error(`Invalid reading ${src.file}: ${errors.join("; ")}`);
   return { kind: "reading-full", meta: reading.meta, paragraphs: reading.paragraphs, questions: reading.questions, glossary: reading.glossary };
+}
+
+/**
+ * The public preview of a reading text: its first 2 French paragraphs and up to 4 glossary items
+ * (prioritizing words used in those paragraphs, with no questions or remaining paragraphs).
+ */
+export function loadReadingPreview(meta: ReadingMeta, dir?: string): ReadingPreview {
+  let src: ReadingSource | undefined;
+  if (!dir) {
+    const file = load().fileById.get(meta.id);
+    if (file) {
+      const filePath = path.join(READING_DIR, file.folder, `${file.slug}.mdx`);
+      const { data, content } = matter(fs.readFileSync(filePath, "utf8"));
+      src = { file: `${file.folder}/${file.slug}.mdx`, folder: file.folder, slug: file.slug, data, content };
+    }
+  } else {
+    src = readReadingSources(dir).find((s) => s.data.id === meta.id);
+  }
+  if (!src) throw new Error(`Unknown reading id: ${meta.id}`);
+  const { reading, errors } = parseReading(src);
+  if (!reading) throw new Error(`Invalid reading ${src.file}: ${errors.join("; ")}`);
+  const paragraphs = reading.paragraphs.slice(0, 2);
+  const previewText = paragraphs.join(" ").toLowerCase();
+  const bare = (fr: string) => fr.toLowerCase().replace(/^(?:(?:une|un|les|le|la|des|du|de)\s+|l')/, "");
+  const matched = reading.glossary.filter((g) => previewText.includes(bare(g.fr)) || previewText.includes(g.fr.toLowerCase()));
+  const glossary = (matched.length > 0 ? matched : reading.glossary.slice(0, 3)).slice(0, 4);
+  return { kind: "reading-preview", meta: reading.meta, paragraphs, glossary };
 }
