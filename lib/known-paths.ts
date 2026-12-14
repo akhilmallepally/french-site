@@ -1,4 +1,4 @@
-// Which /lessons, /reading and /conjugation paths exist (Prompt 101). proxy.ts uses it to answer a
+// Which /lessons, /reading, /mistakes, /dialogues and /conjugation paths exist (Prompt 101). proxy.ts uses it to answer a
 // real 404 for any other path under those routes, before the page renders. Pure: no imports, so the
 // proxy bundle stays small, and lib/known-paths.test.ts checks it under plain Node.
 //
@@ -16,18 +16,26 @@ export type KnownPaths = {
   lessons: Record<string, string[]>;
   /** Level slug → reading text slugs. */
   readings: Record<string, string[]>;
+  /** Common-mistake page slugs. */
+  mistakes: string[];
+  /** Level slug → dialogue slugs. */
+  dialogues: Record<string, string[]>;
   /** Verb slugs (the conjugation pages). */
   verbs: string[];
 };
+
+/** Dialogues are offered (menu link, pricing bullets, /dialogues pages) only once one exists. */
+export const hasDialogues = (known: KnownPaths) => Object.values(known.dialogues).some((slugs) => slugs.length > 0);
 
 /** Files in public/conjugation one level down, served before any route: never judged as verbs. */
 const CONJUGATION_FILES = new Set(["index.json"]);
 
 /**
  * True only for a path that one of these routes would answer with notFound():
- * /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug>, /conjugation/<slug> and
- * anything below /tenses.
- * Every other path (other routes, deeper paths, the routes' own index pages) is left alone.
+ * /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug>, /mistakes/<slug>,
+ * /dialogues/<level>, /dialogues/<level>/<slug>, /conjugation/<slug> and anything below /tenses.
+ * Every other path (other routes, deeper paths, the routes' own index pages) is left alone, except
+ * that every /dialogues path is unknown while there are no dialogues.
  */
 export function isUnknownPath(pathname: string, known: KnownPaths): boolean {
   const parts = pathname.replace(/\/$/, "").split("/").slice(1);
@@ -41,6 +49,13 @@ export function isUnknownPath(pathname: string, known: KnownPaths): boolean {
     return false;
   }
   if (route === "reading" && parts.length === 3) return !has(at(known.readings, a), b);
+  if (route === "mistakes" && parts.length === 2) return !has(known.mistakes, a);
+  if (route === "dialogues") {
+    if (!hasDialogues(known)) return true; // nothing to show yet: the whole section is a 404
+    if (parts.length === 2) return !has(known.levels, a);
+    if (parts.length === 3) return !has(at(known.dialogues, a), b);
+    return false;
+  }
   if (route === "conjugation" && parts.length === 2) return !CONJUGATION_FILES.has(a) && !has(known.verbs, a);
   // /tenses (the C1 tense reference) is a single page: nothing exists below it.
   if (route === "tenses") return parts.length > 1;

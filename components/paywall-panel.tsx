@@ -13,7 +13,12 @@ interface PaywallPanelProps {
   upcomingHeadings?: string[];
   /** Custom button prefix for FounderBuy (defaults to "Get founder access" outside lesson previews). */
   buttonLabelPrefix?: string;
+  /** One sentence that replaces the B1 to C2 paragraph, the same in every phase of the offer. */
+  summary?: string;
 }
+
+/** Paid dialogues are at every level, so their paywall doesn't say B1 to C2 (owner's wording). */
+export const DIALOGUE_PAYWALL_SUMMARY = "This dialogue is included in full access, with every paid lesson, reading text and dialogue from A1 to C2.";
 
 /**
  * The paywall for a signed-in learner without access. Its copy, price and button follow the offer on
@@ -25,6 +30,7 @@ export function PaywallPanel({
   nowMs,
   upcomingHeadings,
   buttonLabelPrefix = "Get founder access",
+  summary,
 }: PaywallPanelProps) {
   const isLessonPreview = Boolean(upcomingHeadings && upcomingHeadings.length > 0);
   const heading = isLessonPreview
@@ -41,13 +47,15 @@ export function PaywallPanel({
         {heading}
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-muted leading-relaxed">
-        <OfferSwitch
-          offer={offer}
-          nowMs={nowMs}
-          founder={<>{intro}During the founding offer, B1 to C2 is a one-time payment, with all future written lessons and curriculum updates included.</>}
-          yearly={<>{intro}Yearly access opens B1 to C2, all future written lessons and curriculum updates, and the daily review.</>}
-          soon={<>{intro}The founding offer has ended, and a new plan for B1 to C2 is coming soon.</>}
-        />
+        {summary ?? (
+          <OfferSwitch
+            offer={offer}
+            nowMs={nowMs}
+            founder={<>{intro}During the founding offer, B1 to C2 is a one-time payment, with all future written lessons and curriculum updates included.</>}
+            yearly={<>{intro}Yearly access opens B1 to C2, all future written lessons and curriculum updates, and the daily review.</>}
+            soon={<>{intro}The founding offer has ended, and a new plan for B1 to C2 is coming soon.</>}
+          />
+        )}
       </p>
 
       {offer.state !== "unavailable" && <FounderPrice offer={offer} nowMs={nowMs} centered />}

@@ -17,6 +17,8 @@ const LINKS: { label: string; href: string }[] = [
 /** The desktop "More" dropdown, in this order (Prompt 103). */
 const MORE_LINKS: { label: string; href: string }[] = [
   { label: "Tenses", href: "/tenses" },
+  { label: "Common mistakes", href: "/mistakes" },
+  { label: "Dialogues", href: "/dialogues" },
   { label: "Progress", href: "/progress" },
   { label: "Placement test", href: "/placement" },
   { label: "Daily review", href: "/review" },
@@ -31,8 +33,12 @@ const MENU_LINKS: { label: string; href: string }[] = [
   { label: "Daily review", href: "/review" },
   { label: "Progress", href: "/progress" },
   { label: "Tenses", href: "/tenses" },
+  { label: "Common mistakes", href: "/mistakes" },
+  { label: "Dialogues", href: "/dialogues" },
   { label: "Placement test", href: "/placement" },
 ];
+
+const shown = (links: typeof MORE_LINKS, dialogues: boolean) => links.filter((l) => dialogues || l.href !== "/dialogues");
 
 const linkStyle = "text-sm font-medium text-muted transition-colors hover:text-accent";
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
@@ -45,8 +51,10 @@ const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-
  *
  * The account control is rendered once: the panel is `display: contents` from md up, so its account
  * row joins the desktop row exactly where it was, and only its link list is hidden there.
+ *
+ * `dialogues`: false while the site has none, and then neither menu links to them.
  */
-export function SiteNav() {
+export function SiteNav({ dialogues }: { dialogues: boolean }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const panelId = useId();
@@ -85,7 +93,7 @@ export function SiteNav() {
           </li>
         ))}
       </ul>
-      <MoreMenu pathname={pathname} />
+      <MoreMenu pathname={pathname} links={shown(MORE_LINKS, dialogues)} />
       <Link
         href="/pricing"
         className={`inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white transition hover:opacity-90 md:hidden ${focusRing}`}
@@ -111,7 +119,7 @@ export function SiteNav() {
         className={`${open ? "block" : "hidden"} absolute right-0 top-full z-40 mt-3 w-56 rounded-2xl border border-border bg-card p-2 shadow-lg sm:w-80 md:contents`}
       >
         <ul className="md:hidden">
-          {MENU_LINKS.map((l) => (
+          {shown(MENU_LINKS, dialogues).map((l) => (
             <li key={l.label}>
               <Link
                 href={l.href}
@@ -139,12 +147,12 @@ const isActive = (pathname: string, href: string) => pathname === href || pathna
  * leaving it, or a navigation closes it. The current page is marked (aria-current) in the list, and the
  * button is coloured while one of its pages is open. The list stays in the markup, hidden, when closed.
  */
-function MoreMenu({ pathname }: { pathname: string }) {
+function MoreMenu({ pathname, links }: { pathname: string; links: typeof MORE_LINKS }) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const buttonRef = useRef<HTMLButtonElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const current = MORE_LINKS.some((l) => isActive(pathname, l.href));
+  const current = links.some((l) => isActive(pathname, l.href));
 
   useEffect(() => setOpen(false), [pathname]);
 
@@ -191,7 +199,7 @@ function MoreMenu({ pathname }: { pathname: string }) {
         id={listId}
         className={`${open ? "block" : "hidden"} absolute right-0 top-full z-40 mt-3 w-52 rounded-2xl border border-border bg-card p-2 shadow-lg`}
       >
-        {MORE_LINKS.map((l) => {
+        {links.map((l) => {
           const active = isActive(pathname, l.href);
           return (
             <li key={l.href}>

@@ -3,6 +3,8 @@ import contentDates from "@/lib/generated/content-dates.json";
 import { getAllLessons, isFreeLevel, lessonSourcePath, LEVELS, levelToSlug } from "@/lib/lessons";
 import { conjugationIndex, verbHref } from "@/lib/conjugation-data";
 import { listReadings, readingSourcePath } from "@/lib/reading";
+import { listMistakes, mistakeSourcePath } from "@/lib/mistakes";
+import { dialogueSourcePath, listDialogues } from "@/lib/dialogues";
 import { SITE_URL } from "@/lib/seo";
 
 // lastModified is the day the page's source file last changed (lib/generated/content-dates.json,
@@ -62,5 +64,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Conjugation: free verbs' pages only (their free tenses); premium verbs' pages aren't indexed.
   const verbRoutes: MetadataRoute.Sitemap = verbs.map((v) => route(verbHref(v.slug), [verbFile(v.slug)], "monthly", 0.6));
 
-  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes, ...verbRoutes];
+  // Common mistakes (all free) and dialogues. A page with nothing on it yet (no dialogues, or none at
+  // a level) is noindex, so it isn't listed here either.
+  const mistakes = listMistakes();
+  const dialogues = listDialogues();
+  const mistakeRoutes: MetadataRoute.Sitemap = [
+    route("/mistakes", ["app/mistakes/page.tsx", ...mistakes.map(mistakeSourcePath)], "weekly", 0.8),
+    ...mistakes.map((m) => route(m.href, [mistakeSourcePath(m)], "monthly", 0.7)),
+  ];
+  const dialogueRoutes: MetadataRoute.Sitemap = [
+    ...(dialogues.length ? [route("/dialogues", ["app/dialogues/page.tsx", ...dialogues.map(dialogueSourcePath)], "weekly", 0.8)] : []),
+    ...LEVELS.map((level) => ({ level, list: dialogues.filter((d) => d.level === level) }))
+      .filter((l) => l.list.length > 0)
+      .map((l) => route(`/dialogues/${levelToSlug(l.level)}`, l.list.map(dialogueSourcePath), "weekly", 0.7)),
+    ...dialogues.map((d) => route(d.href, [dialogueSourcePath(d)], "monthly", d.access === "free" ? 0.7 : 0.5)),
+  ];
+
+  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes, ...mistakeRoutes, ...dialogueRoutes, ...verbRoutes];
 }

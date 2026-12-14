@@ -11,7 +11,19 @@ export const SLOW_KEY = "parlons-listen-slow";
 export const PAUSE = { sentence: 0, variant: 350, paragraph: 600 } as const;
 
 /** One utterance, then a pause before the next one. */
-export type SpeechChunk = { text: string; pauseAfter: number };
+export type SpeechChunk = { text: string; pauseAfter: number; /** Dialogues: who is speaking (0 is the first). */ speaker?: number };
+
+/** Pitch for speakers who have to share a voice (round 0, then 1, then 2). */
+export const SHARED_VOICE_PITCH = [1, 1.3, 0.75] as const;
+
+/**
+ * Which of `voiceCount` French voices speaker `speaker` gets, and at what pitch: a voice each while
+ * there are enough, then the same voices again at another pitch.
+ */
+export function speakerVoice(speaker: number, voiceCount: number): { voice: number; pitch: number } {
+  const n = Math.max(1, voiceCount);
+  return { voice: speaker % n, pitch: SHARED_VOICE_PITCH[Math.floor(speaker / n) % SHARED_VOICE_PITCH.length] };
+}
 
 type VoiceLike = { name: string; lang: string; localService?: boolean; default?: boolean };
 
@@ -20,22 +32,25 @@ const langOf = (v: VoiceLike) => v.lang.replace(/_/g, "-").toLowerCase();
 const GOOD_VOICE = /google|natural|online|premium|enhanced/i;
 
 /**
- * The best French voice, or null: fr-FR first, then any other fr-* (or plain "fr"); within each, a
+ * The French voices, best first: fr-FR, then any other fr-* (or plain "fr"); within each, a
  * better-quality voice first, then the device's default, then the list's own order.
  */
-export function pickFrenchVoice<V extends VoiceLike>(voices: readonly V[]): V | null {
+export function rankFrenchVoices<V extends VoiceLike>(voices: readonly V[]): V[] {
   const score = (v: V) => {
     const lang = langOf(v);
     if (lang !== "fr" && !lang.startsWith("fr-")) return -1;
     return (lang === "fr-fr" ? 4 : 0) + (GOOD_VOICE.test(v.name) ? 2 : 0) + (v.default ? 1 : 0);
   };
-  let best: V | null = null;
-  let bestScore = -1;
-  for (const v of voices) {
-    const s = score(v);
-    if (s > bestScore) [best, bestScore] = [v, s];
-  }
-  return best;
+  return voices
+    .map((v) => ({ v, s: score(v) }))
+    .filter((x) => x.s >= 0)
+    .sort((a, b) => b.s - a.s) // stable: equal scores keep the list's order
+    .map((x) => x.v);
+}
+
+/** The best French voice, or null. */
+export function pickFrenchVoice<V extends VoiceLike>(voices: readonly V[]): V | null {
+  return rankFrenchVoices(voices)[0] ?? null;
 }
 
 // "+ infinitive", "+ participe passé", "+ nom"…: grammar slots in vocab entries, never read aloud.

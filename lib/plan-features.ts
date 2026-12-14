@@ -3,10 +3,15 @@
 // B1–C2 lesson count, and "110" must equal the number of reading texts (checkPlanClaims below).
 // Pure: no I/O, so pages and scripts can import it.
 
+// The two dialogue bullets show only once a dialogue exists (introductoryFeatures, paidFeatures).
+const FREE_DIALOGUES_FEATURE = "Free dialogues at every level";
+const PAID_DIALOGUES_FEATURE = "Listening dialogues at every level, A1 to C2";
+
 export const INTRODUCTORY_FEATURES = [
   "Beginner lessons (A1 & A2)",
   "Plus one free sample lesson at B1, B2, C1 and C2",
   "Free reading texts from A1 to B2",
+  FREE_DIALOGUES_FEATURE,
   "Exercises with instant feedback",
 ] as const;
 
@@ -17,9 +22,15 @@ export const PAID_LEAD_IN = "Everything in Introductory, plus:";
 export const PAID_FEATURES = [
   "220+ lessons from B1 to C2, from everyday conversation to literary mastery",
   "All 110 reading texts with comprehension questions, A1 to C2",
+  PAID_DIALOGUES_FEATURE,
   "Listen to the vocabulary, example sentences and every reading text",
   "Daily review to lock in the words you've learned",
 ] as const;
+
+/** The free card's bullets as shown. */
+export const introductoryFeatures = (dialogues: boolean): string[] => INTRODUCTORY_FEATURES.filter((f) => dialogues || f !== FREE_DIALOGUES_FEATURE);
+/** The paid card's bullets as shown. */
+export const paidFeatures = (dialogues: boolean): string[] => PAID_FEATURES.filter((f) => dialogues || f !== PAID_DIALOGUES_FEATURE);
 
 /** The paid card's last bullet: the founding offer, the yearly plan after the switch, or "coming soon". */
 export const PAID_LAST_FEATURE = {

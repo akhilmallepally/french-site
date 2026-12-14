@@ -1,4 +1,4 @@
-// Writes lib/generated/known-paths.json: every lesson, level, reading and verb path that exists, for
+// Writes lib/generated/known-paths.json: every lesson, level, reading, mistake, dialogue and verb path that exists, for
 // proxy.ts's 404 check (lib/known-paths.ts). Run: npm run build:known-paths (works in PowerShell).
 //
 // The same content always gives byte-identical output. validate:content fails when the committed file
@@ -9,6 +9,8 @@ import { pathToFileURL } from "node:url";
 import { CONTENT_DIR, LEVELS, levelToSlug, parseLesson, readLessonSources, type Lesson } from "../lib/lessons.ts";
 import type { KnownPaths } from "../lib/known-paths.ts";
 import { parseReading, READING_DIR, readReadingSources } from "../lib/reading.ts";
+import { parseMistake, readMistakeSources } from "../lib/mistakes.ts";
+import { parseDialogue, readDialogueSources } from "../lib/dialogues.ts";
 
 export const KNOWN_PATHS_FILE = path.join(process.cwd(), "lib", "generated", "known-paths.json");
 export const CONJUGATION_INDEX = path.join(process.cwd(), "public", "conjugation", "index.json");
@@ -24,10 +26,14 @@ export function knownPaths(lessonsDir = CONTENT_DIR, readingDir: string | null =
     .filter((l): l is Lesson => !!l);
   const readings = readingDir ? readReadingSources(readingDir).map((src) => parseReading(src).reading?.meta).filter((m) => !!m) : [];
   const verbs = conjugationIndex && fs.existsSync(conjugationIndex) ? (JSON.parse(fs.readFileSync(conjugationIndex, "utf8")) as { verbs: { slug: string }[] }).verbs.map((v) => v.slug) : [];
+  const mistakes = readMistakeSources().map((src) => parseMistake(src).mistake?.slug).filter((s): s is string => !!s);
+  const dialogues = readDialogueSources().map((src) => parseDialogue(src).dialogue?.meta).filter((m) => !!m);
   return {
     levels,
     lessons: Object.fromEntries(levels.map((lv) => [lv, sorted(lessons.filter((l) => levelToSlug(l.meta.level) === lv).map((l) => l.meta.slug))])),
     readings: Object.fromEntries(levels.map((lv) => [lv, sorted(readings.filter((r) => levelToSlug(r!.level) === lv).map((r) => r!.slug))])),
+    mistakes: sorted(mistakes),
+    dialogues: Object.fromEntries(levels.map((lv) => [lv, sorted(dialogues.filter((d) => levelToSlug(d!.level) === lv).map((d) => d!.slug))])),
     verbs: sorted(verbs),
   };
 }
@@ -38,7 +44,7 @@ export const knownPathsText = (paths: KnownPaths = knownPaths()) => JSON.stringi
 export function knownPathsProblem(file = KNOWN_PATHS_FILE): string | null {
   const rel = path.relative(process.cwd(), file);
   if (!fs.existsSync(file)) return `${rel} is missing. Run: ${KNOWN_PATHS_COMMAND}`;
-  if (fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") !== knownPathsText()) return `${rel} is out of date with the lessons, readings or verbs. Run: ${KNOWN_PATHS_COMMAND}`;
+  if (fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n") !== knownPathsText()) return `${rel} is out of date with the lessons, readings, mistakes, dialogues or verbs. Run: ${KNOWN_PATHS_COMMAND}`;
   return null;
 }
 
@@ -49,5 +55,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   fs.mkdirSync(path.dirname(KNOWN_PATHS_FILE), { recursive: true });
   fs.writeFileSync(KNOWN_PATHS_FILE, text);
   const count = (r: Record<string, string[]>) => Object.values(r).reduce((n, l) => n + l.length, 0);
-  console.log(`Wrote ${path.relative(process.cwd(), KNOWN_PATHS_FILE)} (${Buffer.byteLength(text)} bytes): ${count(paths.lessons)} lessons, ${count(paths.readings)} reading texts, ${paths.verbs.length} verbs.`);
+  console.log(`Wrote ${path.relative(process.cwd(), KNOWN_PATHS_FILE)} (${Buffer.byteLength(text)} bytes): ${count(paths.lessons)} lessons, ${count(paths.readings)} reading texts, ${paths.mistakes.length} mistake pages, ${count(paths.dialogues)} dialogues, ${paths.verbs.length} verbs.`);
 }

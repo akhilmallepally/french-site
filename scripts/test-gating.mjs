@@ -470,6 +470,67 @@ for (const r of readings.filter((x) => x.access === "free")) {
   record("no premium reading text on /reading", leaked.length === 0, `leaked: ${leaked.join(" | ")}`);
 }
 
+// Common mistakes and Dialogues (docs/plans/mistakes-and-dialogues.md): every mistake page and free
+// dialogue returns in full; a paid dialogue shows its first 4 lines above .lesson-locked and nothing
+// else of it, in any response form.
+const mdxIn = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".mdx")).map((f) => ({ slug: f.replace(/\.mdx$/, ""), ...matter(fs.readFileSync(path.join(dir, f), "utf8")).data })) : []);
+const mistakePages = mdxIn(path.join(ROOT, "content", "mistakes"));
+const dialogueLevels = ["a1", "a2", "b1", "b2", "c1", "c2"];
+const dialogues = dialogueLevels.flatMap((folder) =>
+  mdxIn(path.join(ROOT, "content", "dialogues", folder)).map((d) => {
+    // Dialogue lines are short, so whole lines are the markers (very short ones are skipped).
+    const hidden = d.lines.slice(4).map((l) => l.fr).filter((t) => t.length >= 20);
+    const shown = d.lines.slice(0, 4).map((l) => l.fr);
+    const markers = [...hidden.slice(-3), d.exercises.at(-1).prompt].filter((m) => !shown.includes(m));
+    return { path: `/dialogues/${folder}/${d.slug}`, folder, slug: d.slug, access: d.access, shown, markers };
+  }),
+);
+const premiumDialogues = dialogues.filter((d) => d.access === "premium");
+// Until one dialogue exists the section is hidden: no menu link, no pricing bullets, /dialogues a 404.
+const HAS_DIALOGUES = dialogues.length > 0;
+for (const d of premiumDialogues) {
+  record("paid dialogue has markers", d.markers.length > 0 && d.shown.length > 0, d.path);
+  for (const v of variants({ folder: `../dialogues/${d.folder}`, slug: d.slug })) {
+    const res = await get(BASE_URL + d.path, v.headers);
+    const leaked = d.markers.filter((m) => res.text.includes(m));
+    record(`no dialogue text in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, res.status !== 0 && leaked.length === 0, `${d.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
+    if (v.name === "html") {
+      record("dialogue sign-in panel in html", res.status === 200 && res.text.includes(PANEL_TEXT), `${d.path} status ${res.status}`);
+      record("dialogue preview in html", res.text.includes('data-testid="dialogue-preview"') && d.shown.every((m) => res.text.includes(m)), `${d.path} status ${res.status}`);
+      record("dialogue paywall markup: not free, locked part named and present", paywallMarkup(res.text), d.path);
+    }
+  }
+}
+for (const d of dialogues.filter((x) => x.access === "free")) {
+  const res = await get(BASE_URL + d.path);
+  record("free dialogue returns in full, marked free", res.status === 200 && [...d.shown, ...d.markers].every((m) => res.text.includes(m)) && /"isAccessibleForFree":true/.test(res.text), `${d.path} status ${res.status}`);
+}
+for (const m of mistakePages) {
+  const res = await get(`${BASE_URL}/mistakes/${m.slug}`);
+  record("mistake page returns in full, free and indexable", res.status === 200 && res.text.includes("Check yourself") && res.text.includes("Near misses") && /"isAccessibleForFree":true/.test(res.text) && !/<meta name="robots" content="noindex/.test(res.text), `/mistakes/${m.slug} status ${res.status}`);
+}
+{
+  const index = await get(BASE_URL + "/mistakes");
+  const missing = mistakePages.filter((m) => !index.text.includes(`href="/mistakes/${m.slug}"`));
+  record("/mistakes links every mistake page", index.status === 200 && mistakePages.length > 0 && missing.length === 0, `status ${index.status}, missing: ${missing.map((m) => m.slug).join(", ")}`);
+  const home = await get(BASE_URL + "/");
+  record("header links Common mistakes", /href="\/mistakes"/.test(home.text), `status ${home.status}`);
+  if (HAS_DIALOGUES) {
+    record("header links Dialogues", /href="\/dialogues"/.test(home.text), `status ${home.status}`);
+    for (const p of ["/dialogues", ...dialogueLevels.map((lv) => `/dialogues/${lv}`)]) {
+      const r = await get(BASE_URL + p);
+      record("public page returns 200", r.status === 200, `${p} status ${r.status}`);
+    }
+  } else {
+    record("no dialogues: the header doesn't link to them", !/href="\/dialogues/.test(home.text), `status ${home.status}`);
+    for (const p of ["/dialogues", ...dialogueLevels.map((lv) => `/dialogues/${lv}`)]) {
+      const r = await get(BASE_URL + p);
+      record("no dialogues: /dialogues is a 404", r.status === 404 && /This page could not be found/.test(r.text), `${p} status ${r.status}`);
+    }
+    record("no dialogues: none in the sitemap", !(await get(BASE_URL + "/sitemap.xml")).text.includes("/dialogues"), "");
+  }
+}
+
 // Public pages: /pricing, /terms, /refund and /progress must return 200 and leak zero gated lesson markers/answers.
 for (const pagePath of ["/pricing", "/terms", "/refund", "/progress", "/practice"]) {
   const r = await get(BASE_URL + pagePath);
@@ -532,6 +593,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   const gatedNeedles = [
     ...gated.flatMap((l) => lockedNeedles(l).map((t) => ({ t, from: l.path }))),
     ...premiumReadings.flatMap((r) => r.markers.map((t) => ({ t, from: r.path }))),
+    ...premiumDialogues.flatMap((d) => d.markers.map((t) => ({ t, from: d.path }))),
   ];
   const leaksIn = (text) => gatedNeedles.filter((n) => text.includes(n.t)).map((n) => n.from);
   const known = JSON.parse(fs.readFileSync(path.join(ROOT, "lib", "generated", "known-paths.json"), "utf8"));
@@ -539,12 +601,15 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   // The proxy's list against the build: every prerendered page under these routes is in it, and
   // everything in it is a page the build made (so the proxy can't 404 a real page).
   const manifest = JSON.parse(fs.readFileSync(path.join(NEXT_DIR, "prerender-manifest.json"), "utf8"));
-  const built = new Set(Object.keys(manifest.routes).filter((r) => /^\/(lessons\/[^/]+(\/[^/]+)?|reading\/[^/]+\/[^/]+|conjugation\/[^/]+)$/.test(r)));
+  const built = new Set(Object.keys(manifest.routes).filter((r) => /^\/(lessons\/[^/]+(\/[^/]+)?|reading\/[^/]+\/[^/]+|conjugation\/[^/]+|mistakes\/[^/]+|dialogues\/[^/]+(\/[^/]+)?)$/.test(r) && !r.endsWith("/__none__") && (HAS_DIALOGUES || !r.startsWith("/dialogues"))));
   const listed = new Set([
     ...known.levels.map((lv) => `/lessons/${lv}`),
     ...Object.entries(known.lessons).flatMap(([lv, slugs]) => slugs.map((s) => `/lessons/${lv}/${s}`)),
     ...Object.entries(known.readings).flatMap(([lv, slugs]) => slugs.map((s) => `/reading/${lv}/${s}`)),
     ...known.verbs.map((v) => `/conjugation/${v}`),
+    ...known.mistakes.map((s) => `/mistakes/${s}`),
+    ...(HAS_DIALOGUES ? dialogueLevels.map((lv) => `/dialogues/${lv}`) : []),
+    ...Object.entries(known.dialogues).flatMap(([lv, slugs]) => slugs.map((s) => `/dialogues/${lv}/${s}`)),
   ]);
   const notListed = [...built].filter((r) => !listed.has(r));
   const notBuilt = [...listed].filter((r) => !built.has(r));
@@ -556,6 +621,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   const unknownPaths = [
     "/lessons/zz", "/lessons/A1", "/lessons/constructor", "/lessons/a1/not-a-lesson", "/lessons/b2/not-a-lesson", "/lessons/constructor/x",
     "/reading/a1/not-a-text", "/reading/c1/not-a-text", "/reading/zz/x", "/conjugation/not-a-verb", "/conjugation/Etre", "/conjugation/index",
+    "/mistakes/not-a-page", "/dialogues/zz", "/dialogues/a1/not-a-dialogue", "/dialogues/a1/__none__",
     ...(misplaced ? [`/lessons/${otherLevel(misplaced.folder)}/${misplaced.slug}`] : []),
   ];
   for (const p of unknownPaths) {
@@ -571,7 +637,7 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   // Every existing page answers 200; the locked ones (gated lessons, premium texts and verbs, signed
   // out) hold no gated content at all, their own or any other.
   const premiumVerbs = JSON.parse(fs.readFileSync(path.join(ROOT, "public", "conjugation", "index.json"), "utf8")).verbs.filter((v) => !v.free).map((v) => v.slug);
-  const lockedPaths = new Set([...gated.map((l) => l.path), ...premiumReadings.map((r) => r.path), ...premiumVerbs.map((v) => `/conjugation/${v}`)]);
+  const lockedPaths = new Set([...gated.map((l) => l.path), ...premiumReadings.map((r) => r.path), ...premiumDialogues.map((d) => d.path), ...premiumVerbs.map((v) => `/conjugation/${v}`)]);
   for (const p of listed) {
     const r = await get(BASE_URL + p);
     record("every existing page answers 200", r.status === 200, `${p} status ${r.status}`, r);
@@ -602,11 +668,12 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   // The card bullets (Prompt 95; the Listen line, Prompt 96; "Every future lesson and update included" removed, Prompt 108): lib/plan-features.ts; validate:content checks their numbers against the content.
   const cardText = r.text.replace(/<!-- -->/g, "").replace(/&#x27;|&apos;|&#39;/g, "'").replace(/&amp;/g, "&");
   const bullets = [
-    "Beginner lessons (A1 & A2)", "Plus one free sample lesson at B1, B2, C1 and C2", "Free reading texts from A1 to B2", "Exercises with instant feedback", "Everything in Introductory, plus:",
-    "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 110 reading texts with comprehension questions, A1 to C2",
+    "Beginner lessons (A1 & A2)", "Plus one free sample lesson at B1, B2, C1 and C2", "Free reading texts from A1 to B2", ...(HAS_DIALOGUES ? ["Free dialogues at every level"] : []), "Exercises with instant feedback", "Everything in Introductory, plus:",
+    "220+ lessons from B1 to C2, from everyday conversation to literary mastery", "All 110 reading texts with comprehension questions, A1 to C2", ...(HAS_DIALOGUES ? ["Listening dialogues at every level, A1 to C2"] : []),
     "Listen to the vocabulary, example sentences and every reading text", "Daily review to lock in the words you've learned", "Pay once, keep it forever (founding offer)",
   ];
   const at = bullets.map((b) => cardText.indexOf(b));
+  if (!HAS_DIALOGUES) record("/pricing: no dialogue bullets while there are none", !/dialogues at every level/i.test(cardText), "");
   record("/pricing: the card bullets, in order", at.every((i, n) => i >= 0 && (n === 0 || i > at[n - 1])), bullets.filter((_, n) => at[n] < 0).join(" | "));
   const gone = ["Complete A1 & A2 levels", "Every vocab table and pronunciation guide", "Prerendered and fast", "Try all A1 & A2 lessons free", "One-time payment during the founding offer", "240+", "Every future lesson and update included"];
   record("/pricing: the old bullets are gone", gone.every((g) => !cardText.includes(g)), gone.filter((g) => cardText.includes(g)).join(" | "));

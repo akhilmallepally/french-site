@@ -1629,3 +1629,37 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Soft fade** (`components/lesson-body.tsx`): `<LessonPreview>` renders a `pointer-events-none` gradient overlay (`h-24 bg-gradient-to-t from-background via-background/70 to-transparent`) inside `article.relative`, preserving layout height and keeping all preview HTML intact.
 - **Preview word counts** (rendered preview text, 217 paid lessons excluding samples): B1 min 40, median 77, max 179 (58); B2 min 44, median 99, max 204 (58); C1 min 51, median 121, max 222 (56); C2 min 58, median 143, max 272 (45); 64 previews under 80 words.
 - **Checks:** `npx tsc --noEmit`, `npm run validate:content` (326 lessons), `npm run test:seo` (23/23), `npm run test:known-paths` (5/5), `npx next build --webpack` (582 pages), and `npm run test:gating` (all checks passed across 217 gated lessons, 105 free lessons, 4 samples, and reading pages) all pass. `scripts/test-gating.mjs` and `scripts/progress-action-http.mjs` were updated for the shorter preview marker window / new copy and webpack server-reference manifest path normalization.
+
+## Prompt 135: the agentic workflow (analysis, doc only)
+
+- **New:** docs/agentic-workflow.md. It covers the project as it stands (326 lessons, 110 reading texts, features, payments, checks, the review backlog), how prompts run now, the roles, six prompt types, the steps of one prompt, which checks gate which change, where parallel work is safe, recommended changes in priority order, and a prompt template.
+- **Findings:** docs/project-state.md is stale (dated 14 November: it still calls the site free and says C2 is planned). The repo doesn't record whether the subscription go-live checklist (docs/plans/subscription.md section 11) has been done, and the founding offer ends on 31 December. CLAUDE.md is about 6,900 words and loads in full for every prompt. The check sets are typed out by hand.
+- **Numbering:** the entry above has no prompt number, and commit 7462552 (SEO crawlability, /tenses SSR) has no log entry. This entry assumes those were Prompts 133 and 134.
+- **No code, content or tests changed**, so no check set was run.
+
+## Prompt 136: plan for "Common mistakes" and "Dialogues" (plan only)
+
+- **New:** docs/plans/mistakes-and-dialogues.md. 37 free mistake pages and 48 dialogues (8 per level; 18 free, 30 paid proposed), with overlap verdicts, page shapes, gating, SEO, batches, tests and 14 open questions.
+- **Overlap:** checked against lesson warning callouts, lesson dialogue openings, false-friend vocab and reading metadata (not a full read of every lesson; each batch reads the linked lesson first). Page 26 (*tu me manques*) is flagged against c1/tricky-prepositions.
+- **Found:** the exercise player saves every attempt through progressStore (synced for signed-in users), so both sections need a `record={false}` option to write nothing to Supabase.
+- **No code, content or tests changed**, so no check set was run. Speaker names and lesson slugs in the plan were checked against content/ by script.
+
+## Prompt 137: "Common mistakes" and "Dialogues" built, mistake batch M1
+
+- **Built:** /mistakes, /dialogues and /dialogues/<level>/<slug>, loaders, validators, dialogue gate (free orders 1 to 3, 4-line preview on paid), "Hide text", per-speaker voices and "Play whole dialogue", `record={false}` on the exercise player, More menu links, two pricing bullets, SEO, sitemap, known-paths, content-dates, llms.txt line, `check:repeats`, `build:section-ids`, `test:sections`.
+- **Content:** 10 mistake pages (plan batch M1: 2, 3, 6, 7, 11, 24, 25, 26, 27, 28). No dialogues yet.
+- **Don't deploy yet:** the pricing bullets and the Dialogues menu link describe content that doesn't exist.
+- **Paid gating** was checked once with the two test fixtures built into the site, then removed.
+- **Not fixed (not from this work):** test:reading's leak scan flags the glossary word *la directrice* (reading-a1-le-menu-de-la-cantine) in the public page of c2/advanced-false-friends. `npm run lint` has errors in older files and lines.
+- e2e/reading.spec.ts expected the "Lessons" menu link to go to /pricing; corrected to /lessons.
+
+## Prompt 138: batch 1 fixes, so mistake pages can deploy without dialogues
+
+- **Hidden until a dialogue exists:** More-menu link, both pricing bullets, every /dialogues path (404), sitemap. One flag from lib/generated/known-paths.json. Gating and menu tests cover both states.
+- **Leak scan:** "la directrice" failed on the last commit (7462552) too. A glossary entry of one or two words (article not counted) now counts only as part of a list: 3 of one text's entries, French and English, in one file. Longer entries, sentences and prompts count alone.
+- **Lint:** 24 errors and 12 warnings on the last commit and on the tree; none new.
+- **Header:** "Lessons" points to /lessons (to /pricing before commit 7462552); batch 1 didn't change it.
+- **Audit reports:** docs/all-data.md's changes were glosses from earlier lesson edits, so it was reverted. audit:content wasn't run again.
+- **Paid dialogues:** 4-line preview with the lesson preview's fade; new paywall sentence, tested before and after the switch (scripts/dialogue-offer.test.ts, scripts/render-tsx.ts).
+- **lib/access.test.ts:** lib/dialogue-access.ts added to the list of access check call sites.
+- **Full check set:** all pass except lint's older errors.

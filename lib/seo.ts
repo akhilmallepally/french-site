@@ -104,6 +104,48 @@ export function readingResource(r: {
   };
 }
 
+/** A "common mistake" page: taught in English, about French, always free. */
+export function mistakeResource(m: { title: string; description: string; level: string; path: string }): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: m.title,
+    description: m.description,
+    url: abs(m.path),
+    learningResourceType: "common mistake explanation",
+    educationalLevel: m.level,
+    inLanguage: "en",
+    about: { "@type": "Language", name: "French", alternateName: "fr" },
+    isAccessibleForFree: true,
+    provider: PROVIDER,
+  };
+}
+
+/** A dialogue: a French conversation with translation, audio buttons and questions. */
+export function dialogueResource(d: {
+  title: string;
+  description: string;
+  level: string;
+  path: string;
+  free: boolean;
+  /** For a paid dialogue: the CSS selector of its locked part, marked as not free (hasPart). */
+  lockedSelector?: string;
+}): JsonLd {
+  return {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: d.title,
+    description: d.description,
+    url: abs(d.path),
+    learningResourceType: "French dialogue",
+    educationalLevel: d.level,
+    inLanguage: "fr",
+    isAccessibleForFree: d.free,
+    ...(d.lockedSelector ? { hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: d.lockedSelector } } : {}),
+    provider: PROVIDER,
+  };
+}
+
 /** A level page: one course, its lessons as parts. */
 export function levelCourse(c: {
   name: string;

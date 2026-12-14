@@ -10,7 +10,8 @@ import { AccessUnknown } from "@/components/access-unknown";
 import { PricingUnavailable } from "@/components/price-offer";
 import { getPriceOffer, type PriceOffer } from "@/lib/pricing-offer";
 import { accessLine } from "@/lib/access-wording";
-import { INTRODUCTORY_FEATURES, PAID_FEATURES, PAID_LAST_FEATURE, PAID_LEAD_IN } from "@/lib/plan-features";
+import { introductoryFeatures, paidFeatures, PAID_LAST_FEATURE, PAID_LEAD_IN } from "@/lib/plan-features";
+import { HAS_DIALOGUES } from "@/lib/has-dialogues";
 import { JsonLd } from "@/components/json-ld";
 import { faqPage, pageMetadata } from "@/lib/seo";
 
@@ -102,7 +103,7 @@ export default function PricingPage() {
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-muted">
-              {INTRODUCTORY_FEATURES.map((f) => (
+              {introductoryFeatures(HAS_DIALOGUES).map((f) => (
                 <CheckItem key={f}>{f}</CheckItem>
               ))}
             </ul>
@@ -278,7 +279,7 @@ function LifetimePlanCard() {
 
         <ul className="mt-8 space-y-3 text-sm text-muted">
           <li className="font-semibold text-foreground">{PAID_LEAD_IN}</li>
-          {PAID_FEATURES.map((f) => (
+          {paidFeatures(HAS_DIALOGUES).map((f) => (
             <CheckItem key={f}>{f}</CheckItem>
           ))}
           <CheckItem>

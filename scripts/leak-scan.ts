@@ -10,7 +10,17 @@ import path from "node:path";
 
 const root = process.cwd();
 
-export type Needle = { id: string; fr: string | null; en: string | null };
+/** `list`: set on a short glossary entry (see isShortEntry) to the text it belongs to. */
+export type Needle = { id: string; fr: string | null; en: string | null; list?: string };
+
+/**
+ * A glossary entry whose French, without its article, is one or two words ("la directrice", "le
+ * couloir"): everyday vocabulary that public lessons use too. On its own it isn't a leak. It counts
+ * only as part of the glossary list: LIST_SIZE of one text's short entries, French and English, in one
+ * file (both of them when a text has just two). Longer entries, sentences and prompts count alone.
+ */
+export const isShortEntry = (fr: string) => words(fr.replace(/^(?:(?:une|un|les|le|la|des|du|de)\s+|l['’])/i, "")) <= 2;
+export const LIST_SIZE = 3;
 
 const words = (s: string) => s.trim().split(/\s+/).length;
 export const isPhrase = (s: string) => words(s) >= 2;
@@ -60,17 +70,29 @@ export function findLeaks(dirs: string[], needles: Needle[]): string[] {
     if (!re) words.set(s, (re = new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(s)}(?![\\p{L}\\p{N}])`, "u")));
     return re;
   };
+  const listSizes = new Map<string, number>();
+  for (const n of needles) if (n.list) listSizes.set(n.list, (listSizes.get(n.list) ?? 0) + 1);
   for (const file of dirs.flatMap(walk)) {
     if (/\.(png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|map)$/i.test(file) || isScanExempt(file)) continue;
     const text = fs.readFileSync(file, "utf8");
     const literals = /\.(js|mjs|cjs)$/.test(file) ? stringLiterals(text) : null;
     // A plain substring test first: most needles aren't in the file at all.
     const has = (s: string | null) => s !== null && (literals ? literals.has(s) : text.includes(s) && wordRe(s).test(text));
+    const listed = new Map<string, string[]>(); // this file's short glossary entries, by text
     for (const n of needles) {
       const fr = has(n.fr);
       const en = has(n.en);
+      if (n.list) {
+        if (fr && en) listed.set(n.list, [...(listed.get(n.list) ?? []), n.id]);
+        continue;
+      }
       if ((fr && en && n.fr !== n.en) || (fr && alone(n, "fr")) || (en && alone(n, "en"))) {
         leaks.push(`${path.relative(root, file)}: ${n.id} ${[fr && "fr", en && "en"].filter(Boolean).join("+")}`);
+      }
+    }
+    for (const [list, ids] of listed) {
+      if (ids.length >= Math.max(2, Math.min(LIST_SIZE, listSizes.get(list)!))) {
+        leaks.push(...ids.map((id) => `${path.relative(root, file)}: ${id} fr+en (glossary list)`));
       }
     }
   }

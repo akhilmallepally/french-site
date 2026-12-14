@@ -31,7 +31,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - a1-greetings-ex008 | fill-in | Au ___ ! (Goodbye!) | — | ["revoir"] | false | Au revoir is written as two words.
 - a1-greetings-ex009 | translate | Write in French, speaking to a waiter: A coffee, please. | — | ["Un café, s'il vous plaît"] | false | Use s'il vous plaît with a waiter, because it's the formal version.
 - a1-greetings-ex010 | translate | Write in French, speaking to a friend: Hi! | — | ["Salut","Bonjour"] | false | Salut is the natural choice with a friend. Bonjour is fine too: nobody will be offended by it.
-- a1-greetings-ex011 | translate | Write in French: Hello, ma'am! | — | ["Bonjour, madame"] | false | Bonjour is the polite greeting, and French often adds madame or monsieur after it.
+- a1-greetings-ex011 | translate | Write in French: Hello, madam! | — | ["Bonjour, madame"] | false | Bonjour is the polite greeting, and French often adds madame or monsieur after it.
 
 ## a1-alphabet-and-accents
 
@@ -2403,7 +2403,7 @@ fr | pron | en | note
 - la carte Vitale | lah kart vee-TAHL | the French health insurance card | —
 - Qu'est-ce que vous avez ? | kess-kuh voo-zah-VAY | What's wrong? | —
 - Où avez-vous mal ? | oo ah-vay voo MAHL | Where does it hurt? | —
-- Depuis quand ? | duh-pwee KAHN | Since when? How long? | Fixed phrase for now.
+- Depuis quand ? | duh-pwee KAHN | How long (have you had it)? | Fixed phrase for now.
 - une ordonnance | ew-nor-doh-NAHNSS | a prescription | —
 - un médicament | uhn may-dee-kah-MAHN | a medicine, a drug | —
 - un comprimé | uhn kohn-pree-MAY | a tablet | —
@@ -3425,7 +3425,7 @@ fr | pron | en | note
 - On se retrouve à… | ohn suh ruh-TROOV ah | Let's meet at… | —
 - Tu veux venir… ? | tew vuh vuh-NEER | Do you want to come…? | —
 - Voulez-vous venir dîner ? | voo-lay voo vuh-neer dee-NAY | Would you like to come to dinner? | —
-- Avec plaisir ! | ah-vek pleh-ZEER | With pleasure! | —
+- Avec plaisir ! | ah-vek pleh-ZEER | I'd love to! | —
 - Volontiers. | voh-lohn-TYAY | Gladly. | —
 - Bonne idée ! | bonn ee-DAY | Good idea! | —
 - Je ne suis pas libre. | zhuh nuh swee pah LEE-bruh | I'm not free. | —
@@ -3739,7 +3739,7 @@ fr | pron | en | note
 - Ça me fait plaisir. | sah muh feh pleh-ZEER | That makes me happy. I'm pleased. | —
 - Je suis content de te voir. | zhuh swee kohn-tahn duh tuh VWAHR | I'm happy to see you. | A woman says: Je suis contente de te voir.
 - Je suis désolé de… | zhuh swee day-zoh-LAY duh | I'm sorry to…, I'm sorry for… | A woman writes désolée. Followed by an infinitive.
-- Qu'est-ce que tu as ? | kes-kuh tew AH | What's the matter with you? | —
+- Qu'est-ce que tu as ? | kes-kuh tew AH | What's the matter? / What's wrong? | —
 - Qu'est-ce qu'il y a ? | kes-keel YAH | What's wrong? What's going on? | —
 - Ça ne va pas ? | sah nuh vah PAH | Is something wrong? Aren't you OK? | —
 - une fleur | ewn FLUHR | a flower | —
@@ -3927,7 +3927,7 @@ fr | pron | en | note
 - la galette des rois | lah gah-LET day RWAH | the kings' cake | —
 - la fève | lah FEV | the small charm hidden in the cake | —
 - la couronne | lah koo-RONN | the crown | —
-- la Chandeleur | lah shahn-duh-LUHR | Candlemas, the pancake day | —
+- la Chandeleur | lah shahn-duh-LUHR | Candlemas (2 February, traditionally crêpes) | —
 - une crêpe | ewn KREP | a crêpe, a thin pancake | —
 - couper | koo-PAY | to cut | —
 - Pâques | PAHK | Easter | —
@@ -4870,7 +4870,7 @@ fr | pron | en | note
 - j'aimerais que | zheh-muh-reh KUH | I'd like (someone) to | —
 - souhaiter que | sweh-tay KUH | to wish that, to hope that | —
 - préférer que | pray-fay-ray KUH | to prefer that | —
-- aimer mieux que | eh-may myuh KUH | to prefer that, to rather | —
+- aimer mieux que | eh-may myuh KUH | to prefer that, would rather | —
 - être heureux / heureuse que | eh-truh uh-RUH / uh-RUHZ kuh | to be happy that | —
 - être triste que | eh-truh TREEST kuh | to be sad that | —
 - être surpris / surprise que | eh-truh sewr-PREE / sewr-PREEZ kuh | to be surprised that | —
@@ -4953,7 +4953,7 @@ fr | pron | en | note
 - être certain / certaine que | eh-truh sehr-TAN / sehr-TEN kuh | to be certain that | —
 - il est évident que | ee-leh-tay-vee-DAHN kuh | it's obvious that | —
 - il est clair que | ee-leh KLEHR kuh | it's clear that | —
-- sûrement | sewr-MAHN | surely, most likely | —
+- sûrement | sewr-MAHN | probably, most likely | —
 - certainement | sehr-ten-MAHN | certainly | —
 - une preuve | ewn PRUHV | a proof, evidence | —
 
@@ -4969,7 +4969,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b1-expressing-doubt-certainty-ex006 | fill-in | Fill in the gap with être in the present indicative: Il est évident que tu ___ fatigué. | — | ["es"] | false | Il est évident que expresses certainty: the indicative.
 - b1-expressing-doubt-certainty-ex007 | multiple-choice | Which one takes the subjunctive? | ["Je doute que…","Je suis certain que…","Il est clair que…"] | ["Je doute que…"] | false | Doubt takes the subjunctive. Certainty takes the indicative.
 - b1-expressing-doubt-certainty-ex008 | fill-in | Fill in the gap with avoir in the subjunctive: Je ne crois pas que nous ___ le temps. | — | ["ayons"] | false | Je ne crois pas que + the subjunctive: que nous ayons.
-- b1-expressing-doubt-certainty-ex009 | multiple-choice | Which word means 'most likely'? | ["sûrement","une preuve","un doute"] | ["sûrement"] | false | Sûrement: surely, most likely.
+- b1-expressing-doubt-certainty-ex009 | multiple-choice | Which word means 'most likely'? | ["sûrement","une preuve","un doute"] | ["sûrement"] | false | Sûrement: probably, most likely.
 - b1-expressing-doubt-certainty-ex010 | fill-in | Fill in the gap (proof): Tu as une ___ ? | — | ["preuve"] | false | Une preuve: a proof, a piece of evidence.
 - b1-expressing-doubt-certainty-ex011 | translate | Write in French: I don't think he's right. | — | ["Je ne pense pas qu'il ait raison","Je ne crois pas qu'il ait raison"] | false | A negative opinion takes the subjunctive: qu'il ait raison.
 - b1-expressing-doubt-certainty-ex012 | translate | Rewrite each opinion in the negative, changing the mood: Je pense que le café ferme. Je crois que c'est vrai. | — | ["Je ne pense pas que le café ferme. Je ne crois pas que ce soit vrai."] | false | In the negative, both take the subjunctive. Ferme looks the same, but est becomes soit.
@@ -6066,7 +6066,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b1-making-a-complaint-ex010 | multiple-choice | A formal written complaint to a company is… | ["une réclamation","une relance","une réparation"] | ["une réclamation"] | false | Une réclamation is the word companies use for a formal complaint.
 - b1-making-a-complaint-ex011 | translate | Write in French, with depuis: The heating has been broken for a week. | — | ["Le chauffage est en panne depuis une semaine","Le chauffage ne marche pas depuis une semaine"] | false | Depuis + the present for something that's still going on.
 - b1-making-a-complaint-ex012 | translate | Write out this complaint paragraph, filling each gap as shown (a man writing): Le chauffage (is out of order) depuis le 2 décembre. (That's not acceptable.) (I would be grateful if you could) le réparer (as soon as possible). (Otherwise), je serai (forced to) contacter l'agence. | — | ["Le chauffage est en panne depuis le 2 décembre. Ce n'est pas normal. Je vous serais reconnaissant de le réparer dans les plus brefs délais. Sinon, je serai obligé de contacter l'agence."] | true | The problem, why it isn't acceptable, the request, then the next step.
-- b1-making-a-complaint-ex013 | reorder | Put the words in order: Could the lift be repaired? | — | ["Est-ce qu'il serait possible de réparer l'ascenseur"] | false | Est-ce qu'il serait possible de + infinitive: a polite but firm request.
+- b1-making-a-complaint-ex013 | reorder | Put the words in order: Would it be possible to repair the lift? | — | ["Est-ce qu'il serait possible de réparer l'ascenseur"] | false | Est-ce qu'il serait possible de + infinitive: a polite but firm request.
 
 ## b1-travel-problems
 
@@ -6710,7 +6710,7 @@ fr | pron | en | note
 - le participe passé | luh par-tee-seep pah-SAY | the past participle | —
 - j'aurais aimé | zhoh-reh-zeh-MAY | I'd have liked, I wish I had | + infinitive: j'aurais aimé partir.
 - ça aurait été / cela aurait été | sah oh-reh-tay-TAY / suh-lah oh-reh-tay-TAY | it would have been | Cela is more formal, mostly written.
-- à ta place, j'aurais… | ah tah PLAHSS zhoh-REH | in your place, I'd have… | Formal: à votre place.
+- à ta place, j'aurais… | ah tah PLAHSS zhoh-REH | if I were you, I'd have… | Formal: à votre place.
 - un choix de vie | uhn shwah duh VEE | a life choice | —
 - une occasion manquée | ew-noh-kah-zyohn mahn-KAY | a missed opportunity | —
 - saisir une occasion | seh-zeer ew-noh-kah-ZYOHN | to seize an opportunity | Like finir: j'ai saisi l'occasion.
@@ -6720,7 +6720,7 @@ fr | pron | en | note
 - autrement | oh-truh-MAHN | differently, otherwise | —
 - la médecine | lah mayd-SEEN | medicine (the subject, the profession) | —
 - selon des sources proches de | suh-lohn day soorss PROSH duh | according to sources close to | —
-- un bilan | uhn bee-LAHN | a toll (of victims, in the news) | —
+- un bilan | uhn bee-LAHN | casualty figures (in the news) | —
 - un blessé / une blessée | uhn bleh-SAY / ewn bleh-SAY | an injured person | —
 - faire des victimes | fehr day veek-TEEM | to claim victims, to leave people hurt or dead | —
 - non confirmé / non confirmée | nohn kohn-feer-MAY | unconfirmed | —
@@ -6753,7 +6753,7 @@ fr | pron | en | note
 
 - si j'avais su | see zhah-veh SEW | if I'd known | —
 - si seulement | see suhl-MAHN | if only | Here + plus-que-parfait: si seulement j'avais su !
-- par malchance | par mahl-SHAHNSS | by bad luck, unfortunately | —
+- par malchance | par mahl-SHAHNSS | as bad luck would have it, unfortunately | —
 - par hasard | par ah-ZAR | by chance | —
 - un hasard | uhn ah-ZAR | a coincidence | Quel hasard ! (What a coincidence!)
 - heureusement que | uh-ruhz-mahn KUH | luckily, it's a good thing that | + indicative: heureusement que tu étais là.
@@ -7113,7 +7113,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b2-reported-questions-orders-ex011 | fill-in | Complétez : « Ne parlez pas ! » → Il nous a dit de ___ parler. | — | ["ne pas"] | false | Both parts of the negative go before the infinitive: de ne pas parler.
 - b2-reported-questions-orders-ex012 | translate | Traduisez : She asked me what I wanted. | — | ["Elle m'a demandé ce que je voulais"] | true | What becomes ce que, and the present becomes the imparfait.
 - b2-reported-questions-orders-ex013 | translate | Traduisez : He told us not to wait. | — | ["Il nous a dit de ne pas attendre"] | true | Dire à quelqu'un de ne pas + infinitive.
-- b2-reported-questions-orders-ex014 | translate | Rédigez en complétant comme indiqué : Le journaliste a demandé à la ministre (whether) la réforme (would be) prête en juin. Elle a répondu qu'elle ne (knew: savoir) pas. Il lui a demandé (what) elle (was going to do: aller). Elle lui a dit (not to insist). | — | ["Le journaliste a demandé à la ministre si la réforme serait prête en juin. Elle a répondu qu'elle ne savait pas. Il lui a demandé ce qu'elle allait faire. Elle lui a dit de ne pas insister.","Le journaliste a demandé à la ministre si la réforme allait être prête en juin. Elle a répondu qu'elle ne savait pas. Il lui a demandé ce qu'elle allait faire. Elle lui a dit de ne pas insister."] | true | Si + conditionnel, the imparfait, ce que + allait, and de ne pas + infinitive.
+- b2-reported-questions-orders-ex014 | translate | Rédigez en complétant comme indiqué : Le journaliste a demandé à la ministre (whether) la réforme (would be) prête en juin. Elle a répondu qu'elle ne (knew: savoir) pas. Il lui a demandé (what) elle (was going to do: aller). Elle lui a dit (not to push it). | — | ["Le journaliste a demandé à la ministre si la réforme serait prête en juin. Elle a répondu qu'elle ne savait pas. Il lui a demandé ce qu'elle allait faire. Elle lui a dit de ne pas insister.","Le journaliste a demandé à la ministre si la réforme allait être prête en juin. Elle a répondu qu'elle ne savait pas. Il lui a demandé ce qu'elle allait faire. Elle lui a dit de ne pas insister."] | true | Si + conditionnel, the imparfait, ce que + allait, and de ne pas + infinitive.
 - b2-reported-questions-orders-ex015 | reorder | Remettez dans l'ordre : He asked me where I lived. | — | ["Il m'a demandé où j'habitais"] | false | Demander + où + a statement word order.
 
 ## b2-reporting-verbs
@@ -7371,7 +7371,7 @@ fr | pron | en | note
 - un rédacteur en chef / une rédactrice en chef | uhn ray-dak-tuhr ahn SHEF / ewn ray-dak-treess ahn SHEF | an editor-in-chief | —
 - un éditorialiste / une éditorialiste | uh-nay-dee-toh-ryah-LEEST | a leader writer, an editorialist | —
 - une ligne éditoriale | ewn lee-nyuh ay-dee-toh-RYAHL | an editorial line | —
-- engagé / engagée | ahn-gah-ZHAY | committed, politically engaged | —
+- engagé / engagée | ahn-gah-ZHAY | politically engaged | —
 - la liberté de la presse | lah lee-behr-tay duh lah PRESS | press freedom | —
 - se réunir | suh ray-ew-NEER | to meet, to hold a meeting | Like finir.
 - mettre en page | meh-trahn PAHZH | to lay out (a page) | —
@@ -7392,7 +7392,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b2-culture-french-press-ex009 | reformulation | Reformulez au passif : L'éditorialiste écrit l'éditorial le soir. | — | ["L'éditorial est écrit par l'éditorialiste le soir","L'éditorial est écrit le soir par l'éditorialiste"] | false | The object becomes the subject: l'éditorial est écrit par…
 - b2-culture-french-press-ex010 | error-correction | Corrigez l'erreur : Le Canard enchaîné est un quotidien régional. | — | ["Le Canard enchaîné est un hebdomadaire satirique","Le Canard enchaîné est un hebdomadaire","Le Canard enchaîné est un journal satirique"] | false | Le Canard enchaîné comes out once a week and is satirical.
 - b2-culture-french-press-ex011 | translate | Traduisez : Press freedom is very important. | — | ["La liberté de la presse est très importante"] | false | Importante agrees with la liberté.
-- b2-culture-french-press-ex012 | translate | Traduisez : This paper has a committed editorial line. | — | ["Ce journal a une ligne éditoriale engagée"] | true | Engagée agrees with une ligne éditoriale.
+- b2-culture-french-press-ex012 | translate | Traduisez : This paper has a committed (engagée) editorial line. | — | ["Ce journal a une ligne éditoriale engagée"] | true | Engagée agrees with une ligne éditoriale.
 - b2-culture-french-press-ex013 | translate | Rédigez en complétant comme indiqué : Ouest-France est (a regional daily). Il est (on the newsstands) tous les matins. On peut aussi le lire (online). | — | ["Ouest-France est un quotidien régional. Il est en kiosque tous les matins. On peut aussi le lire en ligne."] | false | Un quotidien régional, en kiosque and en ligne.
 - b2-culture-french-press-ex014 | reorder | Remettez dans l'ordre : The newsroom meets every morning. | — | ["La rédaction se réunit tous les matins"] | false | Se réunir is like finir: elle se réunit.
 
@@ -7741,7 +7741,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 fr | pron | en | note
 
 - faire réparer | fehr ray-pah-RAY | to have (something) repaired | —
-- faire venir | fehr vuh-NEER | to send for, to call out (someone) | —
+- faire venir | fehr vuh-NEER | to have someone come, to call out (someone) | —
 - faire faire | fehr FEHR | to have (something) done | —
 - faire visiter | fehr vee-zee-TAY | to show (someone) round | —
 - faire attendre | fehr ah-TAHN-druh | to keep (someone) waiting | —
@@ -7763,7 +7763,7 @@ fr | pron | en | note
 id | type | prompt | options | answers | strictAccents | explanation
 
 - b2-faire-causatif-ex001 | fill-in | Complétez avec faire au présent : Je ___ réparer ma voiture chez le garagiste. | — | ["fais"] | false | Faire + infinitive: the mechanic does the repair, not you.
-- b2-faire-causatif-ex002 | fill-in | Complétez avec l'infinitif de « venir » : Nous faisons ___ le plombier demain. | — | ["venir"] | false | Faire venir: to send for someone.
+- b2-faire-causatif-ex002 | fill-in | Complétez avec l'infinitif de « venir » : Nous faisons ___ le plombier demain. | — | ["venir"] | false | Faire venir: to have someone come.
 - b2-faire-causatif-ex003 | fill-in | Mettez faire au passé composé : J'___ réparer le chauffage hier. | — | ["ai fait"] | false | Avoir + fait, then the infinitive.
 - b2-faire-causatif-ex004 | fill-in | Complétez avec l'infinitif de « couper » : Elle s'est fait ___ les cheveux. | — | ["couper"] | false | Se faire couper les cheveux: someone else cuts them.
 - b2-faire-causatif-ex005 | multiple-choice | Indiquez qui répare la voiture : Je fais réparer ma voiture. | ["someone else, a mechanic","I do it myself","nobody"] | ["someone else, a mechanic"] | false | With faire + infinitive, another person does the action.
@@ -7775,7 +7775,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b2-faire-causatif-ex011 | register-shift | Transformez en registre courant, avec « arrêter » : J'ai laissé tomber ce projet. | — | ["J'ai arrêté ce projet"] | false | Laisser tomber is informal; arrêter is neutral.
 - b2-faire-causatif-ex012 | translate | Traduisez : I had my car repaired. | — | ["J'ai fait réparer ma voiture"] | false | Faire réparer in the passé composé.
 - b2-faire-causatif-ex013 | translate | Traduisez : She got her bag stolen. | — | ["Elle s'est fait voler son sac","On lui a volé son sac"] | true | Se faire voler, or on + active verb. Fait doesn't agree.
-- b2-faire-causatif-ex014 | translate | Rédigez en complétant comme indiqué : Pour le déménagement, je vais (have … cleaned: nettoyer) l'appartement. Je vais (send for: venir) un plombier. Et je vais (have … repaired: réparer) le chauffage. | — | ["Pour le déménagement, je vais faire nettoyer l'appartement. Je vais faire venir un plombier. Et je vais faire réparer le chauffage."] | false | Aller + faire + infinitive, three times.
+- b2-faire-causatif-ex014 | translate | Rédigez en complétant comme indiqué : Pour le déménagement, je vais (have … cleaned: nettoyer) l'appartement. Je vais (have … come: venir) un plombier. Et je vais (have … repaired: réparer) le chauffage. | — | ["Pour le déménagement, je vais faire nettoyer l'appartement. Je vais faire venir un plombier. Et je vais faire réparer le chauffage."] | false | Aller + faire + infinitive, three times.
 - b2-faire-causatif-ex015 | reorder | Remettez dans l'ordre : I'll have it sent to you tomorrow. | — | ["Je vous le fais envoyer demain"] | false | Both pronouns go before faire, in the usual order.
 
 ## b2-participles-and-gerund
@@ -7932,7 +7932,7 @@ fr | pron | en | note
 - non négociable | nohn nay-goh-SYAH-bluh | non-negotiable | —
 - une marge de manœuvre | ewn marzh duh mah-NUH-vruh | room for manoeuvre | —
 - céder | say-DAY | to give way, to give in | Like préférer: je cède.
-- faire un geste | fehr uhn ZHEST | to make a gesture (a small concession) | —
+- faire un geste | fehr uhn ZHEST | to make a goodwill gesture, a small concession | —
 - trouver un terrain d'entente | troo-vay uhn teh-ran dahn-TAHNT | to find common ground | —
 - conclure un accord | kohn-klew-ruh-nah-KOR | to strike a deal, to conclude an agreement | —
 - un engagement | uh-nahn-gahzh-MAHN | a commitment | —
@@ -7975,7 +7975,7 @@ fr | pron | en | note
 - chuter | shew-TAY | to fall sharply | —
 - se stabiliser | suh stah-bee-lee-ZAY | to level off | —
 - doubler / tripler | doo-BLAY / tree-PLAY | to double / to triple | —
-- nettement | net-MAHN | clearly, markedly | —
+- nettement | net-MAHN | markedly | —
 - pour cent | poor SAHN | per cent | Written 10 %, with a space before %.
 - un pourcentage | uhn poor-sahn-TAHZH | a percentage | —
 - la moitié | lah mwah-TYAY | half | —
@@ -8007,7 +8007,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - b2-presenting-data-ex011 | fill-in | Complétez : Cette hausse est d'___ plus importante que le marché recule. | — | ["autant"] | false | D'autant plus… que: all the more… since.
 - b2-presenting-data-ex012 | translate | Traduisez avec « augmenter de » : Sales rose by 10% in two years. | — | ["Les ventes ont augmenté de 10 % en deux ans","Les ventes ont augmenté de dix pour cent en deux ans","Les ventes ont augmenté de 10 pour cent en deux ans"] | false | Augmenter de + the percentage, then en + the period.
 - b2-presenting-data-ex013 | translate | Rédigez en complétant comme indiqué : Le graphique montre (the trend) de la part des ventes en ligne. Elle (went from: passer, passé composé) 20 % (to) 30 %. Elle a donc (risen by: augmenter) 10 points. | — | ["Le graphique montre l'évolution de la part des ventes en ligne. Elle est passée de 20 % à 30 %. Elle a donc augmenté de 10 points.","Le graphique montre l'évolution de la part des ventes en ligne. Elle est passée de 20 % à 30 %. Elle a donc augmenté de dix points."] | true | L'évolution, passer de… à (with être, agreeing with la part) and augmenter de. A share that goes from 20 % to 30 % rises by ten points.
-- b2-presenting-data-ex014 | translate | Rédigez en complétant comme indiqué : (On average: moyenne), nos équipes font deux réunions par semaine. Dans notre équipe, c'est (nearly: près) quatre, (that is to say) (clearly: nettement) plus. | — | ["En moyenne, nos équipes font deux réunions par semaine. Dans notre équipe, c'est près de quatre, c'est-à-dire nettement plus."] | true | En moyenne, près de and nettement for a comparison.
+- b2-presenting-data-ex014 | translate | Rédigez en complétant comme indiqué : (On average: moyenne), nos équipes font deux réunions par semaine. Dans notre équipe, c'est (nearly: près) quatre, (that is to say) (markedly: nettement) plus. | — | ["En moyenne, nos équipes font deux réunions par semaine. Dans notre équipe, c'est près de quatre, c'est-à-dire nettement plus."] | true | En moyenne, près de and nettement for a comparison.
 - b2-presenting-data-ex015 | reorder | Remettez dans l'ordre : The more you work, the more you progress. | — | ["Plus on travaille, plus on progresse"] | false | Plus + clause, plus + clause, with no article.
 
 ## b2-formal-report
@@ -8618,7 +8618,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 fr | pron | en | note
 
 - un contexte historique | uhn kohn-tekst ees-toh-REEK | a historical context | —
-- une œuvre engagée | ew-nuh-vruh ahn-gah-ZHAY | a committed work (one that defends a political or social idea) | —
+- une œuvre engagée | ew-nuh-vruh ahn-gah-ZHAY | a politically engaged work (one that defends a political or social idea) | —
 - un héritage | uh-nay-ree-TAHZH | a legacy, a heritage | —
 - marquer son temps | mar-kay sohn TAHN | to leave a mark on its time | —
 - intemporel / intemporelle | an-tahn-poh-REL | timeless | —
@@ -9749,7 +9749,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c1-participle-clauses-ex001 | multiple-choice | Indiquez le sujet de « terminée » dans la phrase : La réunion terminée, chacun est rentré chez soi. | ["la réunion","chacun"] | ["la réunion"] | false | In an absolute participle clause, the participle has its own subject: la réunion (est) terminée.
 - c1-participle-clauses-ex002 | multiple-choice | Indiquez la phrase correcte. | ["En sortant du bureau, j'ai vu Paul.","En sortant du bureau, la pluie a commencé.","Sorti du bureau, la pluie m'a surpris."] | ["En sortant du bureau, j'ai vu Paul."] | false | A participle or gérondif with no subject of its own refers to the subject of the main verb. The rain didn't leave the office.
 - c1-participle-clauses-ex003 | connector-choice | Choisissez le mot : ___ la situation, nous reportons la réunion. | ["Vu","Une fois","Excepté"] | ["Vu"] | false | Vu + noun: given the situation.
-- c1-participle-clauses-ex004 | connector-choice | Choisissez le mot : Tous les participants, ___ le président, ont signé. | ["excepté","vu","compte tenu"] | ["excepté"] | false | Excepté: except the president.
+- c1-participle-clauses-ex004 | connector-choice | Choisissez le mot : Tous les participants, ___ le président, ont signé. | ["excepté","vu","compte tenu"] | ["excepté"] | false | Excepté: except the chair.
 - c1-participle-clauses-ex005 | connector-choice | Choisissez le mot : ___ de la hausse des prix, le budget a été revu. | ["Compte tenu","Vu","Étant donné"] | ["Compte tenu"] | false | Only compte tenu takes de: compte tenu de la hausse. Vu and étant donné are followed directly by the noun.
 - c1-participle-clauses-ex006 | fill-in | Accordez le participe (terminer) : Une fois la séance ___, chacun est rentré. | — | ["terminée"] | false | In an absolute clause, the participle agrees with its own subject: la séance terminée.
 - c1-participle-clauses-ex007 | fill-in | Accordez le participe (signer) : Les contrats ___, les travaux ont commencé. | — | ["signés"] | false | Les contrats is masculine plural: signés.
@@ -9857,7 +9857,7 @@ fr | pron | en | note
 
 - quand bien même | kahn byan MEM | even if (formal) | + conditionnel: quand bien même il pleuvrait.
 - encore que | ahn-kor KUH | although, mind you (formal) | + subjunctive, often added after the main point.
-- pour peu que | poor puh KUH | if only, as long as (even a little) | + subjunctive.
+- pour peu que | poor puh KUH | provided that, as long as (even slightly) | + subjunctive.
 - à supposer que | ah sew-poh-ZAY kuh | supposing that, assuming that | + subjunctive.
 - si tant est que | see tahn-teh KUH | assuming that (which is doubtful) | + subjunctive.
 - serait-il… | suh-reh-TEEL | even if he were… (literary) | Serait-il malade, il viendrait.
@@ -10111,7 +10111,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c1-rhetorical-devices-ex009 | reformulation | Reformulez avec une anaphore en « Nous voulons » : Nous voulons des écoles, des hôpitaux et des transports. | — | ["Nous voulons des écoles, nous voulons des hôpitaux, nous voulons des transports","Nous voulons des écoles. Nous voulons des hôpitaux. Nous voulons des transports"] | false | Repeat nous voulons before each item: the repetition gives rhythm.
 - c1-rhetorical-devices-ex010 | reformulation | Reformulez avec une litote, en commençant par « Ce n'est pas » : C'est une très bonne idée. | — | ["Ce n'est pas une mauvaise idée"] | false | Deny the opposite to say more with less: ce n'est pas une mauvaise idée.
 - c1-rhetorical-devices-ex011 | reformulation | Reformulez avec une question rhétorique en « Qui peut » : Personne ne peut nier ce problème. | — | ["Qui peut nier ce problème ?"] | false | A question that expects no answer replaces the statement.
-- c1-rhetorical-devices-ex012 | error-correction | Corrigez l'erreur (le sens : not a bad idea) : Ce n'est pas une bonne idée. | — | ["Ce n'est pas une mauvaise idée"] | false | A litote denies the opposite: pas mauvaise means good. Pas bonne means bad.
+- c1-rhetorical-devices-ex012 | error-correction | Corrigez l'erreur (le sens : not a bad idea) : Ce n'est pas une bonne idée. | — | ["Ce n'est pas une mauvaise idée"] | false | Litotes denies the opposite: pas mauvaise means good. Pas bonne means bad.
 - c1-rhetorical-devices-ex013 | translate | Traduisez avec « une figure de style » : Anaphora is a figure of speech. | — | ["L'anaphore est une figure de style"] | false | Une figure de style: the general term for a rhetorical device.
 - c1-rhetorical-devices-ex014 | translate | Traduisez avec « exagérer » : He exaggerates to make people laugh. | — | ["Il exagère pour faire rire"] | false | Exagérer pour faire rire: the effect makes it a figure of speech.
 - c1-rhetorical-devices-ex015 | translate | Traduisez avec « l'auditoire » : The president looked at the audience. | — | ["Le président a regardé l'auditoire","La présidente a regardé l'auditoire"] | true | L'auditoire: the people listening to a speech.
@@ -10381,7 +10381,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c1-review-rhetoric-ex002 | connector-choice | Choisissez la forme : Que le marché ___ du bruit, je l'admets. | ["fasse","fait","fera"] | ["fasse"] | false | A que clause at the front takes the subjunctive: fasse, not fait.
 - c1-review-rhetoric-ex003 | multiple-choice | Indiquez la phrase qui fait une concession dans un débat formel. | ["Je vous l'accorde, le marché fait du bruit.","Le marché ne fait aucun bruit.","Vous avez complètement tort."] | ["Je vous l'accorde, le marché fait du bruit."] | false | Je vous l'accorde grants the other side's point.
 - c1-review-rhetoric-ex004 | connector-choice | Choisissez l'expression : ___ maintenant aux solutions que nous proposons. | ["J'en viens","Je commencerai","Permettez-moi"] | ["J'en viens"] | false | J'en viens à: the signpost for a new part. Je commencerai needs par, and permettez-moi needs de.
-- c1-review-rhetoric-ex005 | multiple-choice | Indiquez le sens de la phrase : Ce ne serait pas une petite perte. | ["It would be a big loss.","It would be a small loss.","It wouldn't be a loss."] | ["It would be a big loss."] | false | A litote: denying the opposite says more.
+- c1-review-rhetoric-ex005 | multiple-choice | Indiquez le sens de la phrase : Ce ne serait pas une petite perte. | ["It would be a big loss.","It would be a small loss.","It wouldn't be a loss."] | ["It would be a big loss."] | false | Litotes: denying the opposite says more.
 - c1-review-rhetoric-ex006 | multiple-choice | Indiquez la phrase avec un argument d'autorité. | ["Une étude de la mairie montre que le centre reçoit plus de visiteurs le samedi.","Je pense que le marché est important.","Tout le monde aime le marché."] | ["Une étude de la mairie montre que le centre reçoit plus de visiteurs le samedi."] | false | An argument from authority relies on an official or expert source.
 - c1-review-rhetoric-ex007 | fill-in | Complétez : Dès la première phrase, l'oratrice a su ___ son auditoire. | — | ["captiver"] | false | Captiver un auditoire: to hold its attention.
 - c1-review-rhetoric-ex008 | reformulation | Reformulez avec une question rhétorique en « Qui » : Tout le monde a déjà acheté quelque chose au marché. | — | ["Qui n'a jamais acheté quelque chose au marché ?","Qui n'a jamais rien acheté au marché ?"] | true | A negative rhetorical question expects everyone to agree.
@@ -10389,7 +10389,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c1-review-rhetoric-ex010 | reformulation | Reformulez avec « il n'en demeure pas moins que » : C'est vrai, il y a du bruit, mais le marché fait vivre le quartier. | — | ["Il y a du bruit, il n'en demeure pas moins que le marché fait vivre le quartier","Certes, il y a du bruit, il n'en demeure pas moins que le marché fait vivre le quartier"] | true | Grant, then turn with il n'en demeure pas moins que.
 - c1-review-rhetoric-ex011 | register-shift | Transformez en début de discours formel, avec « mesdames et messieurs » : Bon, salut à tous, je vais vous parler du marché. | — | ["Mesdames et messieurs, je vais vous parler du marché","Mesdames et messieurs, je voudrais vous parler du marché"] | false | A formal speech opens with mesdames et messieurs.
 - c1-review-rhetoric-ex012 | error-correction | Corrigez l'erreur : Que le marché pose des problèmes, je l'admets pas. | — | ["Que le marché pose des problèmes, je ne l'admets pas"] | false | In a formal speech, keep the ne of the negation.
-- c1-review-rhetoric-ex013 | error-correction | Corrigez l'erreur (le sens : it was quite good) : Le discours n'était pas bien. | — | ["Le discours n'était pas mal"] | false | The litote that means good is pas mal; pas bien means not good.
+- c1-review-rhetoric-ex013 | error-correction | Corrigez l'erreur (le sens : it was quite good) : Le discours n'était pas bien. | — | ["Le discours n'était pas mal"] | false | Pas mal is litotes for good; pas bien means not good.
 - c1-review-rhetoric-ex014 | translate | Traduisez (un plaidoyer) : Her speech was a plea for the market. | — | ["Son discours était un plaidoyer pour le marché","Son discours a été un plaidoyer pour le marché"] | true | Un plaidoyer pour: a speech in defence of something.
 - c1-review-rhetoric-ex015 | translate | Traduisez (un orateur) : A good speaker looks at the audience. | — | ["Un bon orateur regarde l'auditoire","Une bonne oratrice regarde l'auditoire","Un bon orateur regarde le public","Une bonne oratrice regarde le public"] | false | Un orateur, une oratrice: someone who speaks in public.
 - c1-review-rhetoric-ex016 | reorder | Remettez dans l'ordre : Allow me to conclude with a question. | — | ["Permettez-moi de conclure par une question"] | false | Permettez-moi de conclure par: the formal announcement of the end.
@@ -10606,7 +10606,7 @@ fr | pron | en | note
 - nous sommes réunis pour | noo som ray-ew-NEE poor | we are here to, we have met to | —
 - donner la parole à | doh-nay lah pah-ROLL ah | to give the floor to | —
 - un tour de table | uhn toor duh TAH-bluh | a round (where everyone speaks in turn) | —
-- je me permets de vous interrompre | zhuh muh pehr-meh duh voo-zan-teh-ROHN-pruh | may I interrupt you (polite) | —
+- je me permets de vous interrompre | zhuh muh pehr-meh duh voo-zan-teh-ROHN-pruh | if I may interrupt you (polite) | —
 - nous y reviendrons | noo-zee ruh-vyan-DROHN | we'll come back to that | —
 - recadrer le débat | ruh-kah-dray luh day-BAH | to bring the discussion back on track | —
 - apaiser | ah-peh-ZAY | to calm, to soothe | —
@@ -10922,7 +10922,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 
 fr | pron | en | note
 
-- un débat d'idées | uhn day-bah dee-DAY | a debate of ideas, an intellectual debate | —
+- un débat d'idées | uhn day-bah dee-DAY | an intellectual debate | —
 - une remise en cause | ewn ruh-meez ahn KOHZ | a challenge, a calling into question (close to la remise en question) | —
 - un courant de pensée | uhn koo-rahn duh pahn-SAY | a school of thought, a current of thought | —
 - le progrès technique | luh proh-greh tek-NEEK | technological progress | —
@@ -12843,11 +12843,11 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c2-version-ex006 | multiple-choice | Indiquez le type d'erreur : « Elle sourit » traduit par « She smiled warmly and happily ». | ["une surtraduction","une omission","un non-sens"] | ["une surtraduction"] | false | Warmly and happily aren't in the French: the translation adds what isn't there.
 - c2-version-ex007 | fill-in | Complétez : Une traduction qui copie mot à mot une structure de la langue source est un ___. | — | ["calque"] | false | Un calque copies the structure of the other language: it is with pleasure that I…
 - c2-version-ex008 | error-correction | Corrigez la traduction anglaise (le temps) : « Il est arrivé hier » → He has arrived yesterday. | — | ["He arrived yesterday"] | false | With a finished time (yesterday), English uses the simple past, not the present perfect.
-- c2-version-ex009 | error-correction | Corrigez la traduction anglaise (le faux ami) : « Elle reviendrait, éventuellement pour de bon » → She would come back, eventually for good. | — | ["She would come back, possibly for good","She would come back, perhaps for good","She would come back, maybe for good","She'd come back, possibly for good","She'd come back, perhaps for good"] | false | Éventuellement means possibly or perhaps, not eventually.
-- c2-version-ex010 | reformulation | Reformulez la traduction anglaise sans calque : « C'est avec plaisir que je vous écris » → It is with pleasure that I write to you. | — | ["I am pleased to write to you","I'm pleased to write to you","I am delighted to write to you","I'm delighted to write to you"] | false | C'est avec plaisir que is a French construction; natural English says I'm pleased to.
-- c2-version-ex011 | translate | Traduisez en anglais : Elle ne put s'empêcher de rire. | — | ["She couldn't help laughing","She could not help laughing","She couldn't help but laugh","She could not help but laugh"] | false | Ne pas pouvoir s'empêcher de: can't help doing. The passé simple put becomes the simple past could.
-- c2-version-ex012 | translate | Traduisez en anglais, avec un passif : On ferme la boulangerie le lundi. | — | ["The bakery is closed on Mondays","The bakery is shut on Mondays"] | false | On becomes a passive in English, and le lundi (every Monday) becomes on Mondays.
-- c2-version-ex013 | translate | Traduisez en anglais (faute de = for lack of) : L'école fermera faute d'élèves. | — | ["The school will close for lack of pupils","The school will close for lack of students"] | false | Faute de: for lack of. Pupils is British for schoolchildren; students is also used.
+- c2-version-ex009 | error-correction | Corrigez la traduction anglaise (le faux ami) : « Elle reviendrait, éventuellement pour de bon » → She would come back, eventually for good. | — | ["She would come back, possibly for good","She would come back, perhaps for good","She would come back, maybe for good"] | false | Éventuellement means possibly or perhaps, not eventually.
+- c2-version-ex010 | reformulation | Reformulez la traduction anglaise sans calque : « C'est avec plaisir que je vous écris » → It is with pleasure that I write to you. | — | ["I am pleased to write to you","I am delighted to write to you","I am happy to write to you"] | false | C'est avec plaisir que is a French construction; natural English says I'm pleased to.
+- c2-version-ex011 | translate | Traduisez en anglais : Elle ne put s'empêcher de rire. | — | ["She couldn't help laughing","She couldn't help but laugh","She couldn't stop herself laughing","She couldn't stop herself from laughing","She couldn't keep from laughing"] | false | Ne pas pouvoir s'empêcher de: can't help doing. The passé simple put becomes the simple past could.
+- c2-version-ex012 | translate | Traduisez en anglais, avec un passif : On ferme la boulangerie le lundi. | — | ["The bakery is closed on Mondays","The bakery is shut on Mondays","The bakery is closed every Monday","The bakery is shut every Monday"] | false | On becomes a passive in English, and le lundi (every Monday) becomes on Mondays.
+- c2-version-ex013 | translate | Traduisez en anglais (faute de = for lack of) : L'école fermera faute d'élèves. | — | ["The school will close for lack of pupils","The school will close for lack of students","The school will shut for lack of pupils","The school will shut for lack of students"] | false | Faute de: for lack of. Pupils is British for schoolchildren; students is also used.
 - c2-version-ex014 | reorder | Remettez dans l'ordre la traduction de : Elle s'arrêta devant l'ancienne école. | — | ["She stopped in front of the old school"] | false | The passé simple s'arrêta becomes the simple past stopped; l'ancienne école here is the old school, not the ancient one.
 - c2-version-ex015 | multiple-choice | Choisissez la meilleure traduction : Actuellement, il ne restait qu'une quarantaine d'habitants. | ["Now, only about forty people were left.","Actually, only forty people were left.","Currently, there remained only a quarantine of inhabitants."] | ["Now, only about forty people were left."] | false | Actuellement means at present, not actually. In reported speech in a past story, it's the speaker's now. Une quarantaine de means about forty.
 - c2-version-ex016 | writing-task | Traduisez en anglais le quatrième paragraphe du texte (« Un vieil homme sortit… »), puis comparez avec le modèle et nommez chaque différence (faux sens, omission, surtraduction, calque). | — | — | false | —
@@ -13070,10 +13070,10 @@ fr | pron | en | note
 - un plan B | uhn plahn BAY | a plan B (familiar) | —
 - récapituler | ray-kah-pee-tew-LAY | to sum up (the terms) | —
 - par retour de courriel | par ruh-TOOR duh koo-RYEL | by return email | —
-- je reste à votre disposition | zhuh rest ah VOH-truh dees-poh-zee-SYOHN | I remain at your disposal | —
+- je reste à votre disposition | zhuh rest ah VOH-truh dees-poh-zee-SYOHN | please do not hesitate to contact me | —
 - un montant | uhn mohn-TAHN | an amount (of money) | —
 - un exemplaire | uh-neg-zahn-PLEHR | a copy (of a book) | —
-- en deux fois | ahn duh FWAH | in two instalments, in two goes | —
+- en deux fois | ahn duh FWAH | in two instalments, in two separate deliveries | —
 - les fichiers définitifs (m.) | lay fee-SHYAY day-fee-nee-TEEF | the final files | —
 - décaler (une date) | day-kah-LAY | to move, to postpone (a date) | —
 - faire imprimer | fehr an-pree-MAY | to have (something) printed | —
@@ -13086,7 +13086,7 @@ fr | pron | en | note
 
 id | type | prompt | options | answers | strictAccents | explanation
 
-- c2-negotiation-ex001 | multiple-choice | Choisissez la meilleure réponse à l'imprimeur, qui ne peut pas livrer 2 000 exemplaires le 15 mars pour 5 600 euros, si la date du 15 mars est un point de blocage pour vous. | ["Proposer une solution de repli : une livraison en deux fois.","Ne pas répondre et chercher une autre imprimerie.","Renoncer à la date du 15 mars."] | ["Proposer une solution de repli : une livraison en deux fois."] | false | If the date can't move, trade something else: a delivery in two goes keeps the date for part of the order.
+- c2-negotiation-ex001 | multiple-choice | Choisissez la meilleure réponse à l'imprimeur, qui ne peut pas livrer 2 000 exemplaires le 15 mars pour 5 600 euros, si la date du 15 mars est un point de blocage pour vous. | ["Proposer une solution de repli : une livraison en deux fois.","Ne pas répondre et chercher une autre imprimerie.","Renoncer à la date du 15 mars."] | ["Proposer une solution de repli : une livraison en deux fois."] | false | If the date can't move, trade something else: two separate deliveries keep the date for part of the order.
 - c2-negotiation-ex002 | multiple-choice | Indiquez le registre de « lâcher du lest » dans un courriel à un client. | ["familier","soutenu","juridique"] | ["familier"] | false | Lâcher du lest is familiar. In a professional email, write faire une concession or, more formally, consentir un effort.
 - c2-negotiation-ex003 | multiple-choice | Indiquez le sens de « une solution de repli ». | ["a fallback option","a final refusal","a first offer"] | ["a fallback option"] | false | Une solution de repli: what you propose if the first solution isn't possible.
 - c2-negotiation-ex004 | multiple-choice | Choisissez la phrase qui dit non en laissant la porte ouverte. | ["En l'état, nous ne pouvons pas accepter, mais nous pourrions étudier une autre date.","C'est non, et notre décision est définitive.","Votre offre ne nous intéresse pas."] | ["En l'état, nous ne pouvons pas accepter, mais nous pourrions étudier une autre date."] | false | En l'état limits the refusal to the present offer, and the conditional opens another option.
@@ -13704,7 +13704,7 @@ id | type | prompt | options | answers | strictAccents | explanation
 - c2-register-mastery-ex004 | multiple-choice | Indiquez le signal qui montre qu'un mot familier est cité, et non employé par l'auteur. | ["les guillemets","un point final","une majuscule"] | ["les guillemets"] | false | Quotation marks (or italics) show that the word belongs to someone else, or that the writer holds it at a distance.
 - c2-register-mastery-ex005 | fill-in | Complétez : Dans un texte soutenu, un mot familier sans guillemets ___ : il ne s'accorde pas avec le reste. | — | ["détonne"] | false | Détonner: to clash. Not to be confused with détoner (to explode), which has one n.
 - c2-register-mastery-ex006 | fill-in | Complétez : Le mot est écrit entre ___ : l'auteur montre qu'il cite quelqu'un. | — | ["guillemets"] | false | Entre guillemets: in quotation marks.
-- c2-register-mastery-ex007 | register-shift | Transformez en registre soutenu, pour un rapport, avec « essentiel » : C'est super important. | — | ["C'est essentiel","Cela est essentiel"] | false | Super important is familiar. In a report, essentiel says it without any effect of rupture.
+- c2-register-mastery-ex007 | register-shift | Transformez en registre soutenu, pour un rapport, avec « essentiel » : C'est super important. | — | ["C'est essentiel","Cela est essentiel"] | false | Super important is familiar. In a report, essentiel says it without any break in tone.
 - c2-register-mastery-ex008 | register-shift | Transformez la phrase en citation signalée, avec « pour reprendre l'expression d'une habitante » placé en tête : Ça craint. | — | ["Pour reprendre l'expression d'une habitante, « ça craint »","Pour reprendre l'expression d'une habitante, ça craint"] | false | The signal attributes the familiar words, so they can appear in a formal text. The quotation marks are usual, but the checker doesn't count them.
 - c2-register-mastery-ex009 | reformulation | Reformulez avec « à dessein » : L'auteur a mis ce mot familier là volontairement. | — | ["L'auteur a mis ce mot familier là à dessein","L'auteur a mis ce mot familier à dessein"] | true | À dessein: on purpose, in a formal register.
 - c2-register-mastery-ex010 | error-correction | Corrigez la rupture de registre involontaire, en remplaçant seulement « bosser » : Nous vous remercions de bosser sur ce dossier. | — | ["Nous vous remercions de travailler sur ce dossier"] | false | Bosser is familiar; in a formal message with no signal, it's a slip, not an effect.

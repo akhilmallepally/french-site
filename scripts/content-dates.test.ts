@@ -8,6 +8,8 @@ import { test } from "node:test";
 import { conjugationIndex } from "../lib/conjugation-data.ts";
 import { getAllLessons, lessonSourcePath } from "../lib/lessons.ts";
 import { listReadings, readingSourcePath } from "../lib/reading.ts";
+import { listMistakes, mistakeSourcePath } from "../lib/mistakes.ts";
+import { dialogueSourcePath, listDialogues } from "../lib/dialogues.ts";
 import { CONTENT_DATES_FILE, contentDates, PAGE_FILES, type ContentDates } from "./build-content-dates.ts";
 
 function tempSite(files: Record<string, string>): string {
@@ -42,6 +44,8 @@ test("the committed file has a date for every sitemap source: lessons, readings,
   const need = [
     ...getAllLessons().map(lessonSourcePath),
     ...listReadings().map(readingSourcePath),
+    ...listMistakes().map(mistakeSourcePath),
+    ...listDialogues().map(dialogueSourcePath),
     ...conjugationIndex().verbs.filter((v) => v.free).map((v) => `public/conjugation/verbs/${v.slug}.json`),
     "public/conjugation/index.json",
     ...PAGE_FILES,

@@ -4,6 +4,8 @@
 // access, PROGRESS_TEST_EMAIL / PROGRESS_TEST_PASSWORD): a premium C1 text read and its run synced.
 // Also the header at 375 and 320 px (Pricing beside the menu button, Prompt 93), the desktop header,
 // and the size of /reading's JavaScript.
+import fs from "node:fs";
+import path from "node:path";
 import zlib from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { signIn } from "./helpers.ts";
@@ -13,6 +15,11 @@ const PREMIUM = "/reading/c1/le-dernier-passage";
 const PREMIUM_SENTENCE = "Pendant quarante et un ans, Joseph Lemarchand fit traverser la rivière";
 const PAID = "/reading/c1/dans-l-atelier-d-une-luthiere";
 const PAID_ID = "reading-c1-dans-l-atelier-d-une-luthiere";
+
+// The Dialogues link shows only once a dialogue exists (scripts/dialogue-offer.test.ts covers both).
+const known = JSON.parse(fs.readFileSync(path.join(process.cwd(), "lib", "generated", "known-paths.json"), "utf8"));
+const HAS_DIALOGUES = Object.values(known.dialogues as Record<string, string[]>).some((slugs) => slugs.length > 0);
+const shownLink = ([, href]: string[]) => HAS_DIALOGUES || href !== "/dialogues";
 
 const bestLine = (page: Page) => page.locator("#practice p").first();
 
@@ -124,15 +131,17 @@ test.describe.serial("reading", () => {
   // Prompt 93: below md, Pricing is a button beside the menu; the menu holds Lessons, Reading,
   // Practice, Conjugation, Daily review, Progress (Prompt 103: then Tenses, Placement test), then the account control.
   const MENU = [
-    ["Lessons", "/pricing"],
+    ["Lessons", "/lessons"],
     ["Reading", "/reading"],
     ["Practice", "/practice"],
     ["Conjugation", "/conjugation"],
     ["Daily review", "/review"],
     ["Progress", "/progress"],
     ["Tenses", "/tenses"],
+    ["Common mistakes", "/mistakes"],
+    ["Dialogues", "/dialogues"],
     ["Placement test", "/placement"],
-  ];
+  ].filter(shownLink);
   for (const width of [375, 320]) {
     test(`the header at ${width} px: Pricing beside the menu; the menu's items, Esc, click outside, navigation, no shift`, async ({ browser }) => {
       const context = await browser.newContext({ viewport: { width, height: 800 } });
@@ -233,10 +242,12 @@ test.describe.serial("reading", () => {
   test("the desktop More dropdown: its items, click, Enter, Space, Esc, click outside, the active page", async ({ browser }) => {
     const MORE = [
       ["Tenses", "/tenses"],
+      ["Common mistakes", "/mistakes"],
+      ["Dialogues", "/dialogues"],
       ["Progress", "/progress"],
       ["Placement test", "/placement"],
       ["Daily review", "/review"],
-    ];
+    ].filter(shownLink);
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const page = await context.newPage();
     await page.goto("/");
@@ -246,7 +257,7 @@ test.describe.serial("reading", () => {
     await expect(more).toHaveAttribute("aria-expanded", "false");
     await expect(list).toBeHidden();
 
-    // Click opens it: the four items in order, none marked current on the home page.
+    // Click opens it: every item in order, none marked current on the home page.
     await more.click();
     await expect(more).toHaveAttribute("aria-expanded", "true");
     await expect(list.getByRole("link")).toHaveText(MORE.map(([name]) => name));

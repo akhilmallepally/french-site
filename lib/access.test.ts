@@ -60,6 +60,7 @@ const CALL_SITES = [
   "app/pricing/page.tsx", // the pricing slot
   "app/review/page.tsx", // the Daily review gate
   "lib/auth.ts", // lesson gating, the paywall and the sign-in panel (checkLessonAccess)
+  "lib/dialogue-access.ts",
   "lib/reading-access.ts", // the reading gate for premium texts (checkReadingAccess, Prompt 86)
 ].sort();
 

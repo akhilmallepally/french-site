@@ -15,7 +15,7 @@ import path from "node:path";
 import { describe, test } from "node:test";
 import { INSTRUCTIONS, parseReading, READING_DIR, readReadingSources, type Reading } from "../lib/reading.ts";
 import { conjugationFormatErrors } from "./conjugation-format.ts";
-import { findLeaks, SCAN_EXEMPT_DIRS, type Needle } from "./leak-scan.ts";
+import { findLeaks, isShortEntry, SCAN_EXEMPT_DIRS, type Needle } from "./leak-scan.ts";
 
 const root = process.cwd();
 const FIXTURE = path.join(root, "scripts", "fixtures", "reading");
@@ -49,7 +49,7 @@ export function premiumNeedles(dir: string): Needle[] {
     .flatMap((r) => [
       ...r.paragraphs.flatMap(sentences).filter((s) => !publicText.has(s) && s.split(/\s+/).length >= 5).map((s, i) => ({ id: `${r.meta.id} §s${i + 1}`, fr: s, en: null })),
       ...r.questions.map((q) => ({ id: q.id, fr: stripInstruction(q.prompt), en: null })).filter((n) => n.fr.split(/\s+/).length >= 3),
-      ...r.glossary.filter((g) => !isPublicWord(g.fr) && !isPublicWord(g.en)).map((g) => ({ id: g.id, fr: g.fr, en: g.en })),
+      ...r.glossary.filter((g) => !isPublicWord(g.fr) && !isPublicWord(g.en)).map((g) => ({ id: g.id, fr: g.fr, en: g.en, ...(isShortEntry(g.fr) ? { list: r.meta.id } : {}) })),
     ]);
 }
 
@@ -93,6 +93,29 @@ describe("premium reading text in the build", () => {
     fs.writeFileSync(path.join(dir, "free.html"), "<p>Salut Tom ! C'est Léa. Je suis dans le train pour Lyon.</p>");
     const leaks = findLeaks([dir], fixtureNeedles).map((l) => l.replace(/^.*[\\/]/, ""));
     assert.deepEqual(leaks.sort(), [`chunk.js: ${sentence.id} fr`, `page.html: ${prompt.id} fr`].sort());
+  });
+
+  test("a short glossary entry alone isn't a leak; the glossary list, a long entry and a sentence are", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reading-bundle-"));
+    const short = (n: number, fr: string, en: string): Needle => ({ id: `t-g00${n}`, fr, en, list: "t" });
+    const needles: Needle[] = [
+      short(1, "la directrice", "the head teacher (a woman)"),
+      short(2, "le couloir", "the lane"),
+      short(3, "le plongeoir", "the diving board"),
+      { id: "t-g004", fr: "le bonnet de bain", en: "a swimming cap" },
+      { id: "t §s1", fr: "La directrice ferme la piscine à midi.", en: null },
+    ];
+    const scan = (text: string) => {
+      fs.writeFileSync(path.join(dir, "page.html"), text);
+      return findLeaks([dir], needles).map((l) => l.replace(/^.*page\.html: /, ""));
+    };
+    assert.ok(isShortEntry("l'eau") && isShortEntry("la salle d'attente") && !isShortEntry("le bonnet de bain"));
+    assert.deepEqual(scan("<p>la directrice</p>"), []);
+    assert.deepEqual(scan("<p>la directrice</p><p>the head teacher (a woman)</p><p>le couloir</p><p>the lane</p>"), []);
+    const list = "<dl><dt>la directrice</dt><dd>the head teacher (a woman)</dd><dt>le couloir</dt><dd>the lane</dd><dt>le plongeoir</dt><dd>the diving board</dd></dl>";
+    assert.deepEqual(scan(list), ["t-g001 fr+en (glossary list)", "t-g002 fr+en (glossary list)", "t-g003 fr+en (glossary list)"]);
+    assert.deepEqual(scan("<p>le bonnet de bain</p>"), ["t-g004 fr"]);
+    assert.deepEqual(scan("<p>La directrice ferme la piscine à midi.</p>"), ["t §s1 fr"]);
   });
 
   test("the scan skips only public/conjugation, and that folder holds only conjugation tables", () => {

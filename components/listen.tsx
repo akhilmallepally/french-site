@@ -3,7 +3,7 @@
 // nothing until a French voice is known, and nothing at all without one; its parent keeps the space
 // (a fixed cell, slot or padding), so nothing moves when the buttons appear.
 import { useEffect, useId, useMemo, useSyncExternalStore } from "react";
-import { itemChunks, paragraphChunks } from "@/lib/speech";
+import { itemChunks, paragraphChunks, PAUSE } from "@/lib/speech";
 import { speechPlayer } from "@/lib/speech-player";
 
 const useSpeech = () => useSyncExternalStore(speechPlayer.subscribe, speechPlayer.get, speechPlayer.getServer);
@@ -30,10 +30,10 @@ function SpeakerIcon() {
  * A small speaker icon (40 × 40 px target) that reads `text` (a vocab entry, an example, a glossary
  * word, a card) or `paragraphs` (a reading paragraph). Muted grey, accent while playing.
  */
-export function ListenButton({ text, paragraphs, label = "Listen", stopLabel = "Stop", lang, className = "" }: { text?: string; paragraphs?: string[]; label?: string; stopLabel?: string; lang?: string; className?: string }) {
+export function ListenButton({ text, paragraphs, label = "Listen", stopLabel = "Stop", lang, className = "", speaker }: { text?: string; paragraphs?: string[]; label?: string; stopLabel?: string; lang?: string; className?: string; speaker?: number }) {
   const id = useId();
   const { ready, playing } = useSpeech();
-  const chunks = useMemo(() => (paragraphs ? paragraphChunks(paragraphs) : itemChunks(text ?? "")), [text, paragraphs]);
+  const chunks = useMemo(() => (paragraphs ? paragraphChunks(paragraphs) : itemChunks(text ?? "")).map((c) => ({ ...c, speaker })), [text, paragraphs, speaker]);
   useStopOnUnmount(id);
   if (ready !== true || !chunks.length) return null;
   const on = playing === id;
@@ -109,5 +109,29 @@ export function VoiceNote() {
     <span className={`text-xs normal-case tracking-normal text-muted ${ready === true ? "" : "invisible"}`} data-testid="voice-note">
       Computer voice, may not be perfect.
     </span>
+  );
+}
+
+/** "Play whole dialogue": every line in turn, each in its speaker's voice; a second tap stops it. */
+export function PlayDialogueButton({ lines }: { lines: { speaker: number; fr: string }[] }) {
+  const id = useId();
+  const { ready, playing } = useSpeech();
+  const chunks = useMemo(
+    () => lines.flatMap((l) => paragraphChunks([l.fr]).map((c, i, all) => ({ ...c, speaker: l.speaker, pauseAfter: i === all.length - 1 ? PAUSE.variant : c.pauseAfter }))),
+    [lines],
+  );
+  useStopOnUnmount(id);
+  if (ready !== true || !chunks.length) return null;
+  const on = playing === id;
+  return (
+    <button
+      type="button"
+      data-listen={on ? "playing" : "idle"}
+      onClick={() => speechPlayer.toggle(id, chunks)}
+      className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition-colors ${on ? "border-accent/40 bg-accent/10 text-accent" : "border-border bg-card text-foreground hover:border-accent/40 hover:text-accent"} ${ring}`}
+    >
+      <SpeakerIcon />
+      {on ? "Stop" : "Play whole dialogue"}
+    </button>
   );
 }

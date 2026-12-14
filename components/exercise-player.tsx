@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { watchHashTarget } from "@/lib/hash-target";
 import { paragraphAnchor } from "@/lib/reading-labels";
+import { exerciseRecorder } from "@/lib/exercise-recorder";
 import { checkAnswer, checkChoice, type AnswerResult, type AnswerStatus } from "@/lib/check-answer";
 import { isCompleted, progressStore, type LessonProgress } from "@/lib/progress";
 import { isGraded, TYPED_TYPES, type Exercise, type GradedExercise, type WritingTaskExercise } from "@/lib/types";
@@ -132,8 +133,10 @@ function createRun(exercises: GradedExercise[], id: number, mode: Run["mode"]): 
 
 const scoreOf = (run: Run) => run.items.filter((i) => run.results[i.exercise.id] !== "incorrect").length;
 
-export function ExercisePlayer({ lessonId, exercises: allExercises, lang = "en" }: { lessonId: string; exercises: Exercise[]; lang?: "en" | "fr" }) {
+/** `record` false: scores are kept on screen only, never saved or synced (common mistakes, dialogues). */
+export function ExercisePlayer({ lessonId, exercises: allExercises, lang = "en", record = true, heading }: { lessonId: string; exercises: Exercise[]; lang?: "en" | "fr"; record?: boolean; heading?: string }) {
   const t = STRINGS[lang];
+  const recorder = useMemo(() => exerciseRecorder(record, progressStore, lessonId), [record, lessonId]);
   // Writing tasks (C2) are never graded: they stay out of the run and the score, and render on their own.
   const exercises = useMemo(() => allExercises.filter(isGraded), [allExercises]);
   const writingTasks = useMemo(() => allExercises.filter((e): e is WritingTaskExercise => !isGraded(e)), [allExercises]);
@@ -152,24 +155,12 @@ export function ExercisePlayer({ lessonId, exercises: allExercises, lang = "en" 
 
   // The best score fills in when it's read, and again whenever the stored copy changes (the
   // server's copy arriving, an import, another account signing in).
-  useEffect(() => {
-    let active = true;
-    const load = () =>
-      progressStore.getLessonProgress(lessonId).then((progress) => {
-        if (active) setBest(progress);
-      });
-    void load();
-    const unsubscribe = progressStore.subscribe(() => void load());
-    return () => {
-      active = false;
-      unsubscribe();
-    };
-  }, [lessonId]);
+  useEffect(() => recorder.watch(setBest), [recorder]);
 
   if (exercises.length === 0 && writingTasks.length === 0) return null;
 
   function handleAnswered(exerciseId: string, status: AnswerStatus) {
-    progressStore.recordAttempt(exerciseId, status);
+    recorder.attempt(exerciseId, status);
     setRun((r) => r && { ...r, results: { ...r.results, [exerciseId]: status } });
   }
 
@@ -181,17 +172,17 @@ export function ExercisePlayer({ lessonId, exercises: allExercises, lang = "en" 
     }
     setRun({ ...run, finished: true });
     // Only a full run counts towards the best score.
-    if (run.mode === "full") progressStore.recordRun(lessonId, scoreOf(run), run.items.length).then(setBest);
+    if (run.mode === "full") recorder.run(scoreOf(run), run.items.length).then(setBest);
   }
 
   return (
     <section id="practice" lang={lang === "fr" ? "fr" : undefined} aria-labelledby="practice-heading" className="mt-16 scroll-mt-6 border-t border-border pt-10">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 id="practice-heading" className="font-serif text-3xl font-semibold tracking-tight">
-          {t.heading}
+          {heading ?? t.heading}
         </h2>
         {/* Always rendered with its height reserved, so a best score arriving later shifts nothing. */}
-        <p className="min-h-5 basis-full text-sm font-medium text-muted sm:basis-auto">
+        <p className={`min-h-5 basis-full text-sm font-medium text-muted sm:basis-auto ${record ? "" : "hidden"}`}>
           {best && (
             <>
               {isCompleted(best) && <span className="text-emerald-800">{t.completed}</span>}

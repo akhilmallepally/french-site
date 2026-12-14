@@ -2,7 +2,7 @@
 // button stops any other, a second tap stops it, and the 🐢 Slow switch applies to every button.
 // The device speaks (window.speechSynthesis); nothing is fetched, sent or stored except the Slow
 // switch (localStorage). Read in components with useSyncExternalStore (components/listen.tsx).
-import { pickFrenchVoice, SLOW_KEY, SLOW_RATE, type SpeechChunk } from "@/lib/speech";
+import { rankFrenchVoices, SLOW_KEY, SLOW_RATE, speakerVoice, type SpeechChunk } from "@/lib/speech";
 
 export type SpeechState = {
   /** null until the voices are known; false when there's no speech or no French voice. */
@@ -14,7 +14,7 @@ export type SpeechState = {
 
 const SERVER_STATE: SpeechState = { ready: null, slow: false, playing: null };
 let state: SpeechState = SERVER_STATE;
-let voice: SpeechSynthesisVoice | null = null;
+let voices: SpeechSynthesisVoice[] = []; // French, best first
 let started = false;
 let run = 0; // each play() gets a number; callbacks from an older run are ignored
 let current: SpeechSynthesisUtterance | null = null; // kept so the browser doesn't drop its events
@@ -41,8 +41,8 @@ function start() {
   if (!s) return set({ ready: false });
   let loaded = false;
   const load = () => {
-    voice = pickFrenchVoice(s.getVoices());
-    if (voice) return set({ ready: true });
+    voices = rankFrenchVoices(s.getVoices());
+    if (voices.length) return set({ ready: true });
     if (state.ready === null && loaded) set({ ready: false });
   };
   s.addEventListener?.("voiceschanged", () => {
@@ -86,7 +86,7 @@ export const speechPlayer = {
     const playingThis = state.playing === id;
     speechPlayer.stop();
     const s = synth();
-    if (playingThis || !s || !voice || !chunks.length) return;
+    if (playingThis || !s || !voices.length || !chunks.length) return;
     const mine = ++run;
     set({ playing: id });
     const next = (i: number) => {
@@ -96,8 +96,11 @@ export const speechPlayer = {
         return set({ playing: null });
       }
       const u = new SpeechSynthesisUtterance(chunks[i].text);
-      u.voice = voice;
-      u.lang = voice!.lang;
+      // A chunk with no speaker (lessons, reading) uses the best voice at its normal pitch.
+      const who = speakerVoice(chunks[i].speaker ?? 0, voices.length);
+      u.voice = voices[who.voice];
+      u.lang = voices[who.voice].lang;
+      u.pitch = who.pitch;
       u.rate = state.slow ? SLOW_RATE : 1;
       const done = () => {
         if (mine !== run || current !== u) return; // an old run, or a second event for this utterance

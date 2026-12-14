@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { FounderBanner } from "@/components/founder-banner";
 import { PlacementSync } from "@/components/placement-sync";
 import { SiteNav } from "@/components/site-nav";
+import { HAS_DIALOGUES } from "@/lib/has-dialogues";
 import { prePaintScript } from "@/lib/founder-banner";
 import { FOUNDER_ENDS_AT } from "@/lib/founder-constants";
 import { PLACEMENT_PRE_PAINT } from "@/lib/placement-store";
@@ -51,7 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               French Properly<span className="text-accent">.</span>
             </Link>
 
-            <SiteNav />
+            <SiteNav dialogues={HAS_DIALOGUES} />
           </nav>
         </header>
 

@@ -31,6 +31,7 @@ import { READING_DIR } from "../lib/reading.ts";
 import type { Level } from "../lib/lessons.ts";
 import { validateReadings, type ReadingTotals } from "./validate-reading.ts";
 import { checkPlanClaims } from "../lib/plan-features.ts";
+import { SECTION_PUBLISHED_FILE, validateSections } from "./validate-sections.ts";
 import { SAMPLE_LESSONS } from "../lib/free-levels.ts";
 import { PLACEMENT_QUESTIONS } from "../lib/placement-questions.ts";
 import { PLACEMENT_PUBLISHED_FILE, readPublishedPlacementIds, validatePlacement } from "./validate-placement.ts";
@@ -67,6 +68,10 @@ export type ValidationOptions = {
   completeReadingLevels?: readonly Level[];
   /** Check the pricing card's numbers ("220+ lessons", "All 110 reading texts") against the content (the real site). */
   checkPlanClaims?: boolean;
+  /** The common mistakes and dialogues folders (scripts/validate-sections.ts); left out, there are none. */
+  mistakesDir?: string;
+  dialoguesDir?: string;
+  sectionPublishedFile?: string;
   /** Check the placement test's questions (lib/placement-questions.ts) against this published-ids file. */
   placementPublishedFile?: string;
   /** Check the C1 tense reference (/tenses) in this file. */
@@ -321,6 +326,17 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
 
   // 11c. The pricing card's numbers (lib/plan-features.ts): "220+" at or below the B1–C2 lesson count,
   //      "All 110 reading texts" equal to the reading texts.
+  // 11c. Common mistakes and dialogues: their ids may not collide with lessons or readings.
+  if (options.mistakesDir || options.dialoguesDir) {
+    errors.push(
+      ...validateSections(options.mistakesDir ?? null, options.dialoguesDir ?? null, {
+        lessonIds: new Set(lessons.map((l) => l.id)),
+        pageIds: new Set(reading.readings.map((r) => r.meta.id)),
+        itemIds: new Set([...itemOwners.keys(), ...reading.readings.flatMap((r) => [...r.questions.map((q) => q.id), ...r.glossary.map((g) => g.id)])]),
+        publishedFile: options.sectionPublishedFile,
+      }).errors,
+    );
+  }
   if (options.checkPlanClaims) {
     const paidLessons = lessons.filter((l) => l.level !== "A1" && l.level !== "A2").length;
     errors.push(...checkPlanClaims({ paidLessons, readingTexts: reading.totals.readings }));
@@ -466,6 +482,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           expectedReadingTotals: EXPECTED_READING_TOTALS,
           completeReadingLevels: COMPLETE_READING_LEVELS,
           checkPlanClaims: true,
+          mistakesDir: path.join(process.cwd(), "content", "mistakes"),
+          dialoguesDir: path.join(process.cwd(), "content", "dialogues"),
+          sectionPublishedFile: SECTION_PUBLISHED_FILE,
           placementPublishedFile: PLACEMENT_PUBLISHED_FILE,
           tensesFile: TENSES_FILE,
         }

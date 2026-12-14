@@ -2864,3 +2864,74 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
   - -ER, *déclencher* (to be triggered): "L’état d’urgence a été déclenché par les autorités."
   - -IR, *accomplir* (to be accomplished): "La réforme a été accomplie en un temps record."
   - irréguliers, *résoudre* (to be resolved): "Ce conflit sera résolu par la voie diplomatique." / "Le problème a été résolu hier soir."
+
+## mistake-no-preposition-verbs
+
+- "Never *lui* or *leur* for the thing you're waiting for." Confirm.
+- "*Chercher à* plus an infinitive means "to try to", and it sounds fairly formal" Confirm.
+- "*Payer pour quelqu'un* (to pay on someone's behalf) exists, and so does *payer pour ses erreurs*" Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-english-on
+
+- "**States and activities** usually take *en*" Confirm.
+- "you watch something *à la télé*, but it's *sur la deuxième chaîne*" Confirm.
+- "The street is also an inside: *dans la rue*" Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-people-and-everyone
+
+- "*Tout le monde* stays masculine singular even in a room full of women" Confirm.
+- "**Du monde** and **beaucoup de monde** (a lot of people) describe how busy a place is. The verb that goes with *monde* is singular." Confirm.
+- "**Le peuple** (the people) means a whole nation, usually in history or public life." Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-flipped-subject
+
+- "If *plaire* feels risky, *aimer* is often a safe choice." Confirm.
+- "*s'il vous plaît* is "if it pleases you"" Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-im-full-done-hot
+
+- "About an animal, *pleine* means pregnant, and in familiar speech *plein* can mean drunk." Confirm.
+- "*Excité* suggests being worked up, and about an adult it can easily be heard as sexually aroused." Confirm.
+- "In familiar speech it means "I'm up for it", and it can also be heard as sexually aroused. (*je suis chaud*)" Confirm.
+- "*J'ai hâte d'être à samedi !*" Confirm.
+- "*Je suis fini* means "I'm done for, it's over for me"." Confirm.
+- "*Je suis bon en cuisine* (I'm good at cooking)." Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-gender-behind-apostrophe
+
+- "*Un bon ami* and *une bonne amie* sound almost identical" Confirm.
+- "Some words beginning with *h* don't use *l'* at all" Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-misleading-endings
+
+- "| *-té* | feminine for ideas | **le** *côté*, **l'** *été*" Confirm.
+- "Nouns in *-oir* are usually masculine" Confirm.
+- "*le page* was a young servant at court" Confirm.
+- "*-ie* is usually feminine ... but *le parapluie* isn't." Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-which-time
+
+- "*Trois temps* sounds like three beats in music, or three stages, not three visits." Confirm.
+- "*À l'heure* means punctually, at the planned hour. *À temps* means not too late" Confirm.
+- "Accepted: *la fois prochaine* for "next time"." Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-english-looking-spellings
+
+- "*Adresse* also means skill, as in *jouer avec adresse*" Confirm.
+- "*le langage* is the ability to speak, or a way of speaking." Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## mistake-words-not-said-as-written
+
+- "Respellings: *femme* fam, *monsieur* muh-SYUH, *faisons* fuh-ZOHN, *eu* EW, *oignon* oh-NYOHN, *compter* kohn-TAY, *automne* oh-TONN, *second* suh-GOHN, *examen* eg-zah-MAN, *ville* VEEL." Confirm.
+- "*Sculpture* drops its p too: skewl-TEWR. *Septembre* keeps it" Confirm.
+- "the verb has a clear n, eg-zah-mee-NAY. (*examiner*)" Confirm.
+- New page (Prompt 137): native-speaker read of the examples and self-check.

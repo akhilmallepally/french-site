@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 export const CONTENT_DATES_FILE = path.join(process.cwd(), "lib", "generated", "content-dates.json");
 
 /** Folders whose files are tracked (all files below them), and single files. Paths use "/". */
-const FOLDERS = ["content/lessons", "content/reading", "content/tenses", "public/conjugation"];
+const FOLDERS = ["content/lessons", "content/reading", "content/mistakes", "content/dialogues", "content/tenses", "public/conjugation"];
 export const PAGE_FILES = [
   "app/page.tsx",
   "app/lessons/page.tsx",
@@ -26,6 +26,8 @@ export const PAGE_FILES = [
   "app/conjugation/page.tsx",
   "app/tenses/page.tsx",
   "app/reading/page.tsx",
+  "app/mistakes/page.tsx",
+  "app/dialogues/page.tsx",
   "app/pricing/page.tsx",
   "app/terms/page.tsx",
   "app/privacy/page.tsx",
