@@ -1663,3 +1663,26 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Paid dialogues:** 4-line preview with the lesson preview's fade; new paywall sentence, tested before and after the switch (scripts/dialogue-offer.test.ts, scripts/render-tsx.ts).
 - **lib/access.test.ts:** lib/dialogue-access.ts added to the list of access check call sites.
 - **Full check set:** all pass except lint's older errors.
+
+## Prompt 139: plan for "Dictation" and "Thematic vocabulary" (plan only)
+
+- **New:** docs/plans/dictation-and-vocab.md. Up to 95 dictations from reading sentences (27 free, 68 paid proposed) and 15 theme pages from existing vocab (1,190 items; 728 from paid lessons), with marking, gating, leak scan, progress, SEO, batches and 11 questions.
+- **Dropped:** environment, holidays, time and dates, clothes and shopping, weather themes (mostly one lesson each); kitchen and family merged.
+- **Found:** neither feature needs SQL; saving dictation progress to the account would leave 69 of apply_progress's 600-row cap.
+- **No code, content or tests changed**, so no check set was run. Counts came from scratchpad scripts.
+
+## Prompt 140: first dialogue batch (D1) and dialogue paywall wording
+
+- **Wording (paid dialogues only):** paywall heading "Hear the rest of this dialogue"; sign-in heading "Sign in with Google to listen to this dialogue" with the owner's text. The price sits on its own line under that text, in the existing wording: "$8 founding price until 31 December", then "Yearly access: $12 a year, plus tax where applicable; it renews automatically until you cancel.", or "A new plan is coming soon.". Lesson and reading panels are unchanged. Tests in scripts/dialogue-offer.test.ts, before and after the switch.
+- **Content:** 10 dialogues (A1 1 to 8, A2 1 to 2), listed below. Orders 1 to 3 are free, the rest paid. All are original, with a twist on the plan's situation; questions in English. Added to docs/review-needed.md.
+- **Counts (lines, French words):** someone-in-my-seat 26, 197; not-enough-change 26, 196; a-parcel-next-door 26, 222; a-card-for-the-pool 27, 201; is-this-the-right-bus 26, 219; a-present-for-dad 28, 181; a-haircut-on-friday 28, 183; whos-who-in-class 28, 197; see-a-doctor-for-that 28, 239; the-other-train 26, 232.
+- **Repeat check:** first run found 10 hits (set phrases such as *Comment vous appelez-vous ?*, *Ce n'est pas grave.*, the names Morvan and Papa, and the title Mme); all reworded, now OK.
+- **Build output:** the More-menu link and both pricing bullets now show, /dialogues lists the batch, paid dialogues show 4 lines and the fade with no more text in HTML, RSC, prefetch, segment prefetch or static files (test:gating, test:reading leak scan: 160 site needles).
+- **Check set:** all pass, lint has its 24 older errors and 12 warnings (none new). Generated files updated: known-paths, section-published-ids, content-dates.
+
+## Prompt 141: "URL data outside of Suspense" dev error on dialogue and mistake pages
+
+- **Difference found:** none to copy. The reading and lesson pages log the same dev error ("URL data during prerendering or a navigation", `await params` at the top of the page), as do the dialogue and mistake pages. It's a next dev insight only: it never blocks the build, and every route was already prerendered and static.
+- **Fix (dialogue and mistake pages only):** the page now renders `<Suspense>` around a child that reads `params`, the pattern in the Next.js "Adopting partial prefetching" guide. No `export const instant = false`, which neither reading nor lessons use. Reading and lesson pages are unchanged and still log the error in dev.
+- **next dev:** a free dialogue, a paid dialogue and two mistake pages load (200) with no error in the terminal.
+- **Build output:** all dialogue, mistake, reading and lesson routes are in prerender-manifest.json with no revalidate. test:gating now checks this for reading, mistake and dialogue routes too.

@@ -3,17 +3,24 @@ import { safeNext } from "@/lib/safe-next";
 import { deadlineDate, formatPrice, TAX_ADDED_AT_CHECKOUT, yearlyOf, type PriceOffer } from "@/lib/pricing-offer";
 import { OfferSwitch } from "@/components/founder-offer";
 
+/** A paid dialogue's own words (owner's wording): dialogues are at every level, so no "B1 to C2". */
+export const DIALOGUE_SIGN_IN_HEADING = "Sign in with Google to listen to this dialogue";
+export const DIALOGUE_SIGN_IN_TEXT =
+  "Free dialogues are open to everyone. Signing in with Google lets you unlock every dialogue, lesson and reading text, and you'll come straight back here.";
+
 /** Shown instead of a gated lesson to signed-out visitors. Contains nothing from the locked body. */
 export function SignInPanel({
   next,
   offer,
   nowMs,
   upcomingHeadings,
+  dialogue = false,
 }: {
   next: string;
   offer?: PriceOffer;
   nowMs?: number;
   upcomingHeadings?: string[];
+  dialogue?: boolean;
 }) {
   const href = `/sign-in?next=${encodeURIComponent(safeNext(next))}`;
   // The price for this request's time, from the same rules as the pricing card; none when it's
@@ -42,18 +49,34 @@ export function SignInPanel({
   ) : (
     soonCopy
   );
+  // Under the dialogue text, the price alone, switching at the same moment; nothing when it's unknown.
+  const priceLine = (text: string) => <p className="mx-auto mt-2 max-w-md text-sm text-muted">{text}</p>;
+  const founderLine = live ? priceLine(`${formatPrice(offer.chargeCents)} founding price until ${deadlineDate(offer.founderEndsAt)}`) : null;
+  const soonLine = priceLine("A new plan is coming soon.");
+  const yearlyLine = yearly
+    ? priceLine(
+        `Yearly access: ${formatPrice(yearly.chargeCents)} a year${TAX_ADDED_AT_CHECKOUT ? ", plus tax where applicable" : ""}; it renews automatically until you cancel.`,
+      )
+    : soonLine;
   return (
     <section className="mt-8 rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10">
       <p className="text-xs font-semibold uppercase tracking-widest text-accent">Google sign-in required</p>
       <h2 className="mt-3 font-serif text-2xl font-semibold sm:text-3xl">
-        Sign in with Google to read this lesson
+        {dialogue ? DIALOGUE_SIGN_IN_HEADING : "Sign in with Google to read this lesson"}
       </h2>
       {upcomingHeadings && upcomingHeadings.length > 0 && (
         <p className="mx-auto mt-3 max-w-xl font-medium text-foreground">
           {`The rest of this lesson covers: ${upcomingHeadings.join("; ")}`}
         </p>
       )}
-      {offer && nowMs !== undefined ? (
+      {dialogue ? (
+        <>
+          <p className="mx-auto mt-3 max-w-md text-muted">{DIALOGUE_SIGN_IN_TEXT}</p>
+          {offer && nowMs !== undefined && (
+            <OfferSwitch offer={offer} nowMs={nowMs} founder={founderLine} yearly={yearlyLine} soon={soonLine} unavailable={founderLine} />
+          )}
+        </>
+      ) : offer && nowMs !== undefined ? (
         <OfferSwitch offer={offer} nowMs={nowMs} founder={founderCopy} yearly={yearlyCopy} soon={soonCopy} unavailable={founderCopy} />
       ) : (
         founderCopy

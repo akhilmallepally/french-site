@@ -495,7 +495,7 @@ for (const d of premiumDialogues) {
     const leaked = d.markers.filter((m) => res.text.includes(m));
     record(`no dialogue text in ${v.name.startsWith("segment") ? "segment prefetch" : v.name}`, res.status !== 0 && leaked.length === 0, `${d.path} [${v.name}] leaks: ${leaked.join(" | ")}`);
     if (v.name === "html") {
-      record("dialogue sign-in panel in html", res.status === 200 && res.text.includes(PANEL_TEXT), `${d.path} status ${res.status}`);
+      record("dialogue sign-in panel in html", res.status === 200 && res.text.includes("Sign in with Google to listen to this dialogue"), `${d.path} status ${res.status}`);
       record("dialogue preview in html", res.text.includes('data-testid="dialogue-preview"') && d.shown.every((m) => res.text.includes(m)), `${d.path} status ${res.status}`);
       record("dialogue paywall markup: not free, locked part named and present", paywallMarkup(res.text), d.path);
     }
@@ -702,6 +702,15 @@ for (const pagePath of ["/", "/lessons", "/lessons/a1", free[0]?.path, gated[0]?
   record("pages are static again: no prerendered route revalidates except /pricing", revalidating.length === 0, revalidating.slice(0, 8).join(", "), null);
   const lessonRoutes = Object.keys(manifest.routes).filter((r) => r.startsWith("/lessons/"));
   record("every prerendered lesson route is static (no revalidate)", lessonRoutes.length > 200 && lessonRoutes.every((r) => manifest.routes[r].initialRevalidateSeconds === false), `${lessonRoutes.length} lesson routes`, null);
+  // Reading texts, mistake pages and dialogues too: each one is prerendered, static and with no revalidate.
+  const staticRoutes = (name, expected) => {
+    const missing = expected.filter((r) => !manifest.routes[r]);
+    const revalidates = expected.filter((r) => manifest.routes[r] && manifest.routes[r].initialRevalidateSeconds !== false);
+    record(`every ${name} route is prerendered and static (no revalidate)`, expected.length > 0 && missing.length === 0 && revalidates.length === 0, `${expected.length} routes; missing: ${missing.slice(0, 5).join(", ")}; revalidating: ${revalidates.slice(0, 5).join(", ")}`, null);
+  };
+  staticRoutes("reading", readings.map((r) => r.path));
+  staticRoutes("mistake page", mistakePages.map((m) => `/mistakes/${m.slug}`));
+  if (HAS_DIALOGUES) staticRoutes("dialogue", dialogues.map((d) => d.path));
 
   // The banner's data: a small cached route the browser fetches, agreeing with the facts in the page.
   const apiStarted = Date.now();

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ExercisePlayer } from "@/components/exercise-player";
 import { JsonLd } from "@/components/json-ld";
 import { MistakeBody, WrongRight } from "@/components/mistake-page";
@@ -20,7 +21,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: m.seoTitle, description: m.description, path: m.href, type: "article" });
 }
 
-export default async function MistakePage({ params }: Props) {
+// `params` is read inside <Suspense>, so the route's shell doesn't depend on one URL (Next.js's
+// "URL data outside of Suspense" check in next dev). Every page is still prerendered, because
+// generateStaticParams lists them all.
+export default function MistakePage({ params }: Props) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-6 py-12" />}>
+      <MistakeView params={params} />
+    </Suspense>
+  );
+}
+
+async function MistakeView({ params }: { params: Props["params"] }) {
   const m = getMistake((await params).slug);
   if (!m) notFound();
   const group = MISTAKE_GROUPS.find((g) => g.key === m.group)!;

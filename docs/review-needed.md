@@ -2935,3 +2935,79 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "*Sculpture* drops its p too: skewl-TEWR. *Septembre* keeps it" Confirm.
 - "the verb has a clear n, eg-zah-mee-NAY. (*examiner*)" Confirm.
 - New page (Prompt 137): native-speaker read of the examples and self-check.
+
+## dialogue-a2-cough-syrup (See a doctor for that; free)
+
+- "Avec une toux de trois semaines, il faut voir un médecin." and "Le sirop peut cacher le problème. Il ne répare rien." Invented pharmacist advice, general only. Confirm it reads as something a French pharmacist would say, and that it gives no medical advice.
+- "Il y a un cabinet médical en face. Ils ont des rendez-vous pour le jour même." Confirm *cabinet médical* and *pour le jour même*.
+- "Et de la fièvre, vous en avez ?" and "Buvez chaud, reposez-vous, et ne criez pas." Confirm the word order and *Buvez chaud*.
+- "Ma cousine va me tuer." / "Elle préfère un cousin en bonne santé." Confirm the joke is natural, and not too strong.
+- "Bon courage, et bonne fête samedi !" Confirm *bonne fête* for a wedding party.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a2-moved-concert (The other train; free)
+
+- "On a changé la date" (they've changed the date), "Il reste une place jeudi" and "Vous êtes sûre ? Regardez bien." Confirm the tenses and phrasing.
+- "Je n'ai pas encore changé votre billet." Confirm the ticket clerk would say this.
+- "Il y aura beaucoup de monde" and "Vingt minutes à vélo. Quinze, si je roule vite." Confirm *rouler* for cycling.
+- The festival, the concert, Bordeaux and the fares are invented (no real figures).
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-seat-twenty-four (Someone's in my seat; free)
+
+- "Ce sont les mêmes chiffres, mais à l'envers." Confirm *chiffres* and *à l'envers* for 12 and 21.
+- "Il y a un contrôleur. Il vend des billets." Confirm that a ticket inspector can sell tickets on a train (a custom claim, simplified).
+- "Aujourd'hui, on est le douze, madame." and "Le train part dans deux minutes." Confirm.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-short-of-change (Not enough change; free)
+
+- "La carte, c'est à partir de dix euros." A minimum card payment is a common practice in small shops; confirm it is realistic and phrased naturally.
+- "Ça fait quatre euros cinquante." and the sums (4.50, 4.10, 3.40, 0.70). Confirm the prices are plausible; they are invented.
+- "Je n'accepte pas les boutons." Confirm the joke and the verb *accepter*.
+- "Il est bon, mais il n'est pas beau." Confirm for a broken croissant.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-parcel-next-door (A parcel next door; free)
+
+- "Mon colis, c'est un colis de jeudi, je pense." and "Vous vous appelez comment, jeune homme ?" Confirm.
+- "Ça sent très fort !" and "Alors, allez chercher une baguette." Confirm.
+- "Je ne connais pas votre visage." Confirm it is natural for a neighbour.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-swimming-card (A card for the pool; paid)
+
+- "Zéro six, trente-neuf, quatre-vingt-dix-huit, douze, soixante-dix." Number in the range reserved for fiction (06 39 98); confirm the reading in pairs.
+- "Q, U, E accent aigu, M, E accent aigu, N, E, R." Confirm the spelling aloud.
+- "Le lundi, elle ouvre à midi." / "Bonne baignade !" Confirm.
+- Pool hours and the price (45 euros for three months) are invented.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-bus-to-station (Is this the right bus?; paid)
+
+- "Nous passons par l'hôpital, le marché et la mairie." and "Le prochain arrive à quinze heures." Confirm.
+- "Allez tout droit jusqu'à l'église." and "Marchez doucement avec le gâteau." Confirm.
+- "Il y a du chocolat dans ce gâteau ?" Confirm it is natural.
+- Times and the route are invented.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-dads-present (A present for Dad; paid)
+
+- "Il aime bien regarder le vélo à la télé." Confirm *le vélo* for watching cycling.
+- "Tu cuisines bien, toi ?" and "Tu habites ici, non ?" Confirm.
+- "Je préfère acheter un pull." Confirm.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-urgent-haircut (A haircut on Friday; paid)
+
+- "Je me marie" and "Vous vous mariez samedi !" Confirm *se marier* for a wedding on a given day.
+- "Courts, mais pas trop courts." and "Salon Roxane, bonjour !" Confirm.
+- "Merci pour ma future femme !" Confirm it is natural.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## dialogue-a1-evening-class (Who's who in class; paid)
+
+- "Et je dis « tu » !" / "Ici, on dit « tu »." Confirm *tu* between an adult learner and a teacher in an evening class is realistic.
+- "Il a l'air sérieux." and "Il est... assez gentil." Confirm.
+- Nationalities (irlandaise, italien, marocaine) are used as neutral facts about invented people.
+- New dialogue (Prompt 140): native-speaker read of every line and the questions.

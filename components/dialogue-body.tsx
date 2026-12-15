@@ -6,7 +6,7 @@ import { AccessUnknown } from "@/components/access-unknown";
 import { DialogueScript } from "@/components/dialogue-script";
 import { ExercisePlayer } from "@/components/exercise-player";
 import { VocabTable } from "@/components/mdx";
-import { DIALOGUE_PAYWALL_SUMMARY, PaywallPanel } from "@/components/paywall-panel";
+import { DIALOGUE_PAYWALL_HEADING, DIALOGUE_PAYWALL_SUMMARY, PaywallPanel } from "@/components/paywall-panel";
 import { SignInPanel } from "@/components/sign-in-panel";
 import { checkDialogueAccess } from "@/lib/dialogue-access";
 import { loadDialoguePreview, questionLanguage, type DialogueFull, type DialogueMeta } from "@/lib/dialogues";
@@ -25,14 +25,14 @@ export async function GatedDialogueBody({ meta }: { meta: DialogueMeta }) {
   if (result.status === "signed-out") {
     return (
       <PreviewThenPanel meta={meta}>
-        <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} />
+        <SignInPanel next={meta.href} offer={result.offer} nowMs={result.nowMs} dialogue />
       </PreviewThenPanel>
     );
   }
   if (result.status === "unpaid") {
     return (
       <PreviewThenPanel meta={meta}>
-        <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={meta.href} summary={DIALOGUE_PAYWALL_SUMMARY} />
+        <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={meta.href} heading={DIALOGUE_PAYWALL_HEADING} summary={DIALOGUE_PAYWALL_SUMMARY} />
       </PreviewThenPanel>
     );
   }

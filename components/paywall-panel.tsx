@@ -15,9 +15,12 @@ interface PaywallPanelProps {
   buttonLabelPrefix?: string;
   /** One sentence that replaces the B1 to C2 paragraph, the same in every phase of the offer. */
   summary?: string;
+  /** Replaces the heading (paid dialogues). */
+  heading?: string;
 }
 
 /** Paid dialogues are at every level, so their paywall doesn't say B1 to C2 (owner's wording). */
+export const DIALOGUE_PAYWALL_HEADING = "Hear the rest of this dialogue";
 export const DIALOGUE_PAYWALL_SUMMARY = "This dialogue is included in full access, with every paid lesson, reading text and dialogue from A1 to C2.";
 
 /**
@@ -31,11 +34,12 @@ export function PaywallPanel({
   upcomingHeadings,
   buttonLabelPrefix = "Get founder access",
   summary,
+  heading: customHeading,
 }: PaywallPanelProps) {
   const isLessonPreview = Boolean(upcomingHeadings && upcomingHeadings.length > 0);
-  const heading = isLessonPreview
-    ? `The rest of this lesson covers: ${upcomingHeadings!.join(", ")}`
-    : "Continue your learning from B1 to Mastery";
+  const heading =
+    customHeading ??
+    (isLessonPreview ? `The rest of this lesson covers: ${upcomingHeadings!.join(", ")}` : "Continue your learning from B1 to Mastery");
   const intro = isLessonPreview ? "" : "You've finished the free levels. Bravo! We hope A1 and A2 were useful. ";
 
   return (

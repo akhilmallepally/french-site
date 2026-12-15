@@ -30,7 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   });
 }
 
-export default async function DialoguePage({ params }: Props) {
+// `params` is read inside <Suspense>, so the route's shell doesn't depend on one URL (Next.js's
+// "URL data outside of Suspense" check in next dev). Every dialogue is still prerendered, because
+// generateStaticParams lists them all.
+export default function DialoguePage({ params }: Props) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-6 py-12" />}>
+      <DialogueView params={params} />
+    </Suspense>
+  );
+}
+
+async function DialogueView({ params }: { params: Props["params"] }) {
   const { level, slug } = await params;
   // The shell only sees metadata; the lines and questions are loaded inside the body components.
   const meta = getDialogueMeta(level, slug);
