@@ -3011,3 +3011,99 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "Il a l'air sérieux." and "Il est... assez gentil." Confirm.
 - Nationalities (irlandaise, italien, marocaine) are used as neutral facts about invented people.
 - New dialogue (Prompt 140): native-speaker read of every line and the questions.
+
+## mistake-four-ways-to-leave
+
+- "*Quitter* ... always has an object ... *Je quitte* is incomplete." Confirm (and that *Ne quittez pas* is explained correctly as "hold the line").
+- "*Sortir* ... *Je sors du travail à six heures* (I finish work at six). *Quitter le travail* is also possible, but it can sound like you've resigned." Confirm.
+- "*Laisser* and *oublier* ... *J'ai laissé mon sac* says you left it behind, perhaps on purpose. *J'ai oublié mon sac* says you forgot it." Confirm.
+- "*Il part pour Londres*" and "*Le train part du quai trois*": confirm *partir pour* and *partir de* as described.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-same-sound-different-word
+
+- The replacement tests (*c'est* to *c'était*, *s'est* to *je me suis*, *ses* to *mes*, *ont* to *avaient*, *on* to *il*, *sont* to *étaient*, *son* to *mon*, *est* to *était*, *et* to *et puis*). Confirm each test gives the right answer in the page's examples.
+- "*Ils ont* and *ils sont* aren't identical in speech, because the link sound is different (z and s)." Confirm.
+- "*Ces* is never written *ce* before a plural: *ces enfants*, not *ce enfants*." Confirm wording.
+- "*Son amie* ... don't change it to *sa*." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-capitals-and-punctuation
+
+- "A capital is still used ... for a noun that names a person by nationality (*un Italien*, *les Belges*)." Confirm.
+- "Titles used in speech are small ... At the top of a formal letter, the greeting is written with capitals." Confirm.
+- "Put one space before a question mark, an exclamation mark, a colon and a semicolon ... Quotation marks look like « this », with a space inside each one." Confirm, and confirm the remark that many people skip the spaces when typing quickly.
+- "French reverses English: decimal comma, thousands separated by a space, euro sign after the number with a space, *14 h 30*, *le 1er mai*, *3/5* means the third of May." Confirm.
+- "In Quebec, writers mostly don't put a space before ? ! or ;." Confirm (Prompt 145).
+- "After a colon, French normally goes on with a small letter, unless a name or a quotation follows." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-false-friends-at-the-table
+
+- "*Marmelade d'oranges* is the citrus preserve; *marmelade* can also mean very soft cooked fruit, as in *marmelade de pommes*." Confirm (Prompt 145: corrected from "thick stewed fruit only" and *confiture d'orange*).
+- "*Un cake* is a baked loaf, sweet or savoury, that you slice" and "*un gâteau d'anniversaire*". Confirm.
+- "*Des chips* are crisps; the British chips are *des frites*." Confirm, including *un sachet / un paquet / un sac de chips* in the translate key.
+- "*Un pain aux raisins*: here *raisins* means dried raisins" and "*du raisin* is grapes as a food in general". Confirm.
+- "*Un biscuit* ... can be a biscuit or a cookie, and *un biscuit salé* is a savoury cracker." Confirm.
+- "*Une prune* is the fresh plum; *un pruneau* is a dried plum." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-questions-ending-in-a-preposition
+
+- "*Qui tu sors avec ?* is wrong ... the preposition travels with its question word." Confirm.
+- "Spoken French does end sentences with a preposition on its own: *Tu es pour ou contre ?*, *Il est parti avec.*" Confirm (Prompt 145; replaces the earlier "always" claim).
+- "After a preposition, *quoi* is the only form; *que* never follows a preposition." Confirm.
+- "*Pour quoi faire ?* asks for the purpose of an object: *Tu achètes ça pour quoi faire ?*" Confirm.
+- "*C'est à qui, ce sac ?*" and "*Chez qui est-ce qu'on mange samedi ?*" Confirm as natural.
+- "*Tu regardes quoi ?* ... *regarder* takes no preposition." Confirm.
+- "*Jusqu'où* (how far)." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-avoir-where-english-says-be
+
+- "*Raison* doesn't take *très*. Use *tout à fait*." Confirm.
+- "*Avoir très sommeil*, *très honte*, *beaucoup de chance*." Confirm.
+- "*Être habitué à* also exists ... Both are correct." Confirm.
+- "*Avoir l'air de* + infinitive means 'to seem to'; before an adjective it means 'look'." Confirm, and that *Ça a l'air délicieux* is natural.
+- "*Avoir sommeil* is sleepy, *être fatigué* is tired; you can be *fatigué* without feeling sleepy." Confirm.
+- "*Tu n'as pas tort* is a common, mild way to agree." Confirm.
+- *Être d'accord*, *être en retard*, *être pressé*, *être de bonne humeur* given as *être* phrases. Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-the-preposition-english-doesnt-have
+
+- "*Changer de* when you swap one thing for another of the same kind; *changer la date*, *changer ses habitudes* are also right." Confirm the test.
+- "*Entrer en classe*, *entrer à l'université*." Confirm.
+- "*Se rappeler* takes its object directly: *Je me rappelle son nom*." Confirm.
+- "*Approcher* without *se* is direct: *Approche la chaise*." Confirm.
+- "*Elles se ressemblent* needs nothing after it." Confirm.
+- "*Il ressemble au chef*." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-the-wrong-preposition
+
+- "*Penser à* is for what's in your head; *penser de* is for opinions." Confirm.
+- "*Bon en* is for school subjects and skills you study; *doué pour* for a talent; *bon pour* more often means 'good for'." Confirm.
+- "Before a clause, you'll hear *Ça dépend si* in speech: *Ça dépend s'il pleut*. Writers often prefer *Cela dépend de ce que vous voulez*." Confirm both and the register.
+- "*Être fâché avec quelqu'un* means you've fallen out with that person." Confirm.
+- "*Être intéressé par* ... Both are correct." Confirm.
+- "*Participer à*, not *dans*." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-english-in
+
+- "*Dans la matinée* and *dans la journée* mean 'sometime during the morning / the day'." Confirm.
+- "*Dans deux jours* (from now) versus *en deux jours* (how long it takes)", including *Je finirai dans deux jours* / *Je finirai en deux jours*. Confirm.
+- "*À sept heures du matin*, *à trois heures de l'après-midi*, *à huit heures du soir*." Confirm.
+- "*Sur la photo*", "*au soleil*", "*sous la pluie*", "*à mon avis*, *selon moi*". Confirm.
+- "*Dans la rue* works for the same reason [an inside]." Confirm (matches mistake-english-on).
+- New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-describing-with-and-in
+
+- "*La fille avec les yeux bleus* is heard in speech, but *la fille aux yeux bleus* is the usual, more natural form." Confirm (Prompt 145; replaces "sounds like a translation"). Exercise 1 uses *dans* and *sur* as distractors, not *avec*.
+- "*La fille avec des lunettes* is something you'll hear, and it works." Confirm.
+- "*En* introduces what someone is wearing or what an object is made of; *une dame en rouge*; *un homme en veste*." Confirm.
+- "*À* also names a flavour, a pattern and a purpose: *une glace à la fraise*, *un pull à rayures*, *une tasse à café*." Confirm, and the contrast with *une tasse de café*.
+- "*Un café au lait*, *une tarte aux poires*, *un sandwich au fromage*." Confirm.
+- New page (Prompt 144): native-speaker read of the examples and self-check.

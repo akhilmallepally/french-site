@@ -242,3 +242,40 @@ New pages join the native-speaker list without blocking launch (question 10).
 9. **Theme list:** keep all 15, keep school-and-study although one lesson gives 47% of it, or cut further?
 10. **Launch** before native-speaker review?
 11. **Order:** dictation first or vocabulary first, and before or after the remaining mistake and dialogue batches?
+
+## 6. Decisions (owner, Prompt 144)
+
+These replace any proposal above that says otherwise. Record only; no code written.
+
+1. **Vocabulary words:** free (A1 and A2) lesson words only, plus newly written words to fill out a theme. No paid-lesson words and no leak-scan exceptions (option (a) in 2.1, extended with new words).
+2. **Free dictations** follow the reading texts: 27 free (A1 1-9, A2 1-9, B1 1-7, B2 1-7 as the free texts stand). None at C1 or C2.
+3. **Accents:** a missing accent is a near-miss, but wrong where it changes the word (a/à, mange/mangé, and the like).
+4. **Progress:** dictation progress is saved in this browser only (option (ii)).
+5. **URLs and names:** /dictation and /vocabulary, named "Dictation" and "Vocabulary".
+6. **Header:** both go in the More menu. No more items go in More after these.
+7. **Pricing:** "Dictation from the reading texts" on the paid card and "Free dictations from A1 to B2" on the free card, shown only once dictations exist. Existing buyers and subscribers get access automatically.
+8. **Paid dictation paywall sentence:** "This dictation is included in full access, with every paid lesson, reading text, dialogue and dictation from A1 to C2."
+9. **Themes:** a theme stays only if newly written words make it a solid page without leaning on one lesson; otherwise it is dropped. The themes that still qualify are listed below.
+10. **Launch** before native-speaker review; everything is listed in docs/review-needed.md.
+11. **Order:** remaining mistake batches, then remaining dialogue batches, then dictation, then vocabulary.
+
+### Themes that still qualify (rule 9)
+
+Free-lesson word counts below come from A1 and A2 lesson vocab (the theme-to-lesson grouping is mine, so treat the numbers as approximate). A theme needs about 40 words for a solid page, with no lesson above half; new words fill the gap.
+
+| Theme | Free words | Biggest lesson share | Verdict |
+|---|---|---|---|
+| town-and-directions | 65 | 38% | Keep |
+| food-and-cooking | 70 | 46% | Keep (merge eating-out into it) |
+| people-and-feelings | 94 | 28% | Keep |
+| phone-email-and-letters | 62 | 32% | Keep |
+| hobbies-and-culture | 58 | 38% | Keep |
+| travel-and-transport | 40 | 48% | Keep, needs a few new words |
+| health-and-body | 46 | 57% | Keep only with about 15 new words, so body-and-health drops below half |
+| eating-out | 16 | 100% | Drop as its own page; merged into food-and-cooking |
+| home-and-housing | 25 | 100% | Drop |
+| work-and-careers | 25 | 80% | Drop |
+| school-and-study | 19 | 100% | Drop |
+| business-meetings, money-and-economy, technology-and-media, law-and-administration | 0 | n/a | Drop: no free words, and new words alone would copy the paid lessons |
+
+**Seven themes qualify** (town, food, people, phone and letters, hobbies, travel, health). Batch V1-V3 shrink to V1 (town, food, people, phone) and V2 (hobbies, travel, health).

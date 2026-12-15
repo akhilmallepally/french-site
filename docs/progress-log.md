@@ -1705,3 +1705,20 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Cause:** not this change. On the last commit (changes stashed, flag-on build) the test fails with the same assertion. The reading preview (first 2 paragraphs of a premium text, 7462552, 2026-12-12) made the test's sentence public; the spec wasn't updated.
 - **Changed (e2e/reading.spec.ts):** PREMIUM_SENTENCE is now a sentence from paragraph 3 of le-dernier-passage, so the test proves the locked part is hidden; test name says "preview". With that test fixed, the next serial test ran and also failed on the last commit: the desktop-header test expected the Lessons link to be /pricing (nav says /lessons); fixed to /lessons.
 - **Results:** test:progress-e2e 34 passed; build, test:gating and test:reading pass.
+
+## Prompt 144: dictation and vocabulary decisions recorded; mistake batch M2
+
+- **Plan (docs/plans/dictation-and-vocab.md, section 6):** your 11 decisions recorded, no code. Seven themes still qualify under rule 9: town-and-directions, food-and-cooking (eating-out merged in), people-and-feelings, phone-email-and-letters, hobbies-and-culture, travel-and-transport (needs a few new words), health-and-body (needs about 15 new words). Dropped: home, work, school, eating-out as its own page, and the four all-paid themes. Free-word counts are my own approximate grouping of A1 and A2 lessons.
+- **Content:** 10 mistake pages (plan batch M2: 21, 31, 33, 37, 14, 5, 8, 9, 10, 12) in content/mistakes/. 20 pages now.
+- **Counts (words, examples, self-check):** four-ways-to-leave 532, 7, 6; same-sound-different-word 565, 7, 5; capitals-and-punctuation 508, 8, 5; false-friends-at-the-table 480, 7, 5; questions-ending-in-a-preposition 467, 8, 6; avoir-where-english-says-be 540, 8, 6; the-preposition-english-doesnt-have 511, 8, 6; the-wrong-preposition 574, 8, 6; english-in 552, 8, 5; describing-with-and-in 568, 7, 6.
+- **Repeat check:** first run 21 hits (shared sentences, 7-word runs, the names Français and Monsieur); all reworded, now OK.
+- **Generated files updated:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per page.
+- **Checks:** validate:content, test:content, test:checker, test:reading, test:seo, test:known-paths, test:sections, test:gating, tsc and build pass. Lint: 24 errors and 12 warnings, none new.
+
+## Prompt 145: fixes to four mistake pages
+
+- **false-friends-at-the-table:** marmelade now described as *marmelade d'oranges* (the citrus preserve) that can also mean very soft cooked fruit (*marmelade de pommes*); no more *confiture d'orange* for marmalade. Examples and self-check didn't use it.
+- **questions-ending-in-a-preposition:** the "always" claim replaced by "French doesn't strand a preposition (*Qui tu sors avec ?* is wrong)", plus a near miss on spoken *Tu es pour ou contre ?* and *Il est parti avec.* Self-check unchanged and still consistent.
+- **describing-with-and-in:** *avec les yeux bleus* is "heard in speech", *aux yeux bleus* the usual form.
+- **capitals-and-punctuation:** one line on Quebec and the spaces before ? ! ;.
+- docs/review-needed.md entries updated. Checks: check:repeats, validate:content, test:sections, test:seo.
