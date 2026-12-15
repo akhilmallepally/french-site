@@ -1686,3 +1686,22 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Fix (dialogue and mistake pages only):** the page now renders `<Suspense>` around a child that reads `params`, the pattern in the Next.js "Adopting partial prefetching" guide. No `export const instant = false`, which neither reading nor lessons use. Reading and lesson pages are unchanged and still log the error in dev.
 - **next dev:** a free dialogue, a paid dialogue and two mistake pages load (200) with no error in the terminal.
 - **Build output:** all dialogue, mistake, reading and lesson routes are in prerender-manifest.json with no revalidate. test:gating now checks this for reading, mistake and dialogue routes too.
+
+## Prompt 141: "URL data outside of Suspense" dev error on dialogue and mistake pages
+
+- **Difference found:** none to copy. The reading and lesson pages log the same dev error ("URL data during prerendering or a navigation", `await params` at the top of the page), as do the dialogue and mistake pages. It's a next dev insight only: it never blocks the build, and every route was already prerendered and static.
+- **Fix (dialogue and mistake pages only):** the page now renders `<Suspense>` around a child that reads `params`, the pattern in the Next.js "Adopting partial prefetching" guide. No `export const instant = false`, which neither reading nor lessons use. Reading and lesson pages are unchanged and still log the error in dev.
+- **next dev:** a free dialogue, a paid dialogue and two mistake pages load (200) with no error in the terminal.
+- **Build output:** all dialogue, mistake, reading and lesson routes are in prerender-manifest.json with no revalidate. test:gating now checks this for reading, mistake and dialogue routes too.
+
+## Prompt 142: Suspense fix for lesson, reading, level and verb pages
+
+- **Changed:** app/lessons/[level]/[slug]/page.tsx, app/reading/[level]/[slug]/page.tsx, app/lessons/[level]/page.tsx and app/conjugation/[slug]/page.tsx. Each default export is now a sync wrapper with `<Suspense>` around an inner async view that awaits `params`, as in the dialogue page. Page content, previews, paywall, JSON-LD and access are unchanged.
+- **Dev check:** a free, a paid and a sample lesson, a free and a paid reading text, level pages and verb pages all load (200) with no "URL data during prerendering" error. Before the level and verb fix, those two routes logged it.
+- **Tests:** all pass except lint (24 errors, the same count without this change, none in these files) and test:progress-e2e (1 failure, reading.spec.ts:78, which expects no premium text in the signed-out HTML but the first sentence is the public preview).
+
+## Prompt 143: e2e/reading.spec.ts:78 failure
+
+- **Cause:** not this change. On the last commit (changes stashed, flag-on build) the test fails with the same assertion. The reading preview (first 2 paragraphs of a premium text, 7462552, 2026-12-12) made the test's sentence public; the spec wasn't updated.
+- **Changed (e2e/reading.spec.ts):** PREMIUM_SENTENCE is now a sentence from paragraph 3 of le-dernier-passage, so the test proves the locked part is hidden; test name says "preview". With that test fixed, the next serial test ran and also failed on the last commit: the desktop-header test expected the Lessons link to be /pricing (nav says /lessons); fixed to /lessons.
+- **Results:** test:progress-e2e 34 passed; build, test:gating and test:reading pass.

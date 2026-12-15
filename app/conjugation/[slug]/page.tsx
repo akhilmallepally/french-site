@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ConjugationVerbAccess } from "@/components/conjugation-verb-access";
 import { JsonLd } from "@/components/json-ld";
 import { TENSES } from "@/lib/conjugation";
@@ -25,7 +26,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title, description, alternates: { canonical: verbHref(slug) }, openGraph: openGraph({ title, description, url: verbHref(slug) }) };
 }
 
-export default async function ConjugationVerbPage({ params }: Props) {
+// `params` is read inside <Suspense>, so the route's shell doesn't depend on one URL (Next.js's
+// "URL data outside of Suspense" check in next dev). Every page is still prerendered, because
+// generateStaticParams lists them all.
+export default function ConjugationVerbPage({ params }: Props) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-6 py-12" />}>
+      <ConjugationVerbView params={params} />
+    </Suspense>
+  );
+}
+
+async function ConjugationVerbView({ params }: { params: Props["params"] }) {
   const { slug } = await params;
   const verb = indexVerb(slug);
   if (!verb) notFound();

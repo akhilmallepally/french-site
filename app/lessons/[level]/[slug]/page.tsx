@@ -35,7 +35,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function LessonPage({ params }: Props) {
+// `params` is read inside <Suspense>, so the route's shell doesn't depend on one URL (Next.js's
+// "URL data outside of Suspense" check in next dev). Every page is still prerendered, because
+// generateStaticParams lists them all.
+export default function LessonPage({ params }: Props) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-6 py-12" />}>
+      <LessonView params={params} />
+    </Suspense>
+  );
+}
+
+async function LessonView({ params }: { params: Props["params"] }) {
   const { level, slug } = await params;
   // The shell only ever sees metadata. The body, vocab and exercises are loaded inside LessonBody.
   const meta = getLessonMeta(level, slug);

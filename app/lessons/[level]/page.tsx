@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { JsonLd } from "@/components/json-ld";
 import { TypeBadge } from "@/components/lesson-ui";
 import { LessonStatus } from "@/components/progress-status";
@@ -17,7 +18,18 @@ export async function generateMetadata({ params }: PageProps<"/lessons/[level]">
   return pageMetadata({ title: `${level.level} ${level.name}`, description: level.summary, path: `/lessons/${level.slug}` });
 }
 
-export default async function LevelPage({ params }: PageProps<"/lessons/[level]">) {
+// `params` is read inside <Suspense>, so the route's shell doesn't depend on one URL (Next.js's
+// "URL data outside of Suspense" check in next dev). Every page is still prerendered, because
+// generateStaticParams lists them all.
+export default function LevelPage({ params }: PageProps<"/lessons/[level]">) {
+  return (
+    <Suspense fallback={<main className="mx-auto max-w-3xl px-6 py-12" />}>
+      <LevelView params={params} />
+    </Suspense>
+  );
+}
+
+async function LevelView({ params }: { params: PageProps<"/lessons/[level]">["params"] }) {
   const level = getLevel((await params).level);
   if (!level) notFound();
 

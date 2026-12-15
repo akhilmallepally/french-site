@@ -12,7 +12,8 @@ import { signIn } from "./helpers.ts";
 
 const FREE = "/reading/a1/peux-tu-garder-pacha";
 const PREMIUM = "/reading/c1/le-dernier-passage";
-const PREMIUM_SENTENCE = "Pendant quarante et un ans, Joseph Lemarchand fit traverser la rivière";
+// From paragraph 3: a premium text's first 2 paragraphs are its public preview (Prompt: reading previews, 7462552), so the locked part starts after them.
+const PREMIUM_SENTENCE = "Le pont fut décidé un hiver, à la mairie, après des années de discussions";
 const PAID = "/reading/c1/dans-l-atelier-d-une-luthiere";
 const PAID_ID = "reading-c1-dans-l-atelier-d-une-luthiere";
 
@@ -75,7 +76,7 @@ test.describe.serial("reading", () => {
     await context.close();
   });
 
-  test("signed out: a premium text shows the sign-in panel and none of its text; /reading shows the lock", async ({ browser }) => {
+  test("signed out: a premium text shows the preview and the sign-in panel, and none of its locked text; /reading shows the lock", async ({ browser }) => {
     const context = await browser.newContext();
     const page = await context.newPage();
     const response = await page.goto(PREMIUM);
@@ -221,7 +222,7 @@ test.describe.serial("reading", () => {
     const links = header.locator("a:visible");
     await expect(links).toHaveText(["French Properly.", "Lessons", "Reading", "Conjugation", "Pricing"]);
     const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute("href")));
-    expect(hrefs).toEqual(["/", "/pricing", "/reading", "/conjugation", "/pricing"]);
+    expect(hrefs).toEqual(["/", "/lessons", "/reading", "/conjugation", "/pricing"]);
     for (const name of ["Practice", "Daily review", "Progress", "Tenses"]) await expect(header.getByRole("link", { name, exact: true })).toBeHidden();
     // More, then the account control, at the end of the row on the same line as the links.
     const more = header.getByRole("button", { name: "More" });
