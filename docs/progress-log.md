@@ -1765,3 +1765,15 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - would-you-do-the-washing-up: "Si c'est avant onze heures, ça m'embêterait un peu." became "Avant onze heures, ça m'embêterait un peu."; "On te la rendrait quand tu partirais, si tout va bien." became "On te la rend quand tu pars, si tout est en bon état."
 - cancelling-the-contract: "pour que le mois commence maintenant" became "pour que le préavis commence dès maintenant"; the dialogue is set in France (euros), so "par courriel" became "par e-mail" in the line, the vocab entry (un e-mail, uhn ee-MEL) and the question explanation.
 - docs/review-needed.md updated to match. No question depended on the changed wording.
+
+## Prompt 154: dialogue batch 3 (B1 5–8, B2 1–6)
+- **Written (10, content only):** B1 first-session, can-you-swap-saturday, the-estimate, the-surprise-that-isnt (all paid, 36 lines, 6 English questions); B2 under-the-sink, you-keep-cutting-me-off, twelve-more-euros (free), the-old-dog, cancelled-at-gate-12, dogs-at-the-office (paid; 36–37 lines, 6 French questions). 14 vocab entries each.
+- **Free/paid:** A1 3/5, A2 3/5, B1 3/5, B2 3/3, C1 0/0, C2 0/0.
+- **Repeat check:** 14 hits on the first run, all reworded in the new dialogues only (shared short sentences, one name per hit: Mathis, Lucas, Anaïs, "Les"). Final: OK.
+- **test:reading failure, fixed:** two paid vocab entries (*un plan de secours*, *à condition que*) also appeared on free pages; replaced with *le local à patins* and *défavorable*.
+- **Generated files:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per dialogue; the plan marks D3 done.
+
+## Prompt 155: two checks in the batch 3 dialogues
+- "le local à patins" is in can-you-swap-saturday (Doriane's conditions line); "défavorable" is in dogs-at-the-office (Ewen's "bon résumé" line). Neither is in a free dialogue's vocab. No vocab change.
+- you-keep-cutting-me-off: Tristan's "Moi ? Pas du tout." became "Moi ? Je n'en suis pas sûr." (English "Me? I'm not sure about that.").
+- Checks: see the Prompt 155 report. No build or test:reading needed (no vocab change).

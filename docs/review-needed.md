@@ -3364,3 +3364,87 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "Je sourirais, et je commencerais par une question simple : « Vous cherchez quelque chose en particulier ? »" Confirm.
 - "C'est exactement ce que je dis à mon équipe." Confirm.
 - New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-b1-first-session (First session; paid)
+
+- Practice claims, invented for the story, none meant as medical advice. "Il est important que votre dos soit bien droit pendant la nuit." (cushion between the knees) "Pas de course pour le moment. Il faut que vous attendiez la deuxième séance." "Pour commencer, six, une par semaine." "Trois fois, dix secondes pour chaque jambe." "Ne supportez pas la douleur en silence." "Seulement du paracétamol, deux fois." Confirm none reads as real advice.
+- Subjunctive after *il faut que*, *il suffit que*, *il vaut mieux que*, *il est important que*, and "il faut que vous sentiez l'étirement, mais pas que vous ayez mal". Confirm.
+- *Supporter* here means "to put up with" ("Ne supportez pas la douleur en silence"). Confirm it reads naturally.
+- *Ça tire* (vocab "it pulls"). Confirm the register.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b1-swap-saturday (Can you swap Saturday?; paid)
+
+- Practice claims, invented. "Les places coûtaient trente euros", "trente enfants en patins", "Le goûter des enfants", "Remercie-moi lundi, avec un café". Confirm.
+- "Samedi, je travaille de neuf à dix-sept heures, mais j'ai un concert à Rennes à vingt heures." / "À treize heures." Invented times; confirm they are plausible.
+- *Si* + present with future or imperative throughout, with no conditional after *si* (checked). "Je ne t'en voudrais pas" is a conditional with no *si*; confirm *en vouloir à quelqu'un* with *en*.
+- "Tu me prêtes ta clé du local à patins", "Je te la prête", "Je te le dis pour que tu sois rassurée", "je préfère que tu lui écrives un message". Confirm the double pronouns and subjunctives.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b1-the-estimate (The estimate; paid)
+
+- Practice claims, invented, none meant as a statement about real garages. "Le devis pour la réparer est de mille trois cents euros." "Elle vaut mille deux cents euros." "Elle coûte neuf cents euros, et elle est garantie un an." "La garantie est d'un an, pas de deux ans comme pour la neuve." "Le diagnostic est gratuit si vous faites la réparation chez nous." "Je peux vous prêter une voiture de courtoisie." Confirm.
+- "Je mets trois jours si la pièce arrive vite, une semaine sinon." Confirm *mettre* for "take" with a person as subject.
+- "Les pièces se fatiguent avec les années, surtout avec beaucoup de petits trajets en ville." Confirm the claim about wear.
+- "Une boîte reconditionnée" (vocab). Confirm the term for a refurbished gearbox.
+- "d'un coup" (vocab, "all at once"). Confirm.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b1-surprise-party (The surprise that isn't; paid)
+
+- Subjunctive after emotions and wishes: "Je ne suis pas sûr qu'il soit ravi", "ce que je crains, c'est qu'il se sente piégé", "J'ai surtout peur qu'il passe la soirée", "Je suis heureuse que tu me donnes un coup de main", "Je veux bien admettre qu'il soit surpris", "C'est dommage que tu n'aimes pas cuisiner". Confirm.
+- "Il n'aime que le chocolat." and "ne saura ni le lieu ni la liste des invités". Confirm *ne … que* and *ne … ni … ni*.
+- "Il faudra un extincteur !" (joke about forty candles). "Un fondant au chocolat" and "un fraisier" as cakes. Confirm.
+- "nul en pâtisserie" (vocab "hopeless at"). Confirm the register.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-flooded-kitchen (Under the sink; free)
+
+- Practice claims, invented for the story, none meant as insurance advice. "Un expert sera envoyé dans les jours qui viennent." "Je vais vous envoyer un constat amiable à remplir ensemble. Il faudra que vous le signiez toutes les deux." "Le document décrit les faits, il ne dit pas qui a tort." "Je ne peux pas vous dire aujourd'hui ce qui sera pris en charge." "Elle sera ajoutée à votre dossier, mais je ne peux pas vous garantir le remboursement." Confirm that a *constat amiable* is plausible here and that nothing reads as a rule.
+- Reported speech and tenses: "il m'a dit que le tuyau avait cédé parce qu'il était trop vieux", "Il m'a promis qu'il m'enverrait aussi un rapport écrit", "Le plombier m'a demandé si je voulais garder l'ancien", "Elle m'a répondu qu'elle l'appellerait aujourd'hui". Confirm the sequence of tenses.
+- "Une quarantaine" (of photos), "le 47 231" (invented file number), "Mouettes Assurance" (invented company). Confirm none matches a real firm.
+- Set in France: "par e-mail". Confirm.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-cutting-in (You keep cutting me off; free)
+
+- Grammar claims, riskiest first. "Je ne pense pas que tu le fasses exprès." "pas que je veuille te contredire." "je suis surpris que tu aies attendu", "je suis content qu'on ait eu cette conversation", "je suis soulagé que tu aies parlé" (subjonctif passé). "avant que ça devienne un vrai problème." Confirm the moods.
+- "Tu aurais pu me le dire sur le moment" and "sinon j'aurais continué sans le savoir" (conditionnel passé, no *si*). Confirm.
+- "Merci de l'avoir pris comme ça" and "pour me faire pardonner d'avoir été si directe" (infinitif passé). Confirm.
+- Usage claims. "Couper la parole à", "perdre le fil", "dans la matinée", "sur le moment", "on se répond ensuite", "Je ne dirais pas ça comme ça". Confirm they are natural between colleagues who use *tu*.
+- "Moi ? Je n'en suis pas sûr." (Prompt 155, replaces "Pas du tout", which was too firm before Tristan later admits the habit.) Confirm it reads naturally.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-club-fees (Twelve more euros; free)
+
+- Practice claims, invented. All prices (soixante, soixante-douze, soixante-six, cinquante euros), "vingt pour cent" (12 on 60 is 20 per cent), "quatre étudiants", "sept" members, "cinq pour, un contre, une abstention", "depuis quatre ans", "depuis dix ans". Confirm the arithmetic and that none is presented as a rule.
+- Meeting vocabulary. "le quorum est atteint" (seven present), "mettre aux voix", "adoptée à la majorité", "un tarif réduit", "inscrire au compte rendu". Confirm they match how small associations talk, and that *la présidente* is the usual form of address.
+- Connectors: "À force de demander plus d'argent aux membres, on finira par les perdre", "Faute d'argent", "Vu que", "Ils ont beau être peu nombreux, c'est un geste important pour eux", "Pourtant, je veux bien l'étudier". Confirm each in its sentence.
+- "Je vous remercie tous les deux." Confirm.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-the-old-dog (The old dog; paid)
+
+- Practice claims, invented for the story, none meant as veterinary advice. "La hanche gauche est abîmée." "Les chiens âgés cachent souvent leur douleur." "Il se peut qu'il se rétablisse bien, mais il est possible aussi que son cœur soit trop fatigué pour l'anesthésie." "Biscotte devra être à jeun : pas de repas après vingt heures la veille." "Promenez-le sur des chemins plats, pas plus de vingt minutes." "Il y a sans doute de l'arthrose aussi." Confirm none reads as real advice.
+- Certainty scale and moods: "Il est certain qu'il a mal", "Il est peu probable qu'il coure comme avant", "Il semblerait que ce soit sa hanche qui le fasse souffrir le plus", "il devrait pouvoir se promener". Confirm.
+- "Si c'était le mien, je commencerais probablement par le traitement" and "Et si on découvrait que c'est plus grave que prévu ?" (si + imparfait with conditional). Confirm.
+- "Jusqu'au bout" (suffer to the end). Confirm the tone is acceptable and not distressing.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-cancelled-flight (Cancelled at gate 12; paid)
+
+- Practice claims about airlines, invented for the story, none meant as a statement of passengers' rights. "On propose soit un remboursement, soit un nouveau vol, et c'est vous qui choisissez." "Je peux vous donner un bon pour un repas." "Nous vous trouverions une chambre d'hôtel pour la nuit et un autre vol." "Je vous donne aussi un papier qui explique vos droits en termes généraux." "C'est une attestation, avec la raison de l'annulation." "L'information n'a été transmise qu'à dix-huit heures." Confirm none reads as legal advice; no figures or legal references appear.
+- "Je ne pourrais pas vous garantir un bagage en soute sur ce vol." "Je ne peux pas le faire à votre place, mais vous pouvez l'appeler depuis la salle d'attente." Confirm.
+- Conditionnel passé and *si* + plus-que-parfait: "J'aurais préféré qu'on me prévienne plus tôt." "Si vous m'aviez prévenu plus tôt, j'aurais choisi le train de nuit." Confirm.
+- Invented flight details: times, Lisbon, Madrid, Paris, "porte sept". Confirm they read as plausible fiction.
+- "Un geste" (vocab, a goodwill concession) and "envisageable". Confirm.
+- New dialogue (Prompt 154): native-speaker read.
+
+## dialogue-b2-dogs-at-work (Dogs at the office; paid)
+
+- Claims inside the debate, invented and attributed to the speakers. "À ma connaissance, il n'y a pas de preuve solide pour ça." "Plusieurs collègues me disent qu'un chien au bureau réduit le stress." "Au moins deux collègues sont allergiques." Confirm none reads as a fact about dogs or allergies.
+- Debate phrases: "Permets-moi de t'interrompre", "Laisse-moi finir", "Je ne t'ai pas interrompu, moi", "Là n'est pas la question", "Je maintiens que", "Je rebondis sur le mot « règles »", "C'est un argument de poids", "je te l'accorde". Confirm with *tu*.
+- "à condition que la responsable du service décide, et que les allergiques aient un droit de veto" (subjunctive after *à condition que*). Confirm.
+- "Après avoir autorisé quelque chose, il est difficile de revenir en arrière." Confirm.
+- Set in France: "par e-mail", "un open space". Confirm.
+- New dialogue (Prompt 154): native-speaker read.
