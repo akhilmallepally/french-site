@@ -3277,3 +3277,90 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "*Nord* ends in a silent d." Confirm.
 - "*Fils* is said the same in the plural; *le fil* (thread) is said feel." Confirm.
 - New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## dialogue-a2-no-receipt (No receipt; free)
+
+- Practice claims. "Sans ticket, je ne peux pas vous rembourser." and "Je peux vous proposer un avoir. C'est un papier avec la valeur du pull." Confirm that a shop offers a credit note (*un avoir*) when there's no receipt, and that *avoir* is the word. "Pendant six mois, dans tous nos magasins." (the credit note's validity is invented).
+- "Il y a deux semaines. Elle a payé par carte." Confirm the idea that a card payment doesn't replace a receipt.
+- "Je fais un avoir de trente euros." with the aunt's message "Samedi, trente euros avec les soldes." Prices are invented.
+- "Ce bleu est trop foncé." Confirm *foncé* for a dark colour.
+- New dialogue (Prompt 152): native-speaker read of the lines, translations and questions.
+
+## dialogue-a2-moving-the-appointment (Moving the appointment; paid)
+
+- "Le vendredi, le docteur ne travaille pas." and "Il y a une place à quatorze heures." Invented schedule; confirm nothing reads as a rule.
+- "Venez dix minutes avant. Vous remplirez un papier à l'accueil." Confirm it's a natural instruction, not a claim about all surgeries.
+- "Oui, jusqu'à dix-huit heures. Après, c'est le répondeur." and "Je vous enverrai un texto lundi soir pour vous rappeler le rendez-vous." Confirm the practice (reminder texts) sounds natural.
+- "Dix: D, I, X." Spelling out *dix* to avoid confusion with *douze*. Confirm it sounds natural.
+- "Vous pouvez répéter l'heure, s'il vous plaît ?" Confirm.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-a2-wrong-dish (That isn't what I ordered; paid)
+
+- "Je suis végétarienne." with the first dish "une quiche aux légumes" served by mistake as "la quiche au jambon". Check the logic of lines 1 to 7 (the waiter says vegetable quiche, then admits it's ham).
+- "Vous aviez demandé un jus d'orange, n'est-ce pas ?" / "Non, une limonade." and "Je les préfère bien fraîches." Check the agreement (*les* = *limonades*, general) and the register.
+- "la note" as a word for the bill, next to *l'addition* (vocab: "la note: the bill (at a restaurant)"). Confirm; *l'addition* may be the only everyday restaurant word in France.
+- "Je vous offre le café." Confirm the gesture is natural.
+- "Je reviendrai, mais avec une carte plus claire !" (*la carte* = the menu). Confirm the joke reads naturally.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-a2-bikes-till-six (Two bikes till six; paid)
+
+- Invented prices and times. "Douze euros par vélo pour la journée. Mais jusqu'à dix-huit heures, c'est moins cher : neuf euros." "Un litre, deux euros." "Oui, c'est gratuit. Voici deux casques et un antivol." Confirm that free helmets and a lock with a hire aren't presented as a rule.
+- "Le chemin au bord de la mer est sous l'eau à marée haute." "Vers quatorze heures. Vous ne passerez pas avant seize heures." Invented tides; confirm the phrasing (*marée haute*, *sous l'eau*).
+- "Une côte" for a hill on a road (vocab). Confirm.
+- "Il y a une flèche rouge à chaque croisement." and "Mon numéro est sur la carte. J'arriverai en dix minutes avec la camionnette." Invented.
+- "Il aime mieux la plage." Confirm *aimer mieux* (to prefer) at this level.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-a2-moving-day (The worst move ever; paid)
+
+- Tense choices, riskiest first. "Il est sorti par la fenêtre ouverte pendant qu'on portait les cartons." (passé composé then imparfait) and "Il dormait dans un carton vide, dans le garage." Confirm. "Je suis restée au lit presque toute la journée." (agreement for a woman speaking). "Je ne déménage plus jamais !" Confirm *ne … plus jamais*.
+- "Le canapé était trop grand pour la porte du nouvel immeuble." and "passer par le balcon. - Avec une corde ?" Confirm *une corde* and the idea of hoisting.
+- "On a mangé dans le couvercle des boîtes !" Confirm *le couvercle des boîtes* sounds natural for pizza boxes.
+- "Il a touché un pot de fleurs, et le pot est tombé." Confirm *tomber* with être is not needed here (*le pot est tombé*: correct).
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-a2-water-on-the-floor (Water on the floor; paid)
+
+- Practical and safety lines, invented for the story, not advice: "Fermez-le. Tournez-le vers la droite." (direction to close a tap), "Il est près de l'entrée, souvent." "Regardez dans le placard de l'entrée, près du compteur." "Ne la touchez pas. Si elle est mouillée, ne branchez rien." and "Mettez un seau sous le tuyau, au cas où." Confirm each isn't misleading, and that the page reads as a story, not instructions.
+- Imperatives with pronouns: "Fermez-le", "Mettez-les devant le placard", "Déplacez-les", "Dites-le à votre voisin". Confirm.
+- "Plomberie Tanguy" and "rue des Mésanges" are invented names.
+- "Il y a une grande flaque." and "Calmez-vous, madame." Confirm the register.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-b1-flat-interview (Would you do the washing up?; free)
+
+- Practice claims. "Le loyer est de quatre cent cinquante euros, charges comprises." and "L'eau, l'électricité et internet. Mais pas l'assurance." "Il faudrait aussi une caution, non ?" / "Oui, un mois de loyer. On te la rend quand tu pars, si tout est en bon état." Confirm that a one-month deposit in a flat share is plausible; no legal claim is meant.
+- Conditionals: "Tu la ferais tout de suite, ou le lendemain ?" "Tu inviterais souvent des amis ?" "Avant onze heures, ça m'embêterait un peu." Confirm.
+- "On te le dira la veille, et on s'arrangera." Confirm *s'arranger*.
+- "Je suis infirmière de nuit" and "des bouchons d'oreille". Confirm.
+- "Il se plaint si on fait du bruit après vingt-deux heures." (neighbour) Invented.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-b1-cancelling-contract (Cancelling the contract; free)
+
+- Practice claims, riskiest first. "La résiliation prend effet dans trente jours." and "Il y a un préavis d'un mois. Vous payez donc encore un mois." and "Mais sans frais de résiliation." Invented; confirm it doesn't read as a statement of rules. "Vous devez rendre la box." "Je vous envoie une étiquette de retour par e-mail." and "Oui, dans les deux heures." Confirm.
+- *E-mail* (vocab: "an email"). The dialogue is set in France, so it uses *e-mail* (Prompt 153), not the Quebec-standard *courriel*. Confirm.
+- "Je vous demande de le faire aujourd'hui, pour que le préavis commence dès maintenant." Confirm *pour que* + subjunctive (*commence*, same form) is natural.
+- "Que puis-je faire pour vous ?" and "Jordan à votre écoute." Confirm the adviser's formulas.
+- "Je n'ai besoin que du wifi et d'un téléphone." and "Je ne veux ni téléphone ni télévision." Confirm *ne … que* and *ne … ni … ni*.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-b1-card-in-machine (The card in the machine; free)
+
+- Practice claims, invented for the story. "Quand une carte est retenue, elle est bloquée par sécurité." "Parfois, le code a été tapé trois fois de suite, avec une erreur." "Elle sera détruite, et nous commanderons une nouvelle carte." "Cinq jours ouvrés, en général." "Le nouveau code sera envoyé dans une lettre séparée, deux jours après la carte." "Non, c'est gratuit, parce que l'erreur ne vient pas de vous." Confirm none reads as a statement about real banks.
+- "Voici mon passeport. Je n'ai pas apporté ma carte d'identité." / "Ça ira." Confirm a passport as ID at a bank.
+- "Je peux vous donner de l'argent au guichet" and "faire un virement depuis votre compte". Confirm the vocabulary (*guichet*, *virement*).
+- Plus-que-parfait and passive: "J'avais tapé mon code, et j'avais demandé cent euros." "Je n'avais pas mes lunettes." "la carte a été bloquée à onze heures vingt." Confirm.
+- "Aucune idée." (replaces "Je ne sais pas.") Confirm the register for a customer to a clerk.
+- New dialogue (Prompt 152): native-speaker read.
+
+## dialogue-b1-eight-year-gap (An eight-year gap; paid)
+
+- Claims about job interviews, riskiest first. "Je vois qu'il y a un trou de huit ans dans votre parcours." Confirm *un trou dans le parcours*. "Depuis huit ans, je m'occupe de ma mère" and "Ma mère va mieux depuis un an" and "Ça fait six ans que j'ai un potager." Confirm the *depuis* and *ça fait … que* uses.
+- "le directeur de la jardinerie" and "conseillère de vente", "vingt heures par semaine", "Un samedi sur deux". Invented; confirm.
+- "Que feriez-vous si un client vous demandait un conseil… ?" and "Je lui demanderais d'abord où il les plante". Confirm *si* + imparfait with conditionnel.
+- "Je sourirais, et je commencerais par une question simple : « Vous cherchez quelque chose en particulier ? »" Confirm.
+- "C'est exactement ce que je dis à mon équipe." Confirm.
+- New dialogue (Prompt 152): native-speaker read.

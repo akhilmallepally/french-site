@@ -275,7 +275,7 @@ The first three in each table are the proposed free ones. **E** = exchanges. Spe
 | M4 | 29, 32, 34, 35, 36, 13, 30 (done, Prompt 147) |
 | 1 | Dialogue code: loader, gate, pages, voices, leak and gating tests |
 | D1 | A1 (8) + A2 1–2 |
-| D2 | A2 3–8 + B1 1–4 |
+| D2 | A2 3–8 + B1 1–4 (done, Prompt 152) |
 | D3 | B1 5–8 + B2 1–6 |
 | D4 | B2 7–8 + C1 (8) |
 | D5 | C2 (8) |

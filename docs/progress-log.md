@@ -1751,3 +1751,17 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 
 - **also-even-only:** the sentence on sentence-initial *aussi* reworded ("Put first in a sentence, *aussi* changes meaning: in careful writing it signals a consequence, like English "so", and the subject comes after the verb (*Aussi a-t-il refusé*, so he refused). To open a sentence with "Also, …", say *En plus* or *De plus*."). The sentence after it is unchanged. check:repeats now OK with no further rewording.
 - docs/review-needed.md entry updated. Checks: check:repeats, validate:content, test:sections.
+
+## Prompt 152: dialogue batch D2
+
+- **Content:** 10 dialogues (plan batch D2: A2 3 to 8, B1 1 to 4) in content/dialogues/a2 and b1. 20 dialogues now. No code changes.
+- **Free and paid:** A2 3 free (2 existing + no-receipt) and 5 paid; B1 3 free and 1 paid. A1 stays 3 free, 5 paid.
+- **Counts (lines, French words, vocab, questions):** no-receipt 28, 278, 14, 5; moving-the-appointment 29, 271, 14, 5; that-isnt-what-i-ordered 28, 284, 14, 5; two-bikes-till-six 29, 318, 14, 5; the-worst-move-ever 30, 344, 14, 5; water-on-the-floor 29, 325, 14, 5; would-you-do-the-washing-up 34, 453, 14, 6; cancelling-the-contract 33, 399, 14, 6; the-card-in-the-machine 33, 407, 14, 6; an-eight-year-gap 34, 456, 15, 6.
+- **B1 questions:** the prompt said 5, but lib/dialogues.ts requires exactly 6 at B1 (QUESTIONS_AT), so B1 dialogues have 6, in English.
+- **Repeat check:** first run 32 hits (shared short sentences, a repeated question phrase, three names); all reworded in the new dialogues only, now OK.
+- **Generated files updated:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per dialogue; the plan marks D2 done.
+
+## Prompt 153: four line fixes in batch 2 dialogues
+- would-you-do-the-washing-up: "Si c'est avant onze heures, ça m'embêterait un peu." became "Avant onze heures, ça m'embêterait un peu."; "On te la rendrait quand tu partirais, si tout va bien." became "On te la rend quand tu pars, si tout est en bon état."
+- cancelling-the-contract: "pour que le mois commence maintenant" became "pour que le préavis commence dès maintenant"; the dialogue is set in France (euros), so "par courriel" became "par e-mail" in the line, the vocab entry (un e-mail, uhn ee-MEL) and the question explanation.
+- docs/review-needed.md updated to match. No question depended on the changed wording.
