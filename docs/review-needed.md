@@ -3107,3 +3107,98 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "*À* also names a flavour, a pattern and a purpose: *une glace à la fraise*, *un pull à rayures*, *une tasse à café*." Confirm, and the contrast with *une tasse de café*.
 - "*Un café au lait*, *une tarte aux poires*, *un sandwich au fromage*." Confirm.
 - New page (Prompt 144): native-speaker read of the examples and self-check.
+
+## mistake-what-would-means
+
+- "A habit in the past takes the imparfait" and the "used to" swap test for *would*. Confirm.
+- "*Il a dit qu'il viendrait* is the standard form after a past verb of saying. In speech you may also hear *Il a dit qu'il viendra*, when the event is still ahead of you." Confirm that *viendra* is heard and not presented as equally correct.
+- "*Il ne voudrait pas* means 'he wouldn't want to' in an imagined situation, not 'he refused'." Confirm.
+- "*Ça vous dérangerait d'ouvrir la fenêtre ?*" as the polite "would you mind". Confirm.
+- "*Mon père n'a pas voulu me prêter la voiture hier soir*" for a one-time refusal, and "*Le vieux moteur ne démarrait pas*" for "wouldn't start (again and again)". Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-what-could-means
+
+- "A skill you had: *savoir* in the imparfait" (*je savais nager*), and that *je pouvais nager* is not the natural choice for a skill. Confirm.
+- "The imparfait of *pouvoir* doesn't say whether the thing happened (*il pouvait venir*); *il a pu venir* says he came." Confirm.
+- "*Je ne pouvais pas sortir* (situation) and *Je n'ai pas pu sortir* (result) are both normal." Confirm.
+- "*Hier, je pourrais ouvrir la porte* mixes a polite or imagined form with a past time." Confirm.
+- "*J'entendais la mer*, *nous voyions le lac*": French uses the verb alone for "could" with the senses. Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-ing-forms
+
+- "*En* is the only preposition that takes *-ant*." Confirm (check *tout en*, fixed phrases such as *en attendant*).
+- "*Après* uses *avoir* or *être* plus a participle: *après avoir mangé*." Confirm.
+- "*Je suis en train de lire* is correct, but it isn't the normal way to say 'I read every day'." Confirm.
+- "*Faire du sport, c'est important*: the *c'est* repeats the subject, and it's normal in speech and in writing." Confirm.
+- "*Merci d'être venu* (to one man) / *Merci d'être venue*." Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-it-takes-time
+
+- "*Mettre* with a person or vehicle as subject: *Je mets vingt minutes pour aller au travail*, *Le train met deux heures*; *pour* or *à* before the infinitive." Confirm, including *J'ai mis trois heures à finir ce livre*.
+- "*Il me faut une heure pour préparer le dîner*" and "*Il a fallu deux heures pour réparer le vélo*" / "*Il m'a fallu deux heures*". Confirm.
+- "*Ça prend du temps, mais c'est facile*" and "*Ça me prend dix minutes* is used in France too, mostly in speech." Confirm. Also "*ça me prend un crayon* in Quebec means 'I need a pencil'." Confirm.
+- "*Je prends dix minutes pour me reposer*" (choosing to spend time). Confirm.
+- "*Je mets trois jours à faire mon voyage*" vs "*Mon voyage dure trois jours*". Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-make-someone-happy
+
+- "*Faire* followed by an adjective doesn't mean 'cause to become'; *rendre* does." Confirm. Also "*Faire* plus an adjective means 'look' or 'seem': *Ça fait jeune*, *Ça fait riche*; With a person, it means 'make someone look': *Ça te fait jeune*. *Ça me fait heureux* isn't French; say *Ça me rend heureux*." Confirm both examples and the *Ça te fait jeune* sentence.
+- "*Ça la rend heureuse*, *Ça les rend heureux*": agreement of the adjective with the object. Confirm.
+- "*Il m'a fait rire*: *fait* doesn't change before an infinitive." Confirm.
+- "*Ça me donne faim* / *Ça me donne soif*." Confirm.
+- "*Ça me met en colère*: learn it as a block." Confirm.
+- "*Faire plaisir* is warm and common; *Ça me rend content* is also possible, but sounds more like a plain description." Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-bring-and-take
+
+- "*Apporter* (thing, towards), *emporter* (thing, away), *amener* (person, towards), *emmener* (person, away)." Confirm the direction nuance for *amener* and *emmener*.
+- "You may hear *amener* with a thing in everyday speech, as in *J'ai amené un gâteau*. It's informal." Confirm.
+- "*Tu peux amener ton ami samedi.*" Confirm.
+- "In Quebec, you'll see *pour emporter*." Confirm.
+- "The small *a-* and *e-* at the start carry the direction, and *-porter* and *-mener* carry the person or thing." Simplification of the word's history. Confirm or cut.
+- "*Je te ramène chez toi*" and "*rapporter* / *ramener* for 'back'". Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-go-back-or-give-back
+
+- "*Retourner* with *être* means go back; with a direct object meaning 'turn over' it takes *avoir*: *J'ai retourné la carte*." Confirm.
+- "*Revenir* (come back to where you are) vs *retourner* (go back to a place you've been)." Confirm the nuance.
+- "*Je te rapporterai ton livre* as an accepted answer for 'I'll give your book back'." Confirm.
+- "*Rapporter* can also be 'to report' and 'to earn' (*Ça rapporte*)." Confirm.
+- "A return ticket is *un aller-retour*." Confirm.
+- "*Je te rappelle ce soir*" for "I'll call you back". Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-jour-journee-an-annee
+
+- "*Jour* and *an* for counting; *journée* and *année* for the stretch lived through." Stated as a rule of thumb. Confirm the rule and the near misses.
+- "*Tous les jours* and *chaque jour* mean the same, and so do *tous les ans* and *chaque année*." Confirm.
+- "You can say *dix années* to stress how long the time felt, but for an age use *ans* only." Confirm.
+- "*Bonne année !*, *le jour de l'An*, *Il fait jour*." Confirm.
+- "*Une soirée* can be a party or an evening out." Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-same-word-two-genders
+
+- The nine pairs and their meanings: *tour*, *mode*, *voile*, *moule*, *livre*, *manche*, *poêle*, *mémoire*, *vase*. Confirm each.
+- "In France, *une livre* is an old name for 500 grams." Confirm (and the Quebec and UK uses of *livre* for a pound).
+- "*La Manche* with a capital is the English Channel." Confirm.
+- "*Poste* is another word with two genders, covered in the lesson on careers." Confirm that lesson covers it.
+- "A dictionary lists these words as separate entries, each marked masculine or feminine." Confirm.
+- "*Le mode d'emploi*" and "*Ce moule est trop petit pour le gâteau*." Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-one-gender-for-any-person
+
+- "*La personne*, *la victime*, *la vedette*, *la star*, *la recrue* are feminine for a man or a woman; *le génie*, *le bébé*, *le membre*, *l'ange* are masculine for either." Confirm each, including *la star* and *le membre*.
+- "A pronoun usually follows the real person: *La victime est un homme de quarante ans. Il est blessé.*" Confirm.
+- "A predicate adjective after *être* can also match the person rather than the noun, so you may see both choices." Confirm.
+- "You may see a feminine article with a word like *mannequin* in newer writing." Confirm.
+- "*Il est victime d'une erreur*" and "*Elle est membre du club depuis cinq ans*" (no article, *il est* / *elle est*). Confirm.
+- "*Un touriste* / *une touriste*, *un collègue* / *une collègue*." Confirm.
+- New page (Prompt 146): native-speaker read of the examples and self-check.

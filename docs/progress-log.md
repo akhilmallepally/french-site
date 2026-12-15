@@ -1722,3 +1722,11 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **describing-with-and-in:** *avec les yeux bleus* is "heard in speech", *aux yeux bleus* the usual form.
 - **capitals-and-punctuation:** one line on Quebec and the spaces before ? ! ;.
 - docs/review-needed.md entries updated. Checks: check:repeats, validate:content, test:sections, test:seo.
+
+## Prompt 146: mistake batch M3
+
+- **Content:** 10 mistake pages (plan batch M3: 15, 16, 17, 18, 19, 20, 22, 23, 1, 4) in content/mistakes/. 30 pages now. No code changes.
+- **Counts (words, examples, self-check):** same-word-two-genders 523, 8, 5; one-gender-for-any-person 484, 8, 5; what-would-means 438, 7, 5; what-could-means 478, 8, 5; ing-forms 468, 8, 5; it-takes-time 529, 8, 5; make-someone-happy 431, 8, 5; bring-and-take 451, 8, 5; go-back-or-give-back 446, 8, 5; jour-journee-an-annee 448, 8, 5.
+- **Repeat check:** first run 18 hits (shared sentences, shared 7-word runs, repeated lesson-link phrasing); all reworded in the new pages only, now OK.
+- **Link fix:** mistake pages render no custom MDX components, so the six pages that first used LessonLink now use plain text; the page itself links to the lesson.
+- **Generated files updated:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per page; the plan marks M3 done.

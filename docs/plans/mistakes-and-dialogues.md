@@ -271,7 +271,7 @@ The first three in each table are the proposed free ones. **E** = exchanges. Spe
 | 0 | Mistakes code: loader, validator (with the 400-word floor), pages, `record={false}`, SEO, sitemap, known-paths, repeat checker |
 | M1 | 7, 11, 25, 26, 6, 3, 2, 24, 27, 28 (A2, most searched) |
 | M2 | 21, 31, 33, 37, 14, 5, 8, 9, 10, 12 |
-| M3 | 15, 16, 17, 18, 19, 20, 22, 23, 1, 4 |
+| M3 | 15, 16, 17, 18, 19, 20, 22, 23, 1, 4 (done, Prompt 146) |
 | M4 | 29, 32, 34, 35, 36, 13, 30 (7 pages) |
 | 1 | Dialogue code: loader, gate, pages, voices, leak and gating tests |
 | D1 | A1 (8) + A2 1–2 |
