@@ -1730,3 +1730,24 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Repeat check:** first run 18 hits (shared sentences, shared 7-word runs, repeated lesson-link phrasing); all reworded in the new pages only, now OK.
 - **Link fix:** mistake pages render no custom MDX components, so the six pages that first used LessonLink now use plain text; the page itself links to the lesson.
 - **Generated files updated:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per page; the plan marks M3 done.
+
+## Prompt 147: mistake batch M4
+
+- **Content:** the last 7 mistake pages (plan batch M4: 29, 32, 34, 35, 36, 13, 30) in content/mistakes/. 37 pages now. No code changes.
+- **Counts (words, examples, self-check):** final-letters-you-do-say 464, 7, 5; the-silent-h-that-blocks 428, 8, 5; er-e-ez 442, 8, 5; words-that-can-embarrass-you 480, 7, 5; false-friend-verbs 457, 8, 5; false-friends-around-town 464, 8, 5; also-even-only 485, 8, 5.
+- **Repeat check:** first run 26 hits (shared sentences, shared word runs, two names, repeated lesson-link phrasing); all reworded in the new pages only, now OK.
+- **Generated files updated:** section-published-ids, known-paths, content-dates. docs/review-needed.md has an entry per page; the plan marks M4 done.
+- **Noted, not fixed:** c2-advanced-false-friends credits b2-false-friends with *achever*, which is in b2-passive-voice.
+
+## Prompt 150: four fixes after mistake batch M4
+
+- **also-even-only:** the "can't borrow the English 'Also, …'" sentence replaced by the owner's wording on sentence-initial *aussi* ("so, therefore", with inversion; use En plus or De plus). The redundant next sentences were folded into one pointer to the C1 style lesson. Self-check unchanged and consistent.
+- **false-friend-verbs:** the *achever* "rare sense" sentence replaced by "Achever also means 'to finish someone off', for example a wounded animal."
+- **false-friends-around-town:** lesson link changed from c2-advanced-false-friends to a1-places-in-town.
+- **c2-advanced-false-friends:** the recap now credits b2-passive-voice for *achever*; the other four words still point to b2-false-friends.
+- docs/review-needed.md entries updated. Checks: check:repeats, validate:content, test:sections, test:seo.
+
+## Prompt 151: also-even-only sentence rewording
+
+- **also-even-only:** the sentence on sentence-initial *aussi* reworded ("Put first in a sentence, *aussi* changes meaning: in careful writing it signals a consequence, like English "so", and the subject comes after the verb (*Aussi a-t-il refusé*, so he refused). To open a sentence with "Also, …", say *En plus* or *De plus*."). The sentence after it is unchanged. check:repeats now OK with no further rewording.
+- docs/review-needed.md entry updated. Checks: check:repeats, validate:content, test:sections.

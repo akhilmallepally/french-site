@@ -3202,3 +3202,78 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - "*Il est victime d'une erreur*" and "*Elle est membre du club depuis cinq ans*" (no article, *il est* / *elle est*). Confirm.
 - "*Un touriste* / *une touriste*, *un collègue* / *une collègue*." Confirm.
 - New page (Prompt 146): native-speaker read of the examples and self-check.
+
+## mistake-also-even-only
+
+- "Put first in a sentence, *aussi* changes meaning: in careful writing it signals a consequence, like English "so", and the subject comes after the verb (*Aussi a-t-il refusé*, so he refused). To open a sentence with "Also, …", say *En plus* or *De plus*." Confirm, including *Aussi a-t-il refusé*, and that sentence-initial *Aussi, j'aime le thé* (no inversion, meaning "also") is not the right way to say it (Prompt 150 wording, reworded in Prompt 151).
+- "*Aussi* goes just behind the verb (*J'aime aussi le thé*) or last in the sentence (*J'aime le thé aussi*)." Confirm both, and the claim that *aussi* inside a sentence can cover the whole clause (*Je vais aussi acheter du pain*).
+- "*Moi aussi* after a negative statement would say you do the thing; use *moi non plus*." Confirm.
+- "*Même* stands directly ahead of the noun it highlights (*Même mon frère a trouvé ce film ennuyeux*) or, in a compound tense, behind the auxiliary (*Elle a même appelé son ancien professeur*)." Confirm, and the contrast *Même mon frère a appelé* / *Mon frère a même appelé*.
+- "*Je mange seulement du pain le matin* limits what you eat; *Je mange du pain seulement le matin* limits when." Confirm both readings.
+- "*Il est seulement dix heures*" (It's only ten o'clock). Confirm.
+- "*De plus*, *en plus* and *et puis* add a point." Confirm for the example *Il fait beau, et en plus, c'est le week-end*.
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-the-silent-h-that-blocks
+
+- "A mute h acts like a vowel; an aspirated h acts like a consonant: no elision and no liaison." Confirm, including *les héros* (lay ay-ROH, no z) and *les hommes* (lay-zomm).
+- The aspirated list: *haricot, héros, honte, hasard, hibou, homard, hauteur, hockey, hamster, huit*; the mute examples *homme, hôtel, heure, histoire, huître*. Confirm each.
+- "*Héros* is aspirated and *héroïne* is mute: *le héros*, *l'héroïne*." Confirm.
+- "*Huit* is aspirated: *le huit mars*, *les huit enfants*. *Onze* acts in a similar way: *le onze novembre*." Confirm, and whether *l'onze* or *les onze* with liaison is ever acceptable.
+- "A dictionary marks the aspirated h, usually with a symbol before the word." Confirm how dictionaries mark it.
+- "Nothing is breathed out; the name is misleading." Confirm.
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-er-e-ez
+
+- "-er is the infinitive after a preposition, a modal or another verb that needs an infinitive, or *de* and *à*; -é is the participle after *avoir* or *être* as helper, and as an adjective; -ez is the *vous* form and the order *Mangez !*." Confirm.
+- "*Après avoir mangé* uses the participle even though *avoir* is an infinitive." Confirm.
+- "*Un boulanger, le dîner, premier, chez, assez, le nez* are fixed spellings, not verb forms." Confirm (*dîner* is also a verb).
+- "*Avez* and *allez* end in -ez for the same reason: they go with *vous*." Confirm.
+- "Verbs in *-ir* and *-re* give a different sound for the participle (*fini*, *vendu*), so the confusion mostly belongs to *-er* verbs." Confirm "mostly".
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-words-that-can-embarrass-you
+
+- Sensitive wording (owner decision, Prompt 137: plain and brief, no explicit detail). "*Préservatif* is a condom", "the verb *baiser* is a vulgar word for having sex", "*coucher avec quelqu'un* means to sleep with someone, in the sexual sense", "*une maîtresse* is a woman who is someone's lover". Confirm each meaning and register, and that the wording is plain without being crude.
+- "*Un baiser* is a kiss, as a noun; *donner un baiser* is tender and common; *Gros baisers* signs off a message." Confirm, and whether *donner un baiser* is natural (as opposed to *faire un baiser* or *un bisou*).
+- "*Je t'embrasse* at the end of a message is a warm sign-off, not a romantic one." Confirm.
+- "*Faire la bise* is the greeting kiss on the cheeks between friends and family in France." Confirm.
+- "*Ma maîtresse* means a primary-school teacher, especially as small children and parents say it; *professeur* for an adult's own teacher." Confirm.
+- "You may hear *une capote* for a condom in speech." Confirm the register.
+- "In Quebec French, the verb *baiser* is also vulgar." Confirm.
+- "The food preservative is *un conservateur*; labels read *sans conservateurs*." Confirm.
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-false-friend-verbs
+
+- "*Introduire* is to put something in or bring something in; to introduce a person is *présenter*." Confirm, including *introduire une nouvelle règle* (bring in a new rule) and *Il a introduit sa carte dans la machine*.
+- "*Achever* is formal and means to finish; for 'achieve' say *réussir* or *atteindre* (*atteindre un but*)." Confirm. Also "Achever also means 'to finish someone off', for example a wounded animal." Confirm (Prompt 150: replaces the "rare sense" wording).
+- "*Assumer* is about owning a mistake, a cost or a choice; 'assume' is *supposer*." Confirm, including *Il assume son erreur devant tout le monde*.
+- "*User* is more often seen as the participle *usé* or in *s'user*; to say 'use', the safe verb is *utiliser* (or *se servir de*)." Confirm "more often".
+- "*Décevoir* is to disappoint; 'deceive' is *tromper*." Confirm *Ce film m'a déçu*.
+- "*Je vais me reposer* for 'I'm going to rest'; *Je reste au lit pour me reposer*." Confirm.
+- Cross-lesson: c2-advanced-false-friends said b2-false-friends taught *achever*; fixed in Prompt 150, it now credits b2-passive-voice (vocab v015) for *achever* and b2-false-friends for the other four. Confirm the sentence in the "What you already know" section.
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-false-friends-around-town
+
+- "*La monnaie* is change; money in general is *l'argent*; *la monnaie* can also mean a currency in a formal text." Confirm, including *Avez-vous la monnaie de cinq euros ?*.
+- "*Un coin* is a corner or a spot (*un coin tranquille*, *dans un coin de la pièce*); in everyday French it doesn't mean a coin." Confirm.
+- "*La figure* is the face in everyday French; *le visage* is the more neutral word." Confirm the register claim, and *Il s'est lavé la figure*.
+- "*Une figure géométrique*, *une grande figure de l'histoire*." Confirm.
+- "*La chair* is flesh, the soft part of the body or of fruit; *la chair de poule* is goosebumps; *en chair et en os* is in the flesh." Confirm each, including "of fruit".
+- "*Un magasin* is a shop; *faire les magasins* is to go shopping; a magazine is *un magazine* or *une revue*, a more formal word for a periodical." Confirm.
+- "*Une pièce* alone can mean a room as well as a coin; *une pièce de monnaie* makes the coin meaning clear." Confirm.
+- Lesson link: changed in Prompt 150 from c2-advanced-false-friends to a1-places-in-town (it teaches *le magasin*; *monnaie* is in b1-ne-que-ni-ni).
+- New page (Prompt 147): native-speaker read of the examples and self-check.
+
+## mistake-final-letters-you-do-say
+
+- Respellings: *sept* set, *huit* weet, *cinq* sank, *neuf* nuhf, *six* seess (see before a consonant, seez before a vowel), *dix* deess (dee, deez), *fils* feess, *œuf* uhf, *des œufs* uh, *sud* sewd, *tous* (pronoun) tooss, *nord* nor, *manger* mahn-ZHAY, *huit ans* weet ahn, *neuf heures* nuh-VUHR. Confirm each.
+- "*Six* and *dix* lose the last sound before a consonant (*six livres*, *dix livres*) and link with a z before a vowel." Confirm.
+- "*Tabac* and *porc* end in c and are silent; *nerf* and *cerf* end in a silent f." Confirm.
+- "A rule of thumb you may meet says that final c, r, f and l are often said." Confirm the wording.
+- "*Nord* ends in a silent d." Confirm.
+- "*Fils* is said the same in the plural; *le fil* (thread) is said feel." Confirm.
+- New page (Prompt 147): native-speaker read of the examples and self-check.
