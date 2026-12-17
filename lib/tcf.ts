@@ -17,6 +17,17 @@ import matter from "gray-matter";
 import { parseExercises, SLUG_PATTERN } from "./lessons.ts";
 import type { GradedExercise } from "./types.ts";
 
+/**
+ * The launch switch, read only here. To launch: set this to true, run `npm run build:known-paths`,
+ * commit both files. While it's false, a production build answers 404 for every /tcf URL, keeps /tcf
+ * out of the sitemap and prerenders no TCF text; `next dev` shows the pages.
+ */
+const LAUNCHED: boolean = false;
+/** TCF_LAUNCH_TEST=1 builds the launched state without editing the line above (npm run test:tcf-gating). */
+export const TCF_LAUNCHED = LAUNCHED || process.env.TCF_LAUNCH_TEST === "1";
+/** Whether the /tcf pages render: once launched, and always in `next dev`. */
+export const tcfVisible = () => TCF_LAUNCHED || process.env.NODE_ENV === "development";
+
 export const TCF_KINDS = ["phrase", "template", "dialogue", "scenario", "prompt", "warmup", "plan"] as const;
 export const TCF_ACCESS_VALUES = ["free", "premium"] as const;
 export const TCF_LEVELS = ["B2", "C1", "C2"] as const;
@@ -30,6 +41,7 @@ export type TcfAccessLevel = (typeof TCF_ACCESS_VALUES)[number];
 export type TcfLevel = (typeof TCF_LEVELS)[number];
 export type TcfTask = 2 | 3;
 export type TcfText = { fr: string; en: string };
+/** In a model dialogue's French, **…** marks a key move. */
 
 type Base = { id: string; access: TcfAccessLevel };
 
@@ -44,7 +56,7 @@ export type TcfPhrase = Base & {
   register?: "vous" | "tu" | "both";
 };
 /** `text` marks its choices {1}, {2}…; `options[0]` fills {1}. `en` translates the frame. */
-export type TcfFrame = { label: string; text: string; en: string; options: string[][] };
+export type TcfFrame = { label: string; text: string; en: string; options: string[][]; optionsEn?: string[][] };
 export type TcfTemplate = Base & { task: TcfTask; level: TcfLevel; title: string; frames: TcfFrame[] };
 export type TcfLine = TcfText & { s: "examiner" | "candidate" };
 /** A model dialogue (Tâche 2) or model answer (Tâche 3). `ref` is its scenario or prompt. */
@@ -127,6 +139,11 @@ function checkItem(kind: TcfKind, item: Raw, errors: string[]) {
       }
       const gaps = [...new Set([...(f.text as string).matchAll(/\{(\d+)\}/g)].map((m) => Number(m[1])))].sort((a, b) => a - b);
       need(gaps.length === f.options.length && gaps.every((g, n) => g === n + 1), `frames[${i}]: "text" must mark exactly ${f.options.length} gap(s), {1} upwards`);
+      if (f.optionsEn !== undefined) {
+        const en = f.optionsEn;
+        const same = Array.isArray(en) && en.length === f.options.length && en.every((list, n) => isTextList(list) && (list as unknown[]).length === ((f.options as unknown[][])[n] ?? []).length);
+        need(same, `frames[${i}]: "optionsEn" must translate every option, in the same order`);
+      }
     });
   } else if (kind === "dialogue") {
     text("slug", "title", "setting");
@@ -237,7 +254,17 @@ const ofTask = <T extends { task: TcfTask }>(items: T[], task?: TcfTask) => (tas
 export const listTcfScenarios = (dir?: string) => all(dir).scenario.map(({ id, access, task, title }) => ({ id, access, task, title }));
 export const listTcfPrompts = (dir?: string) => all(dir).prompt.map(({ id, access, task, title }) => ({ id, access, task, title }));
 export const listTcfDialogues = (task?: TcfTask, dir?: string) =>
-  ofTask(all(dir).dialogue, task).map(({ id, access, task: t, slug, title }) => ({ id, access, task: t, slug, title, href: `/tcf/tache-${t}/dialogues/${slug}` }));
+  ofTask(all(dir).dialogue, task).map(({ id, access, task: t, slug, title }) => ({ id, access, task: t, slug, title, href: `${TCF_SPEAKING}/tache-${t}/dialogues/${slug}` }));
+
+/** Redirects to TCF_SPEAKING (app/tcf/page.tsx); a hub once a writing section exists. */
+export const TCF_HUB = "/tcf";
+export const TCF_SPEAKING = "/tcf/speaking";
+
+/** Every TCF page with content of its own: the overview, the task pages and one page per model dialogue. */
+export function tcfPaths(dir?: string): string[] {
+  const task2 = `${TCF_SPEAKING}/tache-2`;
+  return [TCF_SPEAKING, task2, `${task2}/phrasebook`, `${task2}/templates`, `${task2}/dialogues`, ...listTcfDialogues(2, dir).map((d) => d.href)];
+}
 
 /** The free items of one kind. */
 export function loadTcfFree<K extends TcfKind>(kind: K, dir?: string): TcfContent[K] {

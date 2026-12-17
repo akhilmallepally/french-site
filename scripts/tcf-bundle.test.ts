@@ -1,0 +1,97 @@
+// Paid TCF text never reaches client JavaScript, a public file or a prerendered page: the
+// build-output half of the proof (docs/plans/tcf.md, section 6). Part of npm run test:content, so it
+// scans whatever build is there; run it again after npm run build when TCF content changes.
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, test } from "node:test";
+import matter from "gray-matter";
+import { parseTcf, TCF_PREVIEW, type TcfContent } from "../lib/tcf.ts";
+import { findLeaks, isShortEntry, walk, type Needle } from "./leak-scan.ts";
+
+const root = process.cwd();
+const bare = (s: string) => s.replace(/\*\*/g, "");
+
+/**
+ * The private text of the premium items: everything outside the preview. A string that is also in a
+ * free or previewed item is public by design and left out.
+ */
+export function premiumTcfNeedles(content: TcfContent): Needle[] {
+  const open: string[] = [];
+  const paid: { id: string; fr: string; en: string | null }[] = [];
+  const add = (isPublic: boolean, id: string, fr: string, en: string | null = null) => {
+    if (isPublic) open.push(bare(fr), ...(en ? [en] : []));
+    else paid.push({ id, fr: bare(fr), en });
+  };
+  const seen = { phrase: { 2: 0, 3: 0 }, template: { 2: 0, 3: 0 } };
+  for (const p of content.phrase) {
+    const shown = p.access === "free" || seen.phrase[p.task]++ < TCF_PREVIEW.phrases;
+    add(shown, p.id, p.fr, p.en);
+    if (p.example) add(shown, `${p.id} example`, p.example.fr, p.example.en);
+    if (p.note) add(shown, `${p.id} note`, p.note);
+  }
+  for (const t of content.template) {
+    // The preview is the first template of each task.
+    const shown = t.access === "free" || seen.template[t.task] < TCF_PREVIEW.templates;
+    seen.template[t.task]++;
+    for (const f of t.frames) {
+      add(shown, t.id, f.text, f.en);
+      for (const option of f.options.flat()) add(shown, `${t.id} option`, option);
+    }
+  }
+  for (const d of content.dialogue) d.lines.forEach((l, i) => add(d.access === "free" || i < TCF_PREVIEW.dialogueLines, `${d.id} line ${i + 1}`, l.fr, l.en));
+  for (const s of content.scenario) for (const [i, x] of [s.situation, s.opening, ...s.points].entries()) add(s.access === "free", `${s.id} text ${i + 1}`, x.fr, x.en);
+  for (const p of content.prompt) for (const x of [p.prompt, p.followUp]) add(p.access === "free", p.id, x.fr, x.en);
+  for (const w of content.warmup) add(w.access === "free", w.id, w.exercise.prompt);
+  for (const d of content.plan) for (const t of d.tasks) add(d.access === "free" || d.day <= TCF_PREVIEW.planDays, d.id, t);
+  const publicText = new Set(open);
+  return paid
+    .map((n) => ({ ...n, fr: publicText.has(n.fr) ? null : n.fr, en: n.en && publicText.has(n.en) ? null : n.en }))
+    .filter((n) => n.fr || n.en)
+    .map((n) => ({ ...n, ...(n.fr && isShortEntry(n.fr) ? { list: n.id.split(" ")[0].replace(/-\d+$/, "") } : {}) }));
+}
+
+/** Prerendered pages and their payloads under .next/server/app (not server code). */
+export function prerenderedFiles(): string[] {
+  return walk(path.join(root, ".next", "server", "app")).filter((f) => /\.(html|rsc|body|meta)$/.test(f) || /\.segments[\\/]|__next\./.test(f));
+}
+
+const tcfDir = path.join(root, "content", "tcf");
+
+describe("paid TCF text in the build", () => {
+  const phrase = (n: number, access: string) => ({ id: `tcf-t2-phrase-${String(n).padStart(3, "0")}`, access, task: 2, level: "B2", category: "c", fr: `Une phrase secrète numéro ${n} ici.`, en: `Secret phrase number ${n} goes here.` });
+
+  test("the needles are the premium items outside the preview, and a planted one is found", () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tcf-bundle-"));
+    const items = [phrase(1, "free"), ...[2, 3, 4, 5, 6, 7, 8, 9].map((n) => phrase(n, "premium"))];
+    fs.writeFileSync(path.join(dir, "p.mdx"), matter.stringify("", { type: "phrase", items }));
+    const { content, errors } = parseTcf(dir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    assert.deepEqual(needles.map((n) => n.id), ["tcf-t2-phrase-008", "tcf-t2-phrase-009"], "the free phrase and the six previewed ones are public");
+    const out = fs.mkdtempSync(path.join(os.tmpdir(), "tcf-bundle-out-"));
+    fs.writeFileSync(path.join(out, "chunk.js"), `e.jsx("p",{children:${JSON.stringify(items[7].fr)}})`);
+    fs.writeFileSync(path.join(out, "free.html"), `<p>${items[0].fr}</p>`);
+    const leaks = findLeaks([out], needles);
+    assert.equal(leaks.length, 1, leaks.join());
+    assert.match(leaks[0], /chunk\.js: tcf-t2-phrase-008/);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.rmSync(out, { recursive: true, force: true });
+  });
+
+  test("no paid TCF text in .next/static, public/ or any prerendered page", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const staticDir = path.join(root, ".next", "static");
+    if (!fs.existsSync(staticDir)) {
+      assert.equal(needles.length, 0, "paid TCF content exists: run npm run build first");
+      return;
+    }
+    const prerendered = [...new Set(prerenderedFiles().map((f) => path.dirname(f)))];
+    const leaks = findLeaks([staticDir, path.join(root, "public"), ...prerendered], needles);
+    assert.deepEqual(leaks.slice(0, 20), [], `${leaks.length} paid TCF string(s) found`);
+    console.log(`  scanned for ${needles.length} paid TCF needles`);
+  });
+});

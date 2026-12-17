@@ -22,6 +22,8 @@ export type KnownPaths = {
   dialogues: Record<string, string[]>;
   /** Verb slugs (the conjugation pages). */
   verbs: string[];
+  /** Whole /tcf paths. Empty until the TCF section is launched (TCF_LAUNCHED, lib/tcf.ts). */
+  tcf?: string[];
 };
 
 /** Dialogues are offered (menu link, pricing bullets, /dialogues pages) only once one exists. */
@@ -33,7 +35,7 @@ const CONJUGATION_FILES = new Set(["index.json"]);
 /**
  * True only for a path that one of these routes would answer with notFound():
  * /lessons/<level>, /lessons/<level>/<slug>, /reading/<level>/<slug>, /mistakes/<slug>,
- * /dialogues/<level>, /dialogues/<level>/<slug>, /conjugation/<slug> and anything below /tenses.
+ * /dialogues/<level>, /dialogues/<level>/<slug>, /conjugation/<slug>, /tcf/… and anything below /tenses.
  * Every other path (other routes, deeper paths, the routes' own index pages) is left alone, except
  * that every /dialogues path is unknown while there are no dialogues.
  */
@@ -57,6 +59,9 @@ export function isUnknownPath(pathname: string, known: KnownPaths): boolean {
     return false;
   }
   if (route === "conjugation" && parts.length === 2) return !CONJUGATION_FILES.has(a) && !has(known.verbs, a);
+  // The TCF section: every path is unknown until it's launched (the list is empty). `next dev` lets
+  // them all through, so the pages can be checked before launch; the pages 404 unknown slugs.
+  if (route === "tcf") return process.env.NODE_ENV !== "development" && !has(known.tcf, `/${parts.join("/")}`);
   // /tenses (the C1 tense reference) is a single page: nothing exists below it.
   if (route === "tenses") return parts.length > 1;
   return false;

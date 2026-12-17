@@ -28,6 +28,7 @@ import {
   SAMPLE_PAID_CARD,
 } from "./progress-action-http.mjs";
 import { isSampleLesson } from "../lib/free-levels.ts";
+import { parseTcf, TCF_HUB, TCF_LAUNCHED, tcfPaths } from "../lib/tcf.ts";
 import { LOCKED_CLASS, previewSource, splitLessonBody, upcomingSectionHeadings } from "../lib/lesson-preview.ts";
 import { freePort, killTree, OUTPUT_DIR, pidsOnPort, runDir, startNext } from "./server-control.mjs";
 
@@ -376,6 +377,29 @@ for (const l of gated) {
   record("no content in prerendered files", leaked.length === 0, `${l.path}: ${leaked.map((f) => path.relative(ROOT, f)).join(", ")}`, null);
 }
 
+// The hidden TCF section's half of the build scan (its requests are checked further down). Here with
+// the other disk work, before the first request.
+if (!TCF_LAUNCHED) {
+  // Every longer French or English string of the content (a short one can be ordinary French).
+  const strings = [];
+  const collect = (v) => {
+    if (typeof v === "string") strings.push(v.replace(/\*\*/g, ""));
+    else if (v && typeof v === "object") Object.values(v).forEach(collect);
+  };
+  collect(parseTcf(path.join(ROOT, "content", "tcf")).content);
+  const needles = [...new Set(strings.filter((t) => t.split(/\s+/).length >= 6))];
+  const output = [
+    ...staticFiles,
+    ...filesUnder(path.join(ROOT, "public")).filter((f) => /\.(js|css|json|html|txt|xml)$/.test(f)),
+    ...filesUnder(path.join(NEXT_DIR, "server", "app")).filter((f) => /\.(html|rsc|body|meta)$/.test(f)),
+  ];
+  const hits = output.filter((f) => {
+    const t = normalize(fs.readFileSync(f, "utf8"));
+    return /\bTCF\b/.test(t) || needles.some((n) => t.includes(n));
+  });
+  record("TCF hidden: no TCF text in the build output", needles.length > 40 && hits.length === 0, `${needles.length} strings; found in: ${hits.slice(0, 5).map((f) => path.relative(ROOT, f)).join(", ")}`, null);
+}
+
 try {
   await fetch(BASE_URL, { redirect: "manual" });
 } catch {
@@ -528,6 +552,32 @@ for (const m of mistakePages) {
       record("no dialogues: /dialogues is a 404", r.status === 404 && /This page could not be found/.test(r.text), `${p} status ${r.status}`);
     }
     record("no dialogues: none in the sitemap", !(await get(BASE_URL + "/sitemap.xml")).text.includes("/dialogues"), "");
+  }
+}
+
+// The TCF section (docs/plans/tcf.md). Until it's launched (TCF_LAUNCHED, lib/tcf.ts) every /tcf URL
+// is a 404, nothing links to it, the sitemap leaves it out and no TCF text is in the build output.
+// The launched state has its own run: npm run test:tcf-gating.
+{
+  const paths = tcfPaths();
+  if (TCF_LAUNCHED) {
+    for (const p of paths) {
+      const r = await get(BASE_URL + p);
+      record("launched: TCF page returns 200", r.status === 200, `${p} status ${r.status}`);
+    }
+    const hub = await get(BASE_URL + TCF_HUB);
+    record("launched: /tcf redirects temporarily to the speaking section", hub.status === 307 && hub.location === paths[0], `status ${hub.status}, location ${hub.location}`);
+  } else {
+    for (const p of [TCF_HUB, ...paths, "/tcf/speaking/tache-3", "/tcf/tache-2", "/tcf/nope"]) {
+      for (const [name, headers] of [["html", {}], ["rsc", { RSC: "1" }], ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }]]) {
+        const r = await get(BASE_URL + p, headers);
+        record("TCF hidden: /tcf URLs are 404s with no TCF text", r.status === 404 && !/\bTCF\b/.test(r.text), `${p} [${name}] status ${r.status}`, r);
+      }
+    }
+    for (const p of ["/", "/sitemap.xml", "/pricing"]) {
+      const r = await get(BASE_URL + p);
+      record("TCF hidden: nothing links to it or names it", r.status === 200 && !/\bTCF\b|\/tcf\b/.test(r.text), `${p} status ${r.status}`);
+    }
   }
 }
 

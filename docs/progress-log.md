@@ -1788,3 +1788,17 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **CLAUDE.md:** new TCF section.
 - **New code:** lib/tcf.ts (types, loaders, checks), lib/tcf-gate.ts, lib/tcf-access.ts, lib/tcf-gate.test.ts. No content, pages or links.
 - **Changed:** scripts/validate-content.ts (TCF check), package.json (test added to test:content).
+
+## Prompt 158: TCF batch 2 (hidden until launch)
+- **Launch switch:** TCF_LAUNCHED (lib/tcf.ts), off. While off, a production build answers 404 for /tcf URLs (through lib/generated/known-paths.json), with no sitemap entry, link or TCF text; next dev shows the pages. TCF_LAUNCH_TEST=1 builds the launched state for npm run test:tcf-gating.
+- **Content (free):** content/tcf/: 12 Tâche 2 housing phrases, one vous and tu sentence frame, the "Flat to rent" dialogue.
+- **Pages:** /tcf, /tcf/tache-2 and its phrasebook, templates and dialogues (app/tcf/, components/tcf/).
+- **Ids and checks:** lib/generated/tcf-published-ids.json (npm run build:tcf-ids), scripts/tcf-bundle.test.ts (in test:content), hidden-state checks in test:gating, new scripts/test-tcf-gating.mjs.
+- **Note:** check:repeats doesn't read content/tcf; the same rules were run by a throwaway script (0 hits after fixes).
+
+## Prompt 159: TCF speaking pages under /tcf/speaking
+- **URLs:** the pages moved from /tcf and /tcf/tache-2 to /tcf/speaking and /tcf/speaking/tache-2; /tcf is a 307 to /tcf/speaking once launched. Still hidden.
+- **Page:** no "Free" badge above the Tâche 2 task page heading.
+- **Dialogue:** four changes to "Flat to rent"; the furnished-let claim added to docs/review-needed.md.
+- **check:repeats:** now reads content/tcf (TCF pages aren't compared with each other): OK.
+- Gate test updated for the /tcf/speaking URLs (approved); tcf-gate 10/10 and test:content pass.

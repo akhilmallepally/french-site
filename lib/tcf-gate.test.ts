@@ -4,8 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { after, test } from "node:test";
 import matter from "gray-matter";
+import { isUnknownPath, type KnownPaths } from "./known-paths.ts";
 import { decideTcfAccess, type TcfGateDeps, type TcfTarget } from "./tcf-gate.ts";
-import { loadTcfFree, loadTcfFull, loadTcfPreview, parseTcf, TCF_ALL } from "./tcf.ts";
+import { loadTcfFree, loadTcfFull, loadTcfPreview, parseTcf, TCF_ALL, TCF_HUB, TCF_LAUNCHED, tcfPaths, tcfVisible } from "./tcf.ts";
+import { tcfIdProblems, tcfIds } from "../scripts/build-tcf-ids.ts";
 
 const premium: TcfTarget = { id: TCF_ALL, access: "premium" };
 const deps = (user: boolean, state: "yes" | "no" | "unknown" | "throws"): TcfGateDeps => ({
@@ -96,4 +98,32 @@ test("paid text needs the whole-section grant; the preview is short", () => {
   assert.equal(loadTcfFull({ grant: "tcf-access", scope: TCF_ALL }, "phrase", dir).length, 9);
   assert.deepEqual(loadTcfFull({ grant: "tcf-access", scope: "tcf-t2-phrase-001" }, "phrase", dir).map((p) => p.fr), ["fr 1"]);
   assert.throws(() => loadTcfFull({} as never, "phrase", dir), /needs a TcfAccess/);
+});
+
+const known = (tcf: string[]): KnownPaths => ({ levels: [], lessons: {}, readings: {}, mistakes: [], dialogues: {}, verbs: [], tcf });
+const TCF_URLS = ["/tcf", "/tcf/", "/tcf/speaking", "/tcf/speaking/tache-2", "/tcf/speaking/tache-2/phrasebook", "/tcf/speaking/tache-2/dialogues/flat-to-rent", "/tcf/nope"];
+
+test("the launch switch is off by default, and tests run outside next dev", () => {
+  assert.equal(TCF_LAUNCHED, process.env.TCF_LAUNCH_TEST === "1");
+  assert.equal(tcfVisible(), TCF_LAUNCHED);
+});
+
+test("before launch every /tcf path is unknown; after it only the listed ones are known", () => {
+  for (const p of TCF_URLS) assert.equal(isUnknownPath(p, known([])), true, p);
+  const launched = known([TCF_HUB, ...tcfPaths()]);
+  for (const p of TCF_URLS.slice(0, -1)) assert.equal(isUnknownPath(p, launched), false, p);
+  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/simulator"]) assert.equal(isUnknownPath(p, launched), true, p);
+});
+
+test("a published id can't disappear, and a new one has to be published", () => {
+  const dir = folder({ "phrases.mdx": { type: "phrase", items: [phrase(1, "free"), phrase(2, "free")] } });
+  const { content } = parseTcf(dir);
+  const file = path.join(dir, "published.json");
+  const write = (ids: string[]) => fs.writeFileSync(file, JSON.stringify({ ids }));
+  write(tcfIds(content));
+  assert.deepEqual(tcfIdProblems(content, file), []);
+  write([...tcfIds(content), "tcf-t2-phrase-009"]);
+  assert.match(tcfIdProblems(content, file).join(), /no longer exist.*tcf-t2-phrase-009/);
+  write(["tcf-t2-phrase-001"]);
+  assert.match(tcfIdProblems(content, file).join(), /aren't published yet.*tcf-t2-phrase-002/);
 });

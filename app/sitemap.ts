@@ -6,6 +6,7 @@ import { listReadings, readingSourcePath } from "@/lib/reading";
 import { listMistakes, mistakeSourcePath } from "@/lib/mistakes";
 import { dialogueSourcePath, listDialogues } from "@/lib/dialogues";
 import { SITE_URL } from "@/lib/seo";
+import { TCF_LAUNCHED, tcfPaths } from "@/lib/tcf";
 
 // lastModified is the day the page's source file last changed (lib/generated/content-dates.json,
 // written by npm run build:content-dates before every build), never the build time. A listing page
@@ -80,5 +81,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...dialogues.map((d) => route(d.href, [dialogueSourcePath(d)], "monthly", d.access === "free" ? 0.7 : 0.5)),
   ];
 
-  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes, ...mistakeRoutes, ...dialogueRoutes, ...verbRoutes];
+  // The TCF section: listed only once launched.
+  const tcfRoutes: MetadataRoute.Sitemap = TCF_LAUNCHED ? tcfPaths().map((p) => route(p, [], "monthly", 0.7)) : [];
+
+  return [...staticRoutes, ...levelRoutes, ...lessonRoutes, ...readingRoutes, ...mistakeRoutes, ...dialogueRoutes, ...verbRoutes, ...tcfRoutes];
 }

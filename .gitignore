@@ -56,3 +56,5 @@ dodo-payloads.txt
 
 # The AI Studio app the /tenses page was ported from (reference only, Prompt 102)
 /import/
+
+docs/sources/tcf-*.html

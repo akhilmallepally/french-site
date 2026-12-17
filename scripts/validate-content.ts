@@ -38,6 +38,7 @@ import { PLACEMENT_PUBLISHED_FILE, readPublishedPlacementIds, validatePlacement 
 import { getTenses, TENSES_FILE } from "../lib/tenses-data.ts";
 import { validateTenses } from "./validate-tenses.ts";
 import { parseTcf } from "../lib/tcf.ts";
+import { TCF_PUBLISHED_FILE, tcfIdProblems } from "./build-tcf-ids.ts";
 
 export const SYLLABUS_FILE = path.join(process.cwd(), "docs", "syllabus.md");
 
@@ -79,6 +80,8 @@ export type ValidationOptions = {
   tensesFile?: string;
   /** The TCF section's folder (lib/tcf.ts); left out, there is none. */
   tcfDir?: string;
+  /** The published TCF ids (lib/generated/tcf-published-ids.json); left out, ids aren't checked. */
+  tcfPublishedFile?: string;
 };
 
 /** The site's content today (docs/plans/progress.md, section 2). Change it here when lessons are added. */
@@ -361,7 +364,11 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
   if (options.tensesFile) errors.push(...validateTenses(getTenses(options.tensesFile)));
 
   // TCF section: unique ids, access and level values, required fields. No content yet is fine.
-  if (options.tcfDir) errors.push(...parseTcf(options.tcfDir).errors.map((e) => `tcf ${e}`));
+  if (options.tcfDir) {
+    const tcf = parseTcf(options.tcfDir);
+    errors.push(...tcf.errors.map((e) => `tcf ${e}`));
+    if (options.tcfPublishedFile) errors.push(...tcfIdProblems(tcf.content, options.tcfPublishedFile));
+  }
 
   // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.
   //     One record per lesson or reading text (600 per learner), one per writing task (200), and a
@@ -494,6 +501,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           placementPublishedFile: PLACEMENT_PUBLISHED_FILE,
           tensesFile: TENSES_FILE,
           tcfDir: path.join(process.cwd(), "content", "tcf"),
+          tcfPublishedFile: TCF_PUBLISHED_FILE,
         }
       : {},
   );

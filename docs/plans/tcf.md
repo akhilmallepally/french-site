@@ -1,6 +1,6 @@
 # TCF speaking section: plan (Prompt 156)
 
-Status: approved with the decisions in section 11 (Prompt 157). Batch 1 is built; no content, page or link exists yet.
+Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them. Prompt 159 moved the pages under /tcf/speaking.
 
 Sources: docs/sources/tcf-tache2.html and docs/sources/tcf-tache3.html (untracked). They are a list of what to cover, not text to paste.
 
@@ -115,14 +115,17 @@ The section links to lessons and dialogues and doesn't re-teach them. TCF pages 
 
 | URL | Content |
 |---|---|
-| /tcf | Format, what's inside, what's free, price |
-| /tcf/tache-2 | Task explained, cards for the tools |
-| /tcf/tache-2/phrasebook | Phrases by category |
-| /tcf/tache-2/templates | Sentence frames with choices |
-| /tcf/tache-2/dialogues and /[slug] | List, then one model dialogue per page |
-| /tcf/tache-2/simulator | Scenarios, timer, checklist |
-| /tcf/plan | One 20-day plan for both tasks |
-| /tcf/tache-3 (same four sub-pages) | Model answers live under /dialogues too: a short examiner and candidate exchange built round one monologue and one follow-up |
+| /tcf | Temporary redirect (307) to /tcf/speaking once launched. It becomes a hub when a writing section exists |
+| /tcf/speaking | Format, what's inside, what's free, price |
+| /tcf/speaking/tache-2 | Task explained, cards for the tools |
+| /tcf/speaking/tache-2/phrasebook | Phrases by category |
+| /tcf/speaking/tache-2/templates | Sentence frames with choices |
+| /tcf/speaking/tache-2/dialogues and /[slug] | List, then one model dialogue per page |
+| /tcf/speaking/tache-2/simulator | Scenarios, timer, checklist |
+| /tcf/speaking/plan | One 20-day plan for both tasks |
+| /tcf/speaking/tache-3 (same four sub-pages) | Model answers live under /dialogues too: a short examiner and candidate exchange built round one monologue and one follow-up |
+
+Where the rest of this plan says /tcf for the overview page, read /tcf/speaking.
 
 ### Code shape
 
@@ -150,8 +153,8 @@ Each tool page shows, for a visitor without access: the free housing block first
 
 | Page | Free housing content | Preview of paid content |
 |---|---|---|
-| /tcf | Whole page | none |
-| /tcf/tache-2, /tcf/tache-3 | Whole page (task and tool cards) | none |
+| /tcf/speaking | Whole page | none |
+| /tcf/speaking/tache-2, /tcf/speaking/tache-3 | Whole page (task and tool cards) | none |
 | Tâche 2 phrasebook | Flat-renting entries: rent and charges, deposit and notice, furnished or not and lease, the flat and the area, inventory and flat-share; plus the openers, question forms, follow-ups and closing the free dialogue uses (about 12 in all) | First 6 entries |
 | Tâche 2 templates | One frame for renting (documents and conditions), vous and tu | First template |
 | Tâche 2 dialogue | "Flat to rent", whole, with Listen | Others: first 4 lines with the fade |
@@ -160,7 +163,7 @@ Each tool page shows, for a visitor without access: the free housing block first
 | Tâche 3 templates | One concession frame for city or town | First template |
 | Tâche 3 dialogue | "Big city or smaller town", whole, with the follow-up (**new writing**: the source has no model) | Others: first 4 lines with the fade |
 | Tâche 3 simulator | Full run on the same topic | Description only |
-| 20-day plan (/tcf/plan) | none | First 3 days |
+| 20-day plan (/tcf/speaking/plan) | none | First 3 days |
 
 - The free template is placed first, so "the first template" preview and the free one are the same item.
 - Scenario titles are public in lists; scenario text, points, follow-ups and warm-ups of paid ones are not.
@@ -177,6 +180,8 @@ Each tool page shows, for a visitor without access: the free housing block first
 **Risk:** short phrases (*par ailleurs*, *charges comprises*) also appear in lessons and dialogues. The scan treats short entries as a list, like reading glossaries. In the other direction, free TCF text must not repeat a paid vocabulary card (this broke a check in dialogue batch 3).
 
 ## 7. Header
+
+Header links point to /tcf/speaking, not to the redirect.
 
 **Desktop (md and up), approved order:** Lessons, Reading, Conjugation, **TCF ▾**, Pricing, More ▾, account. The existing "More" dropdown becomes a shared component used twice, so both behave the same (click, Esc, click outside, current page marked).
 
@@ -208,7 +213,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | Batch | Work | Checks |
 |---|---|---|
 | 1 (done) | CLAUDE.md TCF conventions; lib/tcf.ts, gate and its test, validator | content checks, test:content |
-| 2 | Free Tâche 2 topic (phrases, template, dialogue) and its pages, /tcf overview, the hidden-until-launch switch; leak scan; published-ids file | content checks, test:content, test:gating |
+| 2 (done) | Free Tâche 2 topic (phrases, template, dialogue) and its pages, /tcf overview, the hidden-until-launch switch; leak scan; published-ids file | content checks, test:content, test:gating |
 | 3 | Simulator for Tâche 2 (timer, warm-up, checklist, local saving) and the free run | content checks, test:content, test:checker; browser check |
 | 4 | Free Tâche 3 topic (first model), its pages and simulator variant. Then the free housing topic goes to the native reviewer | content checks, test:content, test:gating |
 | 5a, 5b | Paid Tâche 2 phrasebook (about 115 entries) | content checks, test:content, leak scan |
@@ -217,7 +222,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 8a | Paid Tâche 3 phrasebook and templates | same |
 | 8b | Paid Tâche 3 prompts, with warm-ups | same |
 | 8c, 8d, 8e | The other 11 Tâche 3 models (4, 4, 3) | same |
-| 8f | The combined 20-day plan at /tcf/plan, without the dropped features | same |
+| 8f | The combined 20-day plan at /tcf/speaking/plan, without the dropped features | same |
 | 9 | Header, mobile menu, home and C1 level page links, links from the two C1 exam lessons, pricing bullets, paywall and sign-in wording, privacy line (drafted for approval), sitemap, format check | content checks, test:content, test:sections, test:seo, header at 320, 768, 1024 px |
 | 10 | Full checks on a fresh server, deliberate-leak test, final French pass | full checks (split in two if over 30 minutes) |
 
@@ -227,7 +232,7 @@ The section stays hidden until it's complete: until launch, /tcf pages answer 40
 
 1. **Free phrasebook:** about 12 entries per task, housing plus the general phrases the free models use.
 2. **Flashcards:** dropped. The "fix the error" cards are kept as warm-up items in the simulator.
-3. **Plan:** one combined 20-day plan for Tâche 2 and Tâche 3, at /tcf/plan.
+3. **Plan:** one combined 20-day plan for Tâche 2 and Tâche 3, at /tcf/speaking/plan (Prompt 159).
 4. **Tâche 3 models:** 12, one per prompt, written in batches.
 5. **Labels:** phrases and templates carry B2, C1 or C2.
 6. **Previews:** 6 phrasebook entries, 3 plan days. Paid scenario titles are public; their content is not.

@@ -11,6 +11,7 @@ import type { KnownPaths } from "../lib/known-paths.ts";
 import { parseReading, READING_DIR, readReadingSources } from "../lib/reading.ts";
 import { parseMistake, readMistakeSources } from "../lib/mistakes.ts";
 import { parseDialogue, readDialogueSources } from "../lib/dialogues.ts";
+import { TCF_HUB, TCF_LAUNCHED, tcfPaths } from "../lib/tcf.ts";
 
 export const KNOWN_PATHS_FILE = path.join(process.cwd(), "lib", "generated", "known-paths.json");
 export const CONJUGATION_INDEX = path.join(process.cwd(), "public", "conjugation", "index.json");
@@ -35,6 +36,7 @@ export function knownPaths(lessonsDir = CONTENT_DIR, readingDir: string | null =
     mistakes: sorted(mistakes),
     dialogues: Object.fromEntries(levels.map((lv) => [lv, sorted(dialogues.filter((d) => levelToSlug(d!.level) === lv).map((d) => d!.slug))])),
     verbs: sorted(verbs),
+    tcf: TCF_LAUNCHED ? sorted([TCF_HUB, ...tcfPaths()]) : [],
   };
 }
 

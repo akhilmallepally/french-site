@@ -1,5 +1,5 @@
 /**
- * Repeat check for the "Common mistakes" and "Dialogues" sections
+ * Repeat check for the "Common mistakes", "Dialogues" and TCF sections
  * (npm run check:repeats). Compares every new page with the lessons, the
  * reading texts and the other new pages, and fails on:
  * - a model sentence (4+ words) already used elsewhere;
@@ -7,6 +7,8 @@
  * - a name (speaker, or capitalized word inside a French sentence) that a
  *   reading text already uses.
  * It also prints each synopsis, to compare storylines by eye.
+ * TCF pages aren't compared with each other: the phrasebook, frames and model dialogues reuse one
+ * another's phrases on purpose.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -63,11 +65,24 @@ function sentences(text: string): string[] {
   return text.split(/(?<=[.!?…])\s+|[()"«»]/).map((s) => s.trim()).filter(Boolean);
 }
 
+const isTcf = (file: string) => file.startsWith("content/tcf/");
+
+/** content/tcf keeps its French inside `items`: phrases, examples, lines and sentence frames. */
+function tcfFrench(value: unknown): { fr: string }[] {
+  if (Array.isArray(value)) return value.flatMap(tcfFrench);
+  if (!value || typeof value !== "object") return [];
+  const row = value as { fr?: unknown; text?: unknown; options?: unknown };
+  const frame = typeof row.text === "string" ? [row.text, ...strings(row.options)] : [];
+  const own = typeof row.fr === "string" ? [row.fr, ...frame] : frame;
+  return [...own.map((fr) => ({ fr: fr.replaceAll("**", "") })), ...Object.values(value).flatMap(tcfFrench)];
+}
+
 /** The French model sentences of a new page: examples, lines and italics. */
 function modelSentences(page: Page): string[] {
   const rows = [page.data.examples, page.data.lines]
     .filter(Array.isArray)
     .flat() as { fr?: string; s?: string }[];
+  if (isTcf(page.file)) rows.push(...tcfFrench(page.data.items));
   const italics = [...page.body.matchAll(/(?<!\*)\*([^*\n]+)\*(?!\*)/g)].map((m) => m[1]);
   return [...rows.map((r) => String(r.fr ?? "")), ...italics].flatMap(sentences);
 }
@@ -83,6 +98,7 @@ function names(page: Page): string[] {
 const newPages = [
   ...load("content/mistakes", true, false),
   ...load("content/dialogues", true, false),
+  ...load("content/tcf", true, false),
 ];
 const corpus = [
   ...load("content/lessons", false, false),
@@ -116,7 +132,7 @@ const readingText = corpus
 
 const problems = new Set<string>();
 for (const page of newPages) {
-  const others = (set?: Set<string>) => [...(set ?? [])].filter((f) => f !== page.file);
+  const others = (set?: Set<string>) => [...(set ?? [])].filter((f) => f !== page.file && !(isTcf(page.file) && isTcf(f)));
   for (const sentence of modelSentences(page)) {
     const list = words(sentence);
     if (list.length < SENTENCE_MIN || SET_PHRASES.has(list.join(" "))) continue;
