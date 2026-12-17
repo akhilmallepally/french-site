@@ -1777,3 +1777,14 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - "le local à patins" is in can-you-swap-saturday (Doriane's conditions line); "défavorable" is in dogs-at-the-office (Ewen's "bon résumé" line). Neither is in a free dialogue's vocab. No vocab change.
 - you-keep-cutting-me-off: Tristan's "Moi ? Pas du tout." became "Moi ? Je n'en suis pas sûr." (English "Me? I'm not sure about that.").
 - Checks: see the Prompt 155 report. No build or test:reading needed (no vocab change).
+
+## Prompt 156: plan for the TCF speaking section (plan only)
+- **New:** docs/plans/tcf.md (TCF Tâche 2 and Tâche 3: format, keep and drop, French check of both source files, lesson overlap, pages and simulator, free and preview split, leak checks, header, proposed pricing bullet, batches, 14 open questions, design per page).
+- **Found in the sources:** French errors to leave behind (listed in the plan, section 3); the source has no Tâche 3 model answers, so they must be written new.
+- No content or code changed; no checks run. Waiting for approval.
+
+## Prompt 157: TCF decisions recorded; batch 1
+- **docs/plans/tcf.md:** section 11 is now the 14 decisions; URL table (one plan at /tcf/plan) and batches (12 Tâche 3 models, hidden until launch) updated to match.
+- **CLAUDE.md:** new TCF section.
+- **New code:** lib/tcf.ts (types, loaders, checks), lib/tcf-gate.ts, lib/tcf-access.ts, lib/tcf-gate.test.ts. No content, pages or links.
+- **Changed:** scripts/validate-content.ts (TCF check), package.json (test added to test:content).

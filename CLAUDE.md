@@ -313,3 +313,14 @@ Plan: docs/plans/reading.md. Texts live in content/reading/<level>/<slug>.mdx an
 - **Ids** are permanent: reading-<level>-<words>, questions <id>-ex001 to -ex006, glossary <id>-g001…; run npm run build:reading-ids after adding texts.
 - **Language:** buttons, instructions and feedback on reading pages are in simple French; sign-in, paywall and payment screens stay in English.
 - **Review:** every text (A1 to C2) joins the native-speaker review list without blocking launch.
+
+## TCF section
+Plan: docs/plans/tcf.md (preparation for the TCF speaking test, Tâche 2 and Tâche 3).
+- Content lives in content/tcf/ and is read only through lib/tcf.ts.
+- Every item has a stable id (tcf-t2-phrase-001 and so on) and `access`: free or premium.
+- Everything is written fresh, never pasted from docs/sources/.
+- No "official", "certified", "guaranteed" or promised scores.
+- No score claims such as "14/20 = C1".
+- Style issues are labelled as register, not as errors.
+- No "always" or "never" claims unless the rule truly has no exceptions.
+- Exception to the exam rules above: "The TCF section (content/tcf/ and /tcf) may give exam timings and formats and exam practice for the TCF speaking test. Lessons still don't."
