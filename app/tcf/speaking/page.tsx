@@ -8,7 +8,7 @@ import { breadcrumbList } from "@/lib/seo";
 import { tcfVisible } from "@/lib/tcf";
 
 const TITLE = "TCF speaking preparation";
-const DESCRIPTION = "Prepare for the speaking part of the TCF: the format, Tâche 2 and Tâche 3, and a free housing topic with phrases, a template and a model dialogue.";
+const DESCRIPTION = "Prepare for the speaking part of the TCF: the format, Tâche 2 and Tâche 3, and a free housing topic with phrases, a template, a model dialogue and a timed simulator run.";
 
 const TASKS = [
   { task: "Tâche 1", time: "2 min", what: "A guided interview about you." },
@@ -71,7 +71,7 @@ export default function SpeakingPage() {
           What&apos;s free
         </h2>
         <p className="mt-2 text-muted">
-          The housing topic for Tâche 2, renting a flat: its phrases, one sentence frame and a full model dialogue, with listen buttons. No account needed.
+          The housing topic for Tâche 2, renting a flat: its phrases, one sentence frame, a full model dialogue and a timed simulator run, with listen buttons. No account needed.
         </p>
       </section>
 

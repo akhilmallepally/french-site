@@ -3471,6 +3471,21 @@ Riskiest first.
 
 - TCF, review before launch. **Furnished let, renting law:** the flat in this dialogue is furnished, and the landlord says « Un an, renouvelable. Si vous voulez partir, il faut prévenir un mois avant. » Confirm a one-year lease and one month's notice for the tenant of a furnished let.
 
+## tcf-t2-warmup-001 to -005 (TCF, review before launch)
+
+- TCF, review before launch. Accepted answers, and whether any other natural one is missing: « Pourriez-vous me dire à combien s'élève le loyer ? » / « Pourriez-vous me dire à combien le loyer s'élève ? »; « Je voudrais savoir si les charges comprennent l'eau. » / « Je voudrais savoir si l'eau est comprise dans les charges. »; « Je voudrais savoir si l'appartement est meublé. »; « Si je pouvais visiter samedi, ce serait parfait. »; « La cuisine est-elle bien équipée ? »
+- TCF, review before launch. Grammar claim: **"When si means “if”, it isn't followed by the conditional: use the imparfait here. In an indirect question, such as Je me demande s'il serait possible de visiter, the conditional is correct."**
+- TCF, review before launch. **"Inside the longer question, s'élève can come before or after le loyer."** and **"After Je voudrais savoir, si replaces est-ce que and the word order stays that of a statement."** and **"In an indirect yes-or-no question, use si, not est-ce que."** and **"La cuisine is feminine, so the past participle takes an extra e: équipée."**
+
+## tcf-t2-scenario-001 (TCF, review before launch)
+
+- TCF, review before launch. Natural French? Situation: « Vous allez bientôt travailler dans une nouvelle ville et vous cherchez à vous loger. Une annonce propose un deux-pièces à louer. Vous appelez la propriétaire pour vous renseigner avant de vous décider. » Opening line: « Oui, bonjour, je vous écoute. »
+- TCF, review before launch. Points: « Le loyer et les charges » / « Le dépôt de garantie » / « La durée du bail et le préavis » / « Les meubles et l'équipement » / « Les transports et les commerces » / « La date d'une visite »
+
+## tcf-t2-checklist-001 to -008 (TCF, review before launch)
+
+- TCF, review before launch. Practice advice in English, our own, not the test's marking: greeting and reason; covering the points; vous or tu; varied question forms; reacting; follow-ups; rephrasing; thanks and goodbye.
+
 ## tcf pages (TCF, review before launch)
 
 - TCF, review before launch. Format figures on /tcf/speaking and /tcf/speaking/tache-2 (owner's figures, not checked online): 12 minutes; Tâche 1 2 min; Tâche 2 5 min 30 including 2 min of preparation (3 min 30 of conversation); Tâche 3 4 min 30 with no preparation. Check against the official page and record the URL and date (batch 9).

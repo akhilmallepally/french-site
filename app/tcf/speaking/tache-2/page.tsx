@@ -47,7 +47,7 @@ export default function Tache2Page() {
           <ToolCard title="Phrasebook" text="Useful questions and phrases, with audio." href={`${PATH}/phrasebook`} />
           <ToolCard title="Sentence frames" text="Build a correct question from fixed choices." href={`${PATH}/templates`} />
           <ToolCard title="Model dialogues" text="Whole conversations with the key moves in bold." href={`${PATH}/dialogues`} />
-          <ToolCard title="Timed simulator" text="Practise against the clock and rate yourself." />
+          <ToolCard title="Timed simulator" text="Practise against the clock and rate yourself." href={`${PATH}/simulator`} />
         </div>
       </section>
 

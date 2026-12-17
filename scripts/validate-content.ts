@@ -368,6 +368,12 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     const tcf = parseTcf(options.tcfDir);
     errors.push(...tcf.errors.map((e) => `tcf ${e}`));
     if (options.tcfPublishedFile) errors.push(...tcfIdProblems(tcf.content, options.tcfPublishedFile));
+    // A simulator run needs its warm-up (4 to 6 items) and its task's checklist.
+    for (const s of tcf.content.scenario) {
+      const warmups = tcf.content.warmup.filter((w) => w.ref === s.id).length;
+      if (warmups < 4 || warmups > 6) errors.push(`tcf ${s.id}: needs 4 to 6 warm-up items (found ${warmups})`);
+      if (!tcf.content.checklist.some((c) => c.task === s.task)) errors.push(`tcf ${s.id}: no checklist for Tâche ${s.task}`);
+    }
   }
 
   // 12. Progress (docs/plans/progress-v2.md): totals, the database limits, the committed index.

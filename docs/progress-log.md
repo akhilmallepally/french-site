@@ -1802,3 +1802,18 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Dialogue:** four changes to "Flat to rent"; the furnished-let claim added to docs/review-needed.md.
 - **check:repeats:** now reads content/tcf (TCF pages aren't compared with each other): OK.
 - Gate test updated for the /tcf/speaking URLs (approved); tcf-gate 10/10 and test:content pass.
+
+## Prompt 160: TCF batch 3, the Tâche 2 simulator (hidden)
+- **Page:** /tcf/speaking/tache-2/simulator: optional warm-up, timer (2:00, then 3:30), situation, examiner's opening line, 6 points, two counters, self-rating checklist, last 5 runs (localStorage fp-tcf-v1 only). The Tâche 2 page's simulator card links to it.
+- **Content (free):** scenario "Flat to rent", 5 warm-up items, 8 checklist lines (new kind `checklist`). Published ids updated.
+- **Code:** lib/tcf-timer.ts and its test; components/tcf/simulator.tsx, timer.tsx, simulator-storage.ts. The validator now requires 4 to 6 warm-ups and a checklist for each scenario.
+- **Outside the prompt's file list, approved:** two edits in lib/tcf-gate.test.ts (simulator removed from the 404 list; one checklist sample in the fixture).
+- **check:repeats:** one hit in a warm-up explanation, reworded; then OK.
+
+## Prompt 161: fixes on the Tâche 2 simulator and speaking overview (hidden)
+- **Simulator:** the Free badge moved from the page header to the "Flat to rent" run; one divider line removed above the warm-up; Reset now clears the clock, ticks, counters and ratings (saved runs stay); follow-up hint reworded; speech stops on leaving the page.
+- **Scenario:** opening line now « Oui, bonjour, je vous écoute. »; point 2 now « Le dépôt de garantie ».
+- **Overview:** "What's free" now names the timed simulator run.
+
+## Prompt 162: speaking overview search description
+- app/tcf/speaking/page.tsx: the description now names the timed simulator run. Checks: tsc, test:tcf-gating.

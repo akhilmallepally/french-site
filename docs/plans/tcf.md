@@ -1,6 +1,6 @@
 # TCF speaking section: plan (Prompt 156)
 
-Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them. Prompt 159 moved the pages under /tcf/speaking.
+Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run. Prompt 159 moved the pages under /tcf/speaking.
 
 Sources: docs/sources/tcf-tache2.html and docs/sources/tcf-tache3.html (untracked). They are a list of what to cover, not text to paste.
 
@@ -137,7 +137,7 @@ Where the rest of this plan says /tcf for the overview page, read /tcf/speaking.
 
 ### Simulator
 
-- A client component, tcf-simulator. Tâche 2: 2:00 preparation then 3:30 exchange. Tâche 3: 4:30 straight, with optional markers (opening, arguments, conclusion) as our advice, not an exam rule.
+- A client component, tcf-simulator (built in batch 3: components/tcf/simulator.tsx and timer.tsx, clock in lib/tcf-timer.ts). The checklist is its own content kind, `checklist`. Tâche 2: 2:00 preparation then 3:30 exchange. Tâche 3: 4:30 straight, with optional markers (opening, arguments, conclusion) as our advice, not an exam rule.
 - It shows the scenario, the points to ask about (tap to tick), question and follow-up counters (Tâche 2), a "follow-up question" button (Tâche 3), then the checklist rated 0, 1 or 2.
 - **lib/speech-player.ts:** the examiner's opening and follow-ups are read aloud through the existing Listen button and Slow switch. Leaving the page stops the voice. With no French voice, the buttons don't appear.
 - **Answer checker:** it can only grade fixed answers, so it **cannot grade a spoken run**. It is used only for an optional warm-up of 4 to 6 keyed items per scenario (form the question with a pinned cue, fix the error), run through the existing exercise player (`record={false}`, lib/check-answer.ts). The run itself is self-rated.
@@ -214,7 +214,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 |---|---|---|
 | 1 (done) | CLAUDE.md TCF conventions; lib/tcf.ts, gate and its test, validator | content checks, test:content |
 | 2 (done) | Free Tâche 2 topic (phrases, template, dialogue) and its pages, /tcf overview, the hidden-until-launch switch; leak scan; published-ids file | content checks, test:content, test:gating |
-| 3 | Simulator for Tâche 2 (timer, warm-up, checklist, local saving) and the free run | content checks, test:content, test:checker; browser check |
+| 3 (done) | Simulator for Tâche 2 (timer, warm-up, checklist, local saving) and the free run | content checks, test:content, test:checker; browser check |
 | 4 | Free Tâche 3 topic (first model), its pages and simulator variant. Then the free housing topic goes to the native reviewer | content checks, test:content, test:gating |
 | 5a, 5b | Paid Tâche 2 phrasebook (about 115 entries) | content checks, test:content, leak scan |
 | 6 | Paid Tâche 2 templates and dialogues | same |

@@ -28,7 +28,7 @@ export const TCF_LAUNCHED = LAUNCHED || process.env.TCF_LAUNCH_TEST === "1";
 /** Whether the /tcf pages render: once launched, and always in `next dev`. */
 export const tcfVisible = () => TCF_LAUNCHED || process.env.NODE_ENV === "development";
 
-export const TCF_KINDS = ["phrase", "template", "dialogue", "scenario", "prompt", "warmup", "plan"] as const;
+export const TCF_KINDS = ["phrase", "template", "dialogue", "scenario", "prompt", "warmup", "checklist", "plan"] as const;
 export const TCF_ACCESS_VALUES = ["free", "premium"] as const;
 export const TCF_LEVELS = ["B2", "C1", "C2"] as const;
 
@@ -67,6 +67,8 @@ export type TcfScenario = Base & { task: 2; title: string; register: "vous" | "t
 export type TcfPrompt = Base & { task: 3; title: string; prompt: TcfText; followUp: TcfText };
 /** A keyed item run before a simulation, through the exercise player. Same access as its `ref`. */
 export type TcfWarmup = Base & { task: TcfTask; ref: string; exercise: GradedExercise };
+/** One line of a task's self-rating checklist, rated 0, 1 or 2 after a simulator run. */
+export type TcfChecklistItem = Base & { task: TcfTask; text: string };
 /** One day of the combined 20-day plan. */
 export type TcfPlanDay = Base & { day: number; title: string; tasks: string[] };
 
@@ -77,6 +79,7 @@ export type TcfContent = {
   scenario: TcfScenario[];
   prompt: TcfPrompt[];
   warmup: TcfWarmup[];
+  checklist: TcfChecklistItem[];
   plan: TcfPlanDay[];
 };
 
@@ -161,6 +164,8 @@ function checkItem(kind: TcfKind, item: Raw, errors: string[]) {
     need(item.task === 3, `prompts are Tâche 3`);
     text("title");
     pair("prompt", "followUp");
+  } else if (kind === "checklist") {
+    text("text");
   } else if (kind === "warmup") {
     text("ref");
     // The exercise takes the item's id; C1 allows every graded type and no writing task.
@@ -178,7 +183,7 @@ const idPattern = (kind: TcfKind, task: unknown) => new RegExp(`^tcf-${kind === 
 
 /** Everything in content/tcf, with what's wrong. An item with an error is left out of `content`. */
 export function parseTcf(dir?: string): { content: TcfContent; errors: string[] } {
-  const content: TcfContent = { phrase: [], template: [], dialogue: [], scenario: [], prompt: [], warmup: [], plan: [] };
+  const content: TcfContent = { phrase: [], template: [], dialogue: [], scenario: [], prompt: [], warmup: [], checklist: [], plan: [] };
   const errors: string[] = [];
   const ids = new Set<string>();
   const slugs = new Set<string>();
@@ -260,10 +265,10 @@ export const listTcfDialogues = (task?: TcfTask, dir?: string) =>
 export const TCF_HUB = "/tcf";
 export const TCF_SPEAKING = "/tcf/speaking";
 
-/** Every TCF page with content of its own: the overview, the task pages and one page per model dialogue. */
+/** Every TCF page with content of its own: the overview, the task pages, the simulator and one page per model dialogue. */
 export function tcfPaths(dir?: string): string[] {
   const task2 = `${TCF_SPEAKING}/tache-2`;
-  return [TCF_SPEAKING, task2, `${task2}/phrasebook`, `${task2}/templates`, `${task2}/dialogues`, ...listTcfDialogues(2, dir).map((d) => d.href)];
+  return [TCF_SPEAKING, task2, `${task2}/phrasebook`, `${task2}/templates`, `${task2}/simulator`, `${task2}/dialogues`, ...listTcfDialogues(2, dir).map((d) => d.href)];
 }
 
 /** The free items of one kind. */

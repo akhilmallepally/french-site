@@ -44,6 +44,7 @@ export function premiumTcfNeedles(content: TcfContent): Needle[] {
   for (const s of content.scenario) for (const [i, x] of [s.situation, s.opening, ...s.points].entries()) add(s.access === "free", `${s.id} text ${i + 1}`, x.fr, x.en);
   for (const p of content.prompt) for (const x of [p.prompt, p.followUp]) add(p.access === "free", p.id, x.fr, x.en);
   for (const w of content.warmup) add(w.access === "free", w.id, w.exercise.prompt);
+  for (const c of content.checklist) add(c.access === "free", c.id, c.text);
   for (const d of content.plan) for (const t of d.tasks) add(d.access === "free" || d.day <= TCF_PREVIEW.planDays, d.id, t);
   const publicText = new Set(open);
   return paid

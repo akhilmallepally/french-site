@@ -68,6 +68,7 @@ test("one valid item of every kind", () => {
       "scenarios.mdx": { type: "scenario", items: [scenario] },
       "prompts.mdx": { type: "prompt", items: [{ id: "tcf-t3-prompt-001", access: "free", task: 3, title: "t", prompt: pair, followUp: pair }] },
       "warmups.mdx": { type: "warmup", items: [{ id: "tcf-t2-warmup-001", access: "premium", task: 2, ref: scenario.id, exercise: { type: "error-correction", prompt: "p", answers: ["a"], explanation: "e" } }] },
+      "checklist.mdx": { type: "checklist", items: [{ id: "tcf-t2-checklist-001", access: "free", task: 2, text: "x" }] },
       "plan.mdx": { type: "plan", items: [{ id: "tcf-plan-001", access: "premium", day: 1, title: "t", tasks: ["x"] }] },
     }),
   );
@@ -112,7 +113,7 @@ test("before launch every /tcf path is unknown; after it only the listed ones ar
   for (const p of TCF_URLS) assert.equal(isUnknownPath(p, known([])), true, p);
   const launched = known([TCF_HUB, ...tcfPaths()]);
   for (const p of TCF_URLS.slice(0, -1)) assert.equal(isUnknownPath(p, launched), false, p);
-  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/simulator"]) assert.equal(isUnknownPath(p, launched), true, p);
+  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope"]) assert.equal(isUnknownPath(p, launched), true, p);
 });
 
 test("a published id can't disappear, and a new one has to be published", () => {

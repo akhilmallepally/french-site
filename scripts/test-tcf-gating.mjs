@@ -52,7 +52,8 @@ async function checks(base) {
   const free = (list) => list.filter((x) => x.access === "free" && x.task === 2);
   const markers = {
     "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"'],
-    "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', "Coming soon"],
+    "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"'],
+    "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
     "/tcf/speaking/tache-2/templates": free(content.template).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]),
     "/tcf/speaking/tache-2/dialogues": free(content.dialogue).map((d) => `href="/tcf/speaking/tache-2/dialogues/${d.slug}"`),
@@ -68,7 +69,7 @@ async function checks(base) {
     check("indexable", !/<meta name="robots" content="noindex/.test(r.text), p);
     check("RSC answers 200", (await get(p, { RSC: "1" })).status === 200, p);
   }
-  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/simulator", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
+  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
     const r = await get(p);
     check("unknown path is a 404", r.status === 404, `${p} ${r.status}`);
   }
