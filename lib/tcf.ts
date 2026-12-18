@@ -61,8 +61,8 @@ export type TcfTemplate = Base & { task: TcfTask; level: TcfLevel; title: string
 export type TcfLine = TcfText & { s: "examiner" | "candidate" };
 /** A model dialogue (Tâche 2) or model answer (Tâche 3). `ref` is its scenario or prompt. */
 export type TcfDialogue = Base & { task: TcfTask; slug: string; title: string; setting: string; ref?: string; lines: TcfLine[] };
-/** A Tâche 2 situation. The title is public; the rest of a premium one isn't. */
-export type TcfScenario = Base & { task: 2; title: string; register: "vous" | "tu"; role: string; situation: TcfText; opening: TcfText; points: TcfText[] };
+/** A Tâche 2 situation. The English title is public; the rest of a premium one isn't. `model` is the slug of the model dialogue on the same topic. */
+export type TcfScenario = Base & { task: 2; title: string; titleFr?: string; model?: string; register: "vous" | "tu"; role: string; situation: TcfText; opening: TcfText; points: TcfText[] };
 /** A Tâche 3 opinion question with its follow-up. The title is public; the rest of a premium one isn't. */
 export type TcfPrompt = Base & { task: 3; title: string; prompt: TcfText; followUp: TcfText };
 /** A keyed item run before a simulation, through the exercise player. Same access as its `ref`. */
@@ -157,6 +157,7 @@ function checkItem(kind: TcfKind, item: Raw, errors: string[]) {
   } else if (kind === "scenario") {
     need(item.task === 2, `scenarios are Tâche 2`);
     text("title", "role");
+    for (const k of ["titleFr", "model"]) if (item[k] !== undefined) text(k);
     need(oneOf(["vous", "tu"], item.register), `"register" must be "vous" or "tu"`);
     pair("situation", "opening");
     need(Array.isArray(item.points) && item.points.length >= 3 && item.points.every(isPair), `"points" needs at least 3 entries, each with "fr" and "en"`);
@@ -240,6 +241,13 @@ export function parseTcf(dir?: string): { content: TcfContent; errors: string[] 
     if (!target) errors.push(`${x.id}: "ref" points to an unknown scenario or prompt "${x.ref}"`);
     else if (target.task !== x.task) errors.push(`${x.id}: "ref" ${x.ref} is for the other task`);
     else if (target.access !== x.access) errors.push(`${x.id}: access must be "${target.access}", like ${x.ref}`);
+  }
+  // A scenario's model is a dialogue of the same task and access.
+  for (const s of content.scenario) {
+    if (s.model === undefined) continue;
+    const d = content.dialogue.find((x) => x.task === 2 && x.slug === s.model);
+    if (!d) errors.push(`${s.id}: "model" ${s.model} is not a Tâche 2 dialogue slug`);
+    else if (d.access === "premium" && s.access === "free") errors.push(`${s.id}: a free scenario can't link to a paid model`);
   }
   return { content, errors };
 }

@@ -55,7 +55,9 @@ async function checks(base) {
   const paidTemplates = content.template.filter((t) => t.task === 2 && t.access === "premium");
   const paidDialogues = content.dialogue.filter((d) => d.task === 2 && d.access === "premium");
   const dialoguePath = (d) => `/tcf/speaking/tache-2/dialogues/${d.slug}`;
-  const LOCKED = ["/tcf/speaking/tache-2/phrasebook", TEMPLATES, ...paidDialogues.map(dialoguePath)];
+  const SIMULATOR = "/tcf/speaking/tache-2/simulator";
+  const paidScenarios = content.scenario.filter((x) => x.access === "premium");
+  const LOCKED = ["/tcf/speaking/tache-2/phrasebook", TEMPLATES, SIMULATOR, ...paidDialogues.map(dialoguePath)];
   const markers = {
     "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
     [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`],
@@ -65,7 +67,7 @@ async function checks(base) {
     [`${T3}/dialogues`]: free(content.dialogue, 3).map((d) => `href="${T3}/dialogues/${d.slug}"`),
     ...Object.fromEntries(free(content.dialogue, 3).map((d) => [`${T3}/dialogues/${d.slug}`, d.lines.map((l) => l.en)])),
     "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"'],
-    "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device"],
+    "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device", "More scenarios", ...paidScenarios.map((x) => x.title), "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
     [TEMPLATES]: [...free(content.template).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2/dialogues": [...content.dialogue.filter((d) => d.task === 2).flatMap((d) => [`href="${dialoguePath(d)}"`, d.title])],
@@ -151,6 +153,37 @@ async function checks(base) {
       check(`${d.slug}: shows four lines`, (page.text.match(/data-testid="model-dialogue"/g) ?? []).length === 1 && page.text.split('<li class="flex items-start gap-3').length - 1 === TCF_PREVIEW.dialogueLines, "lines");
       check(`${d.slug} is marked not free, with the locked part named`, notFree.test(page.text) && !/"isAccessibleForFree":true/.test(page.text), "JSON-LD");
     }
+  }
+  // The paid Tâche 2 scenarios (Prompt 171): the free run, the English titles marked locked and the
+  // sign-in panel are public; nothing else of a scenario or warm-up is in the HTML, the RSC payload,
+  // the prefetch or any segment prefetch.
+  {
+    const variants = [
+      ["html", {}],
+      ["rsc", { RSC: "1" }],
+      ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }],
+      ...["/_tree", "/_full", "/_index", "/_head", SIMULATOR].map((k) => [`segment ${k}`, { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": k }]),
+    ];
+    const long = (list) => list.filter((x) => typeof x === "string" && x.length >= 12);
+    const needles = paidScenarios.flatMap((x) => [
+      x.titleFr, x.role, x.situation.fr, x.situation.en, x.opening.fr, x.opening.en, ...x.points.flatMap((p) => [p.fr, p.en]),
+      ...content.warmup.filter((w) => w.ref === x.id).flatMap((w) => [w.exercise.prompt, w.exercise.explanation, ...w.exercise.answers]),
+    ]);
+    check("there are 17 paid scenarios with warm-ups to protect", paidScenarios.length === 17 && content.warmup.filter((w) => w.access === "premium").length >= 68, String(paidScenarios.length));
+    for (const [name, headers] of variants) {
+      const r = await get(SIMULATOR, headers);
+      const leaked = long(needles).filter((x) => r.text.includes(x));
+      check(`no paid scenario text in ${name}`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
+      const titlesMissing = paidScenarios.filter((x) => !r.text.includes(x.title));
+      if (name === "html") check("every paid title is listed", titlesMissing.length === 0, titlesMissing.map((x) => x.title).slice(0, 3).join(" | "));
+    }
+    const page = await get(SIMULATOR);
+    const free0 = free(content.scenario)[0];
+    check("the simulator shows the free run first, then the locked titles, then the panel", page.text.indexOf(free0.situation.fr) > 0 && page.text.indexOf(free0.situation.fr) < page.text.indexOf("tcf-locked-scenarios") && page.text.indexOf("tcf-locked-scenarios") < page.text.indexOf("Sign in with Google to continue your TCF preparation"), "order");
+    check("each paid title is marked locked", (page.text.match(/>Locked</g) ?? []).length === paidScenarios.length, String((page.text.match(/>Locked</g) ?? []).length));
+    check("no picker and no Random button", !page.text.includes("tcf-scenario-picker") && !page.text.includes("Random scenario"), "picker");
+    check("the simulator page is marked not free, with the locked part named", /"isAccessibleForFree":false,"hasPart":\{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"\.lesson-locked"\}/.test(page.text) && !/"isAccessibleForFree":true/.test(page.text), "JSON-LD");
+    check("the signed-out panel is the TCF sign-in", page.text.includes("Sign in to continue") && !page.text.includes("Unlock the full TCF preparation"), "panel");
   }
   for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3/dialogues/nope", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
     const r = await get(p);

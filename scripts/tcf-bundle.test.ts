@@ -41,9 +41,17 @@ export function premiumTcfNeedles(content: TcfContent): Needle[] {
     }
   }
   for (const d of content.dialogue) d.lines.forEach((l, i) => add(d.access === "free" || i < TCF_PREVIEW.dialogueLines, `${d.id} line ${i + 1}`, l.fr, l.en));
-  for (const s of content.scenario) for (const [i, x] of [s.situation, s.opening, ...s.points].entries()) add(s.access === "free", `${s.id} text ${i + 1}`, x.fr, x.en);
+  for (const s of content.scenario) {
+    for (const [i, x] of [s.situation, s.opening, ...s.points].entries()) add(s.access === "free", `${s.id} text ${i + 1}`, x.fr, x.en);
+    // The English title is public in the list of scenarios; the French title and the role are not.
+    if (s.titleFr) add(s.access === "free", `${s.id} title`, s.titleFr);
+    add(s.access === "free", `${s.id} role`, s.role);
+  }
   for (const p of content.prompt) for (const x of [p.prompt, p.followUp]) add(p.access === "free", p.id, x.fr, x.en);
-  for (const w of content.warmup) add(w.access === "free", w.id, w.exercise.prompt);
+  for (const w of content.warmup) {
+    add(w.access === "free", w.id, w.exercise.prompt);
+    add(w.access === "free", `${w.id} explanation`, w.exercise.explanation);
+  }
   for (const c of content.checklist) add(c.access === "free", c.id, c.text);
   for (const d of content.plan) for (const t of d.tasks) add(d.access === "free" || d.day <= TCF_PREVIEW.planDays, d.id, t);
   const publicText = new Set(open);
@@ -93,6 +101,23 @@ describe("paid TCF text in the build", () => {
     for (const d of paidDialogues) {
       assert.ok(!ids.has(d.id + " line 1") && !ids.has(d.id + " line 4"), d.id + ": the first four lines are the preview");
       for (const n of [5, 12, d.lines.length]) assert.ok(ids.has(d.id + " line " + n), d.id + " line " + n);
+    }
+  });
+
+  test("the paid scenarios and their warm-ups are needles, and only the English titles are public", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const ids = new Set(needles.map((n) => n.id));
+    const text = needles.map((n) => [n.fr, n.en].join(" "));
+    const paid = content.scenario.filter((s) => s.access === "premium");
+    assert.equal(paid.length, 17);
+    for (const s of paid) {
+      for (const k of ["text 1", "text 2", "text 3", "text 7", "title", "role"]) assert.ok(ids.has(`${s.id} ${k}`), `${s.id} ${k}`);
+      assert.ok(!text.some((t) => t.includes(s.title)), s.title + " is public");
+      const warmups = content.warmup.filter((w) => w.ref === s.id);
+      assert.ok(warmups.length >= 4 && warmups.length <= 5, s.id);
+      for (const w of warmups) assert.ok(ids.has(w.id), w.id);
     }
   });
 

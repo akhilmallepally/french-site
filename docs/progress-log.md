@@ -1862,3 +1862,17 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Templates:** 009 choice *De mon côté* (English "For my part"); 013 frames now *me décrire concrètement {1}*, with new {1} choices and English "Could you describe {1} in concrete terms?". Combination check re-run: 336 sentences, no real problem.
 - **Dialogues:** -002 line 5 (first week of October); -003 line 1 (Aurélien Delcourt; Paul is used elsewhere); -004 line 17 (*On ne peut pas venir aux cours sans réservation*); -005 line 17 (*planning*); -006 lines 2, 27 and 28.
 - **Docs:** review-needed.md updated.
+
+## Prompt 171: TCF batch 7a, the first 17 paid Tâche 2 scenarios (hidden)
+- **Content:** 17 paid scenarios (ids tcf-t2-scenario-002 to -018, content/tcf/t2-paid-scenarios.mdx): 12 with vous, 5 with tu; housing 2, work 2, training 2, leisure 2, services 2, travel 3, health and childcare 2, volunteering 2. Each has an English and a French title, situation, role, register, 6 points, the examiner's opening line and, for 5 of them, a model dialogue link. 70 warm-up items (tcf-t2-warmup-006 to -075, content/tcf/t2-paid-warmups.mdx), 4 or 5 per scenario. Published ids updated (270).
+- **lib/tcf.ts:** a scenario may have `titleFr` and `model` (a Tâche 2 dialogue slug, checked).
+- **Pages and components:** the simulator page shows the free run, then `PaidScenarios` inside Suspense after the access check: locked English titles and the TCF panel or paywall without access; with access, a picker (list and Random button) and each run with its warm-up, timer, points, counters, checklist and saving (runs record the scenario id). New: scenario-run.tsx, scenario-picker.tsx, paid-scenarios.tsx; simulator.tsx gets a `titles` prop so past runs are named. The page is now marked not free in its structured data.
+- **Tests:** tcf-bundle (French title, role, situation, points, opening and warm-up prompts and explanations are needles), tcf-offer (a granted visitor opens every scenario; the picker; signed-out, unpaid and unknown visitors), test-tcf-gating (no paid scenario text in HTML, RSC, prefetch or any segment prefetch; titles locked; panel order; JSON-LD).
+- **check:repeats:** 18 hits (openings « Que puis-je faire pour vous ? » and « En quoi puis-je vous aider ? », and explanation sentences); reworded in the overlapping words only; then OK.
+- **Docs:** review-needed.md, plans/tcf.md (7a marked done).
+
+## Prompt 172: fixes to TCF batch 7a
+- **Warm-ups:** -003, -004 and -011 register items now go from the jargon form to the plain one (*suite à* to *à la suite de*; *revenir vers vous* to *rappeler* or *recontacter*; *au niveau de* to *Pour le prix*), each explained as a register choice, not a correction. -013: *déplacé lundi* removed from the accepted answers, with the reason in the explanation.
+- **Openings:** -014 is now *Oui, allô ? Salut ! Ça va ?*; -015 is now *Cabinet de kinésithérapie, bonjour. Je vous écoute.*
+- **Page:** the number in "Full access adds N more scenarios" already comes from the data (the count of paid titles), so nothing changed in components/tcf/paid-scenarios.tsx.
+- **Docs:** review-needed.md updated.

@@ -31,7 +31,8 @@ function Counter({ label, value, onChange }: { label: string; value: number; onC
   );
 }
 
-export function Simulator({ scenario, checklist, free }: { scenario: SimulatorScenario; checklist: SimulatorCheck[]; free?: boolean }) {
+/** `titles` names the scenarios in the list of past runs; the current one is always named. */
+export function Simulator({ scenario, checklist, free, titles }: { scenario: SimulatorScenario; checklist: SimulatorCheck[]; free?: boolean; titles?: Record<string, string> }) {
   const [timer, setTimer] = useState(initTimer);
   const [asked, setAsked] = useState<boolean[]>(() => scenario.points.map(() => false));
   const [questions, setQuestions] = useState(0);
@@ -130,7 +131,7 @@ export function Simulator({ scenario, checklist, free }: { scenario: SimulatorSc
       </section>
 
       <Rating checklist={checklist} done={timer.phase === "done"} ratings={ratings} setRatings={setRatings} saved={saved} onSave={save} onNewRun={newRun} />
-      <LastRuns task={2} titles={{ [scenario.id]: scenario.title }} />
+      <LastRuns task={2} titles={{ ...titles, [scenario.id]: scenario.title }} />
     </>
   );
 }

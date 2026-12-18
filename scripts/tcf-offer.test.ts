@@ -215,3 +215,78 @@ describe('what each visitor is given on the paid model dialogues', () => {
     assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('<li ') && !out.includes('Unlock'));
   });
 });
+
+describe('what each visitor is given on the paid scenarios', () => {
+  const { content } = parseTcf('content/tcf');
+  const paid = content.scenario.filter((s) => s.access === 'premium');
+  const warmups = (id: string) => content.warmup.filter((w) => w.ref === id);
+  // The exercise player and the simulator need a browser: stand-ins print the text they are given.
+  const scenarioStubs = (r: Result) => ({
+    ...stubs({ r }),
+    '@/components/exercise-player': { ExercisePlayer: (p: { exercises: { prompt: string }[]; record?: boolean }) => createElement('div', { 'data-record': String(p.record) }, p.exercises.map((e) => e.prompt).join(' | ')) },
+    '@/components/tcf/simulator': {
+      Simulator: (p: { scenario: { id: string; title: string; role: string; situation: { fr: string; en: string }; opening: { fr: string }; points: { fr: string }[] } }) =>
+        createElement('section', { 'data-scenario': p.scenario.id }, [p.scenario.title, p.scenario.role, p.scenario.situation.fr, p.scenario.situation.en, p.scenario.opening.fr, ...p.scenario.points.map((x) => x.fr)].join(' | ')),
+    },
+    '@/components/tcf/run-results': { picked: () => '', ring: '' },
+  });
+  type Item = { id: string; title: string; titleFr: string; register: string; node: ReactElement };
+  const paidScenarios = async (r: Result) => {
+    const mod = loadTsx<{ PaidScenarios: (p: { path: string; checklist: { id: string; text: string }[]; titles: Record<string, string> }) => Promise<ReactElement<{ items: Item[] }>> }>('components/tcf/paid-scenarios.tsx', scenarioStubs(r));
+    return mod.PaidScenarios({ path: '/tcf/speaking/tache-2/simulator', checklist: [], titles: {} });
+  };
+
+  test('there are 17 paid scenarios: 12 with vous and 5 with tu, each with six points and four or five warm-up items', () => {
+    assert.equal(paid.length, 17);
+    assert.equal(paid.filter((s) => s.register === 'vous').length, 12);
+    assert.equal(paid.filter((s) => s.register === 'tu').length, 5);
+    for (const s of paid) assert.ok(s.points.length === 6 && warmups(s.id).length >= 4 && warmups(s.id).length <= 5, s.id);
+  });
+
+  test('a granted visitor can open every scenario: its text, its warm-up items and, where there is one, its model', async () => {
+    const out = await paidScenarios(granted(TCF_ALL));
+    const items = out.props.items;
+    assert.deepEqual(items.map((i) => i.id), paid.map((s) => s.id));
+    for (const s of paid) {
+      const item = items.find((i) => i.id === s.id)!;
+      assert.ok(item.title === s.title && item.titleFr === s.titleFr, s.id);
+      const html = strip(renderToStaticMarkup(item.node));
+      for (const x of [s.role, s.situation.fr, s.situation.en, s.opening.fr, ...s.points.map((p) => p.fr)]) assert.ok(html.includes(x), s.id + ': ' + x);
+      for (const w of warmups(s.id)) assert.ok(html.includes(w.exercise.prompt), w.id);
+      assert.ok(html.includes('data-record="false"') || renderToStaticMarkup(item.node).includes('data-record="false"'), s.id + ': warm-ups aren\'t saved');
+      const model = s.model ? content.dialogue.find((d) => d.slug === s.model) : undefined;
+      if (model) assert.ok(renderToStaticMarkup(item.node).includes('href="/tcf/speaking/tache-2/dialogues/' + model.slug + '"'), s.id + ' links to its model');
+      else assert.ok(!renderToStaticMarkup(item.node).includes('tcf-scenario-model'), s.id + ' has no model link');
+    }
+    assert.equal(items.filter((i) => paid.find((s) => s.id === i.id)?.model).length, 5);
+  });
+
+  test('the picker lists every scenario and a Random button, and shows no run until one is chosen', () => {
+    const picker = loadTsx<{ ScenarioPicker: FunctionComponent<{ items: { id: string; title: string; titleFr: string; register: 'vous' | 'tu'; node: ReactElement }[] }> }>('components/tcf/scenario-picker.tsx', { '@/components/tcf/run-results': { picked: () => '', ring: '' } });
+    const out = text(renderToStaticMarkup(createElement(picker.ScenarioPicker, { items: paid.map((s) => ({ id: s.id, title: s.title, titleFr: s.titleFr ?? s.title, register: s.register, node: createElement('p', null, s.situation.fr) })) })));
+    assert.ok(out.includes('Random scenario') && out.includes('Nothing chosen yet'));
+    for (const s of paid) assert.ok(out.includes(s.title) && out.includes(s.titleFr!), s.id);
+    for (const s of paid) assert.ok(!out.includes(s.situation.fr), s.id + ' is shown before it is chosen');
+    assert.equal((out.match(/aria-pressed="false"/g) ?? []).length, paid.length);
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees the English titles marked locked, then the panel, and nothing else of a scenario', async () => {
+      const out = await paidScenarios({ status, offer, nowMs: before });
+      const html = text(renderToStaticMarkup(out));
+      for (const s of paid) {
+        assert.ok(html.includes(s.title), s.id + ' title');
+        for (const x of [s.titleFr, s.role, s.situation.fr, s.situation.en, s.opening.fr, s.opening.en, ...s.points.flatMap((p) => [p.fr, p.en]), ...warmups(s.id).flatMap((w) => [w.exercise.prompt, w.exercise.explanation])]) assert.ok(!html.includes(x!), s.id + ' leaks: ' + x);
+      }
+      assert.equal((html.match(/>Locked</g) ?? []).length, paid.length);
+      assert.ok(!html.includes('tcf-scenario-picker') && !html.includes('Random scenario') && !html.includes('data-scenario'));
+      assert.ok(html.indexOf('lesson-locked') < html.indexOf(panel), panel);
+      assert.ok(html.indexOf(paid[paid.length - 1].title) < html.indexOf('lesson-locked'), 'the titles come before the panel');
+    });
+  }
+
+  test("when access can't be checked, no title, no scenario and no paywall", async () => {
+    const out = text(renderToStaticMarkup(await paidScenarios({ status: 'unknown' })));
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('Locked') && !out.includes('Unlock') && !out.includes(paid[0].title));
+  });
+});
