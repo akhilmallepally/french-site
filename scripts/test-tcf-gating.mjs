@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { parseTcf, tcfPaths } from "../lib/tcf.ts";
+import { parseTcf, tcfPaths, TCF_PREVIEW } from "../lib/tcf.ts";
 import { freePort, killTree, runDir, startNext } from "./server-control.mjs";
 
 const ROOT = process.cwd();
@@ -72,9 +72,40 @@ async function checks(base) {
     const missing = (markers[p] ?? [`no markers listed for ${p}`]).filter((m) => !r.text.includes(m));
     check("page shows its free content", missing.length === 0, `${p} missing: ${missing.slice(0, 3).join(" | ")}`);
     check("title names both tests", /<title>[^<]*TCF Canada and TCF tout public[^<]*<\/title>/.test(r.text), p);
-    check("JSON-LD marks it free", /"isAccessibleForFree":true/.test(r.text), p);
+    // The paid phrasebook is marked not free, with its locked part named (checked below).
+    if (p !== "/tcf/speaking/tache-2/phrasebook") check("JSON-LD marks it free", /"isAccessibleForFree":true/.test(r.text), p);
     check("indexable", !/<meta name="robots" content="noindex/.test(r.text), p);
     check("RSC answers 200", (await get(p, { RSC: "1" })).status === 200, p);
+  }
+  // The paid Tâche 2 phrasebook (Prompt 165): a signed-out visitor sees the free entries, the first
+  // TCF_PREVIEW.phrases paid ones and the sign-in panel; no other paid entry is in the HTML, the RSC
+  // payload, the prefetch or any segment prefetch.
+  {
+    const PHRASEBOOK = "/tcf/speaking/tache-2/phrasebook";
+    const paid = content.phrase.filter((p) => p.task === 2 && p.access === "premium");
+    const shown = paid.slice(0, TCF_PREVIEW.phrases);
+    const hidden = paid.slice(TCF_PREVIEW.phrases);
+    check("there are paid Tâche 2 phrases to protect", paid.length >= 55 && hidden.length > 0, `${paid.length}`);
+    const variants = [
+      ["html", {}],
+      ["rsc", { RSC: "1" }],
+      ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }],
+      ...["/_tree", "/_full", "/_index", "/_head", PHRASEBOOK].map((k) => [`segment ${k}`, { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": k }]),
+    ];
+    for (const [name, headers] of variants) {
+      const r = await get(PHRASEBOOK, headers);
+      const leaked = hidden.flatMap((p) => [p.fr, p.en, p.example?.fr, p.example?.en, p.note].filter((x) => x && r.text.includes(x)));
+      check(`no paid phrase beyond the preview in ${name}`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
+    }
+    const page = await get(PHRASEBOOK);
+    const lacking = shown.flatMap((p) => [p.fr, p.en]).filter((x) => !page.text.includes(x));
+    check("the preview shows the first paid phrases", lacking.length === 0, lacking.slice(0, 3).join(" | "));
+    check("the preview is faded", page.text.includes('data-testid="tcf-phrase-preview"') && page.text.includes("from-background via-background/70"), "fade");
+    check("the signed-out panel is the TCF sign-in", page.text.includes("Sign in with Google to continue your TCF preparation") && page.text.includes("Sign in to continue") && !page.text.includes("Unlock the full TCF preparation"), "panel");
+    check("the panel follows the preview", page.text.indexOf("tcf-phrase-preview") < page.text.indexOf("Sign in with Google to continue your TCF preparation"), "order");
+    check("the free entries come first", page.text.indexOf(free(content.phrase)[0].fr) < page.text.indexOf("tcf-phrase-preview"), "order");
+    check("the paid part is marked not free", /"cssSelector":"\.lesson-locked"/.test(page.text), "hasPart");
+    check("the page is marked not free, with the locked part named", /"isAccessibleForFree":false,"hasPart":\{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"\.lesson-locked"\}/.test(page.text) && !/"isAccessibleForFree":true/.test(page.text), "JSON-LD");
   }
   for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3/dialogues/nope", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
     const r = await get(p);

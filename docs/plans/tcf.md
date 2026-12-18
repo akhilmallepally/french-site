@@ -1,6 +1,6 @@
 # TCF speaking section: plan (Prompt 156)
 
-Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run; batch 4 (Prompt 163) added the free Tâche 3 topic, its pages and simulator. Prompt 159 moved the pages under /tcf/speaking.
+Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run; batch 4 (Prompt 163) added the free Tâche 3 topic, its pages and simulator. Prompt 159 moved the pages under /tcf/speaking. Batch 5a (Prompt 165) added the first 60 paid Tâche 2 phrases, with the preview, paywall and sign-in panel.
 
 Sources: docs/sources/tcf-tache2.html and docs/sources/tcf-tache3.html (untracked). They are a list of what to cover, not text to paste.
 

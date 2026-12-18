@@ -8,6 +8,11 @@ export const DIALOGUE_SIGN_IN_HEADING = "Sign in with Google to listen to this d
 export const DIALOGUE_SIGN_IN_TEXT =
   "Free dialogues are open to everyone. Signing in with Google lets you unlock every dialogue, lesson and reading text, and you'll come straight back here.";
 
+/** The TCF section's own heading (owner's wording, Prompt 165). */
+export const TCF_SIGN_IN_HEADING = "Sign in with Google to continue your TCF preparation";
+export const TCF_SIGN_IN_TEXT =
+  "The housing topics are free. Signing in with Google lets you unlock the full TCF preparation, and you'll come straight back here.";
+
 /** Shown instead of a gated lesson to signed-out visitors. Contains nothing from the locked body. */
 export function SignInPanel({
   next,
@@ -15,12 +20,15 @@ export function SignInPanel({
   nowMs,
   upcomingHeadings,
   dialogue = false,
+  tcf = false,
 }: {
   next: string;
   offer?: PriceOffer;
   nowMs?: number;
   upcomingHeadings?: string[];
   dialogue?: boolean;
+  /** The TCF section: its own heading and sentence, then the price line. */
+  tcf?: boolean;
 }) {
   const href = `/sign-in?next=${encodeURIComponent(safeNext(next))}`;
   // The price for this request's time, from the same rules as the pricing card; none when it's
@@ -62,16 +70,16 @@ export function SignInPanel({
     <section className="mt-8 rounded-2xl border border-border bg-card px-6 py-10 text-center sm:px-10">
       <p className="text-xs font-semibold uppercase tracking-widest text-accent">Google sign-in required</p>
       <h2 className="mt-3 font-serif text-2xl font-semibold sm:text-3xl">
-        {dialogue ? DIALOGUE_SIGN_IN_HEADING : "Sign in with Google to read this lesson"}
+        {tcf ? TCF_SIGN_IN_HEADING : dialogue ? DIALOGUE_SIGN_IN_HEADING : "Sign in with Google to read this lesson"}
       </h2>
       {upcomingHeadings && upcomingHeadings.length > 0 && (
         <p className="mx-auto mt-3 max-w-xl font-medium text-foreground">
           {`The rest of this lesson covers: ${upcomingHeadings.join("; ")}`}
         </p>
       )}
-      {dialogue ? (
+      {dialogue || tcf ? (
         <>
-          <p className="mx-auto mt-3 max-w-md text-muted">{DIALOGUE_SIGN_IN_TEXT}</p>
+          <p className="mx-auto mt-3 max-w-md text-muted">{tcf ? TCF_SIGN_IN_TEXT : DIALOGUE_SIGN_IN_TEXT}</p>
           {offer && nowMs !== undefined && (
             <OfferSwitch offer={offer} nowMs={nowMs} founder={founderLine} yearly={yearlyLine} soon={soonLine} unavailable={founderLine} />
           )}

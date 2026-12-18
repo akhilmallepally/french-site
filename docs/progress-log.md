@@ -1828,3 +1828,14 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 164: fixes to the Tâche 3 frame and model answer
 - **Frame (neutral):** two choices reworded so that no combination needs an elision after *que*.
 - **Model answer:** lines 10, 13, 18 and 21 (as numbered in the Prompt 163 report). review-needed.md updated.
+
+## Prompt 165: TCF batch 5a, the paid Tâche 2 phrasebook, first half (hidden)
+- **Content:** 60 paid phrases (ids tcf-t2-phrase-013 to -072) in content/tcf/t2-conversation-phrases.mdx, in 8 categories. Published ids updated (109).
+- **Page:** /tcf/speaking/tache-2/phrasebook: free entries, then the first 6 paid ones faded, then the TCF sign-in panel (signed out) or the paywall (signed in, no access); with access, every paid entry by category with Listen and Slow. Paid part loads after checkTcfAccess, inside Suspense. JSON-LD marks the page free with the locked part as not free.
+- **Components:** components/tcf/phrase-list.tsx and paid-phrasebook.tsx; sign-in-panel.tsx gets a `tcf` prop (heading and price line only).
+- **Tests:** scripts/tcf-offer.test.ts (in test:sections); test:tcf-gating checks the preview, the panel and that no paid entry beyond it is in HTML, RSC, prefetch or segment prefetch.
+
+## Prompt 166: fixes to TCF batch 5a
+- **Phrases:** -014 now *sera libre*; -025 and -028 notes rewritten; -050 is now *Je trouve le loyer un peu élevé pour la surface.*; -040, -023 and -069 set to register both; -040, -069 and -071 notes corrected. review-needed.md updated.
+- **Structured data:** the phrasebook page is marked isAccessibleForFree false with the locked part named (components/tcf/meta.ts); test:tcf-gating checks it.
+- **Sign-in panel (TCF variant only):** new sentence under the heading; scripts/tcf-offer.test.ts checks it before and after the switch, and that lesson and dialogue panels don't carry it.

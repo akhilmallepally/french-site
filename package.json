@@ -50,7 +50,7 @@
     "test:tcf-gating": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-tcf-gating.mjs",
     "build:section-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-sections.ts",
     "check:repeats": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-repeats.ts",
-    "test:sections": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/sections.test.ts scripts/dialogue-offer.test.ts lib/dialogue-gate.test.ts lib/exercise-recorder.test.ts",
+    "test:sections": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/sections.test.ts scripts/dialogue-offer.test.ts scripts/tcf-offer.test.ts lib/dialogue-gate.test.ts lib/exercise-recorder.test.ts",
     "build:reading-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-reading-ids.ts",
     "test:reading": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/reading.test.ts scripts/reading-imports.test.ts scripts/reading-bundle.test.ts scripts/dialogue-bundle.test.ts"
   },
