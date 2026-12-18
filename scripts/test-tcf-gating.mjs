@@ -85,7 +85,7 @@ async function checks(base) {
     const paid = content.phrase.filter((p) => p.task === 2 && p.access === "premium");
     const shown = paid.slice(0, TCF_PREVIEW.phrases);
     const hidden = paid.slice(TCF_PREVIEW.phrases);
-    check("there are paid Tâche 2 phrases to protect", paid.length >= 55 && hidden.length > 0, `${paid.length}`);
+    check("there are paid Tâche 2 phrases to protect", paid.length >= 110 && hidden.length > 0, `${paid.length}`);
     const variants = [
       ["html", {}],
       ["rsc", { RSC: "1" }],

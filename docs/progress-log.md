@@ -1839,3 +1839,13 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Phrases:** -014 now *sera libre*; -025 and -028 notes rewritten; -050 is now *Je trouve le loyer un peu élevé pour la surface.*; -040, -023 and -069 set to register both; -040, -069 and -071 notes corrected. review-needed.md updated.
 - **Structured data:** the phrasebook page is marked isAccessibleForFree false with the locked part named (components/tcf/meta.ts); test:tcf-gating checks it.
 - **Sign-in panel (TCF variant only):** new sentence under the heading; scripts/tcf-offer.test.ts checks it before and after the switch, and that lesson and dialogue panels don't carry it.
+
+## Prompt 167: TCF batch 5b, the paid Tâche 2 phrasebook, second half (hidden)
+- **Content:** 55 paid phrases (ids tcf-t2-phrase-073 to -127) in the new content/tcf/t2-theme-phrases.mdx: work and training 9, leisure and sport 9, travel and transport 9, services and shopping 9, health and volunteering 9, useful expressions for any topic 10. Published ids updated (164). Paid phrasebook now has 115 entries.
+- **Code:** none; the page lists the new entries after the existing ones, by category. Preview unchanged (-013 to -018). No test file needed a count change.
+- **check:repeats:** one hit (-111, matched b2-health-system); reworded to the inverted form; then OK.
+- **Docs:** review-needed.md, plans/tcf.md (5b marked done).
+
+## Prompt 168: fixes to TCF batch 5b
+- **-076:** "par courriel" is now "par e-mail" (fr and example); note now says courriel is also correct, and more common in Quebec and in official writing.
+- **-103:** tu form removed from the note (you use vous with a company). review-needed.md updated.
