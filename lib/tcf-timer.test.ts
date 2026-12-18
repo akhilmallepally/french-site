@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { end, formatClock, initTimer, isFresh, isRunning, pause, reset, skipPreparation, start, tick } from "./tcf-timer.ts";
+import { end, formatClock, initTimer, isFresh, isRunning, pause, reset, skipPreparation, speakingStage, start, tick } from "./tcf-timer.ts";
 
 const T = 1_000_000;
 const after = (seconds: number) => T + seconds * 1000;
@@ -63,4 +63,30 @@ test("the clock shows minutes and seconds", () => {
   assert.equal(formatClock(59_001), "1:00");
   assert.equal(formatClock(1), "0:01");
   assert.equal(formatClock(0), "0:00");
+});
+
+test("Tâche 3: 4:30 straight, with no preparation", () => {
+  const fresh = initTimer(3);
+  assert.deepEqual([fresh.phase, fresh.remainingMs, isFresh(fresh)], ["speaking", 270_000, true]);
+  const running = start(fresh, T);
+  assert.equal(tick(running, after(269)).remainingMs, 1000);
+  assert.deepEqual(tick(running, after(270)), { phase: "done", remainingMs: 0, since: null });
+  assert.equal(tick(running, after(999)).phase, "done", "no second phase follows");
+  assert.equal(skipPreparation(running, after(10)).phase, "speaking", "there's no preparation to skip");
+});
+
+test("Tâche 3: pause, reset and end", () => {
+  const paused = pause(start(initTimer(3), T), after(40));
+  assert.deepEqual([paused.remainingMs, isRunning(paused), isFresh(paused)], [230_000, false, false]);
+  assert.equal(tick(start(paused, after(100)), after(110)).remainingMs, 220_000);
+  assert.ok(isFresh(reset(3)));
+  assert.equal(start(end(), T).phase, "done");
+});
+
+test("Tâche 3: the advice markers come 0:30 and 4:00 into the answer", () => {
+  const running = start(initTimer(3), T);
+  const stage = (s: number) => speakingStage(tick(running, after(s)));
+  assert.deepEqual([0, 29, 30, 239, 240, 269].map(stage), ["opening", "opening", "arguments", "arguments", "conclusion", "conclusion"]);
+  assert.equal(stage(270), null);
+  assert.equal(speakingStage(initTimer()), null);
 });

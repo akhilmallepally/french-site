@@ -3486,6 +3486,61 @@ Riskiest first.
 
 - TCF, review before launch. Practice advice in English, our own, not the test's marking: greeting and reason; covering the points; vous or tu; varied question forms; reacting; follow-ups; rephrasing; thanks and goodbye.
 
+## tcf-t3-phrase-001 to -012 (TCF, review before launch)
+
+- TCF, review before launch. Phrases: « La question revient à se demander où l'on vit le mieux. » / « Pour ma part, je penche pour la ville moyenne. » / « les transports en commun » / « les embouteillages aux heures de pointe » / « la flambée des loyers » / « le cadre de vie » / « les services de proximité » / « l'aménagement du territoire » / « Certes, la grande ville offre davantage de choix. » / « Vu sous un autre angle, … » / « Prenons le cas d'une famille avec deux enfants. » / « En définitive, tout dépend de ce que l'on recherche. »
+- TCF, review before launch. Examples: « Au fond, la question revient à comparer deux modes de vie. » / « Pour ma part, je penche plutôt pour la seconde solution. » / « Sans bons transports en commun, beaucoup d'habitants dépendent de leur voiture. » / « Les embouteillages aux heures de pointe font perdre un temps fou. » / « La flambée des loyers pousse de jeunes actifs à s'éloigner du centre. » / « Un grand parc près de chez soi améliore nettement le cadre de vie. » / « Quand les services de proximité ferment, la moindre course demande une voiture. » / « Où installer les hôpitaux relève de l'aménagement du territoire. » / « Certes, les emplois y sont plus nombreux, mais la concurrence y est plus rude. » / « Vu sous un autre angle, le calme d'une petite commune peut tourner à l'isolement. » / « Prenons le cas d'un étudiant qui n'a pas de voiture. » / « En définitive, je choisirais la ville moyenne, sans juger ceux qui préfèrent la capitale. »
+- TCF, review before launch. Claims in the tips: **"Put the question in your own words before you answer it."** **"Pencher pour means to lean towards. Say which side you're on early."** **"Register: un temps fou is informal. In a formal sentence, say un temps considérable."** **"Planning inside one town is l'urbanisme."** **"Certes announces a point you accept. Follow it with mais or cependant."** **"End on your position, with one condition or nuance."**
+- TCF, review before launch. Levels (B2, C1 or C2) are our own judgement.
+
+## tcf-t3-template-001 (TCF, review before launch)
+
+- TCF, review before launch. Every combination must be correct. Frames: « Bien que {1}, il me semble que {2}. » / « C'est vrai que {1}, mais je trouve que {2}. »
+- TCF, review before launch. Choices: « la capitale soit pleine d'occasions » / « les métropoles aient davantage d'universités » / « l'on puisse sortir tous les soirs dans une grande ville » / « la qualité de vie est meilleure ailleurs » / « le coût du logement pèse trop lourd » / « les petites communes méritent qu'on s'y intéresse » / « la grande ville propose plus de sorties » / « les métropoles ont davantage d'universités » / « les emplois sont plus nombreux dans une métropole » / « l'air est meilleur dans une petite ville » / « les loyers des grandes villes sont trop élevés » / « la vie est plus simple dans une commune moyenne »
+
+## tcf-t3-prompt-001 (TCF, review before launch)
+
+- TCF, review before launch. Natural as an examiner's words? « À votre avis, vaut-il mieux habiter dans une grande ville ou dans une ville plus petite ? Expliquez-moi votre point de vue. » Follow-up: « Et si les loyers baissaient fortement dans les grandes villes, changeriez-vous d'avis ? »
+
+## tcf-t3-dialogue-001 (TCF, review before launch)
+
+- TCF, review before launch. Least sure first: « Les embouteillages aux heures de pointe et les métros bondés fatiguent avant même que la journée commence. » (no object after fatiguent); « Il passait près de deux heures par jour dans les transports. »
+- TCF, review before launch. The whole model answer:
+  - « À votre avis, vaut-il mieux habiter dans une grande ville ou dans une ville plus petite ? Expliquez-moi votre point de vue. »
+  - « Si je reformule la question, il s'agit de savoir quel environnement permet de mener la vie la plus agréable : une métropole animée, ou une commune de taille plus modeste. »
+  - « C'est un sujet qui suscite des débats, car chacun y répond selon son âge, son métier et sa situation de famille. »
+  - « Pour ma part, je penche nettement pour la ville de taille moyenne, et je vais l'expliquer en trois points. »
+  - « Mon premier argument concerne le logement. Dans une métropole, la flambée des loyers oblige beaucoup de gens à se contenter d'une surface minuscule. »
+  - « Prenons le cas d'une jeune infirmière qui débute à l'hôpital. Dans une capitale, une grande partie de son salaire partirait dans un studio sombre, loin de son travail. »
+  - « Ailleurs, avec le même salaire, elle pourrait sans doute louer un deux-pièces et garder de quoi partir en vacances. »
+  - « Le deuxième point, c'est le temps. Les embouteillages aux heures de pointe et les métros bondés fatiguent avant même que la journée commence. »
+  - « Je pense par exemple à mon voisin, qui a longtemps travaillé dans une très grande agglomération. Il passait près de deux heures par jour dans les transports. »
+  - « Depuis son installation chez nous, il va au bureau à vélo en un quart d'heure, et il a recommencé à faire du sport. »
+  - « Troisième argument : les liens entre les habitants. Quand les commerçants vous reconnaissent et que les voisins se saluent, vous vous sentez moins seul. »
+  - « Dans ma rue, la boulangère garde les colis des absents, et une association organise un repas chaque été. Ce sont de petites choses, mais elles comptent. »
+  - « Certes, je reconnais que la métropole a de sérieux atouts. On y trouve davantage d'emplois spécialisés, des universités réputées, des hôpitaux bien équipés et une offre culturelle très riche. »
+  - « Un passionné d'opéra ou une chercheuse en biologie aurait du mal à s'épanouir dans une toute petite localité, et je le comprends parfaitement. »
+  - « Cependant, vu sous un autre angle, ces avantages ne profitent pas également à tous les habitants. Quand on rentre tard et qu'on doit surveiller son budget, on ne va pas au théâtre chaque semaine. »
+  - « De plus, une ville moyenne bien reliée par le train permet de profiter d'un concert ou d'une exposition dans la métropole voisine, puis de rentrer dormir au calme. »
+  - « Il y a toutefois une condition : des services de proximité solides. Sans médecin, sans école et sans bus, le charme d'une petite commune disparaît vite. »
+  - « C'est pourquoi la question relève aussi de l'aménagement du territoire : les pouvoirs publics devraient aider les villes moyennes à garder leurs commerces et leurs transports. »
+  - « En définitive, je choisirais une ville à taille humaine, assez grande pour offrir du travail, assez petite pour qu'on puisse y respirer. »
+  - « Cela dit, à vingt ans, j'aurais peut-être répondu autrement. L'essentiel est de choisir un lieu qui correspond à la vie que l'on mène. »
+  - « Et si les loyers baissaient fortement dans les grandes villes, changeriez-vous d'avis ? »
+  - « Ce serait un vrai changement, mais je ne crois pas que cela suffise à me faire déménager. Avec des loyers plus bas, la métropole deviendrait plus accessible, c'est indéniable. »
+  - « En revanche, les trajets resteraient longs et le bruit serait le même. J'hésiterais seulement si l'on me proposait un poste passionnant et un logement dans un quartier calme. Là, je tenterais l'aventure pendant quelques années. »
+- TCF, review before launch. The nurse, the neighbour, the baker and the meal are invented examples; no figure is a real statistic.
+- TCF, review before launch. Changed in Prompt 164: two neutral choices in the frame; in the model, « vous vous sentez moins seul », « aurait du mal » (singular after *ou*), « pour qu'on puisse y respirer » and « un poste passionnant et un logement dans un quartier calme ».
+
+## tcf-t3-checklist-001 to -006 (TCF, review before launch)
+
+- TCF, review before launch. Practice advice in English, our own, not the test's marking.
+
+## tcf Tâche 3 pages (TCF, review before launch)
+
+- TCF, review before launch. Exam claims on /tcf/speaking/tache-3, not checked online: **"You have 4 minutes 30, with no preparation time."** **"The question is about a subject you can have a view on, for example where it's better to live."** **"You do most of the talking: you give your view, support it and reply to the examiner."** **"The examiner asks you a question, and you give your opinion and defend it."**
+- TCF, review before launch. Our advice, not an exam rule: the time markers at 0:30 and 4:00 into the answer.
+
 ## tcf pages (TCF, review before launch)
 
 - TCF, review before launch. Format figures on /tcf/speaking and /tcf/speaking/tache-2 (owner's figures, not checked online): 12 minutes; Tâche 1 2 min; Tâche 2 5 min 30 including 2 min of preparation (3 min 30 of conversation); Tâche 3 4 min 30 with no preparation. Check against the official page and record the URL and date (batch 9).

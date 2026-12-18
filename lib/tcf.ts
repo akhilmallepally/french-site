@@ -265,10 +265,13 @@ export const listTcfDialogues = (task?: TcfTask, dir?: string) =>
 export const TCF_HUB = "/tcf";
 export const TCF_SPEAKING = "/tcf/speaking";
 
-/** Every TCF page with content of its own: the overview, the task pages, the simulator and one page per model dialogue. */
+/** Every TCF page with content of its own: the overview, each task's pages and simulator, and one page per model dialogue. */
 export function tcfPaths(dir?: string): string[] {
-  const task2 = `${TCF_SPEAKING}/tache-2`;
-  return [TCF_SPEAKING, task2, `${task2}/phrasebook`, `${task2}/templates`, `${task2}/simulator`, `${task2}/dialogues`, ...listTcfDialogues(2, dir).map((d) => d.href)];
+  const task = (t: TcfTask) => {
+    const base = `${TCF_SPEAKING}/tache-${t}`;
+    return [base, `${base}/phrasebook`, `${base}/templates`, `${base}/simulator`, `${base}/dialogues`, ...listTcfDialogues(t, dir).map((d) => d.href)];
+  };
+  return [TCF_SPEAKING, ...task(2), ...task(3)];
 }
 
 /** The free items of one kind. */

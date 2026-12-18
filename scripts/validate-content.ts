@@ -368,6 +368,10 @@ export function validateContent(lessonsDir: string, syllabusFile: string, option
     const tcf = parseTcf(options.tcfDir);
     errors.push(...tcf.errors.map((e) => `tcf ${e}`));
     if (options.tcfPublishedFile) errors.push(...tcfIdProblems(tcf.content, options.tcfPublishedFile));
+    // So does a Tâche 3 run: its task's checklist.
+    for (const p of tcf.content.prompt) {
+      if (!tcf.content.checklist.some((c) => c.task === p.task)) errors.push(`tcf ${p.id}: no checklist for Tâche ${p.task}`);
+    }
     // A simulator run needs its warm-up (4 to 6 items) and its task's checklist.
     for (const s of tcf.content.scenario) {
       const warmups = tcf.content.warmup.filter((w) => w.ref === s.id).length;

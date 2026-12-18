@@ -2,18 +2,25 @@
 // The simulator's clock card: large figures, the phase, the controls and the optional beep. The clock
 // itself is lib/tcf-timer.ts; the state belongs to the simulator, so a new run can reset it.
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { end, formatClock, isFresh, isRunning, pause, skipPreparation, start, tick, type TimerPhase, type TimerState } from "@/lib/tcf-timer";
+import { end, formatClock, isFresh, isRunning, pause, skipPreparation, speakingStage, start, tick, type SpeakingStage, type TimerPhase, type TimerState } from "@/lib/tcf-timer";
 
 const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 export const primaryButton = `min-h-11 rounded-full bg-accent px-6 py-2.5 font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40 ${ring}`;
 export const secondaryButton = `min-h-11 rounded-full border border-border bg-card px-5 py-2.5 font-medium transition hover:border-accent/40 disabled:cursor-not-allowed disabled:opacity-40 ${ring}`;
 
-const PHASE_LABEL: Record<TimerPhase, string> = { preparation: "Preparation", exchange: "Conversation", done: "Run over" };
+const PHASE_LABEL: Record<TimerPhase, string> = { preparation: "Preparation", exchange: "Conversation", speaking: "Speaking", done: "Run over" };
 const ANNOUNCE: Record<TimerPhase, string> = {
   preparation: "Preparation started. You have 2 minutes.",
   exchange: "The conversation starts now. You have 3 minutes 30.",
+  speaking: "Start speaking. You have 4 minutes 30.",
   done: "The run is over.",
 };
+/** Tâche 3 only. Times are into the answer, with the time left on the clock. */
+const MARKERS: { stage: SpeakingStage; text: string }[] = [
+  { stage: "opening", text: "Opening: the question in your words, then your view." },
+  { stage: "arguments", text: "Around 0:30 in (4:00 left): your arguments." },
+  { stage: "conclusion", text: "Around 4:00 in (0:30 left): your conclusion." },
+];
 
 /** A short tone. Audio can be missing or blocked: then there is simply no sound. */
 function beep(context: AudioContext | null) {
@@ -30,6 +37,7 @@ function beep(context: AudioContext | null) {
 }
 
 type TimerProps = {
+  task?: 2 | 3;
   timer: TimerState;
   setTimer: Dispatch<SetStateAction<TimerState>>;
   onStart: () => void;
@@ -39,8 +47,9 @@ type TimerProps = {
   onReset: () => void;
 };
 
-export function Timer({ timer, setTimer, onStart, marked, onReset }: TimerProps) {
+export function Timer({ task = 2, timer, setTimer, onStart, marked, onReset }: TimerProps) {
   const [sound, setSound] = useState(false);
+  const [markers, setMarkers] = useState(true);
   const audio = useRef<AudioContext | null>(null);
   const lastPhase = useRef(timer.phase);
   const running = isRunning(timer);
@@ -67,7 +76,7 @@ export function Timer({ timer, setTimer, onStart, marked, onReset }: TimerProps)
   useEffect(() => {
     if (lastPhase.current === timer.phase) return;
     lastPhase.current = timer.phase;
-    if (sound && timer.phase !== "preparation") beep(audio.current);
+    if (sound && (timer.phase === "exchange" || timer.phase === "done")) beep(audio.current);
   }, [timer.phase, sound]);
 
   /** Browsers only allow sound after a press, so the context is made or woken in a click handler. */
@@ -82,6 +91,10 @@ export function Timer({ timer, setTimer, onStart, marked, onReset }: TimerProps)
     if (sound) wakeAudio();
     setTimer(next);
   }
+
+  const stage = fresh ? null : speakingStage(timer);
+  const toggle = (on: boolean) =>
+    `mt-3 inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${ring} ${on ? "border-accent/40 bg-accent/10 text-accent" : "border-border bg-background hover:border-accent/40"}`;
 
   return (
     <div className="rounded-2xl border border-border bg-card p-5 text-center" data-testid="tcf-timer">
@@ -118,7 +131,7 @@ export function Timer({ timer, setTimer, onStart, marked, onReset }: TimerProps)
             Skip preparation
           </button>
         )}
-        {timer.phase === "exchange" && (
+        {(timer.phase === "exchange" || (timer.phase === "speaking" && !fresh)) && (
           <button type="button" className={secondaryButton} onClick={() => go(() => end())}>
             End the run
           </button>
@@ -127,18 +140,37 @@ export function Timer({ timer, setTimer, onStart, marked, onReset }: TimerProps)
           Reset
         </button>
       </div>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={sound}
-        onClick={() => {
-          if (!sound) wakeAudio();
-          setSound(!sound);
-        }}
-        className={`mt-3 inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium transition-colors ${ring} ${sound ? "border-accent/40 bg-accent/10 text-accent" : "border-border bg-background hover:border-accent/40"}`}
-      >
-        Beep between phases: {sound ? "on" : "off"}
-      </button>
+      <div className="flex flex-wrap justify-center gap-x-2">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={sound}
+          onClick={() => {
+            if (!sound) wakeAudio();
+            setSound(!sound);
+          }}
+          className={toggle(sound)}
+        >
+          {task === 3 ? "Beep when time is up" : "Beep between phases"}: {sound ? "on" : "off"}
+        </button>
+        {task === 3 && (
+          <button type="button" role="switch" aria-checked={markers} onClick={() => setMarkers(!markers)} className={toggle(markers)}>
+            Time markers: {markers ? "on" : "off"}
+          </button>
+        )}
+      </div>
+      {task === 3 && markers && (
+        <div className="mt-4 border-t border-border pt-3 text-left text-sm">
+          <p className="font-medium">Our advice, not an exam rule</p>
+          <ul className="mt-1 space-y-1">
+            {MARKERS.map((m) => (
+              <li key={m.stage} aria-current={stage === m.stage ? "step" : undefined} className={stage === m.stage ? "font-semibold text-accent" : "text-muted"}>
+                {m.text}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   );
 }

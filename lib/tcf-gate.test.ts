@@ -102,7 +102,7 @@ test("paid text needs the whole-section grant; the preview is short", () => {
 });
 
 const known = (tcf: string[]): KnownPaths => ({ levels: [], lessons: {}, readings: {}, mistakes: [], dialogues: {}, verbs: [], tcf });
-const TCF_URLS = ["/tcf", "/tcf/", "/tcf/speaking", "/tcf/speaking/tache-2", "/tcf/speaking/tache-2/phrasebook", "/tcf/speaking/tache-2/dialogues/flat-to-rent", "/tcf/nope"];
+const TCF_URLS = ["/tcf", "/tcf/", "/tcf/speaking", "/tcf/speaking/tache-2", "/tcf/speaking/tache-2/phrasebook", "/tcf/speaking/tache-2/dialogues/flat-to-rent", "/tcf/speaking/tache-2/simulator", "/tcf/speaking/tache-3", "/tcf/speaking/tache-3/phrasebook", "/tcf/speaking/tache-3/templates", "/tcf/speaking/tache-3/dialogues", "/tcf/speaking/tache-3/dialogues/big-city-or-smaller-town", "/tcf/speaking/tache-3/simulator", "/tcf/nope"];
 
 test("the launch switch is off by default, and tests run outside next dev", () => {
   assert.equal(TCF_LAUNCHED, process.env.TCF_LAUNCH_TEST === "1");
@@ -113,7 +113,7 @@ test("before launch every /tcf path is unknown; after it only the listed ones ar
   for (const p of TCF_URLS) assert.equal(isUnknownPath(p, known([])), true, p);
   const launched = known([TCF_HUB, ...tcfPaths()]);
   for (const p of TCF_URLS.slice(0, -1)) assert.equal(isUnknownPath(p, launched), false, p);
-  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope"]) assert.equal(isUnknownPath(p, launched), true, p);
+  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3/dialogues/nope", "/tcf/speaking/tache-2/dialogues/nope"]) assert.equal(isUnknownPath(p, launched), true, p);
 });
 
 test("a published id can't disappear, and a new one has to be published", () => {

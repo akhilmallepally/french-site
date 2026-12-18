@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/json-ld";
 import { tcfMetadata, tcfResource } from "@/components/tcf/meta";
@@ -8,7 +9,7 @@ import { breadcrumbList } from "@/lib/seo";
 import { tcfVisible } from "@/lib/tcf";
 
 const TITLE = "TCF speaking preparation";
-const DESCRIPTION = "Prepare for the speaking part of the TCF: the format, Tâche 2 and Tâche 3, and a free housing topic with phrases, a template, a model dialogue and a timed simulator run.";
+const DESCRIPTION = "Prepare for the speaking part of the TCF: the format, Tâche 2 and Tâche 3, and two free topics with phrases, templates, models and timed simulator runs.";
 
 const TASKS = [
   { task: "Tâche 1", time: "2 min", what: "A guided interview about you." },
@@ -60,8 +61,19 @@ export default function SpeakingPage() {
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <ToolCard title="Tâche 2: asking for information" text="Phrases, sentence frames and model dialogues." href="/tcf/speaking/tache-2" />
-          <ToolCard title="Tâche 3: giving your opinion" text="Phrases, sentence frames and model answers." />
-          <ToolCard title="Timed simulator" text="Practise against the clock and rate yourself." />
+          <ToolCard title="Tâche 3: giving your opinion" text="Phrases, sentence frames and model answers." href="/tcf/speaking/tache-3" />
+          {/* One card, two simulators: a link to each. */}
+          <div className="rounded-2xl border border-border bg-card p-5">
+            <p className="font-serif text-lg font-semibold">Timed simulator</p>
+            <p className="mt-1 text-sm text-muted">Practise against the clock and rate yourself.</p>
+            <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+              {[2, 3].map((task) => (
+                <Link key={task} href={`/tcf/speaking/tache-${task}/simulator`} className="text-accent underline underline-offset-2">
+                  Tâche {task} simulator
+                </Link>
+              ))}
+            </p>
+          </div>
           <ToolCard title="20-day plan" text="A day-by-day plan for both tasks." />
         </div>
       </section>
@@ -71,7 +83,7 @@ export default function SpeakingPage() {
           What&apos;s free
         </h2>
         <p className="mt-2 text-muted">
-          The housing topic for Tâche 2, renting a flat: its phrases, one sentence frame, a full model dialogue and a timed simulator run, with listen buttons. No account needed.
+          Two housing and city topics: renting a flat for Tâche 2, and big city or smaller town for Tâche 3. For each: its phrases, one sentence frame, a full model, and a timed simulator run, with listen buttons. No account needed.
         </p>
       </section>
 

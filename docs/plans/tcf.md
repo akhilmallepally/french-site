@@ -1,6 +1,6 @@
 # TCF speaking section: plan (Prompt 156)
 
-Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run. Prompt 159 moved the pages under /tcf/speaking.
+Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run; batch 4 (Prompt 163) added the free Tâche 3 topic, its pages and simulator. Prompt 159 moved the pages under /tcf/speaking.
 
 Sources: docs/sources/tcf-tache2.html and docs/sources/tcf-tache3.html (untracked). They are a list of what to cover, not text to paste.
 
@@ -215,7 +215,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 1 (done) | CLAUDE.md TCF conventions; lib/tcf.ts, gate and its test, validator | content checks, test:content |
 | 2 (done) | Free Tâche 2 topic (phrases, template, dialogue) and its pages, /tcf overview, the hidden-until-launch switch; leak scan; published-ids file | content checks, test:content, test:gating |
 | 3 (done) | Simulator for Tâche 2 (timer, warm-up, checklist, local saving) and the free run | content checks, test:content, test:checker; browser check |
-| 4 | Free Tâche 3 topic (first model), its pages and simulator variant. Then the free housing topic goes to the native reviewer | content checks, test:content, test:gating |
+| 4 (done) | Free Tâche 3 topic (first model), its pages and simulator variant. Then the free housing topic goes to the native reviewer | content checks, test:content, test:gating |
 | 5a, 5b | Paid Tâche 2 phrasebook (about 115 entries) | content checks, test:content, leak scan |
 | 6 | Paid Tâche 2 templates and dialogues | same |
 | 7a, 7b | Paid Tâche 2 scenarios (35) with warm-ups | same |

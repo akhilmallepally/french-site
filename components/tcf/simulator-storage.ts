@@ -3,7 +3,8 @@
 const KEY = "fp-tcf-v1";
 const KEEP = 50;
 
-export type TcfRun = { date: string; scenario: string; score: number; max: number; questions: number; followUps: number };
+/** `scenario` is the scenario's or prompt's id. Runs saved without `task` are Tâche 2; only those count questions. */
+export type TcfRun = { date: string; task?: 2 | 3; scenario: string; score: number; max: number; questions?: number; followUps?: number };
 type Stored = { runs?: TcfRun[]; lastScenario?: string };
 
 const listeners = new Set<() => void>();
@@ -37,7 +38,7 @@ function parse(raw: string): Stored {
 
 const isRun = (r: unknown): r is TcfRun => {
   const x = r as TcfRun;
-  return !!x && typeof x.date === "string" && typeof x.scenario === "string" && [x.score, x.max, x.questions, x.followUps].every((n) => typeof n === "number");
+  return !!x && typeof x.date === "string" && typeof x.scenario === "string" && [x.score, x.max].every((n) => typeof n === "number") && [x.questions, x.followUps].every((n) => n === undefined || typeof n === "number");
 };
 
 /** The saved runs, oldest first. */

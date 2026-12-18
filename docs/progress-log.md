@@ -1817,3 +1817,14 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 
 ## Prompt 162: speaking overview search description
 - app/tcf/speaking/page.tsx: the description now names the timed simulator run. Checks: tsc, test:tcf-gating.
+
+## Prompt 163: TCF batch 4, the free Tâche 3 topic (hidden)
+- **Content (free):** 12 phrases, one concession frame (formal and neutral), the question and follow-up, one model answer (492 words, follow-up answer 66), 6 checklist lines. No warm-up (not asked for). Published ids updated.
+- **Pages:** /tcf/speaking/tache-3 with phrasebook, sentence frames, model answers and simulator (4:30, optional time markers, follow-up button). The overview links to Tâche 3 and to both simulators; "What's free" and its description updated.
+- **Code:** Tâche 3 mode in lib/tcf-timer.ts; components/tcf/simulator-t3.tsx and run-results.tsx (checklist, last runs and speech stop, shared with Tâche 2). Runs are saved with their task.
+- **Gate test:** the new URLs added; /tcf/speaking/tache-3 taken off its 404 list.
+- **check:repeats:** one hit in the model answer, reworded; then OK.
+
+## Prompt 164: fixes to the Tâche 3 frame and model answer
+- **Frame (neutral):** two choices reworded so that no combination needs an elision after *que*.
+- **Model answer:** lines 10, 13, 18 and 21 (as numbered in the Prompt 163 report). review-needed.md updated.

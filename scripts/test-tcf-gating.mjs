@@ -49,9 +49,16 @@ async function checks(base) {
   const { content, errors } = parseTcf(path.join(ROOT, "content", "tcf"));
   check("content parses", errors.length === 0, errors.join(" / "));
   const paths = tcfPaths();
-  const free = (list) => list.filter((x) => x.access === "free" && x.task === 2);
+  const free = (list, task = 2) => list.filter((x) => x.access === "free" && x.task === task);
+  const T3 = "/tcf/speaking/tache-3";
   const markers = {
-    "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"'],
+    "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
+    [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`],
+    [`${T3}/phrasebook`]: free(content.phrase, 3).flatMap((p) => [p.fr, p.en]),
+    [`${T3}/templates`]: free(content.template, 3).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]),
+    [`${T3}/simulator`]: [...free(content.prompt, 3).map((p) => p.prompt.fr), "stays on this device"],
+    [`${T3}/dialogues`]: free(content.dialogue, 3).map((d) => `href="${T3}/dialogues/${d.slug}"`),
+    ...Object.fromEntries(free(content.dialogue, 3).map((d) => [`${T3}/dialogues/${d.slug}`, d.lines.map((l) => l.en)])),
     "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"'],
     "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
@@ -69,7 +76,7 @@ async function checks(base) {
     check("indexable", !/<meta name="robots" content="noindex/.test(r.text), p);
     check("RSC answers 200", (await get(p, { RSC: "1" })).status === 200, p);
   }
-  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
+  for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3/dialogues/nope", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
     const r = await get(p);
     check("unknown path is a 404", r.status === 404, `${p} ${r.status}`);
   }
