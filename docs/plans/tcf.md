@@ -1,6 +1,6 @@
 # TCF speaking section: plan (Prompt 156)
 
-Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run; batch 4 (Prompt 163) added the free Tâche 3 topic, its pages and simulator. Prompt 159 moved the pages under /tcf/speaking. Batch 5a (Prompt 165) added the first 60 paid Tâche 2 phrases, with the preview, paywall and sign-in panel. Batch 5b (Prompt 167) added 55 more (ids -073 to -127, content/tcf/t2-theme-phrases.mdx): 115 paid in all.
+Status: approved with the decisions in section 11 (Prompt 157). Batches 1 and 2 are built (Prompt 158): the free Tâche 2 housing topic and its pages, hidden behind `TCF_LAUNCHED` (lib/tcf.ts). Nothing links to them from outside the section. Batch 3 (Prompt 160) added the Tâche 2 simulator and the free run; batch 4 (Prompt 163) added the free Tâche 3 topic, its pages and simulator. Prompt 159 moved the pages under /tcf/speaking. Batch 5a (Prompt 165) added the first 60 paid Tâche 2 phrases, with the preview, paywall and sign-in panel. Batch 5b (Prompt 167) added 55 more (ids -073 to -127, content/tcf/t2-theme-phrases.mdx): 115 paid in all. Batch 6 (Prompt 169) added 14 paid Tâche 2 templates (ids -002 to -015, content/tcf/t2-paid-templates.mdx) and 5 paid model dialogues (-002 to -006, content/tcf/t2-paid-dialogues.mdx), with previews and paywalls on their pages.
 
 Sources: docs/sources/tcf-tache2.html and docs/sources/tcf-tache3.html (untracked). They are a list of what to cover, not text to paste.
 
@@ -217,7 +217,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 3 (done) | Simulator for Tâche 2 (timer, warm-up, checklist, local saving) and the free run | content checks, test:content, test:checker; browser check |
 | 4 (done) | Free Tâche 3 topic (first model), its pages and simulator variant. Then the free housing topic goes to the native reviewer | content checks, test:content, test:gating |
 | 5a, 5b (done) | Paid Tâche 2 phrasebook (115 entries) | content checks, test:content, leak scan |
-| 6 | Paid Tâche 2 templates and dialogues | same |
+| 6 (done) | Paid Tâche 2 templates (14) and model dialogues (5) | same |
 | 7a, 7b | Paid Tâche 2 scenarios (35) with warm-ups | same |
 | 8a | Paid Tâche 3 phrasebook and templates | same |
 | 8b | Paid Tâche 3 prompts, with warm-ups | same |

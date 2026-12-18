@@ -1849,3 +1849,16 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 168: fixes to TCF batch 5b
 - **-076:** "par courriel" is now "par e-mail" (fr and example); note now says courriel is also correct, and more common in Quebec and in official writing.
 - **-103:** tu form removed from the note (you use vous with a company). review-needed.md updated.
+
+## Prompt 169: TCF batch 6, the paid Tâche 2 templates and model dialogues (hidden)
+- **Content:** 14 paid templates (ids tcf-t2-template-002 to -015, content/tcf/t2-paid-templates.mdx), each with a vous and a tu version, English for every choice and a B2 or C1 label; 5 paid model dialogues (tcf-t2-dialogue-002 to -006, content/tcf/t2-paid-dialogues.mdx) of 27, 29, 27, 29 and 29 lines. Published ids updated (183). All 336 combinations of the templates were generated and checked by script (elision, contractions, tu/vous, a/an) and read.
+- **Pages:** templates page = free template, then the sign-in panel or paywall (no paid template, not even a title, for a visitor without access); with access, every frame. Dialogue pages for the paid slugs: setting, first 4 lines with the fade, then the panel; with access, the whole dialogue. Both pages are marked not free with the locked part named. The dialogue list already showed paid titles.
+- **Components:** template-section.tsx, paid-templates.tsx, paid-dialogue.tsx (new); frames.tsx gets a `slow` prop (one Slow switch per page, not per template).
+- **Tests:** scripts/tcf-offer.test.ts (granted sees every template and line; signed-out and unpaid see the preview only), scripts/tcf-bundle.test.ts (paid templates and dialogues are needles), scripts/test-tcf-gating.mjs (markers, leak checks in HTML, RSC, prefetch and segments, fade, panel, JSON-LD).
+- **check:repeats:** 5 hits (7 lines), reworded in the overlapping words only; then OK. The leak scan found one template option (*Pour ma part*) also in the free Tâche 3 pages; it became *Quant à moi*. Lint still 24 errors and 3 warnings, all old.
+- **Docs:** review-needed.md, plans/tcf.md (batch 6 marked done).
+
+## Prompt 170: fixes to TCF batch 6
+- **Templates:** 009 choice *De mon côté* (English "For my part"); 013 frames now *me décrire concrètement {1}*, with new {1} choices and English "Could you describe {1} in concrete terms?". Combination check re-run: 336 sentences, no real problem.
+- **Dialogues:** -002 line 5 (first week of October); -003 line 1 (Aurélien Delcourt; Paul is used elsewhere); -004 line 17 (*On ne peut pas venir aux cours sans réservation*); -005 line 17 (*planning*); -006 lines 2, 27 and 28.
+- **Docs:** review-needed.md updated.

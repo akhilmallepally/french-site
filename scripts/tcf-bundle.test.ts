@@ -81,6 +81,21 @@ describe("paid TCF text in the build", () => {
     fs.rmSync(out, { recursive: true, force: true });
   });
 
+  test("the paid templates and dialogues are needles, except the preview (the free template, a dialogue's first lines)", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const ids = new Set(needles.map((n) => n.id));
+    const paidTemplates = content.template.filter((t) => t.task === 2 && t.access === "premium");
+    const paidDialogues = content.dialogue.filter((d) => d.task === 2 && d.access === "premium");
+    assert.ok(paidTemplates.length >= 14 && paidDialogues.length >= 5);
+    for (const t of paidTemplates) assert.ok(ids.has(t.id), t.id + " is a needle");
+    for (const d of paidDialogues) {
+      assert.ok(!ids.has(d.id + " line 1") && !ids.has(d.id + " line 4"), d.id + ": the first four lines are the preview");
+      for (const n of [5, 12, d.lines.length]) assert.ok(ids.has(d.id + " line " + n), d.id + " line " + n);
+    }
+  });
+
   test("no paid TCF text in .next/static, public/ or any prerendered page", () => {
     const { content, errors } = parseTcf(tcfDir);
     assert.deepEqual(errors, []);

@@ -53,12 +53,15 @@ function OneFrame({ frame }: { frame: Frame }) {
   );
 }
 
-export function Frames({ frames }: { frames: Frame[] }) {
+/** `slow: false` leaves out the Slow switch, for a page that shows one of its own above several sets of frames. */
+export function Frames({ frames, slow = true }: { frames: Frame[]; slow?: boolean }) {
   return (
     <>
-      <div className="mt-4 flex justify-end">
-        <SlowSwitch />
-      </div>
+      {slow && (
+        <div className="mt-4 flex justify-end">
+          <SlowSwitch />
+        </div>
+      )}
       {frames.map((f) => (
         <OneFrame key={f.label} frame={f} />
       ))}

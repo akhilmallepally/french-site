@@ -1,4 +1,4 @@
-// The paid Tâche 2 phrasebook (npm run test:sections): the TCF sign-in panel and paywall before and
+// The paid Tâche 2 phrasebook, templates and model dialogues (npm run test:sections): the TCF sign-in panel and paywall before and
 // after the price switch, the other sign-in panels unchanged, and what each kind of visitor is given.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
@@ -74,7 +74,7 @@ function stubs(result: Partial<Record<"r", Result>>) {
     ...checkout,
     "@/lib/tcf-access": { checkTcfAccess: async () => result.r },
     "@/components/access-unknown": { AccessUnknown: () => createElement("p", null, "ACCESS-UNKNOWN") },
-    "@/components/listen": { ListenButton: () => createElement("button", null, "Listen") },
+    "@/components/listen": { ListenButton: () => createElement("button", null, "Listen"), SlowSwitch: () => createElement("span", null, "Slow"), PlayDialogueButton: () => createElement("button", null, "Play") },
   };
 }
 
@@ -119,5 +119,99 @@ describe("what each visitor is given on the paid phrasebook", () => {
   test("when access can't be checked, no paid entry and no paywall", async () => {
     const out = await html({ status: "unknown" });
     assert.ok(out.includes("ACCESS-UNKNOWN") && !out.includes("tcf-phrase") && !out.includes("Unlock"));
+  });
+});
+
+const strip = (html: string) => text(html).replace(/<[^>]+>/g, '');
+const plain = (fr: string) => fr.replace(/\*\*/g, '');
+const granted = (scope: string): Result => ({ status: 'granted', access: { grant: 'tcf-access', scope } });
+const NOT_FREE = [['signed-out', 'Sign in with Google to continue your TCF preparation'], ['unpaid', 'Unlock the full TCF preparation']] as const;
+
+describe('what each visitor is given on the paid templates', () => {
+  const { content } = parseTcf('content/tcf');
+  const paid = content.template.filter((t) => t.task === 2 && t.access === 'premium');
+  const html = async (r: Result) => {
+    const mod = loadTsx<{ PaidTemplates: (p: { path: string }) => Promise<ReactElement> }>('components/tcf/paid-templates.tsx', stubs({ r }));
+    return text(renderToStaticMarkup(await mod.PaidTemplates({ path: '/tcf/speaking/tache-2/templates' })));
+  };
+
+  test('there are 14 paid templates, each with a vous and a tu version and a level', () => {
+    assert.equal(paid.length, 14);
+    for (const t of paid) assert.ok(t.frames.length === 2 && /vous/.test(t.frames[0].label) && /tu/.test(t.frames[1].label) && t.frames.every((f) => f.optionsEn), t.id);
+  });
+
+  test('a granted visitor sees every template, with its title, level, labels and every choice', async () => {
+    const out = await html(granted(TCF_ALL));
+    assert.equal((out.match(/data-testid="tcf-template"/g) ?? []).length, paid.length);
+    for (const t of paid) {
+      assert.ok(out.includes('>' + t.title + '</h2>') && out.includes('>' + t.level + '</span>'), t.id);
+      for (const f of t.frames) {
+        assert.ok(out.includes(f.label), t.id + ' ' + f.label);
+        for (const option of f.options.flat()) assert.ok(out.includes(option), t.id + ': ' + option);
+      }
+    }
+    assert.ok(!out.includes('lesson-locked') && !out.includes('Sign in with Google'));
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees no paid template, only the panel', async () => {
+      const out = await html({ status, offer, nowMs: before });
+      assert.ok(out.includes(panel), panel);
+      assert.ok(out.indexOf('lesson-locked') < out.indexOf(panel));
+      assert.ok(!out.includes('tcf-template'));
+      for (const t of paid) {
+        assert.ok(!out.includes(t.title), t.id);
+        for (const f of t.frames) assert.ok(!out.includes(f.text) && !out.includes(f.en) && f.options.flat().every((o) => !out.includes(o)), t.id);
+      }
+    });
+  }
+
+  test("when access can't be checked, no paid template and no paywall", async () => {
+    const out = await html({ status: 'unknown' });
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('tcf-template') && !out.includes('Unlock'));
+  });
+});
+
+describe('what each visitor is given on the paid model dialogues', () => {
+  const { content } = parseTcf('content/tcf');
+  const paid = content.dialogue.filter((d) => d.task === 2 && d.access === 'premium');
+  const html = async (d: (typeof paid)[number], r: Result) => {
+    const mod = loadTsx<{ PaidDialogue: (p: { id: string; slug: string; path: string }) => Promise<ReactElement> }>('components/tcf/paid-dialogue.tsx', stubs({ r }));
+    return text(renderToStaticMarkup(await mod.PaidDialogue({ id: d.id, slug: d.slug, path: '/tcf/speaking/tache-2/dialogues/' + d.slug })));
+  };
+
+  test('there are five paid dialogues of 22 to 30 lines, opened by the examiner', () => {
+    assert.equal(paid.length, 5);
+    for (const d of paid) assert.ok(d.lines.length >= 22 && d.lines.length <= 30 && d.lines[0].s === 'examiner', d.id + ' ' + d.lines.length);
+  });
+
+  test('a granted visitor sees every line, in French and English, and the examiner role', async () => {
+    for (const d of paid) {
+      const out = await html(d, granted(d.id));
+      const flat = strip(out);
+      assert.equal((out.match(/<li /g) ?? []).length, d.lines.length, d.id);
+      d.lines.forEach((l, i) => assert.ok(flat.includes(plain(l.fr)) && flat.includes(l.en), d.id + ' line ' + (i + 1)));
+      assert.ok(out.includes('Examiner (') && out.includes('Play'), d.id);
+      assert.ok(!out.includes('lesson-locked') && !out.includes('Sign in with Google'), d.id);
+    }
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees four faded lines, then the panel, and nothing else', async () => {
+      for (const d of paid) {
+        const out = await html(d, { status, offer, nowMs: before });
+        const flat = strip(out);
+        assert.equal((out.match(/<li /g) ?? []).length, TCF_PREVIEW.dialogueLines, d.id);
+        d.lines.slice(0, TCF_PREVIEW.dialogueLines).forEach((l) => assert.ok(flat.includes(plain(l.fr)) && flat.includes(l.en), d.id));
+        d.lines.slice(TCF_PREVIEW.dialogueLines).forEach((l, i) => assert.ok(!flat.includes(plain(l.fr)) && !flat.includes(l.en), d.id + ' line ' + (i + 5)));
+        assert.ok(out.indexOf('from-background via-background/70') > 0 && out.indexOf('from-background') < out.indexOf('lesson-locked'), d.id);
+        assert.ok(out.indexOf('lesson-locked') < out.indexOf(panel), d.id + ' ' + panel);
+      }
+    });
+  }
+
+  test("when access can't be checked, no line and no paywall", async () => {
+    const out = await html(paid[0], { status: 'unknown' });
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('<li ') && !out.includes('Unlock'));
   });
 });
