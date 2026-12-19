@@ -161,8 +161,8 @@ describe("paid Tâche 3 prompts and model answers in the build (Prompt 177)", ()
     const text = needles.map((n) => [n.fr, n.en].join(" "));
     const models = content.dialogue.filter((d) => d.task === 3 && d.access === "premium");
     const prompts = content.prompt.filter((p) => p.access === "premium");
-    assert.equal(models.length, 6);
-    assert.equal(prompts.length, 6);
+    assert.equal(models.length, 11);
+    assert.equal(prompts.length, 11);
     for (const d of models) {
       assert.ok(!ids.has(d.id + " line 1") && !ids.has(d.id + " line 4"), d.id + ": the first four lines are the preview");
       for (const n of [5, 12, d.lines.length]) assert.ok(ids.has(d.id + " line " + n), d.id + " line " + n);

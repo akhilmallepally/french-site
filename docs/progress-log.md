@@ -1919,3 +1919,17 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 178: fixes to TCF batch 8b
 - **t3-paid-dialogues.mdx:** -004 line 5 « Grâce à cette application, elle est devenue plus autonome. » and line 19 « c'est à nous de la définir. »; -005 line 13 « on peut acheter presque tout d'occasion, sauf ce qui touche à la sécurité », line 16 « cette patience est souvent récompensée. », line 17 « elle consomme moins de ressources »; -006 line 9 « **Je ne défends pas pour autant l'inverse** : … y mettre fin. ». English updated to match.
 - **Docs:** review-needed.md (two items removed or changed, one note added).
+
+
+## Prompt 179: TCF batch 8c (last five paid Tâche 3 prompts and model answers, hidden)
+- **Content (appended; the 6 earlier prompts and models are unchanged, git shows 192 insertions and no deletions):** t3-paid-prompts.mdx (tcf-t3-prompt-008 to -012) and t3-paid-dialogues.mdx (tcf-t3-dialogue-008 to -012): fewer cars in town centres (for), changing career midway (nuanced), news from social media (against), who benefits from volunteering (for: society), culture on demand (nuanced). Monologues 503 to 530 words, follow-up answers 62 to 73.
+- **Tests (counts only):** tcf-offer (11 prompts and models, 11 locked titles, "adds 11 more questions"), tcf-bundle (11 and 11), test-tcf-gating (11 paid prompts and models, 11 locked titles on the list and the simulator).
+- **check:repeats:** 1 hit (English « in a newspaper or on the radio »), reworded to « At a newspaper or a radio station »; then OK. tcf-published-ids.json now has 477 ids.
+- **Docs:** review-needed.md, plans/tcf.md (8c marked done; 8d and 8e not needed).
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 52 of 52; tsc clean; build OK; test:content passes (leak scan 1,814 paid TCF needles); test:tcf-gating 434 passed, 0 failed (4 min 20 s, no split). Lint: 24 errors and 3 warnings, all old.
+
+## Prompt 180: fixes for TCF batch 8c
+- **Dialogues:** -010 line 2 « on me demande si » to « vous me demandez si » (EN: "you're asking me whether"); -011 line 16 EN only, « On the other hand, » to « Also, »; -012 line 2 « l'un contre l'autre » to « l'un plutôt que l'autre » (EN "over the other"); -012 line 8 « garde vingt livres numériques à lire sans ouvrir le suivant » to « a vingt livres numériques en attente et n'en ouvre aucun » (EN "has twenty e-books waiting and doesn't open any of them").
+- **Plan rows:** in HEAD the row was « 8c, 8d, 8e | The other 11 Tâche 3 models (4, 4, 3) ». Prompt 179 turned it into « 8c (done) » plus « 8d, 8e | Not needed ». The combined 20-day plan was never 8d: it is row 8f, which Prompt 179 did not touch. Now 8f is marked pending, and the 8d, 8e row says it excludes the plan.
+- **review-needed.md:** removed the items for the cut lines (shopkeepers, music example, « sans rougir »); added a note for the changes above.
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 52 of 52; build OK; test:content 27 of 27 pass (leak scan included); test:tcf-gating 434 passed, 0 failed.

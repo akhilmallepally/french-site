@@ -431,11 +431,11 @@ describe('the paid Tâche 3 prompts and model answers', () => {
   const models = content.dialogue.filter((d) => d.task === 3 && d.access === 'premium');
   const b = (s: string) => s.replace(/\*\*/g, '');
 
-  test('six paid prompts, each with a model answer that starts with the prompt and has the follow-up in the right place', async () => {
+  test('eleven paid prompts, each with a model answer that starts with the prompt and has the follow-up in the right place', async () => {
     assert.deepEqual(errors, []);
     const { countWords } = await import('../lib/word-count.ts');
-    assert.deepEqual(prompts.map((p) => p.id), ['tcf-t3-prompt-002', 'tcf-t3-prompt-003', 'tcf-t3-prompt-004', 'tcf-t3-prompt-005', 'tcf-t3-prompt-006', 'tcf-t3-prompt-007']);
-    assert.equal(models.length, 6);
+    assert.deepEqual(prompts.map((p) => p.id), ['tcf-t3-prompt-002', 'tcf-t3-prompt-003', 'tcf-t3-prompt-004', 'tcf-t3-prompt-005', 'tcf-t3-prompt-006', 'tcf-t3-prompt-007', 'tcf-t3-prompt-008', 'tcf-t3-prompt-009', 'tcf-t3-prompt-010', 'tcf-t3-prompt-011', 'tcf-t3-prompt-012']);
+    assert.equal(models.length, 11);
     for (const p of prompts) {
       const m = models.find((d) => d.ref === p.id)!;
       assert.ok(m, p.id + ' has a model');
@@ -547,14 +547,14 @@ describe('what each visitor is given on the Tâche 3 simulator questions', () =>
   });
 
   for (const [status, panel] of NOT_FREE) {
-    test('a ' + status + ' visitor sees the six English titles marked locked, then the panel, and nothing else of a question', async () => {
+    test('a ' + status + ' visitor sees the eleven English titles marked locked, then the panel, and nothing else of a question', async () => {
       const html = text(renderToStaticMarkup(await paidPrompts({ status, offer, nowMs: before })));
       for (const p of paid) {
         assert.ok(html.includes(p.title), p.id + ' title');
         for (const x of [p.prompt.fr, p.prompt.en, p.followUp.fr, p.followUp.en]) assert.ok(!html.includes(x), p.id + ': ' + x);
       }
-      assert.equal((html.match(/>Locked</g) ?? []).length, 6);
-      assert.ok(html.includes('More questions') && html.includes('Full access adds 6 more questions'));
+      assert.equal((html.match(/>Locked</g) ?? []).length, 11);
+      assert.ok(html.includes('More questions') && html.includes('Full access adds 11 more questions'));
       assert.ok(!html.includes('tcf-prompt-picker') && !html.includes('Random question') && !html.includes('data-prompt'));
       assert.ok(html.indexOf('lesson-locked') < html.indexOf(panel), panel);
       assert.ok(html.indexOf(paid[5].title) < html.indexOf('lesson-locked'), 'the titles come before the panel');

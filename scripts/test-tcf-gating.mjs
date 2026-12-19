@@ -257,7 +257,7 @@ async function checks(base) {
     ];
     const notFree = /"isAccessibleForFree":false,"hasPart":\{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"\.lesson-locked"\}/;
     const PANEL = "Sign in with Google to continue your TCF preparation";
-    check("there are 6 paid Tâche 3 prompts and models to protect", paidT3Prompts.length === 6 && paidT3Dialogues.length === 6, `${paidT3Prompts.length} / ${paidT3Dialogues.length}`);
+    check("there are 11 paid Tâche 3 prompts and models to protect", paidT3Prompts.length === 11 && paidT3Dialogues.length === 11, `${paidT3Prompts.length} / ${paidT3Dialogues.length}`);
     const longest = (fr) => fr.split("**").reduce((a, b) => (b.length > a.length ? b : a), "");
 
     // The simulator: only titles.
@@ -275,7 +275,7 @@ async function checks(base) {
     const sim = await get(T3_SIMULATOR);
     const free0 = free(content.prompt, 3)[0];
     check("the Tâche 3 simulator shows the free run first, then the locked titles, then the panel", sim.text.indexOf(free0.prompt.fr) > 0 && sim.text.indexOf(free0.prompt.fr) < sim.text.indexOf("tcf-locked-prompts") && sim.text.indexOf("tcf-locked-prompts") < sim.text.indexOf(PANEL), "order");
-    check("each paid Tâche 3 title is marked locked", (sim.text.match(/>Locked</g) ?? []).length === 6, String((sim.text.match(/>Locked</g) ?? []).length));
+    check("each paid Tâche 3 title is marked locked", (sim.text.match(/>Locked</g) ?? []).length === 11, String((sim.text.match(/>Locked</g) ?? []).length));
     check("no picker and no Random question button", !sim.text.includes("tcf-prompt-picker") && !sim.text.includes("Random question"), "picker");
     check("the Tâche 3 simulator is marked not free, with the locked part named", notFree.test(sim.text) && !/"isAccessibleForFree":true/.test(sim.text), "JSON-LD");
     check("the Tâche 3 simulator panel is the TCF sign-in", sim.text.includes("Sign in to continue") && !sim.text.includes("Unlock the full TCF preparation"), "panel");
@@ -289,7 +289,7 @@ async function checks(base) {
       check(`no paid Tâche 3 model text in the list (${name})`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
     }
     const list = await get(LIST);
-    check("the list has the free model and six locked titles", (list.text.match(/>Locked</g) ?? []).length === 6 && (list.text.match(/>Free</g) ?? []).length === 1 && paidT3Dialogues.every((d) => list.text.includes(d.title) && list.text.includes(`href="${t3DialoguePath(d)}"`)), "list");
+    check("the list has the free model and eleven locked titles", (list.text.match(/>Locked</g) ?? []).length === 11 && (list.text.match(/>Free</g) ?? []).length === 1 && paidT3Dialogues.every((d) => list.text.includes(d.title) && list.text.includes(`href="${t3DialoguePath(d)}"`)), "list");
 
     // Each paid model page.
     for (const d of paidT3Dialogues) {

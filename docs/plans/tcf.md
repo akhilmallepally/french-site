@@ -222,8 +222,9 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 7b (done) | The other 18 paid Tâche 2 scenarios (35 in all) with 90 more warm-up items (160 in all) | same |
 | 8a (done) | Paid Tâche 3 phrasebook (71 entries) and templates (6) | same |
 | 8b | Paid Tâche 3 prompts, with warm-ups | same (done in Prompt 177; no T3 warm-ups requested or written) |
-| 8c, 8d, 8e | The other 11 Tâche 3 models (4, 4, 3) | same |
-| 8f | The combined 20-day plan at /tcf/speaking/plan, without the dropped features | same |
+| 8c (done) | The last 5 paid Tâche 3 prompts, each with a follow-up and a model answer (Prompt 179; 11 paid in all) | same |
+| 8d, 8e | Not needed: the 8b and 8c prompts cover every paid Tâche 3 model (the combined 20-day plan is not part of this row; it stays pending as 8f) | n/a |
+| 8f (pending) | The combined 20-day plan at /tcf/speaking/plan, without the dropped features (decision 3) | same |
 | 9 | Header, mobile menu, home and C1 level page links, links from the two C1 exam lessons, pricing bullets, paywall and sign-in wording, privacy line (drafted for approval), sitemap, format check | content checks, test:content, test:sections, test:seo, header at 320, 768, 1024 px |
 | 10 | Full checks on a fresh server, deliberate-leak test, final French pass | full checks (split in two if over 30 minutes) |
 
