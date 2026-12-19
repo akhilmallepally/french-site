@@ -5,7 +5,8 @@ import fs from "node:fs";
 import { describe, test } from "node:test";
 import { createElement, type FunctionComponent, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { parseTcf, TCF_ALL, TCF_PREVIEW } from "../lib/tcf.ts";
+import { parseTcf, TCF_ALL, TCF_PLAN_DAYS, TCF_PREVIEW, tcfPaths } from "../lib/tcf.ts";
+import { parseStep } from "../components/tcf/plan-steps.ts";
 import { loadTsx } from "./render-tsx.ts";
 
 const ends = "2026-12-31T16:59:00.000Z";
@@ -564,5 +565,115 @@ describe('what each visitor is given on the Tâche 3 simulator questions', () =>
   test("when access can't be checked, no title, no question and no paywall", async () => {
     const out = text(renderToStaticMarkup(await paidPrompts({ status: 'unknown' })));
     assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('Locked') && !out.includes('Unlock') && !out.includes(paid[0].title));
+  });
+});
+
+describe('the 20-day plan', () => {
+  const { content, errors } = parseTcf('content/tcf');
+  const days = content.plan;
+  const steps = (d: (typeof days)[number]) => d.tasks.map((t) => parseStep(t));
+  const hrefs = days.flatMap((d) => steps(d).flatMap((s) => (s?.parts ?? []).flatMap((p) => (typeof p === 'string' ? [] : [p.href]))));
+  const tools = new Set(['/tcf/speaking', ...tcfPaths()]);
+  const lessonExists = (h: string) => { const m = /^\/lessons\/([a-c][12])\/([a-z0-9-]+)$/.exec(h); return !!m && fs.existsSync('content/lessons/' + m[1] + '/' + m[2] + '.mdx'); };
+  const html = async (r: Result) => {
+    const mod = loadTsx<{ PaidPlan: (p: { path: string }) => Promise<ReactElement> }>('components/tcf/paid-plan.tsx', stubs({ r }));
+    return text(renderToStaticMarkup(await mod.PaidPlan({ path: '/tcf/speaking/plan' })));
+  };
+
+  test('twenty premium days, in four phases of five, each with two to four steps that have a time', () => {
+    assert.deepEqual(errors, []);
+    assert.deepEqual(days.map((d) => d.day), Array.from({ length: TCF_PLAN_DAYS }, (_, i) => i + 1));
+    assert.ok(days.every((d) => d.access === 'premium'));
+    for (const d of days) {
+      assert.ok(d.tasks.length >= 2 && d.tasks.length <= 4, 'day ' + d.day + ' has ' + d.tasks.length + ' steps');
+      assert.ok(steps(d).every((s) => s && s.minutes > 0), 'day ' + d.day + ' has a step without a time');
+    }
+  });
+
+  test('days 1 to 19 take 45 to 60 minutes; day 20 is light', () => {
+    const total = (d: (typeof days)[number]) => steps(d).reduce((n, s) => n + (s?.minutes ?? 0), 0);
+    for (const d of days.slice(0, 19)) assert.ok(total(d) >= 45 && total(d) <= 60, 'day ' + d.day + ': ' + total(d));
+    assert.ok(total(days[19]) <= 30 && /rest/i.test(days[19].tasks.join(' ')), 'day 20');
+  });
+
+  test('every step but the Tâche 1 one names a tool with a link that exists on the site', () => {
+    const noLink = days.flatMap((d) => d.tasks.map((t, i) => ({ d: d.day, i, t, has: (parseStep(t)?.parts ?? []).some((p) => typeof p !== 'string') }))).filter((x) => !x.has);
+    assert.deepEqual(noLink.map((x) => x.d + '.' + (x.i + 1)), ['2.1', '2.2'], 'only the two Tâche 1 steps on day 2 have no link');
+    for (const h of hrefs) assert.ok(tools.has(h) || lessonExists(h), h + ' is not a page of the site');
+    for (const must of ['/tcf/speaking/tache-2/phrasebook', '/tcf/speaking/tache-2/templates', '/tcf/speaking/tache-2/dialogues', '/tcf/speaking/tache-2/simulator', '/tcf/speaking/tache-3/phrasebook', '/tcf/speaking/tache-3/templates', '/tcf/speaking/tache-3/dialogues', '/tcf/speaking/tache-3/simulator']) assert.ok(hrefs.includes(must), must);
+    assert.ok(tcfPaths().includes('/tcf/speaking/plan'));
+  });
+
+  test('nothing from the dropped features and no promised outcome', () => {
+    const all = days.flatMap((d) => [d.title, ...d.tasks]).join(' ');
+    for (const bad of [/flashcard/i, /custom phrase/i, /backup/i, /export/i, /\bJSON\b/, /\bAI\b/, /dictation/i, /transcript/i, /exam[- ]ready/i, /guarantee/i, /\bofficial/i, /certified/i, /\d+\s*\/\s*20/, /C1 (jump|level)/i, /\bscore of\b/i]) assert.ok(!bad.test(all), String(bad));
+    assert.ok(!/—/.test(all), 'no em dash');
+  });
+
+  test('a granted visitor sees all twenty days, in four phases, each with a checkbox, its steps and its links', async () => {
+    const out = await html(granted(TCF_ALL));
+    const flat = strip(out);
+    assert.equal((out.match(/data-testid="tcf-plan-day"/g) ?? []).length, TCF_PLAN_DAYS);
+    assert.equal((out.match(/type="checkbox"/g) ?? []).length, TCF_PLAN_DAYS);
+    assert.equal((out.match(/id="phase-\d"/g) ?? []).length, 4);
+    assert.ok(flat.includes('0 of 20 days done') && out.includes('Clear ticks'));
+    for (const d of days) {
+      assert.ok(flat.includes('Day ' + d.day + ': ' + d.title), 'day ' + d.day);
+      for (const s of steps(d)) for (const p of s!.parts) assert.ok(typeof p === 'string' ? flat.includes(p.trim()) : out.includes('href="' + p.href + '"') && flat.includes(p.text), 'day ' + d.day + ' ' + (typeof p === 'string' ? p : p.text));
+    }
+    assert.ok(!out.includes('lesson-locked') && !out.includes('Sign in with Google') && !out.includes('Unlock'));
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees days 1 to 3 in full, faded, then the panel, and nothing of days 4 to 20', async () => {
+      const out = await html({ status, offer, nowMs: before });
+      const flat = strip(out);
+      assert.equal((out.match(/data-testid="tcf-plan-day"/g) ?? []).length, TCF_PREVIEW.planDays);
+      assert.equal((out.match(/id="phase-\d"/g) ?? []).length, 1, 'only the first phase title');
+      for (const d of days.filter((x) => x.day <= TCF_PREVIEW.planDays)) assert.ok(flat.includes('Day ' + d.day + ': ' + d.title) && steps(d).every((s) => s!.parts.every((p) => typeof p === 'string' ? flat.includes(p.trim()) : flat.includes(p.text))), 'day ' + d.day);
+      for (const d of days.filter((x) => x.day > TCF_PREVIEW.planDays)) assert.ok(!flat.includes(d.title) && !d.tasks.some((t) => flat.includes((parseStep(t)?.parts.find((p) => typeof p === 'string') as string).trim())), 'day ' + d.day);
+      assert.ok(flat.includes('0 of 20 days done'));
+      assert.ok(out.indexOf('from-background via-background/70') > 0 && out.indexOf('from-background') < out.indexOf('lesson-locked'));
+      assert.ok(out.indexOf('lesson-locked') < out.indexOf(panel), panel);
+    });
+  }
+
+  test("when access can't be checked, no day and no paywall", async () => {
+    const out = await html({ status: 'unknown' });
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('tcf-plan') && !out.includes('Unlock'));
+  });
+});
+
+describe('ticked plan days in this browser', () => {
+  type Store = { planDaysOf: (raw: string) => number[]; setPlanDay: (d: number, on: boolean) => boolean; clearPlanDays: () => boolean; saveLastScenario: (id: string) => boolean; readRaw: () => string };
+  const g = globalThis as unknown as { window?: unknown };
+  const fake = (broken = false) => {
+    const data = new Map<string, string>();
+    g.window = { addEventListener() {}, removeEventListener() {}, localStorage: { getItem: (k: string) => { if (broken) throw new Error('blocked'); return data.get(k) ?? null; }, setItem: (k: string, v: string) => { if (broken) throw new Error('full'); data.set(k, v); } } };
+  };
+  const load = () => loadTsx<Store>('components/tcf/simulator-storage.ts');
+
+  test('ticks are saved under fp-tcf-v1, sorted, and clearing keeps the rest of the key', () => {
+    fake();
+    const s = load();
+    s.saveLastScenario('tcf-t2-scenario-001');
+    assert.ok(s.setPlanDay(5, true) && s.setPlanDay(2, true) && s.setPlanDay(5, true));
+    assert.deepEqual(s.planDaysOf(s.readRaw()), [2, 5]);
+    s.setPlanDay(2, false);
+    assert.deepEqual(s.planDaysOf(s.readRaw()), [5]);
+    s.clearPlanDays();
+    assert.deepEqual(s.planDaysOf(s.readRaw()), []);
+    assert.equal(JSON.parse(s.readRaw()).lastScenario, 'tcf-t2-scenario-001');
+    assert.deepEqual(s.planDaysOf('{"planDays":[0,3,3,21,"x",4.5,1]}'), [1, 3]);
+    assert.deepEqual(s.planDaysOf('not json'), []);
+  });
+
+  test('blocked storage never throws', () => {
+    fake(true);
+    const s = load();
+    assert.equal(s.setPlanDay(1, true), false);
+    assert.equal(s.clearPlanDays(), false);
+    assert.deepEqual(s.planDaysOf(s.readRaw()), []);
+    delete g.window;
   });
 });

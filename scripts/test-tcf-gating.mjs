@@ -5,7 +5,7 @@
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { parseTcf, tcfPaths, TCF_PREVIEW } from "../lib/tcf.ts";
+import { parseTcf, tcfPaths, TCF_PLAN, TCF_PREVIEW } from "../lib/tcf.ts";
 import { freePort, killTree, runDir, startNext } from "./server-control.mjs";
 
 const ROOT = process.cwd();
@@ -63,9 +63,9 @@ async function checks(base) {
   const paidT3Prompts = content.prompt.filter((p) => p.access === "premium");
   const t3DialoguePath = (d) => `${T3}/dialogues/${d.slug}`;
   const T3_SIMULATOR = `${T3}/simulator`;
-  const LOCKED = ["/tcf/speaking/tache-2/phrasebook", TEMPLATES, SIMULATOR, ...paidDialogues.map(dialoguePath), T3_PHRASEBOOK, T3_TEMPLATES, T3_SIMULATOR, ...paidT3Dialogues.map(t3DialoguePath)];
+  const LOCKED = [TCF_PLAN, "/tcf/speaking/tache-2/phrasebook", TEMPLATES, SIMULATOR, ...paidDialogues.map(dialoguePath), T3_PHRASEBOOK, T3_TEMPLATES, T3_SIMULATOR, ...paidT3Dialogues.map(t3DialoguePath)];
   const markers = {
-    "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
+    "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${TCF_PLAN}"`, `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
     [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`],
     [`${T3}/phrasebook`]: free(content.phrase, 3).flatMap((p) => [p.fr, p.en]),
     [`${T3}/templates`]: [...free(content.template, 3).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
@@ -74,6 +74,8 @@ async function checks(base) {
     // A paid model answer shows its title, its setting, its first lines (faded) and the sign-in panel.
     ...Object.fromEntries(paidT3Dialogues.map((d) => [t3DialoguePath(d), [d.title, ...d.lines.slice(0, TCF_PREVIEW.dialogueLines).map((l) => l.en), "Sign in with Google to continue your TCF preparation"]])),
     ...Object.fromEntries(free(content.dialogue, 3).map((d) => [`${T3}/dialogues/${d.slug}`, d.lines.map((l) => l.en)])),
+    // The plan: the intro, the first three days in full, the progress line and the button.
+    [TCF_PLAN]: ["20-day plan", "Your ticks stay on this device, in this browser, and are lost if you clear your browser data.", "0 of 20 days done", "Clear ticks", ...content.plan.filter((d) => d.day <= TCF_PREVIEW.planDays).map((d) => `Day ${d.day}: ${d.title}`), "Days 4 to 20 are part of full access", "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"'],
     "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device", "More scenarios", ...paidScenarios.map((x) => x.title), "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
@@ -306,6 +308,40 @@ async function checks(base) {
       check(`${d.slug}: shows four lines`, (page.text.match(/data-testid="model-dialogue"/g) ?? []).length === 1 && page.text.split('<li class="flex items-start gap-3').length - 1 === TCF_PREVIEW.dialogueLines, "lines");
       check(`${d.slug} is marked not free, with the locked part named`, notFree.test(page.text) && !/"isAccessibleForFree":true/.test(page.text), "JSON-LD");
     }
+  }
+
+  // The 20-day plan (Prompt 181): days 1 to 3 in full (faded), the sign-in panel; nothing of days 4 to 20
+  // in the HTML, the RSC payload, the prefetch or any segment prefetch.
+  {
+    const variantsOf = (p) => [
+      ["html", {}],
+      ["rsc", { RSC: "1" }],
+      ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }],
+      ...["/_tree", "/_full", "/_index", "/_head", p].map((k) => [`segment ${k}`, { RSC: "1", "Next-Router-Prefetch": "1", "Next-Router-Segment-Prefetch": k }]),
+    ];
+    const notFree = /"isAccessibleForFree":false,"hasPart":\{"@type":"WebPageElement","isAccessibleForFree":false,"cssSelector":"\.lesson-locked"\}/;
+    const PANEL = "Sign in with Google to continue your TCF preparation";
+    check("there are 20 plan days to protect", content.plan.length === 20 && content.plan.every((d) => d.access === "premium"), String(content.plan.length));
+    const prose = (d) => d.tasks.flatMap((t) => t.replace(/^\d+ min: /, "").split(/\[[^\]]+\]\([^)]*\)/)).map((x) => x.trim()).filter((x) => x.length >= 20);
+    const shownDays = content.plan.filter((d) => d.day <= TCF_PREVIEW.planDays);
+    const hiddenDays = content.plan.filter((d) => d.day > TCF_PREVIEW.planDays);
+    const publicText = shownDays.flatMap((d) => [d.title, ...prose(d)]).join(" | ");
+    const needlesPlan = hiddenDays.flatMap((d) => [d.title, ...prose(d)]).filter((x) => !publicText.includes(x));
+    check("the hidden days have needles of their own", needlesPlan.length >= 50, String(needlesPlan.length));
+    for (const [name, headers] of variantsOf(TCF_PLAN)) {
+      const r = await get(TCF_PLAN, headers);
+      const leaked = needlesPlan.filter((x) => r.text.includes(x));
+      check(`no text of days 4 to 20 in the plan (${name})`, leaked.length === 0, leaked.slice(0, 3).join(" | "));
+      // The titles of later phases are hidden too.
+      check(`no later phase title in the plan (${name})`, !/Phase [234]:/.test(r.text), name);
+    }
+    const page = await get(TCF_PLAN);
+    const lacking = shownDays.flatMap((d) => [`Day ${d.day}: ${d.title}`, ...prose(d)]).filter((x) => !page.text.includes(x));
+    check("the plan shows days 1 to 3 in full", lacking.length === 0, lacking.slice(0, 3).join(" | "));
+    check("the plan shows exactly three days, three checkboxes and one phase", (page.text.match(/data-testid="tcf-plan-day"/g) ?? []).length === 3 && (page.text.match(/type="checkbox"/g) ?? []).length === 3 && (page.text.match(/id="phase-\d"/g) ?? []).length === 1, "count");
+    check("the plan preview is faded and followed by the sign-in panel", page.text.includes('data-testid="tcf-plan-preview"') && page.text.includes("from-background via-background/70") && page.text.indexOf("tcf-plan-preview") < page.text.indexOf(PANEL) && !page.text.includes("Unlock the full TCF preparation"), "preview");
+    check("the plan page is marked not free, with the locked part named", notFree.test(page.text) && !/"isAccessibleForFree":true/.test(page.text), "JSON-LD");
+    check("the plan keeps its progress line and its Clear ticks button", page.text.includes("0 of 20 days done") && page.text.includes("Clear ticks"), "progress");
   }
   for (const p of ["/tcf/nope", "/tcf/tache-2", "/tcf/speaking/tache-3/dialogues/nope", "/tcf/speaking/tache-2/dialogues/nope", "/tcf/speaking/tache-2/dialogues/__none__"]) {
     const r = await get(p);

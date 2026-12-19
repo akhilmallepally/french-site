@@ -1933,3 +1933,11 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Plan rows:** in HEAD the row was « 8c, 8d, 8e | The other 11 Tâche 3 models (4, 4, 3) ». Prompt 179 turned it into « 8c (done) » plus « 8d, 8e | Not needed ». The combined 20-day plan was never 8d: it is row 8f, which Prompt 179 did not touch. Now 8f is marked pending, and the 8d, 8e row says it excludes the plan.
 - **review-needed.md:** removed the items for the cut lines (shopkeepers, music example, « sans rougir »); added a note for the changes above.
 - **Checks:** check:repeats OK; validate:content OK; tcf-offer 52 of 52; build OK; test:content 27 of 27 pass (leak scan included); test:tcf-gating 434 passed, 0 failed.
+
+## Prompt 181: TCF batch 8f (the combined 20-day plan, hidden)
+- **Content:** content/tcf/plan-days.mdx (tcf-plan-001 to -020; 4 phases of 5 days; every step is "N min: text" with a link; all premium, so days 1 to 3 are the preview).
+- **Page:** app/tcf/speaking/plan/page.tsx; components/tcf/paid-plan.tsx (access check, preview, panel), plan-list.tsx (client: checkboxes, progress line, Clear ticks), plan-steps.ts (step parser); simulator-storage.ts gained planDaysOf, setPlanDay, clearPlanDays (key fp-tcf-v1, every read and write in try/catch). Overview card now links to the plan. lib/tcf.ts: TCF_PLAN and the plan in tcfPaths().
+- **Tests:** tcf-offer (plan content, granted and not-free renders, ticks), tcf-bundle (plan needles), test-tcf-gating (plan page).
+- **Docs:** plans/tcf.md (8f done), review-needed.md.
+- **check:repeats:** OK, no hits. The first gating run found two day titles equal to public page text (day 4 « Tâche 3: giving your opinion », day 9 « Stating your position »); renamed to « Opinions in Tâche 3 » and « Taking a stand in Tâche 3 ».
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 62 of 62; tsc clean; build OK; test:content 9 suites, 0 failed (1,913 paid TCF needles); test:tcf-gating 462 passed, 0 failed; lint 24 errors, 3 warnings (old). Production build: /tcf/speaking/plan is 404; next dev: 200.

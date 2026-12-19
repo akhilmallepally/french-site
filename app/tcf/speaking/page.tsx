@@ -74,7 +74,7 @@ export default function SpeakingPage() {
               ))}
             </p>
           </div>
-          <ToolCard title="20-day plan" text="A day-by-day plan for both tasks." />
+          <ToolCard title="20-day plan" text="A day-by-day plan for both tasks." href="/tcf/speaking/plan" />
         </div>
       </section>
 

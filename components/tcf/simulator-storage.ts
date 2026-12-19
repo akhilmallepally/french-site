@@ -5,7 +5,7 @@ const KEEP = 50;
 
 /** `scenario` is the scenario's or prompt's id. Runs saved without `task` are Tâche 2; only those count questions. */
 export type TcfRun = { date: string; task?: 2 | 3; scenario: string; score: number; max: number; questions?: number; followUps?: number };
-type Stored = { runs?: TcfRun[]; lastScenario?: string };
+type Stored = { runs?: TcfRun[]; lastScenario?: string; planDays?: number[] };
 
 const listeners = new Set<() => void>();
 
@@ -62,3 +62,16 @@ function write(change: (old: Stored) => Stored): boolean {
 export const saveLastScenario = (scenario: string) => write(() => ({ lastScenario: scenario }));
 
 export const saveRun = (run: TcfRun) => write((old) => ({ runs: [...(Array.isArray(old.runs) ? old.runs : []), run].slice(-KEEP), lastScenario: run.scenario }));
+
+/** The ticked days of the 20-day plan, in order. */
+export function planDaysOf(raw: string): number[] {
+  const { planDays } = parse(raw);
+  const days = Array.isArray(planDays) ? planDays.filter((d): d is number => Number.isInteger(d) && d >= 1 && d <= 20) : [];
+  return [...new Set(days)].sort((a, b) => a - b);
+}
+
+/** Ticks or unticks one day. False when the browser wouldn't store it. */
+export const setPlanDay = (day: number, done: boolean) => write((old) => ({ planDays: [...new Set([...planDaysOf(JSON.stringify(old)).filter((d) => d !== day), ...(done ? [day] : [])])].sort((a, b) => a - b) }));
+
+/** Removes every tick; runs and the rest are kept. */
+export const clearPlanDays = () => write(() => ({ planDays: [] }));

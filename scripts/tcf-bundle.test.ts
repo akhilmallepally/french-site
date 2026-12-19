@@ -53,7 +53,12 @@ export function premiumTcfNeedles(content: TcfContent): Needle[] {
     add(w.access === "free", `${w.id} explanation`, w.exercise.explanation);
   }
   for (const c of content.checklist) add(c.access === "free", c.id, c.text);
-  for (const d of content.plan) for (const t of d.tasks) add(d.access === "free" || d.day <= TCF_PREVIEW.planDays, d.id, t);
+  // A step's text is cut around its links ("[label](href)"), so the needles are the prose the page really renders.
+  for (const d of content.plan) {
+    const shown = d.access === "free" || d.day <= TCF_PREVIEW.planDays;
+    add(shown, `${d.id} title`, d.title);
+    for (const t of d.tasks) for (const piece of t.replace(/^\d+ min: /, "").split(/\[[^\]]+\]\([^)]*\)/)) if (piece.trim().length >= 20) add(shown, d.id, piece.trim());
+  }
   const publicText = new Set(open);
   return paid
     .map((n) => ({ ...n, fr: publicText.has(n.fr) ? null : n.fr, en: n.en && publicText.has(n.en) ? null : n.en }))
@@ -173,6 +178,21 @@ describe("paid Tâche 3 prompts and model answers in the build (Prompt 177)", ()
       assert.ok(!text.some((t) => t.includes(p.prompt.fr)), p.id + " question is in the preview");
       assert.ok(text.some((t) => t.includes(p.followUp.fr)), p.id + " follow-up is private");
       assert.ok(!text.some((t) => t.includes(p.title)), p.title + " is public");
+    }
+  });
+});
+
+describe("the 20-day plan in the build (Prompt 181)", () => {
+  test("the text of days 4 to 20 is needled; days 1 to 3 are public", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const ids = new Set(needles.map((n) => n.id));
+    assert.equal(content.plan.length, 20);
+    for (const d of content.plan) {
+      const isNeedle = ids.has(`${d.id} title`) || ids.has(d.id);
+      assert.equal(isNeedle, d.day > TCF_PREVIEW.planDays, `day ${d.day}`);
+      if (d.day > TCF_PREVIEW.planDays) assert.ok(ids.has(`${d.id} title`) && ids.has(d.id), `day ${d.day}: title and steps`);
     }
   });
 });

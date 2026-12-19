@@ -273,14 +273,16 @@ export const listTcfDialogues = (task?: TcfTask, dir?: string) =>
 /** Redirects to TCF_SPEAKING (app/tcf/page.tsx); a hub once a writing section exists. */
 export const TCF_HUB = "/tcf";
 export const TCF_SPEAKING = "/tcf/speaking";
+/** The combined 20-day plan for both tasks. */
+export const TCF_PLAN = "/tcf/speaking/plan";
 
-/** Every TCF page with content of its own: the overview, each task's pages and simulator, and one page per model dialogue. */
+/** Every TCF page with content of its own: the overview, each task's pages and simulator, one page per model dialogue, and the plan. */
 export function tcfPaths(dir?: string): string[] {
   const task = (t: TcfTask) => {
     const base = `${TCF_SPEAKING}/tache-${t}`;
     return [base, `${base}/phrasebook`, `${base}/templates`, `${base}/simulator`, `${base}/dialogues`, ...listTcfDialogues(t, dir).map((d) => d.href)];
   };
-  return [TCF_SPEAKING, ...task(2), ...task(3)];
+  return [TCF_SPEAKING, ...task(2), ...task(3), TCF_PLAN];
 }
 
 /** The free items of one kind. */
