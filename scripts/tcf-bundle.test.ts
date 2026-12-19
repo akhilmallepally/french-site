@@ -136,3 +136,18 @@ describe("paid TCF text in the build", () => {
     console.log(`  scanned for ${needles.length} paid TCF needles`);
   });
 });
+
+describe("paid Tâche 3 text in the build (Prompt 175)", () => {
+  test("the paid phrases beyond the first six and the six paid templates are needles; the six previewed phrases are public", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const ids = new Set(needles.map((n) => n.id.split(" ")[0]));
+    const paid = content.phrase.filter((p) => p.task === 3 && p.access === "premium");
+    assert.equal(paid.length, 71);
+    paid.slice(0, TCF_PREVIEW.phrases).forEach((p) => assert.ok(!ids.has(p.id), p.id + " is in the preview"));
+    paid.slice(TCF_PREVIEW.phrases).forEach((p) => assert.ok(ids.has(p.id), p.id + " is a needle"));
+    for (const t of content.template.filter((x) => x.task === 3 && x.access === "premium")) assert.ok(ids.has(t.id), t.id + " is a needle");
+    assert.ok(!ids.has("tcf-t3-template-001"), "the free template is public");
+  });
+});

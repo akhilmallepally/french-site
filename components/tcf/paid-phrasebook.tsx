@@ -1,4 +1,4 @@
-// The paid Tâche 2 phrases. Server component, loaded only after lib/tcf-access.ts's check, inside
+// The paid phrases of one task (Tâche 2 by default). Server component, loaded only after lib/tcf-access.ts's check, inside
 // <Suspense>: a visitor without access gets the first TCF_PREVIEW.phrases entries (faded), then the
 // sign-in panel or the paywall; with access, every paid entry grouped by category.
 import type { ReactNode } from "react";
@@ -14,37 +14,40 @@ import { checkTcfAccess } from "@/lib/tcf-access";
 export const TCF_PAYWALL_HEADING = "Unlock the full TCF preparation";
 export const TCF_PAYWALL_SUMMARY = "TCF preparation is included in full access, with every paid lesson, reading text and dialogue.";
 
-export async function PaidPhrasebook({ path }: { path: string }) {
+/** Headings of the paid part of each task's phrasebook. */
+const PAID_HEADING = { 2: "The conversation moves", 3: "Structures, arguments and topics" } as const;
+
+export async function PaidPhrasebook({ path, task = 2 }: { path: string; task?: 2 | 3 }) {
   const result = await checkTcfAccess({ id: TCF_ALL, access: "premium" });
   if (result.status === "unknown") return <AccessUnknown />;
   if (result.status === "signed-out") {
     return (
-      <PreviewThenPanel>
+      <PreviewThenPanel task={task}>
         <SignInPanel next={path} offer={result.offer} nowMs={result.nowMs} tcf />
       </PreviewThenPanel>
     );
   }
   if (result.status === "unpaid") {
     return (
-      <PreviewThenPanel>
+      <PreviewThenPanel task={task}>
         <PaywallPanel offer={result.offer} nowMs={result.nowMs} next={path} heading={TCF_PAYWALL_HEADING} summary={TCF_PAYWALL_SUMMARY} />
       </PreviewThenPanel>
     );
   }
-  const phrases = loadTcfFull(result.access, "phrase").filter((p) => p.task === 2 && p.access === "premium");
+  const phrases = loadTcfFull(result.access, "phrase").filter((p) => p.task === task && p.access === "premium");
   return (
     <div data-testid="tcf-paid-phrases">
-      <h2 className="mt-12 font-serif text-3xl font-semibold">The conversation moves</h2>
+      <h2 className="mt-12 font-serif text-3xl font-semibold">{PAID_HEADING[task]}</h2>
       <PhraseGroups phrases={phrases} />
     </div>
   );
 }
 
-function PreviewThenPanel({ children }: { children: ReactNode }) {
-  const preview = loadTcfPreview().phrase.filter((p) => p.task === 2);
+function PreviewThenPanel({ children, task }: { children: ReactNode; task: 2 | 3 }) {
+  const preview = loadTcfPreview().phrase.filter((p) => p.task === task);
   return (
     <>
-      <h2 className="mt-12 font-serif text-3xl font-semibold">The conversation moves</h2>
+      <h2 className="mt-12 font-serif text-3xl font-semibold">{PAID_HEADING[task]}</h2>
       {/* The first paid entries, faded at the bottom like a lesson preview (components/lesson-body.tsx). */}
       <div className="relative mt-4" data-testid="tcf-phrase-preview">
         <ul aria-label="Preview" className="space-y-3">

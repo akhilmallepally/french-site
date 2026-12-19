@@ -1889,3 +1889,19 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Warm-ups (content/tcf/t2-paid-warmups.mdx):** -117, -154 and -160 have new explanations; -159 now lists « Combien de personnes viennent chaque semaine ? » first and « … viennent-elles … » second, with a new explanation. Answers of -117, -154 and -160 are unchanged.
 - **checkAnswer:** every answer correct; the wrong sentences of -117, -154 and -159 incorrect; « … viennent-ils … » incorrect.
 - **Docs:** review-needed.md (-159 entry updated, new Prompt 174 entry).
+
+
+## Prompt 175: TCF batch 8a, the paid Tâche 3 phrasebook and templates (hidden)
+- **Content:** 71 paid Tâche 3 phrases (ids tcf-t3-phrase-013 to -083, content/tcf/t3-paid-phrases.mdx) in 14 categories: Subjunctive 7, Gerund (gérondif) 5, Conditional 7, Connectors and structure 8, Taking a position and nuancing it 8, Examples and justification 6, Opening and concluding 6, then seven topics (work and careers 4, education 3, technology and AI 4, society and community 3, environment and consumption 4, health and well-being 3, culture and media 3). Each has French, English, level, register, example and, for 53 of them, a note. 6 paid templates (tcf-t3-template-002 to -007, content/tcf/t3-paid-templates.mdx), each with a Formal and a Neutral version and English for every choice.
+- **lib/tcf.ts:** a phrase's `register` may also be "formal" or "neutral" (Tâche 3 phrases say how formal they are; Tâche 2 keeps vous, tu, both).
+- **Components and pages:** `PaidPhrasebook` and `PaidTemplates` take a `task` (default 2). The two Tâche 3 pages now follow the Tâche 2 pages: free entries or free template, the first 6 paid phrases faded (phrasebook only), then the TCF sign-in panel or the paywall; with access, everything grouped by category, with Listen and one Slow switch per page. Both pages are marked not free, with `.lesson-locked` named. components/tcf/meta.ts needed no change.
+- **Tests:** tcf-offer (granted sees all 71 entries and 6 templates; signed-out and unpaid see 6 faded entries or no template; every one of the 294 template combinations is filled and checked), tcf-bundle (paid T3 text is a needle outside the 6-entry preview), test-tcf-gating (no paid T3 phrase beyond the preview and no paid T3 template in HTML, RSC, prefetch or any segment prefetch; fade, panel, order, JSON-LD).
+- **check:repeats:** 9 hits, reworded in the overlapping words only; then OK. lib/generated/tcf-published-ids.json now has 455 ids.
+- **Docs:** review-needed.md, plans/tcf.md (8a marked done).
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 40 of 40; test:content passes (7 min 13 s); tsc clean; build OK; test:tcf-gating 234 passed, 0 failed (4 minutes, so no split into test:tcf-gating-2). Lint: 24 errors and 3 warnings, all old.
+
+
+## Prompt 176: fixes to TCF batch 8a
+- **t3-paid-phrases.mdx:** 022 fr « Ayant vécu dans les deux endroits, je peux comparer. » (was « En ayant vécu… »), example « Ayant travaillé dans une petite et dans une grande entreprise… », new note; 032 English « On one hand, …, on the other, … » and example English « On one hand, these tools save time; on the other, they can make us dependent. ».
+- **t3-paid-templates.mdx:** -005 formal {2} « la vie quotidienne se transforme » ("daily life changes"); -006 neutral « et voici ce que j'en pense » ("and here's what I think about it").
+- **Docs:** review-needed.md updated.

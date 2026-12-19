@@ -53,7 +53,8 @@ export type TcfPhrase = Base & {
   en: string;
   note?: string;
   example?: TcfText;
-  register?: "vous" | "tu" | "both";
+  /** Tâche 2 phrases say who is addressed (vous, tu); Tâche 3 phrases say how formal they are. */
+  register?: "vous" | "tu" | "both" | "formal" | "neutral";
 };
 /** `text` marks its choices {1}, {2}…; `options[0]` fills {1}. `en` translates the frame. */
 export type TcfFrame = { label: string; text: string; en: string; options: string[][]; optionsEn?: string[][] };
@@ -130,7 +131,7 @@ function checkItem(kind: TcfKind, item: Raw, errors: string[]) {
     text("category", "fr", "en");
     if (item.note !== undefined) text("note");
     if (item.example !== undefined) pair("example");
-    if (item.register !== undefined) need(oneOf(["vous", "tu", "both"], item.register), `"register" must be "vous", "tu" or "both"`);
+    if (item.register !== undefined) need(oneOf(["vous", "tu", "both", "formal", "neutral"], item.register), `"register" must be "vous", "tu", "both", "formal" or "neutral"`);
   } else if (kind === "template") {
     text("title");
     const frames = Array.isArray(item.frames) ? (item.frames as unknown[]) : [];
