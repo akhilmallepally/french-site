@@ -1905,3 +1905,17 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **t3-paid-phrases.mdx:** 022 fr « Ayant vécu dans les deux endroits, je peux comparer. » (was « En ayant vécu… »), example « Ayant travaillé dans une petite et dans une grande entreprise… », new note; 032 English « On one hand, …, on the other, … » and example English « On one hand, these tools save time; on the other, they can make us dependent. ».
 - **t3-paid-templates.mdx:** -005 formal {2} « la vie quotidienne se transforme » ("daily life changes"); -006 neutral « et voici ce que j'en pense » ("and here's what I think about it").
 - **Docs:** review-needed.md updated.
+
+
+## Prompt 177: TCF batch 8b (paid Tâche 3 prompts and model answers, hidden)
+- **Content (new):** t3-paid-prompts.mdx (6 prompts, tcf-t3-prompt-002 to -007, each with a follow-up) and t3-paid-dialogues.mdx (6 model answers, tcf-t3-dialogue-002 to -007; line 1 is the question, the monologue is 456 to 475 words, the follow-up answer 62 to 79). Positions: 002 for, 003 against, 004 nuanced, 005 for, 006 against switching off all notifications, 007 nuanced (yes, with three conditions).
+- **Components and pages:** paid-dialogue.tsx (task prop), scenario-picker.tsx (kind "question"), new paid-prompts.tsx, simulator-t3.tsx (titles for the last runs), the T3 simulator page, the model answers list (Free and Locked badges, titles only) and the model page (4-line preview, then the panel).
+- **Tests:** tcf-offer (52 of 52), tcf-bundle (paid T3 lines and follow-ups are needles; English titles public), test-tcf-gating (paid questions, follow-ups and model lines absent from HTML, RSC, prefetch and segment prefetch; Locked x6; panel; JSON-LD).
+- **check:repeats:** 3 hits, reworded in the overlapping words only; then OK. tcf-published-ids.json now has 467 ids.
+- **Docs:** review-needed.md, plans/tcf.md (8b marked done; no warm-ups for T3 prompts were requested or written).
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 52 of 52; build OK; test:content passes; tsc clean; test:tcf-gating 354 passed, 0 failed (4 minutes, no split). Lint: 24 errors and 3 warnings, all old.
+
+
+## Prompt 178: fixes to TCF batch 8b
+- **t3-paid-dialogues.mdx:** -004 line 5 « Grâce à cette application, elle est devenue plus autonome. » and line 19 « c'est à nous de la définir. »; -005 line 13 « on peut acheter presque tout d'occasion, sauf ce qui touche à la sécurité », line 16 « cette patience est souvent récompensée. », line 17 « elle consomme moins de ressources »; -006 line 9 « **Je ne défends pas pour autant l'inverse** : … y mettre fin. ». English updated to match.
+- **Docs:** review-needed.md (two items removed or changed, one note added).

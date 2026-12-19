@@ -1,6 +1,7 @@
 // The paid Tâche 2 phrasebook, templates and model dialogues (npm run test:sections): the TCF sign-in panel and paywall before and
 // after the price switch, the other sign-in panels unchanged, and what each kind of visitor is given.
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { describe, test } from "node:test";
 import { createElement, type FunctionComponent, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
@@ -419,5 +420,149 @@ describe('what each visitor is given on the paid Tâche 3 templates', () => {
   test("when access can't be checked, no paid template and no paywall", async () => {
     const out = await html({ status: 'unknown' });
     assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('tcf-template') && !out.includes('Unlock'));
+  });
+});
+
+// ---- Tâche 3 (Prompt 177): the paid prompts, model answers and simulator questions ----
+
+describe('the paid Tâche 3 prompts and model answers', () => {
+  const { content, errors } = parseTcf('content/tcf');
+  const prompts = content.prompt.filter((p) => p.access === 'premium');
+  const models = content.dialogue.filter((d) => d.task === 3 && d.access === 'premium');
+  const b = (s: string) => s.replace(/\*\*/g, '');
+
+  test('six paid prompts, each with a model answer that starts with the prompt and has the follow-up in the right place', async () => {
+    assert.deepEqual(errors, []);
+    const { countWords } = await import('../lib/word-count.ts');
+    assert.deepEqual(prompts.map((p) => p.id), ['tcf-t3-prompt-002', 'tcf-t3-prompt-003', 'tcf-t3-prompt-004', 'tcf-t3-prompt-005', 'tcf-t3-prompt-006', 'tcf-t3-prompt-007']);
+    assert.equal(models.length, 6);
+    for (const p of prompts) {
+      const m = models.find((d) => d.ref === p.id)!;
+      assert.ok(m, p.id + ' has a model');
+      assert.equal(m.title, p.title);
+      assert.equal(m.lines[0].s, 'examiner');
+      assert.equal(m.lines[0].fr, p.prompt.fr, p.id + ' line 1 is the prompt');
+      assert.equal(m.lines[0].en, p.prompt.en);
+      const at = m.lines.findIndex((l, i) => i > 0 && l.s === 'examiner');
+      assert.equal(m.lines[at].fr, p.followUp.fr, p.id + ' follow-up line');
+      assert.equal(m.lines[at].en, p.followUp.en);
+      assert.ok(m.lines.slice(1, at).every((l) => l.s === 'candidate') && m.lines.slice(at + 1).every((l) => l.s === 'candidate') && at === m.lines.length - 1 - m.lines.slice(at + 1).length);
+      const mono = m.lines.slice(1, at).reduce((n, l) => n + countWords(b(l.fr)), 0);
+      const answer = m.lines.slice(at + 1).reduce((n, l) => n + countWords(b(l.fr)), 0);
+      assert.ok(mono >= 450 && mono <= 550, p.id + ' monologue ' + mono);
+      assert.ok(answer >= 60 && answer <= 90, p.id + ' answer ' + answer);
+      assert.ok(m.lines.every((l) => l.en.trim() && (l.s === 'candidate' || !/\*\*/.test(l.fr))), p.id + ': English for every line, no bold on the examiner');
+      assert.ok(m.lines.slice(1, at).filter((l) => /\*\*/.test(l.fr)).length >= 12, p.id + ' key moves in bold');
+    }
+  });
+
+  test('nothing the owner ruled out is in the French of the models', () => {
+    const french = models.flatMap((d) => d.lines.map((l) => b(l.fr))).join('\n');
+    for (const bad of ['en résulte que [^.]* s\'en ', 'qu\'on anticipe', 'tout en [a-zé]+ant, il (faut|convient)', 'l\'imparfait du subjonctif']) assert.ok(!new RegExp(bad).test(french), bad);
+  });
+});
+
+describe('what each visitor is given on a paid Tâche 3 model answer', () => {
+  const { content } = parseTcf('content/tcf');
+  const paid = content.dialogue.filter((d) => d.task === 3 && d.access === 'premium');
+  const html = async (d: (typeof paid)[number], r: Result) => {
+    const mod = loadTsx<{ PaidDialogue: (p: { id: string; slug: string; path: string; task?: 2 | 3 }) => Promise<ReactElement> }>('components/tcf/paid-dialogue.tsx', stubs({ r }));
+    return text(renderToStaticMarkup(await mod.PaidDialogue({ id: d.id, slug: d.slug, path: '/tcf/speaking/tache-3/dialogues/' + d.slug, task: 3 })));
+  };
+
+  test('a granted visitor sees every line of every model, in French and English, with Examiner and Candidate labels', async () => {
+    for (const d of paid) {
+      const out = await html(d, granted(TCF_ALL));
+      const flat = strip(out);
+      assert.equal((out.match(/<li /g) ?? []).length, d.lines.length, d.id);
+      d.lines.forEach((l, i) => assert.ok(flat.includes(plain(l.fr)) && flat.includes(l.en), d.id + ' line ' + (i + 1)));
+      assert.ok(out.includes('>Examiner<') && out.includes('Candidate (you)') && out.includes('Play'), d.id);
+      assert.ok(!out.includes('lesson-locked') && !out.includes('Sign in with Google'), d.id);
+    }
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees the first four lines faded, then the panel, and nothing else', async () => {
+      for (const d of paid) {
+        const out = await html(d, { status, offer, nowMs: before });
+        const flat = strip(out);
+        assert.equal((out.match(/<li /g) ?? []).length, TCF_PREVIEW.dialogueLines, d.id);
+        d.lines.slice(0, 4).forEach((l) => assert.ok(flat.includes(plain(l.fr)) && flat.includes(l.en), d.id));
+        d.lines.slice(4).forEach((l, i) => assert.ok(!flat.includes(plain(l.fr)) && !flat.includes(l.en), d.id + ' line ' + (i + 5)));
+        assert.ok(out.indexOf('from-background via-background/70') > 0 && out.indexOf('from-background') < out.indexOf('lesson-locked'), d.id);
+        assert.ok(out.indexOf('lesson-locked') < out.indexOf(panel), d.id + ' ' + panel);
+      }
+    });
+  }
+
+  test("when access can't be checked, no line and no paywall", async () => {
+    const out = await html(paid[0], { status: 'unknown' });
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('<li ') && !out.includes('Unlock'));
+  });
+});
+
+describe('what each visitor is given on the Tâche 3 simulator questions', () => {
+  const { content } = parseTcf('content/tcf');
+  const paid = content.prompt.filter((p) => p.access === 'premium');
+  const promptStubs = (r: Result) => ({
+    ...stubs({ r }),
+    '@/components/tcf/simulator-t3': {
+      SimulatorTask3: (p: { prompt: { id: string; title: string; prompt: { fr: string; en: string }; followUp: { fr: string; en: string } }; titles?: Record<string, string>; free?: boolean }) =>
+        createElement('section', { 'data-prompt': p.prompt.id, 'data-free': String(!!p.free), 'data-titles': Object.keys(p.titles ?? {}).length }, [p.prompt.title, p.prompt.prompt.fr, p.prompt.followUp.fr].join(' | ')),
+    },
+    '@/components/tcf/run-results': { picked: () => '', ring: '' },
+  });
+  type Item = { id: string; title: string; node: ReactElement };
+  const paidPrompts = async (r: Result) => {
+    const mod = loadTsx<{ PaidPrompts: (p: { path: string; checklist: { id: string; text: string }[]; titles: Record<string, string> }) => Promise<ReactElement<{ items: Item[]; kind?: string }>> }>('components/tcf/paid-prompts.tsx', promptStubs(r));
+    return mod.PaidPrompts({ path: '/tcf/speaking/tache-3/simulator', checklist: [], titles: Object.fromEntries(content.prompt.map((p) => [p.id, p.title])) });
+  };
+
+  test('a granted visitor can open every prompt: its question, its follow-up and a link to its model', async () => {
+    const out = await paidPrompts(granted(TCF_ALL));
+    assert.equal(out.props.kind, 'question');
+    assert.deepEqual(out.props.items.map((i) => i.id), paid.map((p) => p.id));
+    for (const p of paid) {
+      const item = out.props.items.find((i) => i.id === p.id)!;
+      const html = text(renderToStaticMarkup(item.node));
+      assert.ok(html.includes(p.prompt.fr) && html.includes(p.followUp.fr) && html.includes('data-free="false"'), p.id);
+      const model = content.dialogue.find((d) => d.ref === p.id)!;
+      assert.ok(html.includes('href="/tcf/speaking/tache-3/dialogues/' + model.slug + '"'), p.id + ' links to its model');
+      assert.ok(html.includes('data-titles="' + content.prompt.length + '"'), 'every run knows every public title');
+    }
+  });
+
+  test('the picker lists every question and a Random question button, and shows no run until one is chosen', () => {
+    const picker = loadTsx<{ ScenarioPicker: FunctionComponent<{ items: { id: string; title: string; node: ReactElement }[]; kind?: string }> }>('components/tcf/scenario-picker.tsx', { '@/components/tcf/run-results': { picked: () => '', ring: '' } });
+    const out = text(renderToStaticMarkup(createElement(picker.ScenarioPicker, { kind: 'question', items: paid.map((p) => ({ id: p.id, title: p.title, node: createElement('p', null, p.prompt.fr) })) })));
+    assert.ok(out.includes('Random question') && out.includes('More questions') && out.includes('Nothing chosen yet') && out.includes('tcf-prompt-picker'));
+    assert.ok(!out.includes('Random scenario') && !out.includes('scenario'));
+    for (const p of paid) assert.ok(out.includes(p.title) && !out.includes(p.prompt.fr), p.id);
+    assert.equal((out.match(/aria-pressed="false"/g) ?? []).length, paid.length);
+  });
+
+  test('a saved run records the prompt id and the task', () => {
+    const src = fs.readFileSync('components/tcf/simulator-t3.tsx', 'utf8');
+    assert.ok(/task: 3, scenario: prompt\.id/.test(src) && /initTimer\(3\)/.test(src) && /saveLastScenario\(prompt\.id\)/.test(src));
+  });
+
+  for (const [status, panel] of NOT_FREE) {
+    test('a ' + status + ' visitor sees the six English titles marked locked, then the panel, and nothing else of a question', async () => {
+      const html = text(renderToStaticMarkup(await paidPrompts({ status, offer, nowMs: before })));
+      for (const p of paid) {
+        assert.ok(html.includes(p.title), p.id + ' title');
+        for (const x of [p.prompt.fr, p.prompt.en, p.followUp.fr, p.followUp.en]) assert.ok(!html.includes(x), p.id + ': ' + x);
+      }
+      assert.equal((html.match(/>Locked</g) ?? []).length, 6);
+      assert.ok(html.includes('More questions') && html.includes('Full access adds 6 more questions'));
+      assert.ok(!html.includes('tcf-prompt-picker') && !html.includes('Random question') && !html.includes('data-prompt'));
+      assert.ok(html.indexOf('lesson-locked') < html.indexOf(panel), panel);
+      assert.ok(html.indexOf(paid[5].title) < html.indexOf('lesson-locked'), 'the titles come before the panel');
+    });
+  }
+
+  test("when access can't be checked, no title, no question and no paywall", async () => {
+    const out = text(renderToStaticMarkup(await paidPrompts({ status: 'unknown' })));
+    assert.ok(out.includes('ACCESS-UNKNOWN') && !out.includes('Locked') && !out.includes('Unlock') && !out.includes(paid[0].title));
   });
 });

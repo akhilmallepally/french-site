@@ -151,3 +151,28 @@ describe("paid Tâche 3 text in the build (Prompt 175)", () => {
     assert.ok(!ids.has("tcf-t3-template-001"), "the free template is public");
   });
 });
+
+describe("paid Tâche 3 prompts and model answers in the build (Prompt 177)", () => {
+  test("the model lines after the first four and the follow-ups are needles; the English titles are public", () => {
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = premiumTcfNeedles(content);
+    const ids = new Set(needles.map((n) => n.id));
+    const text = needles.map((n) => [n.fr, n.en].join(" "));
+    const models = content.dialogue.filter((d) => d.task === 3 && d.access === "premium");
+    const prompts = content.prompt.filter((p) => p.access === "premium");
+    assert.equal(models.length, 6);
+    assert.equal(prompts.length, 6);
+    for (const d of models) {
+      assert.ok(!ids.has(d.id + " line 1") && !ids.has(d.id + " line 4"), d.id + ": the first four lines are the preview");
+      for (const n of [5, 12, d.lines.length]) assert.ok(ids.has(d.id + " line " + n), d.id + " line " + n);
+    }
+    // The question is line 1 of its model, so it is public there; its follow-up is not.
+    for (const p of prompts) {
+      assert.ok(ids.has(p.id), p.id + " has a needle (the follow-up)");
+      assert.ok(!text.some((t) => t.includes(p.prompt.fr)), p.id + " question is in the preview");
+      assert.ok(text.some((t) => t.includes(p.followUp.fr)), p.id + " follow-up is private");
+      assert.ok(!text.some((t) => t.includes(p.title)), p.title + " is public");
+    }
+  });
+});

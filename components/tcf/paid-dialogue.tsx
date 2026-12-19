@@ -1,4 +1,4 @@
-// The body of a paid Tâche 2 model dialogue. Server component, loaded only after lib/tcf-access.ts's
+// The body of a paid model dialogue (Tâche 2) or model answer (Tâche 3, `task={3}`). Server component, loaded only after lib/tcf-access.ts's
 // check, inside <Suspense>. A visitor without access gets the first TCF_PREVIEW.dialogueLines lines
 // (faded), then the sign-in panel or the paywall; with access, the whole dialogue.
 import type { ReactNode } from "react";
@@ -21,20 +21,20 @@ const EXAMINER_ROLE: Record<string, string> = {
   "car-share-to-lyon": "driver",
 };
 
-export const speakersFor = (slug: string) => [`Examiner (${EXAMINER_ROLE[slug] ?? "other speaker"})`, "Candidate (you)"];
+export const speakersFor = (slug: string, task: 2 | 3 = 2) => (task === 3 ? ["Examiner", "Candidate (you)"] : [`Examiner (${EXAMINER_ROLE[slug] ?? "other speaker"})`, "Candidate (you)"]);
 
 const toLines = (lines: TcfLine[]) => lines.map((l) => ({ speaker: l.s === "examiner" ? 0 : 1, fr: l.fr, en: l.en }));
 
-export async function PaidDialogue({ id, slug, path }: { id: string; slug: string; path: string }) {
+export async function PaidDialogue({ id, slug, path, task = 2 }: { id: string; slug: string; path: string; task?: 2 | 3 }) {
   const result = await checkTcfAccess({ id, access: "premium" });
   if (result.status === "unknown") return <AccessUnknown />;
   if (result.status === "granted") {
     const d = loadTcfFull(result.access, "dialogue").find((x) => x.id === id);
     if (!d) return null;
-    return <ModelDialogue lines={toLines(d.lines)} speakers={speakersFor(slug)} ownSpeaker={1} />;
+    return <ModelDialogue lines={toLines(d.lines)} speakers={speakersFor(slug, task)} ownSpeaker={1} />;
   }
   return (
-    <Preview id={id} slug={slug}>
+    <Preview id={id} slug={slug} task={task}>
       {result.status === "signed-out" ? (
         <SignInPanel next={path} offer={result.offer} nowMs={result.nowMs} tcf />
       ) : (
@@ -44,13 +44,13 @@ export async function PaidDialogue({ id, slug, path }: { id: string; slug: strin
   );
 }
 
-function Preview({ id, slug, children }: { id: string; slug: string; children: ReactNode }) {
+function Preview({ id, slug, task, children }: { id: string; slug: string; task: 2 | 3; children: ReactNode }) {
   const d = loadTcfPreview().dialogue.find((x) => x.id === id);
   return (
     <>
       {/* The first lines, faded at the bottom like a lesson preview (components/lesson-body.tsx). */}
       <div className="relative" data-testid="tcf-dialogue-preview">
-        {d && <ModelDialogue lines={toLines(d.lines)} speakers={speakersFor(slug)} ownSpeaker={1} />}
+        {d && <ModelDialogue lines={toLines(d.lines)} speakers={speakersFor(slug, task)} ownSpeaker={1} />}
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background via-background/70 to-transparent" />
       </div>
       <div className={LOCKED_CLASS}>{children}</div>

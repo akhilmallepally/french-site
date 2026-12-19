@@ -9,7 +9,7 @@ import { listTcfDialogues, tcfVisible } from "@/lib/tcf";
 
 const PATH = "/tcf/speaking/tache-3/dialogues";
 const TITLE = "Tâche 3 model answers";
-const DESCRIPTION = "Model French answers for Tâche 3 of the TCF speaking test, with translation, audio and the key moves in bold.";
+const DESCRIPTION = "Model French answers for Tâche 3 of the TCF speaking test, with translation, audio and the key moves in bold: one free answer, and more with full access.";
 
 export function generateMetadata(): Metadata {
   return tcfMetadata(TITLE, DESCRIPTION, PATH);
@@ -29,7 +29,11 @@ export default function DialogueListPage() {
             <Link href={d.href} className="font-medium hover:text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent">
               {d.title}
             </Link>
-            {d.access === "free" && <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-900">Free</span>}
+            {d.access === "free" ? (
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-900">Free</span>
+            ) : (
+              <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted">Locked</span>
+            )}
           </li>
         ))}
       </ol>

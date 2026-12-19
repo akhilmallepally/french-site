@@ -36,7 +36,8 @@ function Spoken({ heading, text, label }: { heading: string; text: Text; label: 
   );
 }
 
-export function SimulatorTask3({ prompt, checklist, free }: { prompt: SimulatorPrompt; checklist: SimulatorCheck[]; free?: boolean }) {
+/** `titles` names saved runs (public titles of every prompt); without it only this prompt's title is known. */
+export function SimulatorTask3({ prompt, checklist, free, titles }: { prompt: SimulatorPrompt; checklist: SimulatorCheck[]; free?: boolean; titles?: Record<string, string> }) {
   const [timer, setTimer] = useState(() => initTimer(3));
   const [asked, setAsked] = useState(false);
   const [ratings, setRatings] = useState<Ratings>({});
@@ -99,7 +100,7 @@ export function SimulatorTask3({ prompt, checklist, free }: { prompt: SimulatorP
       </section>
 
       <Rating checklist={checklist} done={timer.phase === "done"} ratings={ratings} setRatings={setRatings} saved={saved} onSave={save} onNewRun={newRun} />
-      <LastRuns task={3} titles={{ [prompt.id]: prompt.title }} />
+      <LastRuns task={3} titles={titles ?? { [prompt.id]: prompt.title }} />
     </>
   );
 }
