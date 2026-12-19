@@ -1876,3 +1876,16 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Openings:** -014 is now *Oui, allô ? Salut ! Ça va ?*; -015 is now *Cabinet de kinésithérapie, bonjour. Je vous écoute.*
 - **Page:** the number in "Full access adds N more scenarios" already comes from the data (the count of paid titles), so nothing changed in components/tcf/paid-scenarios.tsx.
 - **Docs:** review-needed.md updated.
+
+## Prompt 173: TCF batch 7b, the other 18 paid Tâche 2 scenarios (hidden)
+- **Content:** 18 paid scenarios (ids tcf-t2-scenario-019 to -036, appended to content/tcf/t2-paid-scenarios.mdx): 12 with vous (babysitter, cooking class as a gift, hiking club, concert tickets, caterer, group meal, dog kennel, removal company, driving school, hotel weekend, car hire, campsite) and 6 with tu (friend's trip, friend's new job, colleague's dance class, friend's bike, friend's language exchange, friend's online course). 90 warm-up items (tcf-t2-warmup-076 to -165, appended to content/tcf/t2-paid-warmups.mdx): 5 per scenario, with every accepted answer. The existing 17 scenarios and 70 warm-ups are byte-for-byte unchanged. No scenario has a model link (none of the 6 model dialogues matches).
+- **Rules from 7a:** openings name the business or greet casually; two register items only (*au niveau de* to *pour*, *revenir vers vous* to *je vous rappellerai*), both labelled as register; keys accept only answers with the prompt's meaning; error items are real English-speaker mistakes; every tu scenario uses tu throughout.
+- **checkAnswer:** every accepted answer returns correct; every wrong sentence in an error-correction item returns incorrect; strictAccents is set where an answer has a/à, ou/où, resté or intéressé.
+- **Tests:** tcf-offer (35 scenarios: 24 vous, 11 tu), tcf-bundle (35), test-tcf-gating (35 scenarios, at least 160 warm-ups). lib/generated/tcf-published-ids.json has 108 more ids (378 in all).
+- **check:repeats:** first run 13 hits (the names *Marché*, *Port*, *Pins*, *Les*, and explanation sentences); business names and explanations reworded; then OK.
+- **Docs:** review-needed.md, plans/tcf.md (7b marked done).
+
+## Prompt 174: fixes to TCF batch 7b
+- **Warm-ups (content/tcf/t2-paid-warmups.mdx):** -117, -154 and -160 have new explanations; -159 now lists « Combien de personnes viennent chaque semaine ? » first and « … viennent-elles … » second, with a new explanation. Answers of -117, -154 and -160 are unchanged.
+- **checkAnswer:** every answer correct; the wrong sentences of -117, -154 and -159 incorrect; « … viennent-ils … » incorrect.
+- **Docs:** review-needed.md (-159 entry updated, new Prompt 174 entry).

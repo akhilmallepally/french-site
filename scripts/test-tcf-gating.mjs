@@ -169,7 +169,7 @@ async function checks(base) {
       x.titleFr, x.role, x.situation.fr, x.situation.en, x.opening.fr, x.opening.en, ...x.points.flatMap((p) => [p.fr, p.en]),
       ...content.warmup.filter((w) => w.ref === x.id).flatMap((w) => [w.exercise.prompt, w.exercise.explanation, ...w.exercise.answers]),
     ]);
-    check("there are 17 paid scenarios with warm-ups to protect", paidScenarios.length === 17 && content.warmup.filter((w) => w.access === "premium").length >= 68, String(paidScenarios.length));
+    check("there are 35 paid scenarios with warm-ups to protect", paidScenarios.length === 35 && content.warmup.filter((w) => w.access === "premium").length >= 160, String(paidScenarios.length));
     for (const [name, headers] of variants) {
       const r = await get(SIMULATOR, headers);
       const leaked = long(needles).filter((x) => r.text.includes(x));

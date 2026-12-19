@@ -219,7 +219,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 5a, 5b (done) | Paid Tâche 2 phrasebook (115 entries) | content checks, test:content, leak scan |
 | 6 (done) | Paid Tâche 2 templates (14) and model dialogues (5) | same |
 | 7a (done) | First 17 paid Tâche 2 scenarios with 70 warm-up items, picker and locked title list in the simulator | same |
-| 7b | The other 18 paid Tâche 2 scenarios (35 in all) with warm-ups | same |
+| 7b (done) | The other 18 paid Tâche 2 scenarios (35 in all) with 90 more warm-up items (160 in all) | same |
 | 8a | Paid Tâche 3 phrasebook and templates | same |
 | 8b | Paid Tâche 3 prompts, with warm-ups | same |
 | 8c, 8d, 8e | The other 11 Tâche 3 models (4, 4, 3) | same |

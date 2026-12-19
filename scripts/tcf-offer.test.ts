@@ -236,10 +236,10 @@ describe('what each visitor is given on the paid scenarios', () => {
     return mod.PaidScenarios({ path: '/tcf/speaking/tache-2/simulator', checklist: [], titles: {} });
   };
 
-  test('there are 17 paid scenarios: 12 with vous and 5 with tu, each with six points and four or five warm-up items', () => {
-    assert.equal(paid.length, 17);
-    assert.equal(paid.filter((s) => s.register === 'vous').length, 12);
-    assert.equal(paid.filter((s) => s.register === 'tu').length, 5);
+  test('there are 35 paid scenarios: 24 with vous and 11 with tu, each with six points and four or five warm-up items', () => {
+    assert.equal(paid.length, 35);
+    assert.equal(paid.filter((s) => s.register === 'vous').length, 24);
+    assert.equal(paid.filter((s) => s.register === 'tu').length, 11);
     for (const s of paid) assert.ok(s.points.length === 6 && warmups(s.id).length >= 4 && warmups(s.id).length <= 5, s.id);
   });
 

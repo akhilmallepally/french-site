@@ -111,7 +111,7 @@ describe("paid TCF text in the build", () => {
     const ids = new Set(needles.map((n) => n.id));
     const text = needles.map((n) => [n.fr, n.en].join(" "));
     const paid = content.scenario.filter((s) => s.access === "premium");
-    assert.equal(paid.length, 17);
+    assert.equal(paid.length, 35);
     for (const s of paid) {
       for (const k of ["text 1", "text 2", "text 3", "text 7", "title", "role"]) assert.ok(ids.has(`${s.id} ${k}`), `${s.id} ${k}`);
       assert.ok(!text.some((t) => t.includes(s.title)), s.title + " is public");
