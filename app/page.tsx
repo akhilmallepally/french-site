@@ -13,11 +13,14 @@ const features: { title: string; body: string; href?: string; label?: string }[]
   { title: "Practice", body: "Every unit review in one place, with your best score.", href: "/practice" },
   { title: READING_SECTION_NAME, body: "Short original texts in French from A1 to C2, each with six questions.", href: "/reading" },
   { title: "Daily review", body: "A few minutes a day to keep the words you've learned.", href: "/review", label: "Included with paid access" },
-  // Shown only once the TCF section is launched (Prompt 182).
-  ...(TCF_LAUNCHED
-    ? [{ title: "TCF speaking prep", body: "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.", href: "/tcf/speaking" }]
-    : []),
 ];
+
+// Shown only once the TCF section is launched: a full-width strip below the grid, not a fifth grid card (Prompt 183).
+const tcfCard = {
+  title: "TCF speaking prep",
+  body: "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.",
+  href: "/tcf/speaking",
+};
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -78,6 +81,24 @@ export default function Home() {
           ),
         )}
       </section>
+
+      {TCF_LAUNCHED && (
+        // The grid above ends with pb-24; -mt-19 (76px) leaves the same 20px gap the grid cards have between them.
+        <section className="-mt-19 pb-24" aria-label="TCF speaking prep">
+          <Link
+            href={tcfCard.href}
+            className={`group block rounded-2xl border border-border bg-card p-6 transition hover:border-accent/40 hover:shadow-sm ${focusRing}`}
+          >
+            <h2 className="font-serif text-xl font-semibold group-hover:text-accent group-hover:underline group-hover:underline-offset-4 group-focus-visible:text-accent group-focus-visible:underline group-focus-visible:underline-offset-4">
+              {tcfCard.title}{" "}
+              <span aria-hidden="true" className="inline-block text-accent transition group-hover:translate-x-1">
+                →
+              </span>
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">{tcfCard.body}</p>
+          </Link>
+        </section>
+      )}
     </main>
   );
 }

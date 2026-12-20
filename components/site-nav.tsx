@@ -7,6 +7,32 @@ import AuthButton from "@/components/auth-button";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
 import { TCF_LAUNCHED } from "@/lib/tcf-launch";
 
+/**
+ * The desktop row shows from md while the TCF section is hidden, and from lg once it is launched (Prompt 183), because
+ * the extra TCF menu needs the room. Every class string is written out in full, so Tailwind keeps both sets.
+ */
+const BP = TCF_LAUNCHED
+  ? {
+      wrap: "relative flex items-center justify-end gap-2 lg:gap-6",
+      row: "hidden items-center gap-6 lg:flex",
+      pricingPill: "inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white transition hover:opacity-90 lg:hidden",
+      menuButton: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground lg:hidden",
+      panel: "absolute right-0 top-full z-40 mt-3 w-56 rounded-2xl border border-border bg-card p-2 shadow-lg sm:w-80 lg:contents",
+      menuList: "lg:hidden",
+      account: "mt-1 flex min-h-11 items-center border-t border-border px-3 pt-1 lg:contents",
+      more: "relative hidden lg:block",
+    }
+  : {
+      wrap: "relative flex items-center justify-end gap-2 md:gap-6",
+      row: "hidden items-center gap-6 md:flex",
+      pricingPill: "inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white transition hover:opacity-90 md:hidden",
+      menuButton: "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden",
+      panel: "absolute right-0 top-full z-40 mt-3 w-56 rounded-2xl border border-border bg-card p-2 shadow-lg sm:w-80 md:contents",
+      menuList: "md:hidden",
+      account: "mt-1 flex min-h-11 items-center border-t border-border px-3 pt-1 md:contents",
+      more: "relative hidden md:block",
+    };
+
 /** The desktop row, then More (Prompt 103), then the account control. */
 const LINKS: { label: string; href: string }[] = [
   { label: "Lessons", href: "/lessons" },
@@ -98,8 +124,8 @@ export function SiteNav({ dialogues }: { dialogues: boolean }) {
   }, [open]);
 
   return (
-    <div ref={rootRef} className="relative flex items-center justify-end gap-2 md:gap-6">
-      <ul className="hidden items-center gap-6 md:flex">
+    <div ref={rootRef} className={BP.wrap}>
+      <ul className={BP.row}>
         {LINKS.map((l) => (
           <Fragment key={l.label}>
             {TCF_LAUNCHED && l.href === "/pricing" && (
@@ -118,7 +144,7 @@ export function SiteNav({ dialogues }: { dialogues: boolean }) {
       <DropMenu label="More" pathname={pathname} links={shown(MORE_LINKS, dialogues)} />
       <Link
         href="/pricing"
-        className={`inline-flex min-h-11 shrink-0 items-center rounded-full bg-accent px-3.5 text-sm font-medium text-white transition hover:opacity-90 md:hidden ${focusRing}`}
+        className={`${BP.pricingPill} ${focusRing}`}
       >
         Pricing
       </Link>
@@ -128,19 +154,19 @@ export function SiteNav({ dialogues }: { dialogues: boolean }) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-card text-foreground md:hidden ${focusRing}`}
+        className={`${BP.menuButton} ${focusRing}`}
       >
         <span className="sr-only">Menu</span>
         <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" className="h-5 w-5">
           {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3.5 6h13M3.5 10h13M3.5 14h13" />}
         </svg>
       </button>
-      {/* Not the `hidden` attribute: Tailwind makes it display: none !important, and md:contents must win. */}
+      {/* Not the `hidden` attribute: Tailwind makes it display: none !important, and md:contents (lg:contents once launched) must win. */}
       <div
         id={panelId}
-        className={`${open ? "block" : "hidden"} absolute right-0 top-full z-40 mt-3 w-56 rounded-2xl border border-border bg-card p-2 shadow-lg sm:w-80 md:contents`}
+        className={`${open ? "block" : "hidden"} ${BP.panel}`}
       >
-        <ul className="md:hidden">
+        <ul className={BP.menuList}>
           {shown(MENU_LINKS, dialogues).map((l) => (
             <Fragment key={l.label}>
               <li>
@@ -173,7 +199,7 @@ export function SiteNav({ dialogues }: { dialogues: boolean }) {
             </Fragment>
           ))}
         </ul>
-        <div data-testid="menu-account" className="mt-1 flex min-h-11 items-center border-t border-border px-3 pt-1 md:contents">
+        <div data-testid="menu-account" className={BP.account}>
           <AuthButton />
         </div>
       </div>
@@ -219,7 +245,7 @@ function DropMenu({ label, pathname, links, wide = false }: { label: string; pat
   return (
     <div
       ref={rootRef}
-      className="relative hidden md:block"
+      className={BP.more}
       onBlur={(e) => {
         if (open && e.relatedTarget && !e.currentTarget.contains(e.relatedTarget as Node)) setOpen(false);
       }}

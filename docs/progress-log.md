@@ -1951,3 +1951,8 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Docs:** plans/tcf.md (Format source, batch 9 row), review-needed.md.
 - **Checks:** check:repeats OK; validate:content OK; tcf-offer 62 of 62; tcf-bundle 11 pass, 1 skipped (launched-only); tsc clean; build OK; test:content 84 pass (second run 32 of 33, 1 skipped); test:tcf-gating 556 passed, 0 failed; lint 24 errors, 3 warnings (old).
 
+
+## Prompt 183: TCF batch 9 decisions (the section stays hidden)
+- **Done:** (1) C1 lesson links dropped, recorded in docs/plans/tcf.md (batch 9 row and item 11); no tcf-link component. (2) Home: the TCF card is now a full-width strip below the four-card grid, outside it (app/page.tsx; grid class and the four cards unchanged). (3) Header: the desktop row and menu button switch at lg instead of md when TCF_LAUNCHED is true; both full class sets are written out in a `BP` constant in components/site-nav.tsx. (4) Privacy: one gated sentence in section 5 of app/privacy/page.tsx; the "Last updated" date is untouched. (5) docs/plans/tcf.md: mobile placement now "after Conjugation, matching the desktop order"; batch 9 marked done.
+- **Tests:** test:tcf-gating now builds the current commit (git archive HEAD) and compares html and RSC of 21 pages to the hidden build, ignoring build ids, asset links and scripts (html), module ids (RSC), the founder countdown, OG image hashes and empty streaming blocks; launched state checks the strip, the privacy sentence and the lg classes. tcf-bundle checks the privacy page imports only lib/tcf-launch.
+- **Checks:** all passed (see the reply); lint 24 errors, 3 warnings.

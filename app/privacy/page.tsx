@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
+import { TCF_LAUNCHED } from "@/lib/tcf-launch";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
@@ -101,6 +102,13 @@ export default function PrivacyPage() {
             We use strictly necessary first-party cookies to keep you signed in securely. We do not use third-party
             analytics cookies, advertising trackers, or social media pixels.
           </p>
+          {TCF_LAUNCHED && (
+            <p>
+              The TCF section saves your simulator results, the last scenario or question you practised and your ticked
+              plan days in your browser&apos;s local storage, on this device only. They aren&apos;t sent to us, and
+              clearing your browser data deletes them.
+            </p>
+          )}
         </section>
 
         <section className="mt-8">

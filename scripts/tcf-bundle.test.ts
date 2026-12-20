@@ -223,7 +223,7 @@ describe("the TCF launch switch and the client bundle (Prompt 182)", () => {
   });
 
   test("the header, home, pricing and level code import the switch from lib/tcf-launch, never from lib/tcf", () => {
-    for (const f of ["components/site-nav.tsx", "app/page.tsx", "app/pricing/page.tsx", "app/lessons/[level]/page.tsx"]) {
+    for (const f of ["components/site-nav.tsx", "app/page.tsx", "app/pricing/page.tsx", "app/lessons/[level]/page.tsx", "app/privacy/page.tsx"]) {
       const src = fs.readFileSync(path.join(root, f), "utf8");
       assert.ok(!/from "@\/lib\/tcf"/.test(src), `${f} imports lib/tcf`);
     }

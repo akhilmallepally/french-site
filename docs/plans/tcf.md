@@ -187,7 +187,7 @@ Header links point to /tcf/speaking, not to the redirect.
 
 **Width:** by my rough estimate, today's signed-out row uses about 650 of the 720 px at 768 px wide, and TCF needs about 70. That is right at the limit. It must be measured at 768 px, signed in and out. If it doesn't fit: first tighten the gaps from 24 to 16 px between md and lg (and show the account email only from lg). No link moves unless that still fails.
 
-**Mobile:** the menu gains a "TCF" heading with the three links, after Reading. The Pricing button and menu button don't change. The panel gets about four rows taller, so check it on a short phone and let it scroll if needed.
+**Mobile:** the menu gains a "TCF" heading with the three links, after Conjugation, matching the desktop order. The Pricing button and menu button don't change. The panel gets about four rows taller, so check it on a short phone and let it scroll if needed.
 
 Also update scripts/dialogue-offer.test.ts (it renders the menu). /tcf is also linked from the home page and the C1 level page, not from the footer.
 
@@ -225,7 +225,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 8c (done) | The last 5 paid Tâche 3 prompts, each with a follow-up and a model answer (Prompt 179; 11 paid in all) | same |
 | 8d, 8e | Not needed: the 8b and 8c prompts cover every paid Tâche 3 model (the combined 20-day plan is 8f) | n/a |
 | 8f (done) | The combined 20-day plan at /tcf/speaking/plan, without the dropped features (decision 3; Prompt 181) | same |
-| 9 (partly done, Prompt 182) | Header and mobile menu entries, pricing bullets, home card, C1 level page line, hub plan cards, format record, privacy line drafted (done, behind TCF_LAUNCHED in lib/tcf-launch.ts). Still open: the one-line link in c1-exam-oral-presentation and c1-exam-written-tasks (needs a component in components/mdx.tsx), the privacy page edit (owner approval) | content checks, test:content, test:tcf-gating |
+| 9 (done, Prompts 182 and 183) | Header and mobile menu entries (lg breakpoint when launched), pricing bullets, home strip below the grid, C1 level page line, hub plan cards, format record, privacy sentence on the privacy page (all behind TCF_LAUNCHED in lib/tcf-launch.ts). C1 lesson links dropped (Prompt 183): the line would sit in the paid part, paying users have the header dropdown, and the C1 level page link covers free visitors. The privacy page "Last updated" date is changed at launch | content checks, test:content, test:tcf-gating |
 | 10 | Full checks on a fresh server, deliberate-leak test, final French pass | full checks (split in two if over 30 minutes) |
 
 The section stays hidden until it's complete: until launch, /tcf pages answer 404 on the live site and nothing links to them. Launch waits for the native speaker's review.
@@ -242,7 +242,7 @@ The section stays hidden until it's complete: until launch, /tcf pages answer 40
 8. **Paywall and sign-in wording:** heading "Unlock the full TCF preparation", summary "TCF preparation is included in full access, with every paid lesson, reading text and dialogue.", sign-in heading "Sign in with Google to continue your TCF preparation".
 9. **Header:** Lessons, Reading, Conjugation, TCF ▾, Pricing, More ▾, account. Also link /tcf from the home page and the C1 level page. Not the footer.
 10. **Independence line:** "French Properly is an independent site. It isn't affiliated with or endorsed by France Éducation international, which runs the TCF." Page titles name "TCF Canada and TCF tout public".
-11. **CLAUDE.md:** TCF conventions added, with the exam-practice exception. Link to /tcf from the C1 exam lessons only (c1-exam-oral-presentation, c1-exam-written-tasks), in batch 9.
+11. **CLAUDE.md:** TCF conventions added, with the exam-practice exception. C1 lesson links dropped (Prompt 183): the line would sit in the paid part, paying users have the header dropdown, and the C1 level page link covers free visitors.
 12. **Privacy:** draft a privacy-page line about TCF progress saved in the browser, in batch 9, for the owner's approval.
 13. **Launch:** the whole section stays hidden until it's complete, then launches all at once.
 14. **Review:** a native speaker reviews the TCF French before launch, starting with the free housing topic. Launch waits for that review.

@@ -371,6 +371,7 @@ const TCF_NAV = [
 const PAID_BULLET = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
 const FREE_BULLET = "A free TCF topic: housing";
 const HOME_CARD = "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.";
+const PRIVACY_LINE = "The TCF section saves your simulator results, the last scenario or question you practised and your ticked plan days in your browser's local storage, on this device only. They aren't sent to us, and clearing your browser data deletes them.";
 const C1_LINE = "For the speaking part of the TCF, see the TCF speaking prep: timed practice for Tâches 2 and 3.";
 const headerOf = (html) => /<header[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
 const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
@@ -398,7 +399,8 @@ async function linkChecks(get, paths) {
   // Mobile menu: a TCF group after Conjugation with the same four links.
   const group = (/aria-label="TCF"[\s\S]*?<\/ul>/.exec(header) ?? [""])[0];
   check("mobile menu: the TCF group has the same four links, in order", inOrder(group, TCF_NAV.flatMap(([label, href]) => [`href="${href}"`, `>${label}<`])), group.slice(0, 200));
-  const menu = header.slice(header.indexOf('<ul class="md:hidden">'));
+  const menu = header.slice(header.indexOf('<ul class="lg:hidden">'));
+  check("header: launched, the mobile menu list is lg:hidden", header.includes('<ul class="lg:hidden">'), "ul");
   check("mobile menu: the TCF group sits after Conjugation and before Daily review", inOrder(menu, ['>Conjugation<', '>TCF<', 'aria-label="TCF"', '>Daily review<']), "order");
   check("every TCF link is in the header twice (desktop and mobile)", TCF_NAV.every(([, href]) => countOf(header, `href="${href}"`) === 2), TCF_NAV.map(([, h]) => countOf(header, `href="${h}"`)).join());
 
@@ -406,7 +408,24 @@ async function linkChecks(get, paths) {
   const homeText = visible(home.text);
   const card = /<a[^>]*href="\/tcf\/speaking"[^>]*>(?:(?!<\/a>)[\s\S])*?TCF speaking prep(?:(?!<\/a>)[\s\S])*?<\/a>/.exec(home.text.slice(home.text.indexOf("<main")));
   check("home: one TCF card, titled and worded as agreed, linking to the overview", !!card && visible(card[0]).includes("TCF speaking prep") && visible(card[0]).includes(HOME_CARD) && countOf(home.text.slice(home.text.indexOf("<main")), 'href="/tcf/speaking"') === 1, homeText.slice(0, 120));
-  check("home: the TCF card is the last of the five", (home.text.slice(home.text.indexOf("<main")).match(/<h2 class="font-serif text-xl font-semibold/g) ?? []).length === 5 && home.text.lastIndexOf("TCF speaking prep") > home.text.indexOf("Daily review"), "cards");
+  // Prompt 183: the TCF card is a strip below the four-card grid, not a fifth card inside it.
+  const main = home.text.slice(home.text.indexOf("<main"));
+  const gridStart = main.indexOf('<section class="grid gap-5 pb-24 sm:grid-cols-2 lg:grid-cols-4">');
+  const gridEnd = main.indexOf("</section>", gridStart);
+  const grid = main.slice(gridStart, gridEnd);
+  const afterGrid = main.slice(gridEnd);
+  check("home: the grid keeps its class and its four cards", gridStart >= 0 && (grid.match(/<h2 class="font-serif text-xl font-semibold/g) ?? []).length === 4, String(gridStart));
+  check("home: no TCF card inside the grid", !grid.includes("TCF") && !grid.includes("/tcf"), "grid");
+  check("home: the TCF strip sits below the grid, outside it, with the agreed text and link", /^<\/section>\s*<section[^>]*>\s*<a[^>]*href="\/tcf\/speaking"/.test(afterGrid) && visible(afterGrid).includes("TCF speaking prep") && visible(afterGrid).includes(HOME_CARD), afterGrid.slice(0, 160));
+  check("home: the strip uses the card's border, radius, padding and colours", /<a[^>]*class="group block rounded-2xl border border-border bg-card p-6 transition hover:border-accent\/40 hover:shadow-sm[^"]*"[^>]*href="\/tcf\/speaking"|<a[^>]*href="\/tcf\/speaking"[^>]*class="group block rounded-2xl border border-border bg-card p-6 transition hover:border-accent\/40 hover:shadow-sm/.test(afterGrid), "card classes");
+  // The header uses the lg breakpoint when launched, and no md one.
+  const classes = [...header.matchAll(/class="([^"]*)"/g)].map((m) => m[1]).join(" ");
+  check("header: launched, the desktop row and the menu button use lg classes", classes.includes("lg:flex") && classes.includes("lg:hidden") && classes.includes("lg:contents") && classes.includes("lg:block"), "lg");
+  check("header: launched, no md: class is left in the header", !/\bmd:/.test(classes), (classes.match(/\bmd:[^\s"]*/g) ?? []).join());
+  // Privacy: the one sentence, once.
+  const privacy = visible((await get("/privacy")).text);
+  check("privacy: the TCF sentence shows exactly once", countOf(privacy, PRIVACY_LINE) === 1, String(countOf(privacy, PRIVACY_LINE)));
+  check("privacy: the sentence is in section 5, before section 6", inOrder(privacy, ["5. Cookies & Local Storage", PRIVACY_LINE, "6. Your Rights"]), "order");
 
   // Pricing: the paid bullet after the dialogue (or reading) bullet, the free one last.
   const pricing = await get("/pricing");
@@ -433,7 +452,7 @@ async function hiddenChecks(base) {
     const res = await fetch(base + p, { headers });
     return { status: res.status, text: normalize(await res.text()) };
   };
-  const pages = ["/", "/pricing", "/lessons", "/lessons/a1", "/lessons/b2", "/lessons/c1", "/lessons/c2", "/lessons/c1/exam-oral-presentation", "/lessons/c1/exam-written-tasks", "/reading", "/conjugation", "/sitemap.xml"];
+  const pages = ["/", "/pricing", "/privacy", "/lessons", "/lessons/a1", "/lessons/b2", "/lessons/c1", "/lessons/c2", "/lessons/c1/exam-oral-presentation", "/lessons/c1/exam-written-tasks", "/reading", "/conjugation", "/sitemap.xml"];
   for (const p of pages) {
     for (const [name, headers] of [["html", {}], ["rsc", { RSC: "1" }], ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }]]) {
       const r = await get(p, headers);
@@ -453,12 +472,129 @@ async function hiddenChecks(base) {
   const pricing = visible((await get("/pricing")).text);
   check("hidden: no TCF bullet on the pricing page", !pricing.includes("TCF"), "pricing");
   const home = await get("/");
+  check("hidden: no TCF sentence on the privacy page", !visible((await get("/privacy")).text).includes("TCF"), "privacy");
   check("hidden: four cards on the home page", (home.text.slice(home.text.indexOf("<main")).match(/<h2 class="font-serif text-xl font-semibold/g) ?? []).length === 4, "cards");
   const known = fs.readFileSync(KNOWN, "utf8");
   check("hidden: known-paths has no /tcf URL", !known.includes("/tcf") && JSON.parse(known).tcf.length === 0, "known-paths");
   const sitemap = await get("/sitemap.xml");
   check("hidden: the sitemap has no /tcf URL", !sitemap.text.includes("/tcf"), "sitemap");
   for (const p of ["/tcf", "/tcf/speaking", "/tcf/speaking/plan", "/tcf/speaking/tache-2", "/tcf/speaking/tache-3"]) check("hidden: /tcf pages are 404s", (await get(p)).status === 404, p);
+  // Prompt 183: every page, html and RSC, is the same as on a build of the current commit.
+  await baselineChecks(base);
+}
+
+// ---- The baseline: a build of the current commit (git HEAD), built here for each run and removed when the snapshot is taken ----
+const SAME_PAGES = ["/", "/pricing", "/privacy", "/lessons", "/lessons/a1", "/lessons/a2", "/lessons/b1", "/lessons/b2", "/lessons/c1", "/lessons/c2", "/lessons/c1/exam-oral-presentation", "/lessons/c1/exam-written-tasks", "/reading", "/conjugation", "/practice", "/review", "/progress", "/tenses", "/mistakes", "/placement", "/terms"];
+// Two builds of the same source can split their JavaScript and CSS differently and number their modules differently.
+// Those are build artifacts, not page content: the HTML is compared without its asset links and scripts (the
+// flight data in those scripts is what the RSC request returns, and that is compared on its own, with module ids masked).
+const sameNorm = (t, html = false) =>
+  (html
+    ? t
+        .replace(/<link rel="stylesheet"[^>]*>/g, "")
+        .replace(/<link rel="preload" as="script"[^>]*>/g, "")
+        .replace(/<script[\s\S]*?<\/script>/g, "")
+        // Streaming: whether an empty suspense boundary is flushed as its own block depends on timing.
+        .replace(/<div hidden id="S:\d+"><\/div>/g, "")
+    : t.replace(/\bI\[\d+,/g, "I[N,")
+  )
+    .replace(/\/_next\/static\/[^"'\s\\)]*/g, "/_next/static/X")
+    .replace(/"b":"[^"]*"/g, '"b":"X"')
+    .replace(/\\?"buildId\\?":\\?"[^"\\]*\\?"/g, "BID")
+    .replace(/dpl=[^"&\s]*/g, "")
+    // The founder countdown moves with the clock.
+    .replace(/(data-testid="founder-time-left">)[^<]*/g, "$1T")
+    .replace(/opengraph-image\?[0-9a-f]+/g, "opengraph-image?H")
+    .replace(/"nowMs\\?":\d+/g, '"nowMs":0')
+    .replace(/\b1[67]\d{11}\b/g, "TS");
+
+function runIn(cwd, name, command, args) {
+  const log = path.join(RUN_DIR, `${name}.log`);
+  const fd = fs.openSync(log, "a");
+  const { status } = spawnSync(command, args, { cwd, env: DEFAULT_ENV, stdio: ["ignore", fd, fd] });
+  fs.closeSync(fd);
+  if (status !== 0) throw new Error(`${name} failed (exit ${status}); see ${path.relative(ROOT, log)}`);
+}
+
+async function baselineSnapshot() {
+  const head = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
+  // Inside test-output (Turbopack won't build a folder whose node_modules link points outside its root); removed again below, so eslint never sees its .next.
+  const dir = path.join(ROOT, "test-output", `tcf-baseline-${head}`);
+  {
+    console.log(`Building the baseline (git ${head})…`);
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir, { recursive: true });
+    const tar = path.join(path.dirname(dir), `tcf-baseline-${head}.tar`);
+    runIn(ROOT, "baseline-archive", "git", ["archive", "--format=tar", "-o", tar, "HEAD"]);
+    // A relative name: GNU tar reads "C:" in an absolute Windows path as a remote host.
+    runIn(dir, "baseline-extract", "tar", ["-xf", `../${path.basename(tar)}`]);
+    fs.rmSync(tar, { force: true });
+    fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"), "junction");
+    for (const f of fs.readdirSync(ROOT)) if (f.startsWith(".env")) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+    runIn(dir, "baseline-build", process.execPath, [path.join("node_modules", "next", "dist", "bin", "next"), "build"]);
+  }
+  const port = await freePort();
+  const log = fs.openSync(path.join(RUN_DIR, "server-baseline.log"), "a");
+  const { spawn } = await import("node:child_process");
+  const child = spawn(process.execPath, [path.join("node_modules", "next", "dist", "bin", "next"), "start", "-p", String(port)], { cwd: dir, env: DEFAULT_ENV, stdio: ["ignore", log, log] });
+  child.unref();
+  try {
+    const base = `http://localhost:${port}`;
+    for (let i = 0; i < 300; i++) {
+      try {
+        const r = await fetch(base + "/");
+        await r.arrayBuffer();
+        if (r.status === 200) break;
+      } catch {}
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    const out = {};
+    for (const p of SAME_PAGES) for (const [v, h] of [["html", {}], ["rsc", { RSC: "1" }]]) {
+      const r = await fetch(base + p, { headers: h, redirect: "manual" });
+      out[`${p} [${v}]`] = `${r.status}\n${sameNorm(await r.text(), v === "html")}`;
+    }
+    const sm = await fetch(base + "/sitemap.xml");
+    out.sitemapLocs = [...(await sm.text()).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).join("\n");
+    return out;
+  } finally {
+    killTree(child.pid);
+    await new Promise((r) => setTimeout(r, 500));
+    removeBaseline(dir);
+  }
+}
+
+/** Removes the baseline folder, taking the node_modules junction out first so that nothing can follow it. */
+function removeBaseline(dir) {
+  const link = path.join(dir, "node_modules");
+  try {
+    if (fs.lstatSync(link).isSymbolicLink()) fs.rmdirSync(link);
+    else return;
+  } catch (error) {
+    if (error.code !== "ENOENT") return;
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+async function baselineChecks(base) {
+  let before;
+  try {
+    before = await baselineSnapshot();
+  } catch (error) {
+    failures.push(`baseline: ${error.message}`);
+    for (const f of fs.readdirSync(path.join(ROOT, "test-output"))) if (f.startsWith("tcf-baseline-") && !f.endsWith(".tar")) removeBaseline(path.join(ROOT, "test-output", f));
+    return;
+  }
+  for (const p of SAME_PAGES) for (const [v, h] of [["html", {}], ["rsc", { RSC: "1" }]]) {
+    const r = await fetch(base + p, { headers: h, redirect: "manual" });
+    const now = `${r.status}\n${sameNorm(await r.text(), v === "html")}`;
+    const was = before[`${p} [${v}]`];
+    let i = 0;
+    while (i < now.length && now[i] === was[i]) i++;
+    check(`hidden: ${p} [${v}] is identical to the current commit's build`, now === was, `first difference at ${i}: now "${now.slice(Math.max(0, i - 40), i + 60)}" / was "${was.slice(Math.max(0, i - 40), i + 60)}"`);
+  }
+  const sm = await fetch(base + "/sitemap.xml");
+  const locs = [...(await sm.text()).matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]).join("\n");
+  check("hidden: the sitemap lists the same URLs as the current commit's build", locs === before.sitemapLocs, "sitemap");
 }
 
 const original = fs.readFileSync(KNOWN);
