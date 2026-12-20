@@ -3682,3 +3682,8 @@ Riskiest first. Written new; the page is hidden until launch.
 ## TCF batch 9, decisions applied (Prompt 183)
 - TCF, review before launch. Privacy sentence, now in app/privacy/page.tsx behind TCF_LAUNCHED, in section "5. Cookies & Local Storage": « The TCF section saves your simulator results, the last scenario or question you practised and your ticked plan days in your browser's local storage, on this device only. They aren't sent to us, and clearing your browser data deletes them. » Matches the keys in use (fp-tcf-v1: runs, lastScenario, planDays). The page's « Last updated: 2 December 2026 » line is unchanged and must be updated at launch.
 - TCF, review before launch. Home strip (launched only), wording as given by the owner: « TCF speaking prep » / « Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free. »
+
+## TCF batch 10 read-through (Prompt 184)
+- TCF, review before launch. Claims for the native reviewer, none changed: tcf-t2-phrase-076 note « Courriel is also correct, and more common in Quebec and in official writing. »; tcf-t2-warmup-149 « Excité usually means worked up or agitated, not 'looking forward to it'. »; tcf-t2-warmup-154 « En vélo is also very common in speech, but par vélo isn't used. » (the key accepts only « à vélo »).
+- TCF, review before launch. Grammar label: tcf-t3-phrase-022 (« Ayant vécu… ») and -024 (« Ce faisant, … ») sit under the category « Gerund (gérondif) » but are participle phrases.
+- TCF, review before launch. Model dialogues that differ from their scenario: week-long-trip (scenario: phone call, mountains, September; model: walk-in, Portugal, May) and colleagues-new-gym (scenario: friend of a year, by phone; model: colleague of three weeks, at work).
