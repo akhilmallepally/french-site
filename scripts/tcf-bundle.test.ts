@@ -196,3 +196,69 @@ describe("the 20-day plan in the build (Prompt 181)", () => {
     }
   });
 });
+
+/** Every sentence-length string in the TCF content, free and paid, as needles (for the client-chunk scan). */
+function allTcfTextNeedles(content: TcfContent): Needle[] {
+  const seen = new Set<string>();
+  const visit = (value: unknown) => {
+    if (typeof value === "string") {
+      const text = bare(value).trim();
+      if (text.length >= 20 && text.split(/\s+/).length >= 3 && !text.includes("](")) seen.add(text);
+    } else if (Array.isArray(value)) value.forEach(visit);
+    else if (value && typeof value === "object") Object.values(value).forEach(visit);
+  };
+  visit(content);
+  return [...seen].map((fr, i) => ({ id: `tcf text ${i + 1}`, fr, en: null }));
+}
+
+describe("the TCF launch switch and the client bundle (Prompt 182)", () => {
+  const staticDir = path.join(root, ".next", "static");
+  const launched = /TCF_LAUNCHED\s*=\s*true/.test(fs.readFileSync(path.join(root, "lib", "tcf-launch.ts"), "utf8"));
+  const chunkFiles = () => walk(staticDir).filter((f) => f.endsWith(".js"));
+
+  test("lib/tcf-launch.ts is the bare constant and imports nothing", () => {
+    const src = fs.readFileSync(path.join(root, "lib", "tcf-launch.ts"), "utf8");
+    assert.match(src.trim(), /^export const TCF_LAUNCHED = (false|true);$/);
+    assert.ok(!/\bimport\b/.test(src));
+  });
+
+  test("the header, home, pricing and level code import the switch from lib/tcf-launch, never from lib/tcf", () => {
+    for (const f of ["components/site-nav.tsx", "app/page.tsx", "app/pricing/page.tsx", "app/lessons/[level]/page.tsx"]) {
+      const src = fs.readFileSync(path.join(root, f), "utf8");
+      assert.ok(!/from "@\/lib\/tcf"/.test(src), `${f} imports lib/tcf`);
+    }
+  });
+
+  test("no client chunk contains lib/tcf.ts code or any TCF content text", () => {
+    if (!fs.existsSync(staticDir)) return assert.fail("no build: run npm run build first");
+    const files = chunkFiles();
+    // Strings that exist only in lib/tcf.ts (its loader and its errors): their presence means the file was bundled.
+    const code = ["Invalid TCF files (run npm run validate:content)", "loadTcfFull needs a TcfAccess", "points to an unknown scenario or prompt", "the body must be empty: everything goes in the frontmatter"];
+    const found = files.flatMap((f) => {
+      const text = fs.readFileSync(f, "utf8");
+      return code.filter((c) => text.includes(c)).map((c) => `${path.relative(root, f)}: ${c}`);
+    });
+    assert.deepEqual(found, [], "lib/tcf.ts code in a client chunk");
+    const { content, errors } = parseTcf(tcfDir);
+    assert.deepEqual(errors, []);
+    const needles = allTcfTextNeedles(content);
+    assert.ok(needles.length > 500, `${needles.length} needles`);
+    const leaks = findLeaks([staticDir], needles);
+    assert.deepEqual(leaks.slice(0, 10), [], `${leaks.length} TCF text string(s) in client chunks`);
+    console.log(`  scanned ${files.length} client files for ${needles.length} TCF strings`);
+  });
+
+  test("with the switch off, no client chunk names a /tcf route or the TCF speaking prep (the header and links are cut from the build)", { skip: launched }, () => {
+    if (!fs.existsSync(staticDir)) return assert.fail("no build: run npm run build first");
+    const found = chunkFiles().flatMap((f) => {
+      const text = fs.readFileSync(f, "utf8");
+      return ["/tcf", "TCF speaking prep", "20-day plan"].filter((c) => text.includes(c)).map((c) => `${path.relative(root, f)}: ${c}`);
+    });
+    assert.deepEqual(found, []);
+  });
+
+  test("with the switch on, the header chunk has the four TCF links (the test sees the launched build)", { skip: !launched }, () => {
+    const hit = chunkFiles().some((f) => fs.readFileSync(f, "utf8").includes("/tcf/speaking/tache-3"));
+    assert.ok(hit);
+  });
+});

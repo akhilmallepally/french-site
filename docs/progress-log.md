@@ -1941,3 +1941,13 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Docs:** plans/tcf.md (8f done), review-needed.md.
 - **check:repeats:** OK, no hits. The first gating run found two day titles equal to public page text (day 4 « Tâche 3: giving your opinion », day 9 « Stating your position »); renamed to « Opinions in Tâche 3 » and « Taking a stand in Tâche 3 ».
 - **Checks:** check:repeats OK; validate:content OK; tcf-offer 62 of 62; tsc clean; build OK; test:content 9 suites, 0 failed (1,913 paid TCF needles); test:tcf-gating 462 passed, 0 failed; lint 24 errors, 3 warnings (old). Production build: /tcf/speaking/plan is 404; next dev: 200.
+
+## Prompt 182: TCF batch 9 (links and wording behind the launch switch; the section stays hidden)
+- **Switch:** lib/tcf-launch.ts is the one line `export const TCF_LAUNCHED = false;` (no imports); lib/tcf.ts re-exports it. The old TCF_LAUNCH_TEST env is gone (a client component can't read it); test:tcf-gating now flips the file for its launched build and puts it back (also on Ctrl+C).
+- **Header:** components/site-nav.tsx. MoreMenu became DropMenu (label, optional `wide`, per-link `exact`), used for More and TCF. Desktop row: Lessons, Reading, Conjugation, TCF, Pricing, More, account. Mobile: a "TCF" group after Conjugation. Both render only when TCF_LAUNCHED.
+- **Pages:** app/pricing/page.tsx (the two bullets; the paid one after the dialogue bullet), app/page.tsx (fifth card), app/lessons/[level]/page.tsx (one line, C1 only, in the header after the sample-lesson link), both Tâche hubs (a "20-day plan" card; no "Coming soon" was left on either).
+- **Not done (blocked):** the line in c1-exam-oral-presentation and c1-exam-written-tasks. The lesson MDX components come from components/mdx.tsx (mdxComponents), which isn't on the allowed list, so components/tcf/tcf-link.tsx was not created.
+- **Tests:** tcf-bundle (switch file is the bare constant; header, home, pricing and level code never import lib/tcf; no client chunk holds lib/tcf.ts code or any TCF content text; with the switch off no chunk names /tcf); test-tcf-gating (launched: header, mobile group, pricing, home, C1 page, 200s, hub cards; then the hidden state on its own server: no /tcf or TCF in any page, RSC or prefetch, header links as before, no /tcf in sitemap or known-paths).
+- **Docs:** plans/tcf.md (Format source, batch 9 row), review-needed.md.
+- **Checks:** check:repeats OK; validate:content OK; tcf-offer 62 of 62; tcf-bundle 11 pass, 1 skipped (launched-only); tsc clean; build OK; test:content 84 pass (second run 32 of 33, 1 skipped); test:tcf-gating 556 passed, 0 failed; lint 24 errors, 3 warnings (old).
+

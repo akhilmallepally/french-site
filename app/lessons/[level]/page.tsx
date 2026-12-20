@@ -7,6 +7,7 @@ import { TypeBadge } from "@/components/lesson-ui";
 import { LessonStatus } from "@/components/progress-status";
 import { LEVELS, getLevel, isFreeLevel, isSampleLesson, levelToSlug } from "@/lib/lessons";
 import { breadcrumbList, levelCourse, pageMetadata } from "@/lib/seo";
+import { TCF_LAUNCHED } from "@/lib/tcf-launch";
 
 export function generateStaticParams() {
   return LEVELS.map((level) => ({ level: levelToSlug(level) }));
@@ -77,6 +78,16 @@ async function LevelView({ params }: { params: PageProps<"/lessons/[level]">["pa
             <Link href={sample.href} className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
               Try a free sample lesson: {sample.title} →
             </Link>
+          </p>
+        )}
+        {/* C1 only, and only once the TCF section is launched (Prompt 182). */}
+        {TCF_LAUNCHED && level.level === "C1" && (
+          <p className="mt-3 text-sm">
+            For the speaking part of the TCF, see the{" "}
+            <Link href="/tcf/speaking" className="font-medium text-accent underline underline-offset-2 hover:opacity-80">
+              TCF speaking prep
+            </Link>
+            : timed practice for Tâches 2 and 3.
           </p>
         )}
       </header>

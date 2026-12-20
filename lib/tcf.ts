@@ -15,16 +15,17 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { parseExercises, SLUG_PATTERN } from "./lessons.ts";
+import { TCF_LAUNCHED } from "./tcf-launch.ts";
 import type { GradedExercise } from "./types.ts";
 
 /**
- * The launch switch, read only here. To launch: set this to true, run `npm run build:known-paths`,
- * commit both files. While it's false, a production build answers 404 for every /tcf URL, keeps /tcf
- * out of the sitemap and prerenders no TCF text; `next dev` shows the pages.
+ * The launch switch lives in lib/tcf-launch.ts (a bare constant, so the header, home, pricing and C1 code can
+ * import it without pulling in this file, which reads content from disk). To launch: set it to true, run
+ * `npm run build:known-paths`, commit both files. While it's false, a production build answers 404 for
+ * every /tcf URL, keeps /tcf out of the sitemap, links nowhere to it and prerenders no TCF text; `next dev`
+ * shows the pages. npm run test:tcf-gating flips the file for its launched build and puts it back.
  */
-const LAUNCHED: boolean = false;
-/** TCF_LAUNCH_TEST=1 builds the launched state without editing the line above (npm run test:tcf-gating). */
-export const TCF_LAUNCHED = LAUNCHED || process.env.TCF_LAUNCH_TEST === "1";
+export { TCF_LAUNCHED };
 /** Whether the /tcf pages render: once launched, and always in `next dev`. */
 export const tcfVisible = () => TCF_LAUNCHED || process.env.NODE_ENV === "development";
 

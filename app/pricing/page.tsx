@@ -12,6 +12,7 @@ import { getPriceOffer, type PriceOffer } from "@/lib/pricing-offer";
 import { accessLine } from "@/lib/access-wording";
 import { introductoryFeatures, paidFeatures, PAID_LAST_FEATURE, PAID_LEAD_IN } from "@/lib/plan-features";
 import { HAS_DIALOGUES } from "@/lib/has-dialogues";
+import { TCF_LAUNCHED } from "@/lib/tcf-launch";
 import { JsonLd } from "@/components/json-ld";
 import { faqPage, pageMetadata } from "@/lib/seo";
 
@@ -103,7 +104,7 @@ export default function PricingPage() {
             </div>
 
             <ul className="mt-8 space-y-3 text-sm text-muted">
-              {introductoryFeatures(HAS_DIALOGUES).map((f) => (
+              {[...introductoryFeatures(HAS_DIALOGUES), ...(TCF_LAUNCHED ? [TCF_FREE_FEATURE] : [])].map((f) => (
                 <CheckItem key={f}>{f}</CheckItem>
               ))}
             </ul>
@@ -279,7 +280,7 @@ function LifetimePlanCard() {
 
         <ul className="mt-8 space-y-3 text-sm text-muted">
           <li className="font-semibold text-foreground">{PAID_LEAD_IN}</li>
-          {paidFeatures(HAS_DIALOGUES).map((f) => (
+          {withTcfFeature(paidFeatures(HAS_DIALOGUES)).map((f) => (
             <CheckItem key={f}>{f}</CheckItem>
           ))}
           <CheckItem>
@@ -296,6 +297,18 @@ function LifetimePlanCard() {
       </div>
     </section>
   );
+}
+
+/** The TCF bullets (Prompt 182). Both show only once the TCF section is launched. */
+const TCF_FREE_FEATURE = "A free TCF topic: housing";
+const TCF_PAID_FEATURE = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
+
+/** The paid bullets with the TCF one after the dialogue bullet (or, with no dialogues, the reading bullet). */
+function withTcfFeature(features: string[]): string[] {
+  if (!TCF_LAUNCHED) return features;
+  let at = features.findIndex((f) => f.startsWith("Listening dialogues"));
+  if (at < 0) at = features.findIndex((f) => /^All \d+ reading texts/.test(f));
+  return at < 0 ? [...features, TCF_PAID_FEATURE] : [...features.slice(0, at + 1), TCF_PAID_FEATURE, ...features.slice(at + 1)];
 }
 
 /** One bullet on a pricing card, with its check mark (the wording is in lib/plan-features.ts). */

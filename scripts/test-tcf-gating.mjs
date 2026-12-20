@@ -1,7 +1,10 @@
-// The launched state of the TCF section (test:gating covers the hidden, default state). It builds the
-// site with TCF_LAUNCH_TEST=1 (lib/tcf.ts), starts its own server, checks the /tcf pages and runs the
-// bundle leak scans against that build, then puts lib/generated/known-paths.json back and builds the
-// default state again, so .next is left as npm run build leaves it. Takes two builds.
+// The launched state of the TCF section. It sets TCF_LAUNCHED to true in lib/tcf-launch.ts (the one
+// switch, a bare constant that client code can import), builds the site, starts its own server, checks
+// the /tcf pages, the header, home, pricing and level links, and runs the bundle leak scans against that
+// build. Then it puts lib/tcf-launch.ts and lib/generated/known-paths.json back, builds the default
+// (hidden) state again and checks that state too: no page, RSC or prefetch payload names /tcf, the
+// header, home, pricing and level pages are as before, and the sitemap and known paths have no /tcf
+// URL. Takes two builds, and leaves .next as npm run build leaves it.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,9 +15,10 @@ const ROOT = process.cwd();
 const RUN_DIR = runDir("tcf-gating");
 const KNOWN = path.join(ROOT, "lib", "generated", "known-paths.json");
 const FLAGS = ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON"];
+const LAUNCH_FILE = path.join(ROOT, "lib", "tcf-launch.ts");
 const DEFAULT_ENV = { ...process.env };
 delete DEFAULT_ENV.TCF_LAUNCH_TEST;
-const LAUNCHED_ENV = { ...DEFAULT_ENV, TCF_LAUNCH_TEST: "1" };
+const LAUNCHED_ENV = DEFAULT_ENV;
 
 /** Runs node with `args`, output to a log in the run folder; throws if it fails. */
 function node(name, args, env) {
@@ -51,6 +55,7 @@ async function checks(base) {
   const paths = tcfPaths();
   const free = (list, task = 2) => list.filter((x) => x.access === "free" && x.task === task);
   const T3 = "/tcf/speaking/tache-3";
+  const HUB_PLAN_TEXT = "A day-by-day plan for Tâches 2 and 3, about 45 to 60 minutes a day.";
   const TEMPLATES = "/tcf/speaking/tache-2/templates";
   const paidTemplates = content.template.filter((t) => t.task === 2 && t.access === "premium");
   const paidDialogues = content.dialogue.filter((d) => d.task === 2 && d.access === "premium");
@@ -66,7 +71,7 @@ async function checks(base) {
   const LOCKED = [TCF_PLAN, "/tcf/speaking/tache-2/phrasebook", TEMPLATES, SIMULATOR, ...paidDialogues.map(dialoguePath), T3_PHRASEBOOK, T3_TEMPLATES, T3_SIMULATOR, ...paidT3Dialogues.map(t3DialoguePath)];
   const markers = {
     "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${TCF_PLAN}"`, `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
-    [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`],
+    [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`, `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
     [`${T3}/phrasebook`]: free(content.phrase, 3).flatMap((p) => [p.fr, p.en]),
     [`${T3}/templates`]: [...free(content.template, 3).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
     [`${T3}/simulator`]: [...free(content.prompt, 3).map((p) => p.prompt.fr), "stays on this device", "More questions", ...paidT3Prompts.map((p) => p.title), "Sign in with Google to continue your TCF preparation"],
@@ -76,7 +81,7 @@ async function checks(base) {
     ...Object.fromEntries(free(content.dialogue, 3).map((d) => [`${T3}/dialogues/${d.slug}`, d.lines.map((l) => l.en)])),
     // The plan: the intro, the first three days in full, the progress line and the button.
     [TCF_PLAN]: ["20-day plan", "Your ticks stay on this device, in this browser, and are lost if you clear your browser data.", "0 of 20 days done", "Clear ticks", ...content.plan.filter((d) => d.day <= TCF_PREVIEW.planDays).map((d) => `Day ${d.day}: ${d.title}`), "Days 4 to 20 are part of full access", "Sign in with Google to continue your TCF preparation"],
-    "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"'],
+    "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"', `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
     "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device", "More scenarios", ...paidScenarios.map((x) => x.title), "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
     [TEMPLATES]: [...free(content.template).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
@@ -353,12 +358,119 @@ async function checks(base) {
   check("sitemap leaves the redirect out", !sitemap.text.includes("/tcf</loc>"), "/tcf");
   const unlisted = paths.filter((p) => !sitemap.text.includes(`${p}</loc>`));
   check("sitemap lists every page", unlisted.length === 0, unlisted.join(", "));
-  // The header and home links come in batch 9.
-  check("nothing links to /tcf yet", !/href="\/tcf/.test((await get("/")).text), "/");
+  await linkChecks(get, paths);
+}
+
+// Batch 9 (Prompt 182): the links to the section, shown only when TCF_LAUNCHED is true.
+const TCF_NAV = [
+  ["Overview", "/tcf/speaking"],
+  ["Tâche 2: Asking for information", "/tcf/speaking/tache-2"],
+  ["Tâche 3: Giving your opinion", "/tcf/speaking/tache-3"],
+  ["20-day plan", "/tcf/speaking/plan"],
+];
+const PAID_BULLET = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
+const FREE_BULLET = "A free TCF topic: housing";
+const HOME_CARD = "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.";
+const C1_LINE = "For the speaking part of the TCF, see the TCF speaking prep: timed practice for Tâches 2 and 3.";
+const headerOf = (html) => /<header[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
+const visible = (html) => html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+const countOf = (text, needle) => text.split(needle).length - 1;
+const inOrder = (text, needles, from = 0) => {
+  let at = from;
+  for (const n of needles) {
+    const i = text.indexOf(n, at);
+    if (i < 0) return false;
+    at = i + n.length;
+  }
+  return true;
+};
+
+async function linkChecks(get, paths) {
+  const home = await get("/");
+  const header = headerOf(home.text);
+  // Desktop row: Lessons, Reading, Conjugation, TCF, Pricing, More (then the account control).
+  check("header: the row runs Lessons, Reading, Conjugation, TCF, Pricing, More", inOrder(visible(header), ["Lessons", "Reading", "Conjugation", "TCF", "Pricing", "More"]), visible(header).slice(0, 120));
+  check("header: the TCF button is a dropdown like More", /aria-expanded="false"[^>]*>TCF<svg/.test(header.replace(/aria-controls="[^"]*"/g, "")) && /aria-expanded="false"[^>]*>More<svg/.test(header.replace(/aria-controls="[^"]*"/g, "")), "button");
+  check("header: no badge on the TCF item", !/TCF<\/button>\s*<span|(free|new)<\/span>/i.test(header), "badge");
+  const list = (/>TCF<svg[\s\S]*?<\/ul>/.exec(header) ?? [""])[0];
+  check("header: the TCF dropdown has the four links, in order", inOrder(list, TCF_NAV.flatMap(([label, href]) => [`href="${href}"`, `>${label}<`])), list.slice(0, 200));
+  check("header: no badge or extra item in the dropdown", countOf(list, "<li>") === 4, String(countOf(list, "<li>")));
+  // Mobile menu: a TCF group after Conjugation with the same four links.
+  const group = (/aria-label="TCF"[\s\S]*?<\/ul>/.exec(header) ?? [""])[0];
+  check("mobile menu: the TCF group has the same four links, in order", inOrder(group, TCF_NAV.flatMap(([label, href]) => [`href="${href}"`, `>${label}<`])), group.slice(0, 200));
+  const menu = header.slice(header.indexOf('<ul class="md:hidden">'));
+  check("mobile menu: the TCF group sits after Conjugation and before Daily review", inOrder(menu, ['>Conjugation<', '>TCF<', 'aria-label="TCF"', '>Daily review<']), "order");
+  check("every TCF link is in the header twice (desktop and mobile)", TCF_NAV.every(([, href]) => countOf(header, `href="${href}"`) === 2), TCF_NAV.map(([, h]) => countOf(header, `href="${h}"`)).join());
+
+  // Home: one card in the section that lists the sections.
+  const homeText = visible(home.text);
+  const card = /<a[^>]*href="\/tcf\/speaking"[^>]*>(?:(?!<\/a>)[\s\S])*?TCF speaking prep(?:(?!<\/a>)[\s\S])*?<\/a>/.exec(home.text.slice(home.text.indexOf("<main")));
+  check("home: one TCF card, titled and worded as agreed, linking to the overview", !!card && visible(card[0]).includes("TCF speaking prep") && visible(card[0]).includes(HOME_CARD) && countOf(home.text.slice(home.text.indexOf("<main")), 'href="/tcf/speaking"') === 1, homeText.slice(0, 120));
+  check("home: the TCF card is the last of the five", (home.text.slice(home.text.indexOf("<main")).match(/<h2 class="font-serif text-xl font-semibold/g) ?? []).length === 5 && home.text.lastIndexOf("TCF speaking prep") > home.text.indexOf("Daily review"), "cards");
+
+  // Pricing: the paid bullet after the dialogue (or reading) bullet, the free one last.
+  const pricing = await get("/pricing");
+  const pText = visible(pricing.text);
+  const anchor = pText.includes("Listening dialogues at every level, A1 to C2") ? "Listening dialogues at every level, A1 to C2" : "reading texts with comprehension questions";
+  check("pricing: the paid TCF bullet follows the dialogue or reading bullet", inOrder(pText, [anchor, PAID_BULLET, "Listen to the vocabulary"]), anchor);
+  check("pricing: the free TCF bullet is last in the free list", inOrder(pText, ["Exercises with instant feedback", FREE_BULLET, "Start Free Lessons"]), "free");
+  check("pricing: each TCF bullet appears once", countOf(pText, PAID_BULLET) === 1 && countOf(pText, FREE_BULLET) === 1, "count");
+
+  // The C1 level page, and only that page.
+  const c1 = await get("/lessons/c1");
+  check("C1 level page: the TCF line, with the link on 'TCF speaking prep'", visible(c1.text).includes(C1_LINE) && /see the\s*(?:<!-- -->)?\s*<a[^>]*href="\/tcf\/speaking"[^>]*>TCF speaking prep<\/a>: timed practice/.test(c1.text), "line");
+  for (const level of ["a1", "b2", "c2"]) check(`${level} level page has no TCF line`, !visible((await get(`/lessons/${level}`)).text).includes("For the speaking part of the TCF"), level);
+
+  // Every new link resolves.
+  const hrefs = new Set([...TCF_NAV.map(([, h]) => h), "/tcf/speaking"]);
+  for (const href of hrefs) check("a new TCF link answers 200", (await get(href)).status === 200, href);
+  check("the four menu links are all TCF pages", TCF_NAV.every(([, h]) => paths.includes(h)), "paths");
+}
+
+// The default state, on a server of its own after the rebuild: nothing names or links to /tcf.
+async function hiddenChecks(base) {
+  const get = async (p, headers = {}) => {
+    const res = await fetch(base + p, { headers });
+    return { status: res.status, text: normalize(await res.text()) };
+  };
+  const pages = ["/", "/pricing", "/lessons", "/lessons/a1", "/lessons/b2", "/lessons/c1", "/lessons/c2", "/lessons/c1/exam-oral-presentation", "/lessons/c1/exam-written-tasks", "/reading", "/conjugation", "/sitemap.xml"];
+  for (const p of pages) {
+    for (const [name, headers] of [["html", {}], ["rsc", { RSC: "1" }], ["prefetch", { RSC: "1", "Next-Router-Prefetch": "1" }]]) {
+      const r = await get(p, headers);
+      // A bare prefetch request (no segment header) is a 404 on some pages in any state; the answer's text is still checked below.
+      if (name !== "prefetch") check("hidden: page answers 200", r.status === 200, `${p} [${name}] ${r.status}`);
+      check("hidden: no /tcf, TCF speaking prep or TCF in the page", !/\/tcf|TCF speaking prep|\bTCF\b/.test(r.text), `${p} [${name}]`);
+    }
+  }
+  // The header as it was: these links, in this order, and nothing else.
+  const header = headerOf((await get("/")).text);
+  const hrefs = [...header.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
+  const before = ["/", "/lessons", "/reading", "/conjugation", "/pricing", "/tenses", "/mistakes", "/progress", "/placement", "/review"];
+  const missing = before.filter((h) => !hrefs.includes(h));
+  check("hidden: the header keeps its links", missing.length === 0, missing.join(", "));
+  check("hidden: the header has no TCF dropdown or group", !/>TCF</.test(header) && !/aria-label="TCF"/.test(header), "header");
+  check("hidden: the row is Lessons, Reading, Conjugation, Pricing, More", inOrder(visible(header), ["Lessons", "Reading", "Conjugation", "Pricing", "More"]), visible(header).slice(0, 100));
+  const pricing = visible((await get("/pricing")).text);
+  check("hidden: no TCF bullet on the pricing page", !pricing.includes("TCF"), "pricing");
+  const home = await get("/");
+  check("hidden: four cards on the home page", (home.text.slice(home.text.indexOf("<main")).match(/<h2 class="font-serif text-xl font-semibold/g) ?? []).length === 4, "cards");
+  const known = fs.readFileSync(KNOWN, "utf8");
+  check("hidden: known-paths has no /tcf URL", !known.includes("/tcf") && JSON.parse(known).tcf.length === 0, "known-paths");
+  const sitemap = await get("/sitemap.xml");
+  check("hidden: the sitemap has no /tcf URL", !sitemap.text.includes("/tcf"), "sitemap");
+  for (const p of ["/tcf", "/tcf/speaking", "/tcf/speaking/plan", "/tcf/speaking/tache-2", "/tcf/speaking/tache-3"]) check("hidden: /tcf pages are 404s", (await get(p)).status === 404, p);
 }
 
 const original = fs.readFileSync(KNOWN);
-const restoreFile = () => fs.writeFileSync(KNOWN, original);
+const launchOriginal = fs.readFileSync(LAUNCH_FILE, "utf8");
+if (!/^export const TCF_LAUNCHED = false;\s*$/.test(launchOriginal)) {
+  console.error("lib/tcf-launch.ts must be the one line `export const TCF_LAUNCHED = false;` before this test runs (it flips it and puts it back).");
+  process.exit(1);
+}
+const restoreFile = () => {
+  fs.writeFileSync(KNOWN, original);
+  fs.writeFileSync(LAUNCH_FILE, launchOriginal);
+};
 process.on("SIGINT", () => {
   restoreFile();
   process.exit(1);
@@ -367,6 +479,7 @@ process.on("SIGINT", () => {
 let server = null;
 let built = false;
 try {
+  fs.writeFileSync(LAUNCH_FILE, "export const TCF_LAUNCHED = true;\n");
   knownPaths(LAUNCHED_ENV);
   built = true;
   console.log("Building the launched state…");
@@ -384,10 +497,18 @@ try {
   restoreFile();
   if (built) {
     console.log("Building the default (hidden) state again…");
+    let hidden = null;
     try {
       build("build-default", DEFAULT_ENV);
+      console.log("Checking the hidden state…");
+      hidden = await startNext({ port: await freePort(), logFile: path.join(RUN_DIR, "server-hidden.log"), env: DEFAULT_ENV });
+      await hiddenChecks(hidden.url);
+      node("bundle-scans-hidden", [...FLAGS, "--test", "scripts/tcf-bundle.test.ts"], DEFAULT_ENV);
+      passed++;
     } catch (error) {
-      failures.push(`${error.message}. .next still holds the launched build: run npm run build.`);
+      failures.push(`${error.message}. If the build failed, .next still holds the launched build: run npm run build.`);
+    } finally {
+      if (hidden) killTree(hidden.pid);
     }
   }
 }

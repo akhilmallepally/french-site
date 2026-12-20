@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PlacementPrompt } from "@/components/placement-prompt";
 import { READING_SECTION_NAME } from "@/lib/reading-name";
+import { TCF_LAUNCHED } from "@/lib/tcf-launch";
 
 // Title, description and Open Graph come from the root layout.
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -12,6 +13,10 @@ const features: { title: string; body: string; href?: string; label?: string }[]
   { title: "Practice", body: "Every unit review in one place, with your best score.", href: "/practice" },
   { title: READING_SECTION_NAME, body: "Short original texts in French from A1 to C2, each with six questions.", href: "/reading" },
   { title: "Daily review", body: "A few minutes a day to keep the words you've learned.", href: "/review", label: "Included with paid access" },
+  // Shown only once the TCF section is launched (Prompt 182).
+  ...(TCF_LAUNCHED
+    ? [{ title: "TCF speaking prep", body: "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.", href: "/tcf/speaking" }]
+    : []),
 ];
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";

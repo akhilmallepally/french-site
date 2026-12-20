@@ -48,6 +48,7 @@ export default function Tache2Page() {
           <ToolCard title="Sentence frames" text="Build a correct question from fixed choices." href={`${PATH}/templates`} />
           <ToolCard title="Model dialogues" text="Whole conversations with the key moves in bold." href={`${PATH}/dialogues`} />
           <ToolCard title="Timed simulator" text="Practise against the clock and rate yourself." href={`${PATH}/simulator`} />
+          <ToolCard title="20-day plan" text="A day-by-day plan for Tâches 2 and 3, about 45 to 60 minutes a day." href="/tcf/speaking/plan" />
         </div>
       </section>
 

@@ -23,7 +23,7 @@ Speaking test (expression orale) of the TCF tout public and TCF Canada: 12 minut
 
 TCF IRN differs and is out of scope. Tâche 1 has no tools; the overview only describes it.
 
-Before launch, batch 9 checks these against the official page and records the URL and date in docs/review-needed.md. They are the owner's figures and were not checked online for this plan.
+**Format source:** France Éducation international, TCF tout public page, https://www.france-education-international.fr/test/tcf-tout-public, checked 20 December 2026. Speaking test 12 minutes; Tâche 1 2 minutes, no preparation; Tâche 2 5 minutes 30 including 2 minutes of preparation; Tâche 3 4 minutes 30, no preparation. (Recorded in Prompt 182 from the owner's check; every timing the site shows was compared with it, see docs/progress-log.md.)
 
 ## 2. What we keep and drop
 
@@ -225,7 +225,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 8c (done) | The last 5 paid Tâche 3 prompts, each with a follow-up and a model answer (Prompt 179; 11 paid in all) | same |
 | 8d, 8e | Not needed: the 8b and 8c prompts cover every paid Tâche 3 model (the combined 20-day plan is 8f) | n/a |
 | 8f (done) | The combined 20-day plan at /tcf/speaking/plan, without the dropped features (decision 3; Prompt 181) | same |
-| 9 | Header, mobile menu, home and C1 level page links, links from the two C1 exam lessons, pricing bullets, paywall and sign-in wording, privacy line (drafted for approval), sitemap, format check | content checks, test:content, test:sections, test:seo, header at 320, 768, 1024 px |
+| 9 (partly done, Prompt 182) | Header and mobile menu entries, pricing bullets, home card, C1 level page line, hub plan cards, format record, privacy line drafted (done, behind TCF_LAUNCHED in lib/tcf-launch.ts). Still open: the one-line link in c1-exam-oral-presentation and c1-exam-written-tasks (needs a component in components/mdx.tsx), the privacy page edit (owner approval) | content checks, test:content, test:tcf-gating |
 | 10 | Full checks on a fresh server, deliberate-leak test, final French pass | full checks (split in two if over 30 minutes) |
 
 The section stays hidden until it's complete: until launch, /tcf pages answer 404 on the live site and nothing links to them. Launch waits for the native speaker's review.
