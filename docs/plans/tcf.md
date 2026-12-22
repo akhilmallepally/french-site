@@ -226,7 +226,7 @@ One batch at a time, 30 minutes at most each. A batch that won't fit is split, n
 | 8d, 8e | Not needed: the 8b and 8c prompts cover every paid Tâche 3 model (the combined 20-day plan is 8f) | n/a |
 | 8f (done) | The combined 20-day plan at /tcf/speaking/plan, without the dropped features (decision 3; Prompt 181) | same |
 | 9 (done, Prompts 182 and 183) | Header and mobile menu entries (lg breakpoint when launched), pricing bullets, home strip below the grid, C1 level page line, hub plan cards, format record, privacy sentence on the privacy page (all behind TCF_LAUNCHED in lib/tcf-launch.ts). C1 lesson links dropped (Prompt 183): the line would sit in the paid part, paying users have the header dropdown, and the C1 level page link covers free visitors. The privacy page "Last updated" date is changed at launch | content checks, test:content, test:tcf-gating |
-| 10 (done, Prompt 184) | Clean build and 404 check, full checks, deliberate-leak test (both leaks caught), French and English read-through (report only, no fixes), page weight, launch checklist (§13). Open: one intermittent hidden-state HTML difference in test:tcf-gating (see progress log) | full checks (gating ran 12 to 29 minutes) |
+| 10 (done, Prompt 184) | Clean build and 404 check, full checks, deliberate-leak test (both leaks caught), French and English read-through (report only, no fixes), page weight, launch checklist (§13). Open: one intermittent hidden-state HTML difference in test:tcf-gating (see progress log) | full checks (gating ran 12 to 29 minutes) Prompt 185: the previous-commit comparison moved out of test:tcf-gating into test:tcf-gating-2, which compares the visible text (Chromium, after the page has settled) and the RSC data of 21 pages, not raw HTML; streaming placeholders no longer fail it. |
 
 The section stays hidden until it's complete: until launch, /tcf pages answer 404 on the live site and nothing links to them. Launch waits for the native speaker's review.
 
@@ -272,7 +272,7 @@ In this order. The section stays hidden (TCF_LAUNCHED is false) until step 2.
 2. Set TCF_LAUNCHED to true in lib/tcf-launch.ts.
 3. Run build:known-paths and build:tcf-ids.
 4. Change the privacy page's "Last updated" date to the launch date.
-5. Run the full checks from step 2 of Prompt 184: check:repeats, validate:content, the tcf-offer test, the tcf-bundle test, the tcf CLI test files (lib/tcf-gate.test.ts, lib/tcf-timer.test.ts), test:checker, tsc, build, the full test:content (after build) and test:tcf-gating. Lint should still show the old 24 errors and 3 warnings.
+5. Run the full checks from step 2 of Prompt 184: check:repeats, validate:content, the tcf-offer test, the tcf-bundle test, the tcf CLI test files (lib/tcf-gate.test.ts, lib/tcf-timer.test.ts), test:checker, tsc, build, the full test:content (after build), test:tcf-gating and test:tcf-gating-2 (the hidden state against the previous commit: visible text in Chromium and RSC data, not raw HTML). Lint should still show the old 24 errors and 3 warnings.
 6. Commit.
 7. Push (ask first).
 8. After deploy: open each TCF URL on the live site, check that the sitemap lists them, and request indexing in Search Console.

@@ -48,6 +48,7 @@
     "test:seo": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test lib/seo.test.ts lib/lesson-preview.test.ts scripts/content-dates.test.ts",
     "build:tcf-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/build-tcf-ids.ts",
     "test:tcf-gating": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-tcf-gating.mjs",
+    "test:tcf-gating-2": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/test-tcf-gating-2.mjs",
     "build:section-ids": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/validate-sections.ts",
     "check:repeats": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-repeats.ts",
     "test:sections": "node --experimental-strip-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test scripts/sections.test.ts scripts/dialogue-offer.test.ts scripts/tcf-offer.test.ts lib/dialogue-gate.test.ts lib/exercise-recorder.test.ts",

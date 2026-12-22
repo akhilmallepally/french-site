@@ -323,4 +323,5 @@ Plan: docs/plans/tcf.md (preparation for the TCF speaking test, Tâche 2 and Tâ
 - No score claims such as "14/20 = C1".
 - Style issues are labelled as register, not as errors.
 - No "always" or "never" claims unless the rule truly has no exceptions.
+- TCF tests: `test:tcf-gating` (the launched state, then the hidden state, with the bundle scans) and `test:tcf-gating-2` (the hidden state against the previous commit: visible text read in Chromium, and RSC data). Run both after any TCF change.
 - Exception to the exam rules above: "The TCF section (content/tcf/ and /tcf) may give exam timings and formats and exam practice for the TCF speaking test. Lessons still don't."
