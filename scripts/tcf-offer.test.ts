@@ -29,7 +29,7 @@ describe("the TCF sign-in panel", () => {
     test(when, () => {
       const html = render(nowMs, { tcf: true });
       assert.match(html, /<h2[^>]*>Sign in with Google to continue your TCF preparation<\/h2>/);
-      assert.ok(html.includes("The housing topics are free. Signing in with Google lets you unlock the full TCF preparation, and you'll come straight back here."), html);
+      assert.ok(html.includes("Two TCF topics are free. Signing in with Google lets you unlock the full TCF preparation, and you'll come straight back here."), html);
       assert.ok(html.includes(price), html);
       assert.ok(!html.includes(gone), gone);
       assert.ok(html.includes("Sign in to continue"));
@@ -322,7 +322,7 @@ describe('what each visitor is given on the paid Tâche 3 phrasebook', () => {
 
   test('the structure categories come first, and the three structures the owner named are all there', () => {
     const cats = [...new Set(paid.map((p) => p.category))];
-    assert.deepEqual(cats.slice(0, 3), ['Subjunctive', 'Gerund (gérondif)', 'Conditional']);
+    assert.deepEqual(cats.slice(0, 3), ['Subjunctive', 'Gérondif and participle phrases', 'Conditional']);
     assert.equal(cats.filter((c) => c.startsWith('Topic: ')).length, 7);
     const all = paid.map((p) => p.fr).join(' | ');
     for (const x of ['indispensable que', 'Bien que', 'à condition que', 'Je doute que', 'sans que', 'Tout en', 'Il faudrait', 'permettrait de', 'Si les cours étaient', 'Si l\'on avait', 'Quand bien même', 'ait anticipé']) assert.ok(all.includes(x), x);

@@ -20,7 +20,7 @@ export default function Tache2Page() {
     <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <JsonLd data={[tcfResource(TITLE, DESCRIPTION, PATH), breadcrumbList([{ name: "TCF", path: "/tcf/speaking" }, { name: "Tâche 2", path: PATH }])]} />
       <Crumbs items={[{ name: "TCF", href: "/tcf/speaking" }]} />
-      <PageHeader title="Tâche 2: asking for information" intro="You're given an everyday situation, and you ask the examiner questions to find out what you need to know." />
+      <PageHeader title="Tâche 2: Asking for information" intro="You're given an everyday situation, and you ask the examiner questions to find out what you need to know." />
 
       <section aria-labelledby="task-heading" className="mt-10">
         <h2 id="task-heading" className="font-serif text-2xl font-semibold">

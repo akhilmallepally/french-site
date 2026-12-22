@@ -276,3 +276,5 @@ In this order. The section stays hidden (TCF_LAUNCHED is false) until step 2.
 6. Commit.
 7. Push (ask first).
 8. After deploy: open each TCF URL on the live site, check that the sitemap lists them, and request indexing in Search Console.
+
+Levels guide (/levels): planned in docs/plans/levels.md, to be built after the TCF launch (Prompt 186).

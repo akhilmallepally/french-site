@@ -71,7 +71,7 @@ async function checks(base) {
   const LOCKED = [TCF_PLAN, "/tcf/speaking/tache-2/phrasebook", TEMPLATES, SIMULATOR, ...paidDialogues.map(dialoguePath), T3_PHRASEBOOK, T3_TEMPLATES, T3_SIMULATOR, ...paidT3Dialogues.map(t3DialoguePath)];
   const markers = {
     "/tcf/speaking": ["Prepare for the TCF speaking test", "isn't affiliated with or endorsed by France Éducation international", 'href="/pricing"', `href="${TCF_PLAN}"`, `href="${T3}"`, `href="${T3}/simulator"`, 'href="/tcf/speaking/tache-2/simulator"'],
-    [T3]: ["Tâche 3: giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`, `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
+    [T3]: ["Tâche 3: Giving your opinion", `href="${T3}/phrasebook"`, `href="${T3}/simulator"`, `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
     [`${T3}/phrasebook`]: free(content.phrase, 3).flatMap((p) => [p.fr, p.en]),
     [`${T3}/templates`]: [...free(content.template, 3).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
     [`${T3}/simulator`]: [...free(content.prompt, 3).map((p) => p.prompt.fr), "stays on this device", "More questions", ...paidT3Prompts.map((p) => p.title), "Sign in with Google to continue your TCF preparation"],
@@ -81,7 +81,7 @@ async function checks(base) {
     ...Object.fromEntries(free(content.dialogue, 3).map((d) => [`${T3}/dialogues/${d.slug}`, d.lines.map((l) => l.en)])),
     // The plan: the intro, the first three days in full, the progress line and the button.
     [TCF_PLAN]: ["20-day plan", "Your ticks stay on this device, in this browser, and are lost if you clear your browser data.", "0 of 20 days done", "Clear ticks", ...content.plan.filter((d) => d.day <= TCF_PREVIEW.planDays).map((d) => `Day ${d.day}: ${d.title}`), "Days 4 to 20 are part of full access", "Sign in with Google to continue your TCF preparation"],
-    "/tcf/speaking/tache-2": ["Tâche 2: asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"', `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
+    "/tcf/speaking/tache-2": ["Tâche 2: Asking for information", 'href="/tcf/speaking/tache-2/phrasebook"', 'href="/tcf/speaking/tache-2/simulator"', `href="${TCF_PLAN}"`, "20-day plan", HUB_PLAN_TEXT],
     "/tcf/speaking/tache-2/simulator": [...free(content.scenario).flatMap((s) => [s.situation.fr, s.opening.fr, ...s.points.map((x) => x.fr)]), ...free(content.checklist).map((c) => c.text), "stays on this device", "More scenarios", ...paidScenarios.map((x) => x.title), "Sign in with Google to continue your TCF preparation"],
     "/tcf/speaking/tache-2/phrasebook": free(content.phrase).flatMap((p) => [p.fr, p.en]),
     [TEMPLATES]: [...free(content.template).flatMap((t) => [t.title, ...t.frames.flatMap((f) => f.options.flat())]), "More sentence frames", "Sign in with Google to continue your TCF preparation"],
@@ -369,7 +369,7 @@ const TCF_NAV = [
   ["20-day plan", "/tcf/speaking/plan"],
 ];
 const PAID_BULLET = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
-const FREE_BULLET = "A free TCF topic: housing";
+const FREE_BULLET = "Two free TCF topics: renting a flat, and city or town life";
 const HOME_CARD = "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.";
 const PRIVACY_LINE = "The TCF section saves your simulator results, the last scenario or question you practised and your ticked plan days in your browser's local storage, on this device only. They aren't sent to us, and clearing your browser data deletes them.";
 const C1_LINE = "For the speaking part of the TCF, see the TCF speaking prep: timed practice for Tâches 2 and 3.";

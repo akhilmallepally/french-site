@@ -60,8 +60,8 @@ export default function SpeakingPage() {
           What&apos;s inside
         </h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <ToolCard title="Tâche 2: asking for information" text="Phrases, sentence frames and model dialogues." href="/tcf/speaking/tache-2" />
-          <ToolCard title="Tâche 3: giving your opinion" text="Phrases, sentence frames and model answers." href="/tcf/speaking/tache-3" />
+          <ToolCard title="Tâche 2: Asking for information" text="Phrases, sentence frames and model dialogues." href="/tcf/speaking/tache-2" />
+          <ToolCard title="Tâche 3: Giving your opinion" text="Phrases, sentence frames and model answers." href="/tcf/speaking/tache-3" />
           {/* One card, two simulators: a link to each. */}
           <div className="rounded-2xl border border-border bg-card p-5">
             <p className="font-serif text-lg font-semibold">Timed simulator</p>
@@ -83,7 +83,7 @@ export default function SpeakingPage() {
           What&apos;s free
         </h2>
         <p className="mt-2 text-muted">
-          Two housing and city topics: renting a flat for Tâche 2, and big city or smaller town for Tâche 3. For each: its phrases, one sentence frame, a full model, and a timed simulator run, with listen buttons. No account needed.
+          One topic for each task: renting a flat for Tâche 2, and big city or smaller town for Tâche 3. Each comes with its phrases, a sentence frame, a full model and a timed simulator run, with audio. No account needed.
         </p>
       </section>
 

@@ -55,7 +55,7 @@ export function LessonsBehind({ ids }: { ids: string[] }) {
   return (
     <section aria-labelledby="behind-heading" className="mt-14 border-t border-border pt-8">
       <h2 id="behind-heading" className="font-serif text-2xl font-semibold">
-        Lessons behind this
+        Related lessons
       </h2>
       <ul className="mt-3 space-y-2">
         {lessons.map((l) => (

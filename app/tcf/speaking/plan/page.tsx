@@ -10,7 +10,7 @@ import { breadcrumbList } from "@/lib/seo";
 import { TCF_PLAN, tcfVisible } from "@/lib/tcf";
 
 const TITLE = "20-day speaking plan";
-const DESCRIPTION = "A suggested 20-day plan for Tâche 2 and Tâche 3 of the TCF speaking test: about an hour a day, with phrases, sentence frames, model answers and timed runs. The first days are free to read.";
+const DESCRIPTION = "A suggested 20-day plan for Tâche 2 and Tâche 3 of the TCF speaking test: about 45 to 60 minutes a day, with phrases, sentence frames, model answers and timed runs. The first three days are free to read.";
 
 export function generateMetadata(): Metadata {
   return tcfMetadata(TITLE, DESCRIPTION, TCF_PLAN);

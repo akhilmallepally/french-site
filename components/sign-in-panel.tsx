@@ -11,7 +11,7 @@ export const DIALOGUE_SIGN_IN_TEXT =
 /** The TCF section's own heading (owner's wording, Prompt 165). */
 export const TCF_SIGN_IN_HEADING = "Sign in with Google to continue your TCF preparation";
 export const TCF_SIGN_IN_TEXT =
-  "The housing topics are free. Signing in with Google lets you unlock the full TCF preparation, and you'll come straight back here.";
+  "Two TCF topics are free. Signing in with Google lets you unlock the full TCF preparation, and you'll come straight back here.";
 
 /** Shown instead of a gated lesson to signed-out visitors. Contains nothing from the locked body. */
 export function SignInPanel({

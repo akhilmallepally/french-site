@@ -300,7 +300,7 @@ function LifetimePlanCard() {
 }
 
 /** The TCF bullets (Prompt 182). Both show only once the TCF section is launched. */
-const TCF_FREE_FEATURE = "A free TCF topic: housing";
+const TCF_FREE_FEATURE = "Two free TCF topics: renting a flat, and city or town life";
 const TCF_PAID_FEATURE = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
 
 /** The paid bullets with the TCF one after the dialogue bullet (or, with no dialogues, the reading bullet). */

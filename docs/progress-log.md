@@ -1971,3 +1971,9 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **Scenarios aligned to their models:** 002, 006, 009, 012, 014 (title, role, situation, opening, points); warm-ups 007, 050, 058 changed to match.
 - **Docs:** CLAUDE.md (one TCF-tests line), plans/tcf.md (step 5, row 10), review-needed.md, this log.
 - **Checks:** check:repeats (3 hits fixed: two openings, one place name), validate:content, tcf-offer 62/62, tcf-bundle 11 pass 1 skipped, CLI 21/21, test:checker 49/49, tsc, build, test:content, test:tcf-gating, test:tcf-gating-2 all pass; lint 24 errors, 3 warnings.
+
+## Prompt 186: TCF batch 12 (review fixes, English UI wording, levels plan; the section stays hidden)
+- **Content:** warm-ups 149 (explanation, extra answer « J'ai très hâte d'essayer ce cours. »), 154 (the two exact answers), 058 (answer was still « billets du festival »: fixed to « Les cadeaux pour ma sœur… achetés »); scenario 014 (sister), 009 (situation), 002 and 006 (points without comma), 012 (role "travel agent"); category « Gérondif and participle phrases » on tcf-t3-phrase-020 to -024 and scripts/tcf-offer.test.ts line 325.
+- **UI:** plan description, "What's free" text, "Related lessons", capitals after the colon (two hub headings, two overview cards, two phrasebook headings), "Locked" badge on the Tâche 2 dialogue list (same as Tâche 3), housing wording (pricing TCF_FREE_FEATURE, TCF sign-in sentence). Assertions in scripts/tcf-offer.test.ts and scripts/test-tcf-gating.mjs updated for the changed strings.
+- **Docs:** docs/plans/levels.md (new; build after the TCF launch), plans/tcf.md, review-needed.md.
+- **Checks:** all pass (see the reply); lint 24 errors, 3 warnings.

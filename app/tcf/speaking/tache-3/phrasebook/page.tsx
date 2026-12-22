@@ -30,7 +30,7 @@ export default function PhrasebookPage() {
       <div className="mt-4 flex justify-end">
         <SlowSwitch />
       </div>
-      <h2 className="mt-4 font-serif text-3xl font-semibold">Free: city or town</h2>
+      <h2 className="mt-4 font-serif text-3xl font-semibold">Free: City or town</h2>
       <PhraseGroups phrases={phrases} />
       <Suspense fallback={<PaidPhrasebookSkeleton />}>
         <PaidPhrasebook path={PATH} task={3} />
