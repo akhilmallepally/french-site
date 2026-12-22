@@ -1977,3 +1977,7 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 - **UI:** plan description, "What's free" text, "Related lessons", capitals after the colon (two hub headings, two overview cards, two phrasebook headings), "Locked" badge on the Tâche 2 dialogue list (same as Tâche 3), housing wording (pricing TCF_FREE_FEATURE, TCF sign-in sentence). Assertions in scripts/tcf-offer.test.ts and scripts/test-tcf-gating.mjs updated for the changed strings.
 - **Docs:** docs/plans/levels.md (new; build after the TCF launch), plans/tcf.md, review-needed.md.
 - **Checks:** all pass (see the reply); lint 24 errors, 3 warnings.
+
+## Prompt 187: TCF batch 13 (three small fixes; the section stays hidden)
+- **Done:** scenario 014 situation ("visit someone in Lyon") and warm-up 058 (mon amie); warm-up 149 extra answer removed; home TCF card says "Two topics are free." (app/page.tsx, HOME_CARD in scripts/test-tcf-gating.mjs). review-needed.md: sister/friend note removed.
+- **Checks:** see the reply.

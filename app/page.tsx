@@ -18,7 +18,7 @@ const features: { title: string; body: string; href?: string; label?: string }[]
 // Shown only once the TCF section is launched: a full-width strip below the grid, not a fifth grid card (Prompt 183).
 const tcfCard = {
   title: "TCF speaking prep",
-  body: "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.",
+  body: "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. Two topics are free.",
   href: "/tcf/speaking",
 };
 

@@ -3697,9 +3697,12 @@ Riskiest first. Written new; the page is hidden until launch.
 - TCF, review before launch. Still open from item 11 of this prompt: the category « Gerund (gérondif) » (tcf-t3-phrase-020 to -024) holds three real gérondifs (-020 « En offrant », -021 « Tout en comprenant », -023 « En s'y prenant ») and two participle phrases (-022 « Ayant vécu », -024 « Ce faisant »). It should be renamed « Gérondif and participle phrases », but scripts/tcf-offer.test.ts (line 325) expects the old name, and that file wasn't on the list of files to change.
 
 ## TCF batch 12 fixes (Prompt 186)
-- TCF, review before launch. tcf-t2-warmup-149: explanation « Excité can sound odd here, or even suggestive. For 'looking forward to it', say je suis impatient de or j'ai hâte de. » and a second accepted answer « J'ai très hâte d'essayer ce cours. » (besides « Je suis très impatient d'essayer ce cours. »).
+- TCF, review before launch. tcf-t2-warmup-149: explanation « Excité can sound odd here, or even suggestive. For 'looking forward to it', say je suis impatient de or j'ai hâte de. ».
 - TCF, review before launch. tcf-t2-warmup-154: accepted answers exactly « Je voudrais aller au travail à vélo. » and « Je voudrais aller au travail en vélo. ».
-- TCF, review before launch. tcf-t2-scenario-014 now says the weekend is spent at the candidate's sister's in Lyon (« Vous voulez justement passer le week-end chez votre sœur à Lyon. »), but the model car-share-to-lyon has the candidate say « j'ai une amie qui habite à côté » and « mon amie dîne à vingt heures ». Decide whether the scenario or the model should change. tcf-t2-warmup-058: « Les cadeaux pour ma sœur, je les ai déjà acheté. » → « achetés ».
 - TCF, review before launch. tcf-t2-scenario-009 situation: « Pendant une pause au travail, vous lui posez vos questions sur sa salle. »
 - TCF, review before launch. Points: tcf-t2-scenario-002 « La date où la chambre se libère et le dépôt de garantie » (English « When the room becomes free, and the deposit »); tcf-t2-scenario-006 « Le niveau du cours et un éventuel test de niveau ».
 - TCF, review before launch. The category « Gérondif and participle phrases » (tcf-t3-phrase-020 to -024) now covers both the gérondifs and the participle phrases; closes the open item from Prompt 185.
+
+## TCF batch 13 (Prompt 187)
+- TCF, review before launch. tcf-t2-scenario-014 situation: « Justement, vous voulez aller voir quelqu'un à Lyon ce week-end. » tcf-t2-warmup-058: « Les cadeaux pour mon amie, je les ai déjà acheté. » → « achetés ».
+- TCF, review before launch. Home card (app/page.tsx): « Two topics are free. »

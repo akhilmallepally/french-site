@@ -370,7 +370,7 @@ const TCF_NAV = [
 ];
 const PAID_BULLET = "TCF speaking prep for Tâches 2 and 3: phrases, model answers and a timed simulator";
 const FREE_BULLET = "Two free TCF topics: renting a flat, and city or town life";
-const HOME_CARD = "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. The housing topic is free.";
+const HOME_CARD = "Practise Tâches 2 and 3 with phrases, model answers and a timed simulator. Two topics are free.";
 const PRIVACY_LINE = "The TCF section saves your simulator results, the last scenario or question you practised and your ticked plan days in your browser's local storage, on this device only. They aren't sent to us, and clearing your browser data deletes them.";
 const C1_LINE = "For the speaking part of the TCF, see the TCF speaking prep: timed practice for Tâches 2 and 3.";
 const headerOf = (html) => /<header[\s\S]*?<\/header>/.exec(html)?.[0] ?? "";
