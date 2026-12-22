@@ -3713,3 +3713,7 @@ Riskiest first. Written new; the page is hidden until launch.
 - TCF, review before launch. tcf-t3-dialogue-007: « **Je doute que** cette idée réussisse partout **sans que** l'on prévoie une vraie formation des enseignants. »
 - TCF, review before launch. tcf-t3-dialogue-008: « L'air y est plus agréable, et la place, qui n'était qu'un lieu de passage, devient un lieu où l'on a envie de rester. »
 - TCF, review before launch. tcf-t3-dialogue-010: « **Je l'ai constaté moi-même :** j'ai déjà transmis un message à un ami avant de m'apercevoir que ce message ne disait pas du tout ce que je croyais. »
+
+## TCF batch 15 (Prompt 189)
+- TCF, review before launch. tcf-t2-scenario-036 point: « S'il vous conseille de vous inscrire » (the scenario uses vous). tcf-t2-scenario-008 point: « Le prix et ce qui est compris ».
+- TCF, review before launch. English openings keep the French business names: « Morvan Peinture », « Traiteur Quesnel », « Restaurant Lavaud », « Hôtel du Parc », « Camping des Cigales ».

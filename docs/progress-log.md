@@ -1985,3 +1985,7 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 188: TCF batch 14 (seven French and English fixes; the section stays hidden)
 - **Done:** T3 dialogues 004, 007, 008, 010 (paid), 001 (free, two lines) and phrase-034 note changed as specified; review-needed.md updated.
 - **Checks:** see the reply.
+
+## Prompt 189: TCF batch 15 (five fixes; the section stays hidden)
+- **Done:** plan day 4 first task, scenario 036 and 008 points, five English openings keep French business names, phrase-078 English. review-needed.md updated.
+- **Checks:** see the reply.
