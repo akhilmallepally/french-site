@@ -3706,3 +3706,10 @@ Riskiest first. Written new; the page is hidden until launch.
 ## TCF batch 13 (Prompt 187)
 - TCF, review before launch. tcf-t2-scenario-014 situation: « Justement, vous voulez aller voir quelqu'un à Lyon ce week-end. » tcf-t2-warmup-058: « Les cadeaux pour mon amie, je les ai déjà acheté. » → « achetés ».
 - TCF, review before launch. Home card (app/page.tsx): « Two topics are free. »
+
+## TCF batch 14 (Prompt 188)
+- TCF, free topic. tcf-t3-dialogue-001: « ces avantages ne profitent pas de la même façon à tous les habitants. » / « **L'essentiel est de choisir un lieu qui corresponde à la vie que l'on mène.** » (subjunctive after l'essentiel est de choisir un lieu qui…; check that the subjunctive is the better choice here).
+- TCF, review before launch. tcf-t3-dialogue-004: « **Je le constate** au travail : un collègue prépare ainsi ses comptes rendus en quelques minutes, puis il consacre le temps gagné à relire et à améliorer le texte. »
+- TCF, review before launch. tcf-t3-dialogue-007: « **Je doute que** cette idée réussisse partout **sans que** l'on prévoie une vraie formation des enseignants. »
+- TCF, review before launch. tcf-t3-dialogue-008: « L'air y est plus agréable, et la place, qui n'était qu'un lieu de passage, devient un lieu où l'on a envie de rester. »
+- TCF, review before launch. tcf-t3-dialogue-010: « **Je l'ai constaté moi-même :** j'ai déjà transmis un message à un ami avant de m'apercevoir que ce message ne disait pas du tout ce que je croyais. »

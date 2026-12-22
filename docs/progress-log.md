@@ -1981,3 +1981,7 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 187: TCF batch 13 (three small fixes; the section stays hidden)
 - **Done:** scenario 014 situation ("visit someone in Lyon") and warm-up 058 (mon amie); warm-up 149 extra answer removed; home TCF card says "Two topics are free." (app/page.tsx, HOME_CARD in scripts/test-tcf-gating.mjs). review-needed.md: sister/friend note removed.
 - **Checks:** see the reply.
+
+## Prompt 188: TCF batch 14 (seven French and English fixes; the section stays hidden)
+- **Done:** T3 dialogues 004, 007, 008, 010 (paid), 001 (free, two lines) and phrase-034 note changed as specified; review-needed.md updated.
+- **Checks:** see the reply.
