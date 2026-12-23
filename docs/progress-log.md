@@ -1989,3 +1989,7 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 189: TCF batch 15 (five fixes; the section stays hidden)
 - **Done:** plan day 4 first task, scenario 036 and 008 points, five English openings keep French business names, phrase-078 English. review-needed.md updated.
 - **Checks:** see the reply.
+
+## Prompt 190: TCF batch 16 (six wording fixes; the section stays hidden)
+- **Done:** plan-006 task, T2 dialogue-003, T3 template-004 gap (both frames), scenario-010 point, T3 dialogue-006 (en revoyant), phrase-008 example. review-needed.md updated.
+- **Checks:** see the reply.

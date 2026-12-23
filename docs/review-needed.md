@@ -3717,3 +3717,8 @@ Riskiest first. Written new; the page is hidden until launch.
 ## TCF batch 15 (Prompt 189)
 - TCF, review before launch. tcf-t2-scenario-036 point: « S'il vous conseille de vous inscrire » (the scenario uses vous). tcf-t2-scenario-008 point: « Le prix et ce qui est compris ».
 - TCF, review before launch. English openings keep the French business names: « Morvan Peinture », « Traiteur Quesnel », « Restaurant Lavaud », « Hôtel du Parc », « Camping des Cigales ».
+
+## TCF batch 16 (Prompt 190)
+- TCF, free topic. tcf-t3-phrase-008 example: « Décider où installer les hôpitaux relève de l'aménagement du territoire. »
+- TCF, review before launch. tcf-t2-dialogue-003: « Bonjour, monsieur. **Je viens vous voir parce que** je cherche un voyage organisé d'une semaine, de préférence au Portugal. »
+- TCF, review before launch. tcf-t3-template-004, third gap: « les problèmes seraient moins graves aujourd'hui ». tcf-t2-scenario-010 point: « Un devis avant la réparation ». tcf-t3-dialogue-006: « **En revoyant** ses réglages une fois par mois, on s'aperçoit vite de ce qui est inutile. »
