@@ -3449,6 +3449,8 @@ All of content/tenses/tenses.json is new French content, ported from an AI Studi
 - Set in France: "par e-mail", "un open space". Confirm.
 - New dialogue (Prompt 154): native-speaker read.
 
+TCF status (Prompt 191): the TCF section launched on 23 December 2026 before the native-speaker review. The TCF entries below, marked "review before launch", stay open and are reviewed after launch.
+
 ## tcf-t2-phrase-001 to -012 (TCF, review before launch)
 
 Riskiest first.

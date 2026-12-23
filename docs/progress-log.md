@@ -1993,3 +1993,7 @@ Compared the 10 new A1 and A2 texts with all 70 reading texts: topics, storyline
 ## Prompt 190: TCF batch 16 (six wording fixes; the section stays hidden)
 - **Done:** plan-006 task, T2 dialogue-003, T3 template-004 gap (both frames), scenario-010 point, T3 dialogue-006 (en revoyant), phrase-008 example. review-needed.md updated.
 - **Checks:** see the reply.
+
+## Prompt 191: TCF launch (switch on, 23 December 2026)
+- **Done:** TCF_LAUNCHED set to true; build:known-paths and build:tcf-ids run (tcf ids unchanged, 497); privacy "Last updated" now 23 December 2026 (build:content-dates updated content-dates.json). test:tcf-gating sets the switch for each build (hidden first, then launched) and restores true at the end, on Ctrl+C and on exit. test:tcf-gating-2 builds the working tree and the HEAD copy with the switch false, masks the privacy date, restores the switch and rebuilds. lib/tcf-gate.test.ts expects the switch on. CLAUDE.md TCF status line; tcf.md launch checklist (step 1 removed, 2 to 6 done, 7 and 8 open); review-needed.md note that the TCF entries stay open after launch.
+- **Checks:** all pass (see the reply); lint 24 errors, 3 warnings, all old. Production check: /tcf 307 to /tcf/speaking, 30 TCF URLs 200, all in the sitemap.

@@ -266,15 +266,14 @@ PaywallPanel already takes a heading and summary; SignInPanel gains a TCF varian
 
 ## 13. Launch checklist
 
-In this order. The section stays hidden (TCF_LAUNCHED is false) until step 2.
+In this order. The section stays hidden (TCF_LAUNCHED is false) until step 2. Launched on 23 December 2026 (Prompt 191).
 
-1. Native-speaker review of every TCF file, starting with the free housing topic. All fixes committed.
-2. Set TCF_LAUNCHED to true in lib/tcf-launch.ts.
-3. Run build:known-paths and build:tcf-ids.
-4. Change the privacy page's "Last updated" date to the launch date.
-5. Run the full checks from step 2 of Prompt 184: check:repeats, validate:content, the tcf-offer test, the tcf-bundle test, the tcf CLI test files (lib/tcf-gate.test.ts, lib/tcf-timer.test.ts), test:checker, tsc, build, the full test:content (after build), test:tcf-gating and test:tcf-gating-2 (the hidden state against the previous commit: visible text in Chromium and RSC data, not raw HTML). Lint should still show the old 24 errors and 3 warnings.
-6. Commit.
-7. Push (ask first).
-8. After deploy: open each TCF URL on the live site, check that the sitemap lists them, and request indexing in Search Console.
+2. (done) Set TCF_LAUNCHED to true in lib/tcf-launch.ts.
+3. (done) Run build:known-paths and build:tcf-ids.
+4. (done) Change the privacy page's "Last updated" date to the launch date (23 December 2026).
+5. (done) Run the full checks from step 2 of Prompt 184: check:repeats, validate:content, the tcf-offer test, the tcf-bundle test, the tcf CLI test files (lib/tcf-gate.test.ts, lib/tcf-timer.test.ts), test:checker, tsc, build, the full test:content (after build), test:tcf-gating and test:tcf-gating-2 (the hidden state against the previous commit: visible text in Chromium and RSC data, not raw HTML). Lint should still show the old 24 errors and 3 warnings.
+6. (done) Commit.
+7. (open) Push (ask first).
+8. (open) After deploy: open each TCF URL on the live site, check that the sitemap lists them, and request indexing in Search Console.
 
 Levels guide (/levels): planned in docs/plans/levels.md, to be built after the TCF launch (Prompt 186).

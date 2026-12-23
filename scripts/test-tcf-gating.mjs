@@ -1,10 +1,11 @@
-// The launched state of the TCF section. It sets TCF_LAUNCHED to true in lib/tcf-launch.ts (the one
-// switch, a bare constant that client code can import), builds the site, starts its own server, checks
-// the /tcf pages, the header, home, pricing and level links, and runs the bundle leak scans against that
-// build. Then it puts lib/tcf-launch.ts and lib/generated/known-paths.json back, builds the default
-// (hidden) state again and checks that state too: no page, RSC or prefetch payload names /tcf, the
-// header, home, pricing and level pages are as before, and the sitemap and known paths have no /tcf
-// URL. Takes two builds, and leaves .next as npm run build leaves it.
+// Both states of the TCF section (launched on 23 December 2026, so the switch is true by default). It first
+// sets TCF_LAUNCHED to false in lib/tcf-launch.ts (the one switch, a bare constant that client code can
+// import), regenerates known paths, builds and checks the hidden state: no page, RSC or prefetch payload
+// names /tcf, the header, home, pricing and level pages are as before launch, and the sitemap and known
+// paths have no /tcf URL. Then it sets the switch to true, builds, starts its own server, checks the /tcf
+// pages, the header, home, pricing and level links, and runs the bundle leak scans against that build.
+// At the end (and on Ctrl+C) lib/tcf-launch.ts is true again and lib/generated/known-paths.json is as it
+// was. Takes two builds, and leaves .next as npm run build leaves it.
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -446,7 +447,7 @@ async function linkChecks(get, paths) {
   check("the four menu links are all TCF pages", TCF_NAV.every(([, h]) => paths.includes(h)), "paths");
 }
 
-// The default state, on a server of its own after the rebuild: nothing names or links to /tcf.
+// The hidden state (switch false), on a server of its own: nothing names or links to /tcf.
 async function hiddenChecks(base) {
   const get = async (p, headers = {}) => {
     const res = await fetch(base + p, { headers });
@@ -484,10 +485,13 @@ async function hiddenChecks(base) {
 
 const original = fs.readFileSync(KNOWN);
 const launchOriginal = fs.readFileSync(LAUNCH_FILE, "utf8");
-if (!/^export const TCF_LAUNCHED = false;\s*$/.test(launchOriginal)) {
-  console.error("lib/tcf-launch.ts must be the one line `export const TCF_LAUNCHED = false;` before this test runs (it flips it and puts it back).");
+if (!/^export const TCF_LAUNCHED = true;\s*$/.test(launchOriginal)) {
+  console.error("lib/tcf-launch.ts must be the one line `export const TCF_LAUNCHED = true;` before this test runs (it sets it for each build and puts it back to true).");
   process.exit(1);
 }
+/** Writes the switch for the next build. */
+const setSwitch = (on) => fs.writeFileSync(LAUNCH_FILE, `export const TCF_LAUNCHED = ${on};\n`);
+/** Puts the switch back to true and known-paths.json back to the launched list. */
 const restoreFile = () => {
   fs.writeFileSync(KNOWN, original);
   fs.writeFileSync(LAUNCH_FILE, launchOriginal);
@@ -496,14 +500,33 @@ process.on("SIGINT", () => {
   restoreFile();
   process.exit(1);
 });
+process.on("exit", restoreFile);
+
+// The hidden state first (switch false), then the launched state (switch true), so that .next ends as the
+// default build. Each build sets the switch explicitly.
+let hidden = null;
+try {
+  setSwitch(false);
+  knownPaths(DEFAULT_ENV);
+  console.log("Building the hidden state (switch false)…");
+  build("build-hidden", DEFAULT_ENV);
+  console.log("Checking the hidden state…");
+  hidden = await startNext({ port: await freePort(), logFile: path.join(RUN_DIR, "server-hidden.log"), env: DEFAULT_ENV });
+  await hiddenChecks(hidden.url);
+  node("bundle-scans-hidden", [...FLAGS, "--test", "scripts/tcf-bundle.test.ts"], DEFAULT_ENV);
+  passed++;
+} catch (error) {
+  failures.push(error.message);
+} finally {
+  if (hidden) killTree(hidden.pid);
+}
 
 let server = null;
-let built = false;
 try {
-  fs.writeFileSync(LAUNCH_FILE, "export const TCF_LAUNCHED = true;\n");
+  setSwitch(true);
+  fs.writeFileSync(KNOWN, original);
   knownPaths(LAUNCHED_ENV);
-  built = true;
-  console.log("Building the launched state…");
+  console.log("Building the launched state (switch true)…");
   build("build-launched", LAUNCHED_ENV);
   const port = await freePort();
   server = await startNext({ port, logFile: path.join(RUN_DIR, "server.log"), env: LAUNCHED_ENV });
@@ -512,26 +535,10 @@ try {
   node("bundle-scans", [...FLAGS, "--test", "scripts/tcf-bundle.test.ts", "scripts/reading-bundle.test.ts", "scripts/dialogue-bundle.test.ts", "scripts/review-bundle.test.ts"], LAUNCHED_ENV);
   passed++;
 } catch (error) {
-  failures.push(error.message);
+  failures.push(`${error.message}. If the build failed, .next may not hold the default build: run npm run build.`);
 } finally {
   if (server) killTree(server.pid);
   restoreFile();
-  if (built) {
-    console.log("Building the default (hidden) state again…");
-    let hidden = null;
-    try {
-      build("build-default", DEFAULT_ENV);
-      console.log("Checking the hidden state…");
-      hidden = await startNext({ port: await freePort(), logFile: path.join(RUN_DIR, "server-hidden.log"), env: DEFAULT_ENV });
-      await hiddenChecks(hidden.url);
-      node("bundle-scans-hidden", [...FLAGS, "--test", "scripts/tcf-bundle.test.ts"], DEFAULT_ENV);
-      passed++;
-    } catch (error) {
-      failures.push(`${error.message}. If the build failed, .next still holds the launched build: run npm run build.`);
-    } finally {
-      if (hidden) killTree(hidden.pid);
-    }
-  }
 }
 
 console.log(`\nTCF launched state: ${passed} passed, ${failures.length} failed.`);

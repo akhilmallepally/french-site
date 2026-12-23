@@ -316,6 +316,7 @@ Plan: docs/plans/reading.md. Texts live in content/reading/<level>/<slug>.mdx an
 
 ## TCF section
 Plan: docs/plans/tcf.md (preparation for the TCF speaking test, Tâche 2 and Tâche 3).
+- Status: launched on 23 December 2026 (TCF_LAUNCHED is true in lib/tcf-launch.ts).
 - Content lives in content/tcf/ and is read only through lib/tcf.ts.
 - Every item has a stable id (tcf-t2-phrase-001 and so on) and `access`: free or premium.
 - Everything is written fresh, never pasted from docs/sources/.

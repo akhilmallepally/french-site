@@ -1,1 +1,1 @@
-export const TCF_LAUNCHED = false;
+export const TCF_LAUNCHED = true;

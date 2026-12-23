@@ -1,10 +1,13 @@
 // The hidden state against the previous commit (Prompt 185, split out of test:tcf-gating). Builds the working
-// tree (TCF_LAUNCHED false, as it is) and a copy of git HEAD, starts both, and compares 21 pages:
+// tree with TCF_LAUNCHED set to false (the switch is true by default since the launch on 23 December 2026) and
+// a copy of git HEAD, also set to false, starts both, and compares 21 pages:
 //   1. the visible text after the page has fully loaded (load event, then until the text stops changing), read in
 //      Chromium with Playwright (document.body.innerText, whitespace collapsed, founder countdown masked);
 //   2. the RSC data, with build ids, dpl, nowMs, asset and OG hashes, module ids and the countdown masked.
-// Raw HTML isn't compared: streaming placeholders (template P:, hidden S: blocks) vary with timing.
-// Leaves .next as npm run build leaves it. Stops and reports if Playwright's browser isn't available.
+// Raw HTML isn't compared: streaming placeholders (template P:, hidden S: blocks) vary with timing. The privacy
+// page's "Last updated" date is masked (it changed at launch). At the end (and on Ctrl+C) lib/tcf-launch.ts is
+// true again and lib/generated/known-paths.json is as it was, and the working tree is built again, so that .next
+// is left as npm run build leaves it. Stops and reports if Playwright's browser isn't available.
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +16,9 @@ import { freePort, killTree, runDir, startNext } from "./server-control.mjs";
 const ROOT = process.cwd();
 const RUN_DIR = runDir("tcf-gating-2");
 const LAUNCH_FILE = path.join(ROOT, "lib", "tcf-launch.ts");
+const KNOWN = path.join(ROOT, "lib", "generated", "known-paths.json");
+const FLAGS = ["--experimental-strip-types", "--disable-warning=ExperimentalWarning", "--disable-warning=MODULE_TYPELESS_PACKAGE_JSON"];
+const HIDDEN_LINE = "export const TCF_LAUNCHED = false;\n";
 const ENV = { ...process.env };
 delete ENV.TCF_LAUNCH_TEST;
 const PAGES = ["/", "/pricing", "/privacy", "/lessons", "/lessons/a1", "/lessons/a2", "/lessons/b1", "/lessons/b2", "/lessons/c1", "/lessons/c2", "/lessons/c1/exam-oral-presentation", "/lessons/c1/exam-written-tasks", "/reading", "/conjugation", "/practice", "/review", "/progress", "/tenses", "/mistakes", "/placement", "/terms"];
@@ -45,6 +51,7 @@ const maskRsc = (t) =>
     .replace(/\\?"buildId\\?":\\?"[^"\\]*\\?"/g, "BID")
     .replace(/dpl=[^"&\s]*/g, "")
     .replace(/(data-testid="founder-time-left">)[^<]*/g, "$1T")
+    .replace(/Last updated: \d{1,2} [A-Z][a-z]+ \d{4}/g, "Last updated: D")
     .replace(/opengraph-image\?[0-9a-f]+/g, "opengraph-image?H")
     .replace(/"nowMs\\?":\d+/g, '"nowMs":0')
     .replace(/\b1[67]\d{11}\b/g, "TS");
@@ -65,7 +72,7 @@ async function snapshot(base) {
       const read = () =>
         page.evaluate(() => {
           for (const el of document.querySelectorAll('[data-testid="founder-time-left"]')) el.textContent = "T";
-          return document.body.innerText.replace(/\s+/g, " ").trim();
+          return document.body.innerText.replace(/\s+/g, " ").replace(/Last updated: \d{1,2} [A-Z][a-z]+ \d{4}/g, "Last updated: D").trim();
         });
       let text = await read();
       for (let i = 0, same = 0; i < 40 && same < 3; i++) {
@@ -105,17 +112,30 @@ const check = (name, ok, detail = "") => {
 };
 
 const launchNow = fs.readFileSync(LAUNCH_FILE, "utf8");
-if (!/^export const TCF_LAUNCHED = false;\s*$/.test(launchNow)) {
-  console.error("lib/tcf-launch.ts must be the one line `export const TCF_LAUNCHED = false;` before this test runs.");
+if (!/^export const TCF_LAUNCHED = true;\s*$/.test(launchNow)) {
+  console.error("lib/tcf-launch.ts must be the one line `export const TCF_LAUNCHED = true;` before this test runs (it sets it to false and puts it back).");
   process.exit(1);
 }
+const knownNow = fs.readFileSync(KNOWN);
+/** Puts the switch back to true and known-paths.json back as it was. */
+const restoreFile = () => {
+  fs.writeFileSync(KNOWN, knownNow);
+  fs.writeFileSync(LAUNCH_FILE, launchNow);
+};
+process.on("SIGINT", () => {
+  restoreFile();
+  process.exit(1);
+});
+process.on("exit", restoreFile);
 
 const head = spawnSync("git", ["rev-parse", "--short", "HEAD"], { cwd: ROOT, encoding: "utf8" }).stdout.trim();
 const dir = path.join(ROOT, "test-output", `tcf-baseline-${head}`);
 let current = null;
 let baseline = null;
 try {
-  console.log("Building the working tree (hidden)…");
+  console.log("Building the working tree (switch false)…");
+  fs.writeFileSync(LAUNCH_FILE, HIDDEN_LINE);
+  runIn(ROOT, "known-paths-current", process.execPath, [...FLAGS, "scripts/build-known-paths.ts"]);
   runIn(ROOT, "build-current", process.execPath, [NEXT, "build"]);
   console.log(`Building the baseline (git ${head})…`);
   fs.rmSync(dir, { recursive: true, force: true });
@@ -127,6 +147,9 @@ try {
   fs.rmSync(tar, { force: true });
   fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(dir, "node_modules"), "junction");
   for (const f of fs.readdirSync(ROOT)) if (f.startsWith(".env")) fs.copyFileSync(path.join(ROOT, f), path.join(dir, f));
+  // The baseline is the hidden state too, whatever HEAD's switch says.
+  fs.writeFileSync(path.join(dir, "lib", "tcf-launch.ts"), HIDDEN_LINE);
+  runIn(dir, "baseline-known-paths", process.execPath, [...FLAGS, "scripts/build-known-paths.ts"]);
   runIn(dir, "baseline-build", process.execPath, [NEXT, "build"]);
 
   // Baseline first, on its own server, then the working tree.
@@ -166,6 +189,13 @@ try {
 } finally {
   if (current) killTree(current.pid);
   removeBaseline(dir);
+  restoreFile();
+  console.log("Building the working tree again (switch true)…");
+  try {
+    runIn(ROOT, "build-default", process.execPath, [NEXT, "build"]);
+  } catch (error) {
+    failures.push(`${error.message}. .next may still hold the hidden build: run npm run build.`);
+  }
 }
 
 console.log(`\nTCF hidden state against the previous commit (${head}): ${passed} passed, ${failures.length} failed.`);
